@@ -8,6 +8,7 @@ dependencies = [
     "torch>=2.7,<2.9",       # CUDA 12.8 build for the RTX 50-series, from the index below
     "torchaudio>=2.7,<2.9",  # 2.9 drops the Kaldi features Chatterbox uses
     "soundfile",
+    "setuptools<81",         # resemble-perth (Chatterbox's watermarker) imports pkg_resources, gone from setuptools 81
 ]
 
 [tool.uv]

@@ -69,7 +69,19 @@ def cmd_check_ref(a) -> int:
 
 # ── say ──────────────────────────────────────────────────────────────────────────────────────────
 
+def _check_watermarker() -> None:
+    """resemble-perth hides its import error and leaves PerthImplicitWatermarker as None; show the real one."""
+    import perth
+    if perth.PerthImplicitWatermarker is None:
+        try:
+            from perth.perth_net.perth_net_implicit.perth_watermarker import PerthImplicitWatermarker  # noqa: F401
+        except ImportError as e:
+            raise SystemExit(f"Chatterbox's watermarker (resemble-perth) can't load: {e}\n"
+                             "Run `uv sync` again in training/voice (with UV_PROJECT_ENVIRONMENT set, see README).")
+
+
 def _load_model(kind: str, device: str):
+    _check_watermarker()
     if kind == "turbo":
         from chatterbox.tts_turbo import ChatterboxTurboTTS
         return ChatterboxTurboTTS.from_pretrained(device=device)
