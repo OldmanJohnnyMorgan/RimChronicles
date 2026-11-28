@@ -41,11 +41,17 @@ Save it as, for example, `C:\RimworldMods\rc-voice\anchor-raw.wav`.
 ```bash
 deactivate 2>/dev/null   # leave the audience-sim venv if it's active
 cd /mnt/c/RimworldMods/RimChronicles/RimChronicles/training/voice
+export UV_PROJECT_ENVIRONMENT=$HOME/.venvs/rimchron-voice
 uv sync
 ```
 
-This installs Chatterbox with a CUDA 12.8 build of torch, which the RTX 50-series needs. The first `say` also
-downloads the model weights (a few GB) from Hugging Face.
+**Run the `export` line first in every new terminal you use for the voice tool.** `~/.bashrc` points
+`UV_PROJECT_ENVIRONMENT` at the director training's venv (`training/README.md`). Without the override, `uv` would
+install Chatterbox there and replace the training's torch with an older one. The override lasts only for that
+terminal.
+
+This installs Chatterbox with a CUDA 12.8 build of torch, which the RTX 50-series needs, in its own venv on the WSL
+disk. The first `say` also downloads the model weights (a few GB) from Hugging Face.
 
 ## 3. Check the clip
 
