@@ -79,6 +79,12 @@ class SftTests(unittest.TestCase):
 
 
 class ExportTests(unittest.TestCase):
+    def test_windows_path_for_powershell(self):
+        from rimchron_train.export import windows_path
+        self.assertEqual(windows_path("/mnt/c/RimworldMods/rc-models/director-e2b-war"), "C:\\RimworldMods\\rc-models\\director-e2b-war")
+        self.assertEqual(windows_path(Path("/mnt/d/x")), "D:\\x")
+        self.assertEqual(windows_path("/home/user/runs"), "/home/user/runs")
+
     def test_template_lines_keep_template_and_stops(self):
         from rimchron_train.export import template_lines
         mf = 'FROM /x/blob\nTEMPLATE """{{ .System }}\n{{ .Prompt }}"""\nPARAMETER stop <end_of_turn>\nPARAMETER temperature 1\nLICENSE """..."""\n'
