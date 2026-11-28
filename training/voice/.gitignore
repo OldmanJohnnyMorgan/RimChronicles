@@ -1,0 +1,7 @@
+.venv/
+uv.lock
+*.wav
+*.flac
+*.mp3
+__pycache__/
+*.egg-info/

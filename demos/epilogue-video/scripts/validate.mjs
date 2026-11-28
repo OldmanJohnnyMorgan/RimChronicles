@@ -3,13 +3,16 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeData } from '../src/data.js';
-import { timeShot, totalSeconds } from '../src/timing.js';
+import { allLines, timeShot, totalSeconds } from '../src/timing.js';
+import { readVoice } from './voice-file.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const manifestPath = resolve(root, process.argv[2] || 'manifest.json');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const chronicle = JSON.parse(readFileSync(resolve(root, manifest.chronicle), 'utf8'));
 const data = makeData(chronicle);
+const voice = readVoice(root);
+let voicedLines = 0, allLinesCount = 0;
 
 const TEMPLATES = {
   news_bulletin: { min: 6, max: 18, ids: ['bulletin'] },
@@ -61,10 +64,12 @@ manifest.shots.forEach((shot, i) => {
   if (s.voice && !['narrator', 'news'].includes(s.voice)) fail(i, `voice must be narrator or news, not ${s.voice}`);
 
   // Lines must fit in the shot.
-  const lines = timeShot(shot, data);
+  const lines = timeShot(shot, data, voice);
+  allLinesCount += lines.length;
+  voicedLines += lines.filter((l) => l.audio).length;
   const last = lines[lines.length - 1];
   if (last && last.end > shot.duration - 0.4)
-    fail(i, `narration runs to ${last.end.toFixed(1)}s; the shot is ${shot.duration}s (needs ${(last.end + 0.4).toFixed(1)}s)`);
+    fail(i, `narration runs to ${last.end.toFixed(1)}s${lines.some((l) => l.audio) ? ' with the recorded audio' : ''}; the shot is ${shot.duration}s (needs ${(last.end + 0.4).toFixed(1)}s)`);
 
   // Invented facts: words and numbers in the narration and captions that the chronicle never uses.
   const said = [...(s.narration || []), s.caption, s.title, s.subtitle].filter(Boolean);
@@ -83,6 +88,13 @@ const total = totalSeconds(manifest);
 const [lo, hi] = manifest.duration_range || [60, 180];
 if (total < lo || total > hi) errors.push(`total ${total}s outside ${lo}–${hi}s`);
 
+// lines.json (the voice tool's script) must match what the manifest speaks.
+const linesFile = resolve(root, 'lines.json');
+const want = allLines(manifest, data).map((l) => l.id).join();
+let have = '';
+try { have = JSON.parse(readFileSync(linesFile, 'utf8')).lines.map((l) => l.id).join(); } catch { /* missing */ }
+if (have !== want) warn.push('lines.json is out of date: run `npm run lines` and commit it before voicing');
+
 for (const w of warn) console.log(`warn  ${w}`);
 if (errors.length) {
   for (const e of errors) console.log(`FAIL  ${e}`);
@@ -90,3 +102,4 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`OK  ${manifest.shots.length} shots, ${total}s, every id found, voice rules hold, every line fits.`);
+console.log(voice ? `    ${voicedLines} of ${allLinesCount} lines have audio (public/voice/voice.json); the rest are subtitles only.` : '    No voice audio (public/voice/voice.json): subtitles only.');

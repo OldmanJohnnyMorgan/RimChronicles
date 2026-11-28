@@ -6,6 +6,7 @@
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "audio": "node scripts/make-audio.mjs",
+    "lines": "node scripts/export-lines.mjs",
     "studio": "remotion studio src/index.js",
     "render": "node scripts/validate.mjs && node scripts/make-audio.mjs && remotion render src/index.js Epilogue out/varrowgate.mp4",
     "still": "remotion still src/index.js Epilogue"

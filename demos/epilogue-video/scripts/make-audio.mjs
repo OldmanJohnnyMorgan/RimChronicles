@@ -8,11 +8,12 @@ import { fileURLToPath } from 'node:url';
 import { makeData } from '../src/data.js';
 import { timeline, totalSeconds } from '../src/timing.js';
 import { eventRevealTimes } from '../src/reveal.js';
+import { readVoice } from './voice-file.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(readFileSync(resolve(root, 'manifest.json'), 'utf8'));
 const data = makeData(JSON.parse(readFileSync(resolve(root, manifest.chronicle), 'utf8')));
-const tl = timeline(manifest, data);
+const tl = timeline(manifest, data, readVoice(root));
 const SR = 44100;
 const total = totalSeconds(manifest) + 1;
 const N = Math.ceil(total * SR);

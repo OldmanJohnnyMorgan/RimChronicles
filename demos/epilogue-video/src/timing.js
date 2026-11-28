@@ -41,24 +41,54 @@ export const shotLines = (shot, data) => {
   return (s.narration || []).map((text) => ({ voice: s.voice || 'narrator', text }));
 };
 
-/** Timed lines for a shot, in seconds from the shot's start. */
-export const timeShot = (shot, data) => {
+/** A line's stable id: the voice plus an FNV-1a hash of its text, so a changed line gets a new id (and a new take). */
+export const lineId = (voice, text) => {
+  let h = 0x811c9dc5;
+  const s = `${voice}\u0000${text}`;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return `${voice}-${h.toString(16).padStart(8, '0')}`;
+};
+
+/** Every distinct line the manifest speaks, for the voice tool: [{ id, voice, text }]. */
+export const allLines = (manifest, data) => {
+  const seen = new Map();
+  for (const shot of manifest.shots)
+    for (const l of shotLines(shot, data)) {
+      const id = lineId(l.voice, l.text);
+      if (!seen.has(id)) seen.set(id, { id, voice: l.voice, text: l.text });
+    }
+  return [...seen.values()];
+};
+
+// A recorded or cloned line plays for its real length plus this tail before the subtitle goes.
+const AUDIO_TAIL = 0.2;
+
+/**
+ * Timed lines for a shot, in seconds from the shot's start. `voice` is public/voice/voice.json
+ * ({ lines: { [id]: { file, seconds } } }): a line with audio takes its real length; the rest keep the estimate.
+ */
+export const timeShot = (shot, data, voice = null) => {
   const lines = shotLines(shot, data);
   let t = shot.template === 'news_bulletin' ? NEWS_START[shot.slots.variant || 'short']
     : shot.template === 'ending_card' ? 2.6 : 0.7;
   return lines.map((l) => {
-    const dur = lineSeconds(l.text, l.voice) * (l.paragraph ? 0.92 : 1);
-    const out = { ...l, start: t, end: t + dur };
+    const id = lineId(l.voice, l.text);
+    const audio = voice?.lines?.[id];
+    const dur = audio?.seconds != null ? audio.seconds + AUDIO_TAIL : lineSeconds(l.text, l.voice) * (l.paragraph ? 0.92 : 1);
+    const out = { ...l, id, start: t, end: t + dur, audio: audio?.file ?? null };
     t += dur + (l.paragraph ? 0.9 : GAP);
     return out;
   });
 };
 
 /** Whole-video timeline: each shot's start and timed lines, in seconds. */
-export const timeline = (manifest, data) => {
+export const timeline = (manifest, data, voice = null) => {
   let t = 0;
   return manifest.shots.map((shot, i) => {
-    const lines = timeShot(shot, data).map((l) => ({ ...l, absStart: t + l.start, absEnd: t + l.end }));
+    const lines = timeShot(shot, data, voice).map((l) => ({ ...l, absStart: t + l.start, absEnd: t + l.end }));
     const out = { index: i, shot, start: t, end: t + shot.duration, lines };
     t += shot.duration;
     return out;

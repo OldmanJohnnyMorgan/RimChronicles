@@ -54,6 +54,13 @@ No voices: every narration line is a subtitle, labelled with its speaker. A synt
 in D minor, drums for battles, stings for bulletins, a chime when a letter lands) follows each shot's mood. A murmur
 track (wordless synthesized babble per line) was tried and dropped: it sounded bad.
 
+### Your voice
+
+`training/voice/` clones a voice from a short recording (Chatterbox) and voices the lines in `lines.json`. You pick
+a take per line, and it writes `public/voice/` (git-ignored). With that folder present, each voiced line plays at
+its time, its subtitle lasts as long as the audio, and the music drops under it. Steps: `training/voice/README.md`.
+After changing the script, run `npm run lines` and commit `lines.json`.
+
 ### The look
 
 RimWorld-like, drawn from data with no game art: dark slate windows with thin light edges, coloured letters stacking up

@@ -1,10 +1,21 @@
 import React from 'react';
-import { Composition } from 'remotion';
+import { Composition, getStaticFiles, staticFile } from 'remotion';
 import './fonts.js';
 import chronicle from '../chronicle/chronicle-export.json';
 import manifest from '../manifest.json';
 import { totalSeconds } from './timing.js';
 import { Video } from './Video.jsx';
+
+// The voice tool (training/voice/) writes public/voice/voice.json. Without it the video is subtitles only.
+const loadVoice = async () => {
+  if (!getStaticFiles().some((f) => f.name === 'voice/voice.json')) return null;
+  try {
+    const res = await fetch(staticFile('voice/voice.json'));
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+};
 
 const size = manifest.format === '9:16' ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 };
 
@@ -15,6 +26,7 @@ export const RemotionRoot = () => (
     durationInFrames={Math.round(totalSeconds(manifest) * manifest.fps)}
     fps={manifest.fps}
     {...size}
-    defaultProps={{ manifest, chronicle }}
+    defaultProps={{ manifest, chronicle, voice: null }}
+    calculateMetadata={async ({ props }) => ({ props: { ...props, voice: props.voice ?? (await loadVoice()) } })}
   />
 );
