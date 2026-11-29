@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeData } from '../src/data.js';
-import { allLines, timeShot, totalSeconds } from '../src/timing.js';
+import { allLines, TAIL, timeShot, totalSeconds } from '../src/timing.js';
 import { readVoice } from './voice-file.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -13,6 +13,7 @@ const chronicle = JSON.parse(readFileSync(resolve(root, manifest.chronicle), 'ut
 const data = makeData(chronicle);
 const voice = readVoice(root);
 let voicedLines = 0, allLinesCount = 0;
+const stretched = [];
 
 const TEMPLATES = {
   news_bulletin: { min: 6, max: 18, ids: ['bulletin'] },
@@ -67,9 +68,10 @@ manifest.shots.forEach((shot, i) => {
   const lines = timeShot(shot, data, voice);
   allLinesCount += lines.length;
   voicedLines += lines.filter((l) => l.audio).length;
+  // A shot stretches to fit its lines (src/timing.js), so an overrun is a note, not a failure.
   const last = lines[lines.length - 1];
-  if (last && last.end > shot.duration - 0.4)
-    fail(i, `narration runs to ${last.end.toFixed(1)}s${lines.some((l) => l.audio) ? ' with the recorded audio' : ''}; the shot is ${shot.duration}s (needs ${(last.end + 0.4).toFixed(1)}s)`);
+  if (last && last.end > shot.duration - TAIL)
+    stretched.push(`shot ${i + 1} (${shot.template}) ${shot.duration}s -> ${(Math.ceil((last.end + TAIL) * 10) / 10).toFixed(1)}s`);
 
   // Invented facts: words and numbers in the narration and captions that the chronicle never uses.
   const said = [...(s.narration || []), s.caption, s.title, s.subtitle].filter(Boolean);
@@ -84,9 +86,11 @@ manifest.shots.forEach((shot, i) => {
 });
 if (otherNewsLines > 1) errors.push(`the news voice has ${otherNewsLines} lines outside bulletins (at most 1)`);
 
-const total = totalSeconds(manifest);
+const planned = totalSeconds(manifest);
+const total = totalSeconds(manifest, data, voice);
 const [lo, hi] = manifest.duration_range || [60, 180];
-if (total < lo || total > hi) errors.push(`total ${total}s outside ${lo}–${hi}s`);
+if (planned < lo || planned > hi) errors.push(`total ${planned}s outside ${lo}–${hi}s`);
+else if (total > hi) warn.push(`with the recorded lines the video runs ${total.toFixed(0)}s, past the ${hi}s aim`);
 
 // lines.json (the voice tool's script) must match what the manifest speaks.
 const linesFile = resolve(root, 'lines.json');
@@ -102,5 +106,6 @@ if (errors.length) {
   console.log(`\n${errors.length} problem(s); fix the manifest before rendering.`);
   process.exit(1);
 }
-console.log(`OK  ${manifest.shots.length} shots, ${total}s, every id found, voice rules hold, every line fits.`);
+console.log(`OK  ${manifest.shots.length} shots, ${total.toFixed(0)}s, every id found, voice rules hold.`);
+if (stretched.length) console.log(`    Stretched to fit their lines: ${stretched.join('; ')}.`);
 console.log(voice ? `    ${voicedLines} of ${allLinesCount} lines have audio (public/voice/voice.json); the rest are subtitles only.` : '    No voice audio (public/voice/voice.json): subtitles only.');

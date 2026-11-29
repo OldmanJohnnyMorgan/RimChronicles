@@ -3,6 +3,7 @@ import { Composition, getStaticFiles, staticFile } from 'remotion';
 import './fonts.js';
 import chronicle from '../chronicle/chronicle-export.json';
 import manifest from '../manifest.json';
+import { makeData } from './data.js';
 import { totalSeconds } from './timing.js';
 import { Video } from './Video.jsx';
 
@@ -27,6 +28,11 @@ export const RemotionRoot = () => (
     fps={manifest.fps}
     {...size}
     defaultProps={{ manifest, chronicle, voice: null }}
-    calculateMetadata={async ({ props }) => ({ props: { ...props, voice: props.voice ?? (await loadVoice()) } })}
+    calculateMetadata={async ({ props }) => {
+      const voice = props.voice ?? (await loadVoice());
+      // Shots stretch to fit their recorded lines, so the length comes from the timeline with the voice.
+      const seconds = totalSeconds(props.manifest, makeData(props.chronicle), voice);
+      return { durationInFrames: Math.round(seconds * manifest.fps), props: { ...props, voice } };
+    }}
   />
 );
