@@ -124,6 +124,21 @@ def normalize_peak(samples, target_db: float = -1.0) -> list[float]:
     return [s * g for s in samples]
 
 
+def fade_edges(samples, sr: int, ms: float = 10.0) -> list[float]:
+    """Short linear fades at both ends, so a cut-out take doesn't click where it starts and stops."""
+    out = list(samples)
+    n = min(len(out) // 2, int(sr * ms / 1000))
+    for i in range(n):
+        g = i / n
+        out[i] *= g
+        out[-1 - i] *= g
+    return out
+
+
+# Every picked take is leveled to this peak, so lines sound equally loud and the mix keeps headroom.
+TAKE_PEAK_DB = -3.0
+
+
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"'(])")
 
 
