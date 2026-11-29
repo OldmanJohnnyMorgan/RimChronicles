@@ -1,0 +1,28 @@
+[project]
+name = "rimchron-transcript"
+version = "0.1.0"
+description = "Transcripts of YouTube videos for Rim Chronicles reports: the video's captions, or Whisper on the GPU. A creator tool on the PC; never shipped with the mod."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "yt-dlp[default]>=2026.11.23",  # YouTube now needs a JavaScript runtime as well: install Deno (README)
+    "openai-whisper==20250625",
+    "torch>=2.7",                   # CUDA 12.8 build for the RTX 50-series, from the index below
+]
+
+[tool.uv]
+package = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rimchron_transcript"]
