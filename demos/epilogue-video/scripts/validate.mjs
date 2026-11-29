@@ -90,9 +90,10 @@ if (total < lo || total > hi) errors.push(`total ${total}s outside ${lo}–${hi}
 
 // lines.json (the voice tool's script) must match what the manifest speaks.
 const linesFile = resolve(root, 'lines.json');
-const want = allLines(manifest, data).map((l) => l.id).join();
+const sig = (ls) => ls.map((l) => `${l.id}:${l.speaker}`).join();
+const want = sig(allLines(manifest, data));
 let have = '';
-try { have = JSON.parse(readFileSync(linesFile, 'utf8')).lines.map((l) => l.id).join(); } catch { /* missing */ }
+try { have = sig(JSON.parse(readFileSync(linesFile, 'utf8')).lines); } catch { /* missing */ }
 if (have !== want) warn.push('lines.json is out of date: run `npm run lines` and commit it before voicing');
 
 for (const w of warn) console.log(`warn  ${w}`);

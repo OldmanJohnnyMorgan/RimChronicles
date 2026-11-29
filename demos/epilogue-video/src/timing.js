@@ -52,13 +52,23 @@ export const lineId = (voice, text) => {
   return `${voice}-${h.toString(16).padStart(8, '0')}`;
 };
 
-/** Every distinct line the manifest speaks, for the voice tool: [{ id, voice, text }]. */
+/**
+ * Who reads each role: the reporter's lines in the reporter's voice (chronicle `reporter.voice`, else male unless
+ * the reporter's pronoun is "she"), the narrator's in the other one. So a male reporter gets a female narrator.
+ */
+export const speakers = (reporter = {}) => {
+  const news = reporter.voice || (reporter.pronoun === 'she' ? 'female' : 'male');
+  return { news, narrator: news === 'female' ? 'male' : 'female' };
+};
+
+/** Every distinct line the manifest speaks, for the voice tool: [{ id, voice, speaker, text }]. */
 export const allLines = (manifest, data) => {
+  const who = speakers(data.reporter);
   const seen = new Map();
   for (const shot of manifest.shots)
     for (const l of shotLines(shot, data)) {
       const id = lineId(l.voice, l.text);
-      if (!seen.has(id)) seen.set(id, { id, voice: l.voice, text: l.text });
+      if (!seen.has(id)) seen.set(id, { id, voice: l.voice, speaker: who[l.voice], text: l.text });
     }
   return [...seen.values()];
 };
