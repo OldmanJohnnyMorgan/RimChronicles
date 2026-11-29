@@ -90,13 +90,15 @@ def review_html(state: dict, lines: list[dict]) -> str:
             )
         rows.append(
             f'<section><h2>{n}. <span class="v">{html.escape(line["voice"])}</span> {html.escape(line["id"])}</h2>'
-            f'<p>{html.escape(line["text"])}</p>{"".join(takes)}</section>'
+            f'<p>{html.escape(line["text"])}</p>'
+            + (f'<p class="say">Said as: {html.escape(line["speak"])}</p>' if line.get("speak") else "")
+            + f'{"".join(takes)}</section>'
         )
     return (
         "<!doctype html><meta charset=utf-8><title>Voice takes</title>"
         "<style>body{font:15px system-ui,sans-serif;background:#111418;color:#eee;max-width:980px;margin:24px auto;padding:0 16px}"
         "section{border-top:1px solid #333;padding:12px 0}h2{font-size:14px;color:#9aa;margin:0}.v{color:#e3b04b}"
-        "p{font-size:17px;margin:6px 0 10px}.take{display:flex;gap:12px;align-items:center;padding:4px 8px}"
+        "p{font-size:17px;margin:6px 0 10px}.say{font-size:14px;color:#9aa}.take{display:flex;gap:12px;align-items:center;padding:4px 8px}"
         ".take.chosen{background:#1f2b1c;outline:1px solid #7fb069}code{color:#9aa;font-size:13px}span{color:#9aa}</style>"
         "<h1>Voice takes</h1><p>The highlighted take is the one the video uses. To use another, run the "
         "<code>pick</code> command shown beside it (see training/voice/README.md).</p>" + "".join(rows)
