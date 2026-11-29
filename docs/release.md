@@ -60,8 +60,39 @@ from Gemma 4 E4B for Rim Chronicles' plot director, Apache 2.0, a link to the re
 Check it as a player would: `ollama rm oldmanjohnnymorgan/rimchron-director-e4b`, then pick the preset in the mod
 settings and press **Download model**.
 
-A backup copy on Hugging Face is optional: upload the GGUF from `rc-models\director-e4b-war\` with the Apache licence
-and a model card; Ollama can pull it as `hf.co/<user>/<repo>:Q4_K_M`.
+### Backup copy on Hugging Face (optional)
+
+Each director's model card is in `training/hf/<model>/README.md` (so far only `rimchron-director-e2b`). Replace
+`<hf-user>` in it with your Hugging Face username before uploading.
+
+One-time setup, in WSL2: install the Hugging Face CLI and sign in with a **write** token (huggingface.co → Settings →
+Access Tokens):
+
+```bash
+uv tool install "huggingface_hub[cli]"
+hf auth login
+```
+
+Save Gemma's licence next to the GGUF, in **PowerShell** (`Out-File` keeps it UTF-8; plain `>` would write UTF-16):
+
+```powershell
+ollama show gemma4:e2b --license | Out-File -Encoding utf8 C:\RimworldMods\rc-models\director-e2b-war\LICENSE
+```
+
+Then upload the Q4_K_M GGUF, the card and the licence, in WSL2. `hf upload` makes the repository if it doesn't exist.
+Check the GGUF's file name with `ls` first; keep `Q4_K_M` in the uploaded name, because Ollama's `hf.co/...:Q4_K_M`
+pull finds the file by it:
+
+```bash
+cd /mnt/c/RimworldMods/rc-models/director-e2b-war
+ls merged_gguf/
+hf upload <hf-user>/rimchron-director-e2b merged_gguf/<the Q4_K_M file>.gguf rimchron-director-e2b-Q4_K_M.gguf
+hf upload <hf-user>/rimchron-director-e2b /mnt/c/RimworldMods/RimChronicles/RimChronicles/training/hf/rimchron-director-e2b/README.md README.md
+hf upload <hf-user>/rimchron-director-e2b LICENSE LICENSE
+```
+
+Check it from PowerShell: `ollama pull hf.co/<hf-user>/rimchron-director-e2b:Q4_K_M`. The Q8_0 GGUF can go up the
+same way, but the mod only uses Q4_K_M.
 
 ## 4. Upload to the Workshop
 
