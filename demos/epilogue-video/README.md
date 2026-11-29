@@ -22,7 +22,7 @@ the text from `results/<runId>/raw/` into `sealed.epilogue.text`:
 dotnet run --project harness/RimChronicles.Eval -- run --models gemma4-e4b --tasks epilogue --snapshots snap-27-ending-independence
 ```
 
-The news outlet and reporter come from the chronicle: the game's own **Rim Dispatch**, anchored by **Johnny Morgan** (whose cloned voice reads the bulletins), drawn in the
+The news outlet and reporter come from the chronicle: the game's own **Rim Dispatch** and **Ilse Varrow**, drawn in the
 approved RCN look (spec §5.1).
 
 ## Run it

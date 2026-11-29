@@ -9,7 +9,7 @@
     "ending": "IndependenceTotal",
     "ending_title": "Total independence",
     "roster_final": 16,
-    "reporter": { "name": "Johnny Morgan", "outlet": "the Rim Dispatch", "title": "Anchor" }
+    "reporter": { "name": "Ilse Varrow", "outlet": "the Rim Dispatch", "title": "Correspondent" }
   },
   "factions": [
     { "id": "faction-colony", "name": "Varrowgate", "kind": "Colony", "colours": ["#7fb069", "#2f4a2a"] },
