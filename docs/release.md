@@ -45,7 +45,7 @@ One-time setup:
    Get-Content $env:USERPROFILE\.ollama\id_ed25519.pub
    ```
 
-For each director that passed its report (only `rimchron-director-e4b` knows the War in Heaven so far), in WSL2:
+For each director that passed its report (both `rimchron-director-e2b` and `-e4b` know the War in Heaven), in WSL2:
 
 ```bash
 cd /mnt/c/RimworldMods/RimChronicles/RimChronicles/training

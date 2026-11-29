@@ -120,8 +120,7 @@ The mod is meant to tolerate being added to a running save or removed from one, 
   makes the director's decisions.
 - **Separate director model** (optional): a model just for the director's decisions, such as a small fine-tuned
   director, at the prompt tier it was trained on. The fine-tuned directors are on the Ollama registry as
-  `oldmanjohnnymorgan/rimchron-director-e4b` (it knows every plot, the War in Heaven included) and `-e2b` (the minor
-  plots and the Awakened Empire; the crises pick by weight).
+  `oldmanjohnnymorgan/rimchron-director-e4b` and `-e2b`; both know every plot, the War in Heaven included.
 - **News cadence:** a bulletin every 1–7 days (3 by default).
 - **Story intensity:** how often minor plots start, and how fast the Empire expands.
 - **Story arcs:** turn Nemesis, Lost Family or Silent Press off. Plots already running still finish.
