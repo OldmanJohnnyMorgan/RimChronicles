@@ -1,0 +1,22 @@
+{
+  "name": "rimchronicles-rcn",
+  "private": true,
+  "description": "Rim Chronicle News: the RCN intro and the Kotton day 1 report, rendered with Remotion",
+  "scripts": {
+    "studio": "remotion studio src/index.js",
+    "lines": "node scripts/export-lines.mjs",
+    "bed": "node scripts/make-report-bed.mjs",
+    "render:intro": "remotion render src/index.js RcnIntro out/rcn-intro.mp4",
+    "render:kotton": "node scripts/export-lines.mjs --check && node scripts/make-report-bed.mjs && remotion render src/index.js RcnReportKottonDay1 out/kotton-day1.mp4"
+  },
+  "dependencies": {
+    "@fontsource/anonymous-pro": "5.3.0",
+    "@fontsource/anton": "5.3.0",
+    "@fontsource/fira-sans": "5.3.0",
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.547"
+  }
+}
