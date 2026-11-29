@@ -1,0 +1,23 @@
+{
+  "network": "RCN",
+  "networkFull": "Rim Chronicle News",
+  "tagline": "The Rim's most trusted voice. Possibly its only one.",
+  "reporter": { "name": "Desmond Vale", "title": "Field Correspondent" },
+  "dateline": "Day 3 · Aprimay · 5501",
+  "location": "Broadcasting from the Outer Rim",
+  "headline": "Whispers from the old Imperial holdings",
+  "kicker": "Is the Empire waking up?",
+  "ticker": [
+    "Trade caravan reports clear roads through the eastern pass",
+    "Cold snap expected across the northern tundra",
+    "Pirate band sighted near the river ford — settlers urged to stay alert",
+    "Ancient shrine found sealed; locals advise against opening it",
+    "Imperial banners spotted at an abandoned outpost for the first time in decades"
+  ],
+  "narration": [
+    { "voice": "news", "atSec": 5.2, "text": "This is Rim Chronicle News." },
+    { "voice": "news", "atSec": 7.4, "text": "Every three days, from every corner of the Rim. I'm Desmond Vale." },
+    { "voice": "news", "atSec": 11.0, "text": "Tonight: whispers from the old Imperial holdings. Is the Empire waking up?" }
+  ],
+  "voiceSrc": null
+}

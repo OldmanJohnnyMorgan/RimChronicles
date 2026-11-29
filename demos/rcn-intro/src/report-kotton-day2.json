@@ -1,0 +1,291 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "Rim Correspondent"
+  },
+  "dateline": "Special Report · Stream Day 2",
+  "location": "DickNBalls 3.0 · Randy 500%",
+  "source": {
+    "title": "RimWorld - DickNBaws 3.0 - Day 2",
+    "channel": "KottonVods",
+    "url": "https://www.youtube.com/watch?v=mi_TT9fIWlY",
+    "transcript": "Whisper turbo"
+  },
+  "pronounce": {
+    "3.0": "three point oh",
+    "EMP": "E M P"
+  },
+  "cast": {
+    "Rhonda": {
+      "skin": "#e8c1a0",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#3a3d42",
+      "apparel": "armor",
+      "apparel_colour": "#4a4d52",
+      "accent": "#c8312b",
+      "gear": "spear"
+    },
+    "House": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#b9b8b0",
+      "apparel": "duster",
+      "apparel_colour": "#a5622e",
+      "shirt": "#e6dfcf",
+      "gear": "rifle"
+    },
+    "Greta": {
+      "skin": "#f0d0b4",
+      "hair": "#2b2420",
+      "hair_style": "short",
+      "headgear": "cowboy",
+      "headgear_colour": "#7a5a3a",
+      "apparel": "duster",
+      "apparel_colour": "#a5622e",
+      "shirt": "#e6dfcf",
+      "gear": "rifle"
+    },
+    "Nick Cage": {
+      "hair_style": "bald",
+      "beard": "#4a3020",
+      "headgear": "cowboy",
+      "headgear_colour": "#7a5a3a",
+      "apparel": "duster",
+      "apparel_colour": "#a5622e",
+      "shirt": "#e6dfcf",
+      "gear": "rifle"
+    },
+    "Osama": {
+      "fur": "#d4d0c8",
+      "headgear": "cowboy",
+      "headgear_colour": "#8e9096",
+      "apparel": "tunic",
+      "apparel_colour": "#b4a98e",
+      "body": "fat",
+      "gear": "pistol"
+    },
+    "Mr Slave": {
+      "skin": "#e6e0da",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#c4c4bc",
+      "apparel": "coat",
+      "apparel_colour": "#8d8f94",
+      "body": "fat",
+      "gear": "pistol"
+    },
+    "Bella Ramsy": {
+      "skin": "#f0d0b4",
+      "hair": "#6b4a2a",
+      "hair_style": "bun",
+      "apparel": "tunic",
+      "apparel_colour": "#ece4d0",
+      "body": "thin",
+      "gear": "smg"
+    }
+  },
+  "ticker": [
+    "Colony raided the moment the stream went live",
+    "Boomalope dies of flu, explodes, takes two calves with it",
+    "Osama stabbed by Rhonda, then bandages her",
+    "Alpha beavers seen eating the colony's wood supply",
+    "Grass fire burns an entire map in one afternoon",
+    "Paul Walker's counselling holds for 1.8 years"
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "title": "Day two aboard the DickNBalls 3.0",
+        "bullets": []
+      },
+      "lines": [
+        "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight: day two aboard the DickNBalls 3.0, and the hardest day the crew has had."
+      ],
+      "pawns": [
+        {
+          "name": "Rhonda"
+        },
+        {
+          "name": "House"
+        },
+        {
+          "name": "Greta"
+        },
+        {
+          "name": "Nick Cage"
+        },
+        {
+          "name": "Osama"
+        },
+        {
+          "name": "Mr Slave"
+        }
+      ]
+    },
+    {
+      "card": {
+        "kicker": "ON THE RUN",
+        "title": "Raided on arrival, hunted by mechs",
+        "bullets": [
+          "Raid on screen the moment the stream went live",
+          "A mech army still on the colony's trail",
+          "Fuel: boomalope milk",
+          "Power: wood-burning generators",
+          "Wealth: 55,000 at the start"
+        ]
+      },
+      "lines": [
+        "The colony was raided the moment the stream went live, with a mech army still on its trail.",
+        "The ship runs on boomalope milk, and the lights run on burning wood."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE SCARLANDS",
+        "title": "A gravcore heist under toxic fallout",
+        "bullets": [
+          "Toxic fallout over the landing site",
+          "18-man caveman raid; Humps survives six traps",
+          "Mr Slave's hack trips a 12-hour lockout",
+          "A siege digs in with mortars",
+          "Core taken by breaking the reactor"
+        ]
+      },
+      "lines": [
+        "In the Scarlands, the crew went after a gravcore through toxic fallout and an eighteen-man caveman raid.",
+        "With a siege digging in, they broke open the reactor, took the core and flew."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "NEW FACES",
+        "title": "Strays, survivors and a witch",
+        "bullets": [
+          "Bella Ramsy · House's ex-wife · night-owl miner",
+          "Paul Walker · pulled from an ancient danger",
+          "An excellent charge rifle from the same vault",
+          "Mitsuya · tried as a witch and executed"
+        ]
+      },
+      "lines": [
+        "House's ex-wife, Bella Ramsy, moved in, and Paul Walker was pulled alive out of an ancient danger.",
+        "Newcomer Mitsuya was less lucky. Rhonda accused her of witchcraft, the trial agreed, and she was executed."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "GOOD NEWS",
+        "title": "Wedding bells and a cloth run",
+        "bullets": [
+          "Nick Cage marries Greta; a baby on the way",
+          "Caravan comes home with 400 cloth",
+          "An insanity lance bought for the next raid",
+          "Nick Cage made production specialist"
+        ]
+      },
+      "lines": [
+        "For a while, things looked up. Nick Cage married Greta, and a baby was on the way.",
+        "A caravan came home with four hundred cloth, and Nick Cage set to work on armor for everyone."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "TRAGEDY",
+        "title": "A mech raid takes three",
+        "bullets": [
+          "Three lancers, three pikemen and scythers",
+          "The widened hull is too big to lift off",
+          "Bella Ramsy loses an ear"
+        ]
+      },
+      "lines": [
+        "Then a mech breach raid hit, and the ship's newly widened hull was too big to lift off.",
+        "House, Greta and Nick Cage were killed. The colony lost its doctor, its builders and its crafter."
+      ],
+      "pawns": [
+        {
+          "name": "House",
+          "dead": true,
+          "note": "doctor · priest"
+        },
+        {
+          "name": "Greta",
+          "dead": true,
+          "note": "builder"
+        },
+        {
+          "name": "Nick Cage",
+          "dead": true,
+          "note": "crafter"
+        }
+      ]
+    },
+    {
+      "card": {
+        "kicker": "AFTERMATH",
+        "title": "Grief, fire and a broken engine",
+        "bullets": [
+          "Widowed Rhonda: three murderous rages",
+          "Osama smashes the only shuttle engine",
+          "Blight takes the rice crop",
+          "A grass fire burns the whole map",
+          "The ship's tip cut off so it can fly"
+        ]
+      },
+      "lines": [
+        "Grief hit hard. A widowed Rhonda went on three murderous rages, and Osama smashed the only shuttle engine.",
+        "Blight took the rice, a grass fire took the map, and a solar flare took the freezer."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE NEW PRIEST",
+        "title": "Paul Walker: forget about it",
+        "bullets": [
+          "Paul Walker named the colony's priest",
+          "His counsel: forget about it, cuz",
+          "Rhonda's grief over House: gone",
+          "Recruits: Dr. Quinn, Lucy Liu, Zendaya",
+          "And Sigourney Weaver, 60, a gourmand"
+        ]
+      },
+      "lines": [
+        "The new priest is Paul Walker, and his counsel is always the same: forget about it, cuz.",
+        "It works. Rhonda got over House, and the crew beat a mech raid with steel traps and EMP grenades."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "STATUS",
+        "title": "End of day two",
+        "stats": [
+          [
+            "6",
+            "landings"
+          ],
+          [
+            "3",
+            "crew killed"
+          ],
+          [
+            "9",
+            "colonists"
+          ],
+          [
+            "7",
+            "hours live"
+          ]
+        ]
+      },
+      "lines": [
+        "Six landings, three funerals, and nine colonists still flying the DickNBalls.",
+        "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+      ]
+    }
+  ]
+}
