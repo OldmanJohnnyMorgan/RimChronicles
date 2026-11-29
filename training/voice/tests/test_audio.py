@@ -64,6 +64,13 @@ class Helpers(unittest.TestCase):
         out = audio.normalize_peak([0.1, -0.25, 0.2], -6.0)
         self.assertAlmostEqual(max(abs(s) for s in out), 10 ** (-6 / 20), places=6)
 
+    def test_fade_edges_starts_and_ends_silent(self):
+        out = audio.fade_edges([1.0] * 1000, 1000, ms=50)
+        self.assertEqual(out[0], 0.0)
+        self.assertEqual(out[-1], 0.0)
+        self.assertEqual(out[500], 1.0)
+        self.assertEqual(len(out), 1000)
+
     def test_split_keeps_short_lines_whole(self):
         self.assertEqual(audio.split_for_tts("Mags refused it."), ["Mags refused it."])
 

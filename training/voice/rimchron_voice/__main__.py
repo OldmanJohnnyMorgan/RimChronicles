@@ -3,6 +3,7 @@
   check-ref  check a reference recording, and optionally write a trimmed, normalized copy
   say        clone the voice and generate takes for every line in lines.json
   pick       choose which take a line uses
+  publish    rewrite the picked takes the video plays (faded edges, even level)
   status     list lines, takes and picks
 
 Run with `uv run python -m rimchron_voice <command> --help`.
@@ -161,7 +162,7 @@ def cmd_say(a) -> int:
                         wav = model.generate(chunk, exaggeration=e, cfg_weight=a.cfg, temperature=a.temperature)
                     s = wav.squeeze(0).cpu().numpy().tolist()
                     b0, b1 = audio.speech_bounds(s, sr, pad=0.08)
-                    parts.append(s[b0:b1] if b1 > b0 else s)
+                    parts.append(audio.fade_edges(s[b0:b1] if b1 > b0 else s, sr, 8))
                 joined = []
                 for i, p in enumerate(parts):
                     if i:
@@ -182,11 +183,22 @@ def cmd_say(a) -> int:
 
 
 def _publish_picks(out: Path, state: dict) -> None:
-    """Copy each line's picked take to <id>.wav, the file the video plays."""
+    """Write each line's picked take to <id>.wav, the file the video plays: edges faded so it can't click, and
+    leveled to the same peak as every other line. Takes keep their length, so voice.json stays right."""
     for line_id, entry in state["lines"].items():
         src = out / takes.take_name(line_id, int(entry["pick"]))
         if src.exists():
-            shutil.copyfile(src, out / takes.picked_name(line_id))
+            samples, sr = _read_mono(src)
+            clean = audio.normalize_peak(audio.fade_edges(samples.tolist(), sr, 10), audio.TAKE_PEAK_DB)
+            _write_wav(out / takes.picked_name(line_id), clean, sr)
+
+
+def cmd_publish(a) -> int:
+    out = Path(a.dir)
+    state = takes.load(out / "voice.json")
+    _publish_picks(out, state)
+    print(f"Rewrote {len(state['lines'])} picked take(s) in {out}: faded edges, peak {audio.TAKE_PEAK_DB:.0f} dBFS.")
+    return 0
 
 
 # ── pick / status ────────────────────────────────────────────────────────────────────────────────
@@ -256,6 +268,10 @@ def main(argv=None) -> int:
     k.add_argument("take", type=int)
     k.add_argument("--dir", required=True, help="the folder with voice.json")
     k.set_defaults(fn=cmd_pick)
+
+    u = sub.add_parser("publish", help="rewrite every picked take (fades, level); `say` and `pick` already do this")
+    u.add_argument("--dir", required=True, help="the folder with voice.json")
+    u.set_defaults(fn=cmd_publish)
 
     t = sub.add_parser("status", help="list lines, takes and picks")
     t.add_argument("--dir", required=True, help="the folder with voice.json and lines.json")
