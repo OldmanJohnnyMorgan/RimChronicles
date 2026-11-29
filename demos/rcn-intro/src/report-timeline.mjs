@@ -21,9 +21,25 @@ export const lineId = (voice, text) => {
   return `${voice}-${h.toString(16).padStart(8, '0')}`;
 };
 
+/**
+ * How a line is said: the report's `pronounce` list ({ "3.0": "three point oh" }) applied to its text.
+ * The subtitle keeps the text as written; the voice reads this.
+ */
+export const spoken = (text, report) => {
+  let out = text;
+  for (const [written, said] of Object.entries(report.pronounce || {})) out = out.split(written).join(said);
+  return out;
+};
+
+/** A report line's id comes from how it is said, so changing a pronunciation makes a new take. */
+const reportLineId = (text, report) => lineId('news', spoken(text, report));
+
 /** Every report line, with its id, for the voice tool. Report lines are all read by the news voice. */
 export const reportLines = (report) =>
-  report.segments.flatMap((seg) => seg.lines).map((text) => ({ id: lineId('news', text), voice: 'news', text }));
+  report.segments.flatMap((seg) => seg.lines).map((text) => {
+    const speak = spoken(text, report);
+    return { id: lineId('news', speak), voice: 'news', text, ...(speak !== text ? { speak } : {}) };
+  });
 
 /** Turns the report JSON into absolute timings (seconds). `voice`: public/voice/voice.json or null. */
 export const buildTimeline = (report, voice = null) => {
@@ -31,7 +47,7 @@ export const buildTimeline = (report, voice = null) => {
   const segments = report.segments.map((seg) => {
     const start = t;
     const lines = seg.lines.map((text) => {
-      const id = lineId('news', text);
+      const id = reportLineId(text, report);
       const audio = voice?.lines?.[id];
       if (audio?.seconds != null) {
         const line = { id, text, start: t, end: t + audio.seconds + AUDIO_TAIL, audio: audio.file };

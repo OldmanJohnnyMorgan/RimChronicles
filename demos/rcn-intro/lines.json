@@ -7,9 +7,10 @@
       "text": "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News."
     },
     {
-      "id": "news-d6cf3ac5",
+      "id": "news-853d41ac",
       "voice": "news",
-      "text": "Tonight: DickNBalls 3.0, the gravship colony Kotton founded on RimWorld's new 1.7 engine."
+      "text": "Tonight: DickNBalls 3.0, the gravship colony Kotton founded on RimWorld's new 1.7 engine.",
+      "speak": "Tonight: DickNBalls three point oh, the gravship colony Kotton founded on RimWorld's new one point seven engine."
     },
     {
       "id": "news-0fbcf391",

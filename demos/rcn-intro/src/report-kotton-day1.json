@@ -1,8 +1,15 @@
 {
   "speakerLabel": "MORGAN",
-  "reporter": { "name": "Johnny Morgan", "title": "Rim Correspondent" },
+  "reporter": {
+    "name": "Johnny Morgan",
+    "title": "Rim Correspondent"
+  },
   "dateline": "Special Report · Stream Day 1",
   "location": "DickNBalls 3.0 · Randy 500%",
+  "pronounce": {
+    "3.0": "three point oh",
+    "1.7": "one point seven"
+  },
   "ticker": [
     "Gravship colony relocates five times in a single day",
     "Mechhive scans continue: mech army expected in 14 days",
@@ -13,56 +20,132 @@
   ],
   "segments": [
     {
-      "card": { "kicker": "TONIGHT ON RCN", "title": "Kotton's gravship colony survives its first day", "bullets": [] },
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "title": "Kotton's gravship colony survives its first day",
+        "bullets": []
+      },
       "lines": [
         "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
         "Tonight: DickNBalls 3.0, the gravship colony Kotton founded on RimWorld's new 1.7 engine."
       ]
     },
     {
-      "card": { "kicker": "THE LAUNCH", "title": "Three colonists flee the mechhive", "bullets": ["Rhonda · 17 · tank and leader", "Greta · 18 · builder and miner", "House · doctor, priest and pilot", "Storyteller: Randy Random · 500% · Iron Man"] },
+      "card": {
+        "kicker": "THE LAUNCH",
+        "title": "Three colonists flee the mechhive",
+        "bullets": [
+          "Rhonda · 17 · tank and leader",
+          "Greta · 18 · builder and miner",
+          "House · doctor, priest and pilot",
+          "Storyteller: Randy Random · 500% · Iron Man"
+        ]
+      },
       "lines": [
         "Three colonists, Rhonda, Greta and House, fled an asteroid just hours ahead of a mechanoid strike.",
         "Their pilot, House, has crashed on every landing since."
       ]
     },
     {
-      "card": { "kicker": "ON THE RUN", "title": "Five landings in a single day", "bullets": ["Mechhive scans", "Mortar siege raids", "Engines on cooldown at the worst moments"] },
+      "card": {
+        "kicker": "ON THE RUN",
+        "title": "Five landings in a single day",
+        "bullets": [
+          "Mechhive scans",
+          "Mortar siege raids",
+          "Engines on cooldown at the worst moments"
+        ]
+      },
       "lines": [
         "Mechhive scans and mortar sieges forced the colony to pack up and relocate five times.",
         "Sources say the defenses barely matter anymore. Every raid now brings mortars."
       ]
     },
     {
-      "card": { "kicker": "NEW FACES", "title": "The crew grows", "bullets": ["Nick Cage · Rhonda's ex · tailor and cook", "Osama · Empire trade · doctor and animal handler", "Shia · recruited at a sky lantern party · research"] },
+      "card": {
+        "kicker": "NEW FACES",
+        "title": "The crew grows",
+        "bullets": [
+          "Nick Cage · Rhonda's ex · tailor and cook",
+          "Osama · Empire trade · doctor and animal handler",
+          "Shia · recruited at a sky lantern party · research"
+        ]
+      },
       "lines": [
         "Nick Cage, Rhonda's former lover, arrived and took over tailoring and the kitchen.",
         "An Empire deal brought Osama, who converted to the colony's faith after a stay in the brig."
       ]
     },
     {
-      "card": { "kicker": "TRAGEDY", "title": "A costly day on the rim", "bullets": ["17-man caveman raid led by a god king", "Rhonda wounded; pregnancy lost", "Martha Stewart killed by a mortar on arrival"] },
+      "card": {
+        "kicker": "TRAGEDY",
+        "title": "A costly day on the rim",
+        "bullets": [
+          "17-man caveman raid led by a god king",
+          "Rhonda wounded; pregnancy lost",
+          "Martha Stewart killed by a mortar on arrival"
+        ]
+      },
       "lines": [
         "A seventeen-man caveman raid left Rhonda badly wounded, and she lost her unborn child.",
         "Newcomer Martha Stewart was killed by a mortar seconds after reaching the colony."
       ]
     },
     {
-      "card": { "kicker": "HIVE AND PLAGUE", "title": "Everyone is sick at once", "bullets": ["Insect hive cleared", "Food poisoning, infections and plague", "House: one lung, no nose", "Osama: peg leg after a boomalope stampede"] },
+      "card": {
+        "kicker": "HIVE AND PLAGUE",
+        "title": "Everyone is sick at once",
+        "bullets": [
+          "Insect hive cleared",
+          "Food poisoning, infections and plague",
+          "House: one lung, no nose",
+          "Osama: peg leg after a boomalope stampede"
+        ]
+      },
       "lines": [
         "An insect hive, food poisoning, infections and plague struck the whole crew at once.",
         "House lost a lung, and his nose. Osama now walks on a peg leg."
       ]
     },
     {
-      "card": { "kicker": "GOOD NEWS", "title": "The colony endures", "bullets": ["Rhonda and House are married", "Mobile barracks complete", "Power, freezer and fine meals online", "Boomalopes breeding for chemfuel"] },
+      "card": {
+        "kicker": "GOOD NEWS",
+        "title": "The colony endures",
+        "bullets": [
+          "Rhonda and House are married",
+          "Mobile barracks complete",
+          "Power, freezer and fine meals online",
+          "Boomalopes breeding for chemfuel"
+        ]
+      },
       "lines": [
         "But the colony endures. Rhonda and House are now married, and the mood is up.",
         "A mobile barracks is finished, the lights are on, and the boomalopes are breeding."
       ]
     },
     {
-      "card": { "kicker": "STATUS", "title": "End of day one", "stats": [["6", "colonists"], ["5", "landings"], ["~50k", "wealth"], ["14", "days to mech army"]] },
+      "card": {
+        "kicker": "STATUS",
+        "title": "End of day one",
+        "stats": [
+          [
+            "6",
+            "colonists"
+          ],
+          [
+            "5",
+            "landings"
+          ],
+          [
+            "~50k",
+            "wealth"
+          ],
+          [
+            "14",
+            "days to mech army"
+          ]
+        ]
+      },
       "lines": [
         "Six colonists, five landings, and a mech army due in fourteen days.",
         "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the rim."
