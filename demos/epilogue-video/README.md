@@ -2,7 +2,7 @@
 
 A 3-minute example of the epilogue video from `docs/SPEC-video-companion-app/` (rev. 7: Claude is the companion).
 It plays the part the spec gives Claude: read a chronicle export, write a shot manifest, validate it, then render it with
-Remotion templates in a RimWorld-like style. Narration is subtitles only: no voice track and no text to speech.
+Remotion templates in a RimWorld-like style. Narration is a cloned voice-over (`training/voice/`) with subtitles, over the shared lofi bed.
 
 ## The simulated game
 
@@ -48,18 +48,19 @@ npx remotion still src/index.js Epilogue out/frame.png --frame=900   # one frame
 | `src/templates/` | The 11 templates in the spec's starting set (all but `quote_card`, with `letter_card` added) |
 | `src/components/` | `Pawn` (drawn from an `appearance` entry), `Mech` (the Choir's mechs, an original design), RimWorld-like windows, letters, date readout and captions, the hex world map |
 
-### Sound
+### Sound and voices
 
-No voices: every narration line is a subtitle, labelled with its speaker. A synthesized score (plucked strings and a pad
-in D minor, drums for battles, stings for bulletins, a chime when a letter lands) follows each shot's mood. A murmur
-track (wordless synthesized babble per line) was tried and dropped: it sounded bad.
+The music is the shared Rim Chronicles lofi bed (`demos/shared/lofi.mjs`), the same as the RCN reports: an original
+80 bpm loop with electric-piano chords, quiet (about -30 dBFS) and dipping under every line inside the file. The RCN
+slam plays on each bulletin and a soft chime when a letter lands.
 
-### Your voice
-
-`training/voice/` clones a voice from a short recording (Chatterbox) and voices the lines in `lines.json`. You pick
-a take per line, and it writes `public/voice/` (git-ignored). With that folder present, each voiced line plays at
-its time, its subtitle lasts as long as the audio, and the music drops under it. Steps: `training/voice/README.md`.
-After changing the script, run `npm run lines` and commit `lines.json`.
+The lines are voiced with the voice tool in `training/voice/` (see its README), and every line is also a subtitle.
+Each line in `lines.json` has a `speaker`: the reporter reads in the reporter's voice and the narrator in the other
+one. In this simulated game the reporter, Ilse Varrow, is a woman (`"pronoun": "she"` in the chronicle), so the
+bulletins are the female voice and the narration the male one; set `reporter.voice` to choose explicitly. Until a
+second voice is recorded, both speakers use the same clip. With `public/voice/` (git-ignored) present, each voiced
+line plays at its time and its subtitle lasts as long as the audio. After changing the script, run `npm run lines`
+and commit `lines.json`.
 
 ### The look
 

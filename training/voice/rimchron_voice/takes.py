@@ -5,6 +5,7 @@ lasts `seconds`. Pure Python, no audio libraries.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -39,9 +40,26 @@ def picked_name(line_id: str) -> str:
     return f"{line_id}.wav"
 
 
-def register_take(state: dict, line: dict, take: int, seconds: float) -> dict:
+def ref_id(clip: bytes) -> str:
+    """A short fingerprint of a reference clip, to tell when a speaker's voice has changed."""
+    return hashlib.sha256(clip).hexdigest()[:12]
+
+
+def is_stale(state: dict, line_id: str, ref: str) -> bool:
+    """True when a line has takes made from a different reference clip (takes from before fingerprints count as current)."""
+    entry = state["lines"].get(line_id)
+    return bool(entry and entry.get("ref") and entry["ref"] != ref)
+
+
+def register_take(state: dict, line: dict, take: int, seconds: float, ref: str | None = None) -> dict:
     """Record a take. The first take of a line is picked until `pick` says otherwise."""
     entry = state["lines"].setdefault(line["id"], {"voice": line["voice"], "text": line["text"], "takes": {}, "pick": take})
+    if line.get("speaker"):
+        entry["speaker"] = line["speaker"]
+    if ref:
+        if entry.get("ref") and entry["ref"] != ref:
+            entry["takes"] = {}  # made from another clip: forget the old takes' lengths
+        entry["ref"] = ref
     entry["takes"][str(take)] = round(seconds, 3)
     if str(entry["pick"]) not in entry["takes"]:
         entry["pick"] = take
@@ -89,7 +107,8 @@ def review_html(state: dict, lines: list[dict]) -> str:
                 f'<code>pick {html.escape(line["id"])} {t}</code></div>'
             )
         rows.append(
-            f'<section><h2>{n}. <span class="v">{html.escape(line["voice"])}</span> {html.escape(line["id"])}</h2>'
+            f'<section><h2>{n}. <span class="v">{html.escape(line["voice"])}'
+            f'{" · " + html.escape(line["speaker"]) if line.get("speaker") else ""}</span> {html.escape(line["id"])}</h2>'
             f'<p>{html.escape(line["text"])}</p>'
             + (f'<p class="say">Said as: {html.escape(line["speak"])}</p>' if line.get("speak") else "")
             + f'{"".join(takes)}</section>'

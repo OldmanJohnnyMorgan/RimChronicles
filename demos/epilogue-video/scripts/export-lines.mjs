@@ -13,6 +13,6 @@ const data = makeData(JSON.parse(readFileSync(resolve(root, manifest.chronicle),
 const lines = allLines(manifest, data);
 writeFileSync(resolve(root, 'lines.json'), JSON.stringify({ title: manifest.title, lines }, null, 2) + '\n');
 const voiced = readVoice(root)?.lines ?? {};
-const byVoice = lines.reduce((a, l) => ({ ...a, [l.voice]: (a[l.voice] || 0) + 1 }), {});
+const byVoice = lines.reduce((a, l) => ({ ...a, [`${l.voice} (${l.speaker})`]: (a[`${l.voice} (${l.speaker})`] || 0) + 1 }), {});
 const have = lines.filter((l) => voiced[l.id]).length;
 console.log(`${lines.length} lines (${Object.entries(byVoice).map(([v, n]) => `${n} ${v}`).join(', ')}) -> lines.json; ${have} already have audio.`);

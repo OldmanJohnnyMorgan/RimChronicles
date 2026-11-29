@@ -104,8 +104,10 @@ def cmd_say(a) -> int:
     exag_default = 0.5
     exag = _kv(a.exaggeration, float)
     only = set(a.only.split(",")) if a.only else None
-    todo = [l for l in lines if l["voice"] in refs and (only is None or l["id"] in only)]
-    skipped = sorted({l["voice"] for l in lines} - set(refs))
+    # A line is read by its `speaker` (male, female) when lines.json names one, else by its role (news, narrator).
+    key = lambda l: l.get("speaker") or l["voice"]
+    todo = [l for l in lines if key(l) in refs and (only is None or l["id"] in only)]
+    skipped = sorted({key(l) for l in lines} - set(refs))
     if skipped:
         print(f"No reference for: {', '.join(skipped)}. Those lines stay subtitles only.")
     if not todo:
@@ -120,6 +122,11 @@ def cmd_say(a) -> int:
     dropped = takes.prune(state, {l["id"] for l in lines})
     if dropped:
         print(f"Dropped {len(dropped)} line(s) the manifest no longer speaks (their files stay in {out / 'takes'}).")
+    # Each take remembers which reference clip made it, so a new clip (say, a new female voice) remakes its lines.
+    ref_ids = {v: takes.ref_id(p.read_bytes()) for v, p in refs.items()}
+    stale = {l["id"] for l in todo if takes.is_stale(state, l["id"], ref_ids[key(l)])}
+    if stale and not a.redo:
+        print(f"{len(stale)} line(s) were made from a different reference clip: making them again.")
     state["settings"] = {
         "model": a.model, "exaggeration": {v: exag.get(v, exag_default) for v in refs}, "cfg_weight": a.cfg,
         "temperature": a.temperature, "seed": a.seed, "refs": {v: p.name for v, p in refs.items()},
@@ -134,20 +141,20 @@ def cmd_say(a) -> int:
 
     gap = None
     made = 0
-    for voice in sorted({l["voice"] for l in todo}):
+    for voice in sorted({key(l) for l in todo}):
         e = exag.get(voice, exag_default)
         if a.model == "turbo":
             model.prepare_conditionals(str(refs[voice]))
         else:
             model.prepare_conditionals(str(refs[voice]), exaggeration=e)
-        vlines = [l for l in todo if l["voice"] == voice]
+        vlines = [l for l in todo if key(l) == voice]
         print(f"{voice}: {len(vlines)} line(s) from {refs[voice].name}, exaggeration {e}")
         for n, line in enumerate(vlines, 1):
             for k in range(1, a.takes + 1):
                 path = out / takes.take_name(line["id"], k)
-                if path.exists() and not a.redo:
+                if path.exists() and not a.redo and line["id"] not in stale:
                     samples, sr = _read_mono(path)
-                    takes.register_take(state, line, k, len(samples) / sr)
+                    takes.register_take(state, line, k, len(samples) / sr, ref_ids[voice])
                     continue
                 # Same seed, same take: re-running reproduces it.
                 torch.manual_seed(a.seed * 100003 + int(line["id"].rsplit("-", 1)[1], 16) % 100000 * 10 + k)
@@ -169,7 +176,7 @@ def cmd_say(a) -> int:
                         joined += gap
                     joined += p
                 _write_wav(path, joined, sr)
-                takes.register_take(state, line, k, len(joined) / sr)
+                takes.register_take(state, line, k, len(joined) / sr, ref_ids[voice])
                 made += 1
                 print(f"  [{n}/{len(vlines)}] {line['id']} take {k}: {len(joined) / sr:.1f} s")
             takes.save(state_path, state)
@@ -247,14 +254,15 @@ def main(argv=None) -> int:
 
     s = sub.add_parser("say", help="clone the voice and generate takes for each line")
     s.add_argument("--lines", required=True, help="the video's lines.json (demos/epilogue-video/lines.json)")
-    s.add_argument("--ref", action="append", required=True, metavar="VOICE=WAV",
-                   help="reference clip per voice: news=anchor.wav, narrator=narrator.wav (repeat)")
+    s.add_argument("--ref", action="append", required=True, metavar="SPEAKER=WAV",
+                   help="reference clip per speaker: male=johnny.wav, female=wife.wav (repeat). Lines without a "
+                        "speaker use their role instead: news=..., narrator=...")
     s.add_argument("--out", required=True, help="where takes and voice.json go: the video's public/voice folder")
     s.add_argument("--takes", type=int, default=3, help="takes per line (default 3)")
     s.add_argument("--model", choices=["standard", "turbo"], default="standard",
                    help="standard has the exaggeration control; turbo is faster")
     s.add_argument("--exaggeration", action="append", metavar="VOICE=X",
-                   help="expressiveness per voice, 0.25 calm to 1.0 dramatic (default 0.5)")
+                   help="expressiveness per speaker, 0.25 calm to 1.0 dramatic (default 0.5)")
     s.add_argument("--cfg", type=float, default=0.5, help="pacing guidance: lower is slower and more deliberate (default 0.5)")
     s.add_argument("--temperature", type=float, default=0.8)
     s.add_argument("--seed", type=int, default=1)

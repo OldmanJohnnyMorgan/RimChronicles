@@ -65,22 +65,32 @@ cleaner.
 
 ## 4. Voice the lines
 
+Each line in a video's `lines.json` has a `speaker`, `male` or `female`. The reporter reads in the reporter's
+voice, and the narrator in the other one: a male reporter has a female narrator, and the other way round. Give one
+reference clip per speaker:
+
 ```bash
 uv run python -m rimchron_voice say \
   --lines ../../demos/epilogue-video/lines.json \
   --out ../../demos/epilogue-video/public/voice \
-  --ref news=/mnt/c/RimworldMods/rc-voice/anchor.wav \
+  --ref male=/mnt/c/RimworldMods/rc-voice/anchor.wav \
+  --ref female=/mnt/c/RimworldMods/rc-voice/anchor.wav \
   --takes 3
 ```
 
-Add `--ref narrator=/mnt/c/RimworldMods/rc-voice/narrator.wav` to voice the narrator as well. It makes 3 takes of each
-line. It's safe to stop with Ctrl+C: run the same command again and it carries on, keeping the takes it already has.
+Until there's a second voice, give the same clip for both. When there is (record it the same way and run
+`check-ref` on it), point `female=` at it and run `say` again: every take remembers which clip made it, so the
+female lines are made again from the new clip and the male lines are kept. Speakers without a clip stay subtitles
+only. A `lines.json` from before speakers existed uses the roles instead (`--ref news=... --ref narrator=...`).
+
+It makes 3 takes of each line. It's safe to stop with Ctrl+C: run the same command again and it carries on, keeping
+the takes it already has.
 
 Settings worth trying:
 
 | Option | Effect |
 | --- | --- |
-| `--exaggeration news=0.6` | More expressive (0.25 is flat, 1.0 is dramatic; default 0.5). Set it per voice. |
+| `--exaggeration male=0.6` | More expressive (0.25 is flat, 1.0 is dramatic; default 0.5). Set it per speaker. |
 | `--cfg 0.3` | Slower, more deliberate pacing (default 0.5). Lower it if lines come out rushed. |
 | `--model turbo` | Chatterbox Turbo: faster; it ignores exaggeration and cfg. |
 | `--only news-ce74719c --redo` | Regenerate just one line. |

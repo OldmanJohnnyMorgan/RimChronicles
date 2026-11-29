@@ -66,5 +66,30 @@ class Takes(unittest.TestCase):
         self.assertIn("Said as: DickNBalls three point oh", takes.review_html(s, [line]))
 
 
+    def test_a_new_reference_clip_makes_takes_stale(self):
+        s = takes.empty()
+        old, new = takes.ref_id(b"johnny"), takes.ref_id(b"wife")
+        line = {**LINE, "speaker": "female"}
+        takes.register_take(s, line, 1, 2.4, old)
+        takes.register_take(s, line, 2, 2.6, old)
+        self.assertFalse(takes.is_stale(s, LINE["id"], old))
+        self.assertTrue(takes.is_stale(s, LINE["id"], new))
+        takes.register_take(s, line, 1, 3.0, new)
+        e = s["lines"][LINE["id"]]
+        self.assertEqual(e["takes"], {"1": 3.0})
+        self.assertEqual((e["ref"], e["speaker"], e["seconds"]), (new, "female", 3.0))
+
+    def test_takes_without_a_fingerprint_are_kept(self):
+        s = takes.empty()
+        takes.register_take(s, LINE, 1, 2.4)
+        self.assertFalse(takes.is_stale(s, LINE["id"], takes.ref_id(b"any")))
+
+    def test_review_page_names_the_speaker(self):
+        s = takes.empty()
+        line = {**LINE, "speaker": "female"}
+        takes.register_take(s, line, 1, 2.4)
+        self.assertIn("news · female", takes.review_html(s, [line]))
+
+
 if __name__ == "__main__":
     unittest.main()
