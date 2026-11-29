@@ -1,16 +1,22 @@
-// Synthesizes public/report-bed.wav, a placeholder bed sized to the Kotton report (with its voice, if any):
+// Synthesizes public/beds/<name>.wav, a placeholder bed sized to src/report-<name>.json (with its voice, if any):
+//   node scripts/make-report-bed.mjs <name>
 //   - the RCN slam hit and three-note chime under the logo
 //   - then an original, simple lofi loop: 80 bpm with swing, electric-piano 9th chords (Dm9 G13 Cmaj9 Am7), a round
 //     bass, soft kick, snare and hats, all warmed through a low-pass. No vinyl crackle: it reads as a fault.
 //   - quiet: the groove sits at -30 dBFS RMS and dips another 6 dB under every line, smoothly, inside the file
 // Plain Node, deterministic, no ffmpeg. Replace the file with real music any time.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildTimeline } from '../src/report-timeline.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const report = JSON.parse(readFileSync(resolve(root, 'src/report-kotton-day1.json'), 'utf8'));
+const name = process.argv[2];
+if (!name || !existsSync(resolve(root, `src/report-${name}.json`))) {
+  console.error(`usage: node scripts/make-report-bed.mjs <name>   (for src/report-<name>.json)`);
+  process.exit(1);
+}
+const report = JSON.parse(readFileSync(resolve(root, `src/report-${name}.json`), 'utf8'));
 const vp = resolve(root, 'public/voice/voice.json');
 const tl = buildTimeline(report, existsSync(vp) ? JSON.parse(readFileSync(vp, 'utf8')) : null);
 const lines = tl.segments.flatMap((s) => s.lines);
@@ -116,7 +122,8 @@ buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(1, 22); b
 buf.writeUInt32LE(SR * 2, 28); buf.writeUInt16LE(2, 32); buf.writeUInt16LE(16, 34); buf.write('data', 36); buf.writeUInt32LE(N * 2, 40);
 let peak = 0;
 for (let i = 0; i < N; i++) { peak = Math.max(peak, Math.abs(out[i])); buf.writeInt16LE(Math.round(Math.max(-1, Math.min(1, out[i])) * 32767), 44 + i * 2); }
-writeFileSync(resolve(root, 'public/report-bed.wav'), buf);
+mkdirSync(resolve(root, 'public/beds'), { recursive: true });
+writeFileSync(resolve(root, `public/beds/${name}.wav`), buf);
 const voiced = lines.filter((l) => l.audio).length;
-console.log(`public/report-bed.wav: ${total.toFixed(1)} s lofi bed, peak ${(20 * Math.log10(peak)).toFixed(1)} dBFS, ` +
+console.log(`public/beds/${name}.wav: ${total.toFixed(1)} s lofi bed, peak ${(20 * Math.log10(peak)).toFixed(1)} dBFS, ` +
   `dips under ${lines.length} lines (${voiced} with your voice)`);

@@ -139,7 +139,7 @@ const Reporter = ({ lines, startSec }) => {
 };
 
 // ── Composition ──────────────────────────────────────────────────
-export const RcnReport = ({ report, network, voice = null }) => {
+export const RcnReport = ({ report, network, bed, voice = null }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const tl = buildTimeline(report, voice);
@@ -170,7 +170,7 @@ export const RcnReport = ({ report, network, voice = null }) => {
         })}
         <Subtitles lines={allLines} label={report.speakerLabel} />
       </AbsoluteFill>
-      <Audio src={staticFile('report-bed.wav')} volume={BED_VOLUME} />
+      {bed && <Audio src={staticFile(bed)} volume={BED_VOLUME} />}
       {voiced.map((l) => (
         <Sequence key={l.id + l.start} from={Math.round(l.start * fps)} durationInFrames={Math.ceil((l.end - l.start + 0.5) * fps)} layout="none">
           <Audio src={staticFile(l.audio)} volume={VOICE_VOLUME} />

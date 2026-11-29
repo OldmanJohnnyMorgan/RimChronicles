@@ -53,21 +53,37 @@ The reporter name "Desmond Vale" is a placeholder. Swap it for the mod's actual 
 
 ---
 
-# Kotton day 1 report (`RcnReportKottonDay1`)
+# RCN reports
 
-A special report on Kotton's gravship colony, read by Johnny Morgan: eight story cards with their lines, the
-reporter pawn on set, and the RIM WIRE ticker. All of it comes from `src/report-kotton-day1.json`. The report's
-timing lives in `src/report-timeline.mjs`, which the scripts share.
+A report is one file, `src/report-<name>.json`: the anchor (Johnny Morgan), dateline, ticker, and a run of stories,
+each a card (kicker, title, bullets or stats) and the lines he reads. Every report file becomes a composition called
+`report-<name>`; the first is `report-kotton-day1`. Report timing lives in `src/report-timeline.mjs`, which the
+scripts share. Fonts ship with the project (Fontsource, `src/fonts.js`).
 
-Fonts now ship with the project (Fontsource, loaded in `src/fonts.js`), and the intro's caption label comes from
-the reporter's name instead of a fixed `VALE:`.
+## A new report from a stream
 
-## With your voice
+1. **Transcript (PC):** `training/transcript/` turns the YouTube VOD into `transcript.md` (see its README).
+2. **Report (Claude Code):** copy the transcript folder into `demos/rcn-intro/transcripts/` (git-ignored) and run
+   `/rcn-report <path>`. Claude reads the whole stream, writes `src/report-<name>.json`, checks it, renders stills,
+   pushes a branch, and lists the names it wasn't sure of. The skill is `.claude/skills/rcn-report/SKILL.md`.
+3. **Voice and render (PC):** the commands below.
 
-The lines are voiced with the voice tool in `training/voice/` (see its README). `lines.json` holds the report's 16
-lines with their ids; after editing a report, run `npm run lines` and commit it.
+## Check
 
-In WSL, with `UV_PROJECT_ENVIRONMENT` set as the voice README says:
+```bash
+npm run check -- <name>                                         # fields, card sizes, line lengths, pronunciation
+npm run check -- <name> --transcript transcripts/<id>/transcript.md   # also: names the transcript never mentions
+```
+
+Card limits come from the template: titles about 54 characters (two lines), at most 5 bullets of about 52, exactly 4
+stats, lines up to about 130 characters (two subtitle lines). The name check lists capitalised names that aren't in
+the transcript, with the transcript's nearest word ("Stewart (transcript: "stew")"), because captions mangle names.
+
+## Voice
+
+The lines are voiced with the voice tool in `training/voice/` (see its README). `lines.json` holds every report's
+lines with their ids; after editing a report, run `npm run lines` and commit it. In WSL, with `UV_PROJECT_ENVIRONMENT`
+set as the voice README says:
 
 ```bash
 cd /mnt/c/RimworldMods/RimChronicles/RimChronicles/training/voice
@@ -75,22 +91,23 @@ uv run python -m rimchron_voice say --lines ../../demos/rcn-intro/lines.json --o
   --ref news=/mnt/c/RimworldMods/rc-voice/anchor.wav --takes 3
 ```
 
+Pick takes from `public\voice\review.html`. With `public/voice/` present, each line plays at its time, the subtitle
+and the talking mouth last as long as the audio, and the report's length follows the real delivery. Without it, a
+report is subtitles only, timed at about 2.7 words a second. `public/voice/` is git-ignored: the repo is public.
+
 **Pronunciation:** a report's `pronounce` list maps written text to how it's said, for example
 `"3.0": "three point oh"`. Subtitles keep the written form; the voice reads the spoken one. After changing the list,
 run `npm run lines` and `say` again: only the affected lines get new takes.
-
-Pick takes from `public\voice\review.html`, as for the epilogue video. With `public/voice/` present, each line plays
-at its time, the subtitle and the talking mouth last as long as the audio, the report's length follows the real
-delivery, and the music bed drops under the voice. Without it, the report is subtitles only, timed at about 2.7
-words a second. `public/voice/` is git-ignored: the repo is public.
 
 ## Render
 
 ```bash
 npm install
-npm run render:kotton     # checks lines.json, writes the placeholder bed, renders out/kotton-day1.mp4
-npm run render:intro      # the 16 s intro
+npm run report -- <name>    # checks the report and lines.json, makes its bed, renders out/<name>.mp4
+npm run render:intro        # the 16 s intro
 ```
 
-`public/report-bed.wav` is a synthesized placeholder (`npm run bed`), sized to the report: an original lofi loop (80 bpm, swung, electric-piano 9th chords), quiet, and dipping under each line inside the file. Put a real music file
-there to replace it.
+`public/beds/<name>.wav` is a synthesized placeholder bed (`npm run bed -- <name>`), sized to the report: an original
+lofi loop (80 bpm, swung, electric-piano 9th chords), quiet, and dipping under each line inside the file. Put a real
+music file there to replace it (it's rebuilt on each render, so change `scripts/make-report-bed.mjs` or the render
+step to keep your own).

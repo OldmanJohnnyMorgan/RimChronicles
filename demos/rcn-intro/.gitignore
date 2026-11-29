@@ -1,4 +1,5 @@
 node_modules/
 out/
 public/voice/
-public/report-bed.wav
+public/beds/
+transcripts/
