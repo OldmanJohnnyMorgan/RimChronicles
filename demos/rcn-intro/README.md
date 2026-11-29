@@ -92,5 +92,5 @@ npm run render:kotton     # checks lines.json, writes the placeholder bed, rende
 npm run render:intro      # the 16 s intro
 ```
 
-`public/report-bed.wav` is a synthesized placeholder (`npm run bed`), sized to the report. Put a real music file
+`public/report-bed.wav` is a synthesized placeholder (`npm run bed`), sized to the report: an original lofi loop (80 bpm, swung, electric-piano 9th chords), quiet, and dipping under each line inside the file. Put a real music file
 there to replace it.

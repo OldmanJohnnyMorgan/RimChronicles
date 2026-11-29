@@ -9,7 +9,7 @@ import { Backdrop, LogoSlam, Chrome, Ticker, C, DISPLAY, SANS } from './RcnIntro
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 // The bed is ducked under the lines inside the file itself (make-report-bed.mjs), sample by sample:
 // a per-frame volume callback steps the gain 30 times a second, which clicks on sustained notes.
-const BED_VOLUME = 0.8;
+const BED_VOLUME = 1; // levels are set in the file: the groove sits about 17 dB under the voice while it speaks
 const VOICE_VOLUME = 0.95;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 
