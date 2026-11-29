@@ -11,12 +11,19 @@ if (!name || !existsSync(resolve(root, `src/report-${name}.json`))) {
   console.error('usage: npm run report -- <name>   (for src/report-<name>.json)');
   process.exit(1);
 }
-const run = (cmd, args) => {
-  const r = spawnSync(cmd, args, { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' });
+// Every step runs in Node directly, with no shell: on Windows a shell splits Node's path at "Program Files".
+const node = (args) => {
+  const r = spawnSync(process.execPath, args, { cwd: root, stdio: 'inherit' });
+  if (r.error) { console.error(r.error.message); process.exit(1); }
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
-run(process.execPath, ['scripts/validate-report.mjs', name]);
-run(process.execPath, ['scripts/export-lines.mjs', '--check']);
-run(process.execPath, ['scripts/make-report-bed.mjs', name]);
-run(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['remotion', 'render', 'src/index.js', `report-${name}`, `out/${name}.mp4`]);
+const remotion = resolve(root, 'node_modules/@remotion/cli/remotion-cli.js');
+if (!existsSync(remotion)) {
+  console.error('Remotion isn\'t installed here: run `npm install` in demos/rcn-intro first.');
+  process.exit(1);
+}
+node(['scripts/validate-report.mjs', name]);
+node(['scripts/export-lines.mjs', '--check']);
+node(['scripts/make-report-bed.mjs', name]);
+node([remotion, 'render', 'src/index.js', `report-${name}`, `out/${name}.mp4`]);
 console.log(`\nDone: out/${name}.mp4`);
