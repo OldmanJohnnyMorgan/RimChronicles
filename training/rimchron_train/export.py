@@ -56,6 +56,15 @@ def publish_modelfile(local_model: str, base: str) -> str:
     return "\n".join([f"FROM {local_model}", *lic, ""])
 
 
+def windows_path(p: Path | str) -> str:
+    """The PowerShell spelling of a WSL path: /mnt/c/RimworldMods/x -> C:\\RimworldMods\\x. Other paths are unchanged."""
+    s = str(p)
+    parts = s.split("/")
+    if len(parts) >= 3 and s.startswith("/mnt/") and len(parts[2]) == 1:
+        return parts[2].upper() + ":\\" + "\\".join(parts[3:])
+    return s
+
+
 def publish(cfg: Config, local_model: str, base_modelfile_path: str | None) -> int:
     from .registry import NAMESPACE
     base = Path(base_modelfile_path).read_text() if base_modelfile_path else base_modelfile(cfg.ollama_base)
@@ -65,7 +74,7 @@ def publish(cfg: Config, local_model: str, base_modelfile_path: str | None) -> i
     path.write_text(publish_modelfile(local_model, base))
     name = local_model.split(":")[0].split("/")[-1]
     print(f"wrote {path}. Next, in PowerShell:\n"
-          f"  cd {out}\n"
+          f"  cd {windows_path(out)}\n"
           f"  ollama create {NAMESPACE}/{name} -f Modelfile.publish\n"
           f"  ollama push {NAMESPACE}/{name}")
     return 0
@@ -106,5 +115,5 @@ def run(cfg: Config, base_modelfile_path: str | None, modelfiles_only: bool = Fa
         return 1
 
 
-    print(f"Next, in PowerShell: cd {out}; ollama create rimchron-{cfg.run_name} -f Modelfile.merged.<quant>")
+    print(f"Next, in PowerShell: cd {windows_path(out)}; ollama create rimchron-{cfg.run_name} -f Modelfile.merged.<quant>")
     return 0
