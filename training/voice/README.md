@@ -122,6 +122,12 @@ Each line's id is its voice plus a hash of its text. After an edit to the manife
 `say` again: changed lines get new takes, unchanged ones keep theirs, and lines no longer spoken drop out of
 `voice.json`.
 
+## Pronunciation
+
+A line in `lines.json` may carry `speak`, how to say it, beside `text`, what the subtitle shows: for example
+"three point oh" for "3.0". The voice tool reads `speak` when it's there. The RCN reports set it from their
+`pronounce` list (`demos/rcn-intro/README.md`).
+
 ## Tests
 
 `python3 -m unittest discover -s tests` from this folder. No GPU, torch or numpy needed.

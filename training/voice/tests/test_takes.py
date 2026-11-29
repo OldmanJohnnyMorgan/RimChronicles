@@ -59,5 +59,12 @@ class Takes(unittest.TestCase):
         self.assertNotIn(OTHER["id"], page)  # no audio yet
 
 
+    def test_review_page_shows_how_a_line_is_said(self):
+        s = takes.empty()
+        line = {**LINE, "text": "DickNBalls 3.0", "speak": "DickNBalls three point oh"}
+        takes.register_take(s, line, 1, 1.5)
+        self.assertIn("Said as: DickNBalls three point oh", takes.review_html(s, [line]))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -153,7 +153,8 @@ def cmd_say(a) -> int:
                 parts = []
                 sr = model.sr
                 gap = gap or [0.0] * int(0.28 * sr)
-                for chunk in audio.split_for_tts(line["text"]):
+                # `speak` is how to say the line (e.g. "three point oh" for "3.0"); `text` is what the subtitle shows.
+                for chunk in audio.split_for_tts(line.get("speak") or line["text"]):
                     if a.model == "turbo":
                         wav = model.generate(chunk, temperature=a.temperature)
                     else:
