@@ -29,7 +29,7 @@ public static class TierPresets
     /// the bare name (<c>rimchron-director-e4b</c>, as training makes it) matches the same preset.</para></summary>
     public static readonly IReadOnlyList<(string Model, ModelTier Tier, string Label, DirectorVocabulary Vocabulary)> DirectorPresets =
     [
-        ($"{RegistryNamespace}/rimchron-director-e2b", ModelTier.Minimum, "rimchron-director-e2b: fine-tuned on Gemma 4 E2B (about 2 GB of VRAM), Minimum prompts", DirectorVocabulary.Base),
+        ($"{RegistryNamespace}/rimchron-director-e2b", ModelTier.Minimum, "rimchron-director-e2b: fine-tuned on Gemma 4 E2B (about 2 GB of VRAM), Minimum prompts", DirectorVocabulary.WarInHeaven), // director-e2b-war-v3 (#186)
         ($"{RegistryNamespace}/rimchron-director-e4b", ModelTier.Recommended, "rimchron-director-e4b: fine-tuned on Gemma 4 E4B (about 4 GB of VRAM), Recommended prompts", DirectorVocabulary.WarInHeaven), // director-e4b-war-v2 (#157)
     ];
 
