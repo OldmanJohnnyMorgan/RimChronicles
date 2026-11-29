@@ -1,5 +1,5 @@
 {
-  "title": "RCN reports: report-kotton-day1.json",
+  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json",
   "lines": [
     {
       "id": "news-6aee80c3",
@@ -81,6 +81,88 @@
       "id": "news-853fda2c",
       "voice": "news",
       "text": "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+    },
+    {
+      "id": "news-f80b3eb5",
+      "voice": "news",
+      "text": "Tonight: day two aboard the DickNBalls 3.0, and the hardest day the crew has had.",
+      "speak": "Tonight: day two aboard the DickNBalls three point oh, and the hardest day the crew has had."
+    },
+    {
+      "id": "news-6501df67",
+      "voice": "news",
+      "text": "The colony was raided the moment the stream went live, with a mech army still on its trail."
+    },
+    {
+      "id": "news-1400f18e",
+      "voice": "news",
+      "text": "The ship runs on boomalope milk, and the lights run on burning wood."
+    },
+    {
+      "id": "news-7d2e6007",
+      "voice": "news",
+      "text": "In the Scarlands, the crew went after a gravcore through toxic fallout and an eighteen-man caveman raid."
+    },
+    {
+      "id": "news-508ebea6",
+      "voice": "news",
+      "text": "With a siege digging in, they broke open the reactor, took the core and flew."
+    },
+    {
+      "id": "news-87c03f89",
+      "voice": "news",
+      "text": "House's ex-wife, Bella Ramsy, moved in, and Paul Walker was pulled alive out of an ancient danger."
+    },
+    {
+      "id": "news-aba50ac7",
+      "voice": "news",
+      "text": "Newcomer Mitsuya was less lucky. Rhonda accused her of witchcraft, the trial agreed, and she was executed."
+    },
+    {
+      "id": "news-edc91615",
+      "voice": "news",
+      "text": "For a while, things looked up. Nick Cage married Greta, and a baby was on the way."
+    },
+    {
+      "id": "news-f8fc0738",
+      "voice": "news",
+      "text": "A caravan came home with four hundred cloth, and Nick Cage set to work on armor for everyone."
+    },
+    {
+      "id": "news-4d9c83ad",
+      "voice": "news",
+      "text": "Then a mech breach raid hit, and the ship's newly widened hull was too big to lift off."
+    },
+    {
+      "id": "news-88fa95bd",
+      "voice": "news",
+      "text": "House, Greta and Nick Cage were killed. The colony lost its doctor, its builders and its crafter."
+    },
+    {
+      "id": "news-a21216fd",
+      "voice": "news",
+      "text": "Grief hit hard. A widowed Rhonda went on three murderous rages, and Osama smashed the only shuttle engine."
+    },
+    {
+      "id": "news-62b834d0",
+      "voice": "news",
+      "text": "Blight took the rice, a grass fire took the map, and a solar flare took the freezer."
+    },
+    {
+      "id": "news-1440e395",
+      "voice": "news",
+      "text": "The new priest is Paul Walker, and his counsel is always the same: forget about it, cuh."
+    },
+    {
+      "id": "news-f7f1cf53",
+      "voice": "news",
+      "text": "It works. Rhonda got over House, and the crew beat a mech raid with steel traps and EMP grenades.",
+      "speak": "It works. Rhonda got over House, and the crew beat a mech raid with steel traps and E M P grenades."
+    },
+    {
+      "id": "news-8b7f537a",
+      "voice": "news",
+      "text": "Six landings, three funerals, and nine colonists still flying the DickNBalls."
     }
   ]
 }
