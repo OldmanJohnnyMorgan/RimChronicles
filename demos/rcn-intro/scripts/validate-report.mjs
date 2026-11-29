@@ -78,6 +78,43 @@ if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 1
   });
 });
 
+// ── colonists ──
+// cast: { name: look }, drawn by src/Colonist.jsx; a segment's pawns: [{ name, dead?, note? }] appear on its card.
+const ENUMS = {
+  hair_style: ['short', 'crop', 'long', 'bun', 'parted', 'bald'], headgear: ['cowboy', 'combat-helmet'],
+  apparel: ['duster', 'armor', 'coat', 'tunic', 'suit'], body: ['normal', 'fat', 'thin'],
+  gear: ['rifle', 'charge-rifle', 'spear', 'pistol', 'smg'],
+};
+const COLOURS = ['skin', 'hair', 'beard', 'headgear_colour', 'apparel_colour', 'shirt', 'accent', 'fur'];
+for (const [who, look] of Object.entries(r.cast || {})) {
+  for (const [k, allowed] of Object.entries(ENUMS)) if (look[k] != null && !allowed.includes(look[k])) fail(`cast "${who}": ${k} "${look[k]}" isn't one of ${allowed.join(', ')}`);
+  for (const k of COLOURS) if (look[k] != null && !/^#[0-9a-fA-F]{6}$/.test(look[k])) fail(`cast "${who}": ${k} must be a colour like #a5622e`);
+  for (const k of Object.keys(look)) if (!ENUMS[k] && !COLOURS.includes(k)) warn(`cast "${who}": "${k}" isn't drawn`);
+}
+// Where a card's content ends, from the template's sizes: kicker 45 px, title lines of about 27 characters at 94 px,
+// bullets 56 px each, stats 184 px, portraits 210 px (230 with notes). The subtitles start about 855 px down.
+const titleLines = (t) => {
+  let lines = 1, cur = 0;
+  for (const w of (t || '').split(/\s+/)) { if (cur && cur + 1 + w.length > 27) { lines++; cur = w.length; } else cur += (cur ? 1 : 0) + w.length; }
+  return lines;
+};
+(r.segments || []).forEach((seg, i) => {
+  if (!seg.pawns) return;
+  const at = `segment ${i + 1}`;
+  if (!Array.isArray(seg.pawns)) return fail(`${at}: pawns must be a list of { name, dead?, note? }`);
+  if (seg.pawns.length > 7) fail(`${at}: ${seg.pawns.length} portraits; a card fits 7`);
+  seg.pawns.forEach((p) => {
+    if (!p || !str(p.name)) return fail(`${at}: a pawn needs a name`);
+    if (!(r.cast || {})[p.name]) fail(`${at}: "${p.name}" isn't in the cast (add how they look, or remove them)`);
+    if (p.note && p.note.length > 16) warn(`${at}: ${p.name}'s note is long (${p.note.length} characters; about 16 fit)`);
+  });
+  const c = seg.card || {};
+  const bottom = 210 + 45 + 18 + 94 * titleLines(c.title)
+    + (c.bullets?.length ? 26 + 56 * c.bullets.length - 12 : 0) + (c.stats ? 184 : 0)
+    + (seg.pawns.length ? (seg.pawns.some((p) => p.note) ? 230 : 210) : 0);
+  if (bottom > 855) fail(`${at}: the portraits would run into the subtitles (card ends near ${bottom} px, limit 855). Shorten the title to one line or drop bullets.`);
+});
+
 // ── what the voice reads ──
 const allLines = (r.segments || []).flatMap((s) => s.lines || []).filter(str);
 const said = allLines.map((l) => spoken(l, r));

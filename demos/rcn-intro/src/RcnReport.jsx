@@ -4,6 +4,7 @@ import {
   useCurrentFrame, useVideoConfig, Easing,
 } from 'remotion';
 import { Pawn } from './Pawn';
+import { Colonist } from './Colonist';
 import { Backdrop, LogoSlam, Chrome, Ticker, C, DISPLAY, SANS } from './RcnIntro';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
@@ -18,7 +19,35 @@ import { FPS, INTRO_SEC, buildTimeline, reportDuration } from './report-timeline
 export { FPS, INTRO_SEC, buildTimeline, reportDuration };
 
 // ── Story card (left side) ───────────────────────────────────────
-const StoryCard = ({ seg, durFrames }) => {
+// A row of colonist portraits under the card's text, RimWorld colonist-bar style. The dead are greyed, with a †.
+const Portraits = ({ pawns, cast, from }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (
+    <div style={{ marginTop: 22, display: 'flex', gap: 14 }}>
+      {pawns.map((p, i) => {
+        const s = spring({ frame: f - from - i * 5, fps, config: { damping: 14 } });
+        return (
+          <div key={p.name} style={{ width: 138, textAlign: 'center', opacity: s, transform: `translateY(${(1 - s) * 24}px)` }}>
+            <div style={{
+              height: 150, background: 'rgba(7,9,13,0.72)', border: `2px solid ${p.dead ? '#5a5d63' : 'rgba(242,239,232,0.35)'}`,
+              display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'hidden',
+            }}>
+              <Colonist look={cast[p.name] || {}} dead={!!p.dead} size={128} phase={i} />
+            </div>
+            <div style={{
+              fontFamily: SANS, fontWeight: 600, fontSize: 22, color: p.dead ? C.mute : C.ink, marginTop: 6,
+              whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+            }}>{p.name}{p.dead ? ' †' : ''}</div>
+            {p.note && <div style={{ fontFamily: SANS, fontSize: 17, color: C.mute, letterSpacing: 1 }}>{p.note}</div>}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+const StoryCard = ({ seg, durFrames, cast }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const a = interpolate(f, [0, 16], [0, 1], { ...clamp, easing: ease });
@@ -70,6 +99,10 @@ const StoryCard = ({ seg, durFrames }) => {
             );
           })}
         </div>
+      )}
+
+      {seg.pawns && seg.pawns.length > 0 && (
+        <Portraits pawns={seg.pawns} cast={cast || {}} from={16 + (card.bullets?.length || 0) * 8} />
       )}
     </div>
   );
@@ -163,7 +196,7 @@ export const RcnReport = ({ report, network, bed, voice = null }) => {
           const dur = Math.round((seg.end - seg.start) * fps);
           return (
             <Sequence key={i} from={from} durationInFrames={dur}>
-              <StoryCard seg={seg} durFrames={dur} />
+              <StoryCard seg={seg} durFrames={dur} cast={report.cast} />
               {i === 0 && <NamePlate r={report.reporter} durFrames={dur} />}
             </Sequence>
           );

@@ -68,6 +68,13 @@ scripts share. Fonts ship with the project (Fontsource, `src/fonts.js`).
    pushes a branch, and lists the names it wasn't sure of. The skill is `.claude/skills/rcn-report/SKILL.md`.
 3. **Voice and render (PC):** the commands below.
 
+## Colonists
+
+A report may describe its colonists in `cast` (hair, hat, clothes, build, fur, weapon; see `src/Colonist.jsx` for
+every option) and put portraits on any story with `pawns`: `[{ "name": "House", "dead": true, "note": "doctor ·
+priest" }]`. The dead are drawn greyed with crossed-out eyes and a †. Portraits sit under the card's text, so a card
+with them needs a one-line title and few bullets; `npm run check` fails a card where they'd hit the subtitles.
+
 ## Check
 
 ```bash

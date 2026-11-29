@@ -51,6 +51,21 @@ Shape (copy the example's keys):
   characters) or `stats` (exactly 4 `["number", "label"]`, number at most 5 characters). Use `stats` for the closing
   status card.
 
+Colonists (optional, drawn by `src/Colonist.jsx`):
+
+- `cast`: what each colonist looks like, keyed by name: `skin`, `hair`, `hair_style` (short, crop, long, bun,
+  parted, bald), `beard` (colour), `headgear` (cowboy, combat-helmet) and `headgear_colour`, `apparel` (duster, armor,
+  coat, tunic, suit) and `apparel_colour`, `shirt`, `accent`, `body` (normal, fat, thin), `fur` (a furry: muzzle,
+  ears, fangs, tail), `gear` (rifle, charge-rifle, spear, pistol, smg). Colours are `#rrggbb`. See
+  `report-kotton-day2.json`.
+- **Only draw what you're told.** Transcripts say little about looks. Ask the user for the colonist bar (a
+  description or a screenshot) and draw only colonists with a description; leave out anything not described (hair
+  under a hat: `"hair_style": "bald"` hides it). Reuse the previous report's cast for colonists who haven't changed.
+- A segment's `pawns`: `[{ "name": "House", "dead": true, "note": "doctor · priest" }]` puts portraits under its
+  card (at most 7; notes about 16 characters). Good places: the crew at the start, deaths (`dead: true`, greyed
+  with a †), arrivals, a story about one colonist. A card with portraits needs a one-line title (about 27
+  characters) and few bullets; the checker says when they won't fit.
+
 The lines are what Johnny reads:
 
 - The first line opens the broadcast: "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News." The last signs
@@ -86,7 +101,8 @@ npx remotion bundle src/index.js --out-dir out/bundle --log=error
 npx remotion still out/bundle report-<name> out/<name>-a.png --frame=<frame> --scale=0.5
 ```
 
-Render 2–3 stills (the longest title, the fullest bullet card, the stats card) and look at them. A segment starts
+Render 2–3 stills (the longest title, the fullest bullet card, the stats card, any card with portraits) and look at
+them. A segment starts
 5 s in, plus about 6–9 s per story before it. Fix anything clipped or crowded.
 
 ## 5. Hand it over

@@ -16,6 +16,76 @@
     "3.0": "three point oh",
     "EMP": "E M P"
   },
+  "cast": {
+    "Rhonda": {
+      "skin": "#e8c1a0",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#3a3d42",
+      "apparel": "armor",
+      "apparel_colour": "#4a4d52",
+      "accent": "#c8312b",
+      "gear": "spear"
+    },
+    "House": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#b9b8b0",
+      "apparel": "duster",
+      "apparel_colour": "#a5622e",
+      "shirt": "#e6dfcf",
+      "gear": "rifle"
+    },
+    "Greta": {
+      "skin": "#f0d0b4",
+      "hair": "#2b2420",
+      "hair_style": "short",
+      "headgear": "cowboy",
+      "headgear_colour": "#7a5a3a",
+      "apparel": "duster",
+      "apparel_colour": "#a5622e",
+      "shirt": "#e6dfcf",
+      "gear": "rifle"
+    },
+    "Nick Cage": {
+      "hair_style": "bald",
+      "beard": "#4a3020",
+      "headgear": "cowboy",
+      "headgear_colour": "#7a5a3a",
+      "apparel": "duster",
+      "apparel_colour": "#a5622e",
+      "shirt": "#e6dfcf",
+      "gear": "rifle"
+    },
+    "Osama": {
+      "fur": "#d4d0c8",
+      "headgear": "cowboy",
+      "headgear_colour": "#8e9096",
+      "apparel": "tunic",
+      "apparel_colour": "#b4a98e",
+      "body": "fat",
+      "gear": "pistol"
+    },
+    "Mr Slave": {
+      "skin": "#e6e0da",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#c4c4bc",
+      "apparel": "coat",
+      "apparel_colour": "#8d8f94",
+      "body": "fat",
+      "gear": "pistol"
+    },
+    "Bella Ramsy": {
+      "skin": "#f0d0b4",
+      "hair": "#6b4a2a",
+      "hair_style": "bun",
+      "apparel": "tunic",
+      "apparel_colour": "#ece4d0",
+      "body": "thin",
+      "gear": "smg"
+    }
+  },
   "ticker": [
     "Colony raided the moment the stream went live",
     "Boomalope dies of flu, explodes, takes two calves with it",
@@ -26,10 +96,34 @@
   ],
   "segments": [
     {
-      "card": { "kicker": "TONIGHT ON RCN", "title": "Day two aboard the DickNBalls 3.0", "bullets": [] },
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "title": "Day two aboard the DickNBalls 3.0",
+        "bullets": []
+      },
       "lines": [
         "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
         "Tonight: day two aboard the DickNBalls 3.0, and the hardest day the crew has had."
+      ],
+      "pawns": [
+        {
+          "name": "Rhonda"
+        },
+        {
+          "name": "House"
+        },
+        {
+          "name": "Greta"
+        },
+        {
+          "name": "Nick Cage"
+        },
+        {
+          "name": "Osama"
+        },
+        {
+          "name": "Mr Slave"
+        }
       ]
     },
     {
@@ -101,17 +195,33 @@
     {
       "card": {
         "kicker": "TRAGEDY",
-        "title": "A mech breach raid takes three",
+        "title": "A mech raid takes three",
         "bullets": [
           "Three lancers, three pikemen and scythers",
           "The widened hull is too big to lift off",
-          "House, Greta and Nick Cage killed",
           "Bella Ramsy loses an ear"
         ]
       },
       "lines": [
         "Then a mech breach raid hit, and the ship's newly widened hull was too big to lift off.",
         "House, Greta and Nick Cage were killed. The colony lost its doctor, its builders and its crafter."
+      ],
+      "pawns": [
+        {
+          "name": "House",
+          "dead": true,
+          "note": "doctor · priest"
+        },
+        {
+          "name": "Greta",
+          "dead": true,
+          "note": "builder"
+        },
+        {
+          "name": "Nick Cage",
+          "dead": true,
+          "note": "crafter"
+        }
       ]
     },
     {
@@ -152,7 +262,24 @@
       "card": {
         "kicker": "STATUS",
         "title": "End of day two",
-        "stats": [["6", "landings"], ["3", "crew killed"], ["9", "colonists"], ["7", "hours live"]]
+        "stats": [
+          [
+            "6",
+            "landings"
+          ],
+          [
+            "3",
+            "crew killed"
+          ],
+          [
+            "9",
+            "colonists"
+          ],
+          [
+            "7",
+            "hours live"
+          ]
+        ]
       },
       "lines": [
         "Six landings, three funerals, and nine colonists still flying the DickNBalls.",
