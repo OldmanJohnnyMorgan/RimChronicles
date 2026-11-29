@@ -1,7 +1,7 @@
 {
   "network": "RCN",
   "networkFull": "Rim Chronicle News",
-  "tagline": "Every three days. Every corner of the rim.",
+  "tagline": "The Rim's most trusted voice. Possibly its only one.",
   "reporter": { "name": "Desmond Vale", "title": "Field Correspondent" },
   "dateline": "Day 3 · Aprimay · 5501",
   "location": "Broadcasting from the Outer Rim",
@@ -16,7 +16,7 @@
   ],
   "narration": [
     { "voice": "news", "atSec": 5.2, "text": "This is Rim Chronicle News." },
-    { "voice": "news", "atSec": 7.4, "text": "Every three days, from every corner of the rim. I'm Desmond Vale." },
+    { "voice": "news", "atSec": 7.4, "text": "Every three days, from every corner of the Rim. I'm Desmond Vale." },
     { "voice": "news", "atSec": 11.0, "text": "Tonight: whispers from the old Imperial holdings. Is the Empire waking up?" }
   ],
   "voiceSrc": null
