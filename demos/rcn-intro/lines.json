@@ -1,5 +1,5 @@
 {
-  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json",
+  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json",
   "lines": [
     {
       "id": "news-6aee80c3",
@@ -195,6 +195,110 @@
       "voice": "news",
       "speaker": "male",
       "text": "Six landings, three funerals, and nine colonists still flying the DickNBalls."
+    },
+    {
+      "id": "news-5ed0cb29",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Tonight: day three aboard the DickNBalls 3.0. A comeback, a crowded ship, and one more funeral.",
+      "speak": "Tonight: day three aboard the DickNBalls three point oh. A comeback, a crowded ship, and one more funeral."
+    },
+    {
+      "id": "news-c39f9176",
+      "voice": "news",
+      "speaker": "male",
+      "text": "After losing three of its best on day two, the crew rebuilt one recruit at a time."
+    },
+    {
+      "id": "news-336654d3",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Rhonda's niece Halle Berry turned out to be a master crafter, and a girl raised in the jail became the priest.",
+      "speak": "Rhonda's niece Hally Berry turned out to be a master crafter, and a girl raised in the jail became the priest."
+    },
+    {
+      "id": "news-c9f71299",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Halle Berry made every colonist an assault rifle, and a big cotton harvest became flak armor.",
+      "speak": "Hally Berry made every colonist an assault rifle, and a big cotton harvest became flak armor."
+    },
+    {
+      "id": "news-7f3e49ea",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Rhonda got a mono sword and a legendary flak jacket."
+    },
+    {
+      "id": "news-2b2664ca",
+      "voice": "news",
+      "speaker": "male",
+      "text": "An insect infestation grew to twenty-one hives before it broke loose, and the ship fled."
+    },
+    {
+      "id": "news-e5809dea",
+      "voice": "news",
+      "speaker": "male",
+      "text": "At the next stop, seventy-six manhunting snakes arrived, and the crew hid in the ship until they left."
+    },
+    {
+      "id": "news-8d8bce5b",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then came forty-seven scythers. An animal pulser sent the local wildlife at them first."
+    },
+    {
+      "id": "news-6b0b20ba",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Mr Slave threw EMP grenades, the line held, and nobody died.",
+      "speak": "Mister Slave threw E M P grenades, the line held, and nobody died."
+    },
+    {
+      "id": "news-4a4832e7",
+      "voice": "news",
+      "speaker": "male",
+      "text": "In the glow forest, Dr. Quinn hacked her way through an old bunker full of grav panels.",
+      "speak": "In the glow forest, Doctor Quinn hacked her way through an old bunker full of grav panels."
+    },
+    {
+      "id": "news-8e832d4e",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The crew also opened an ancient danger and found an archotech eye."
+    },
+    {
+      "id": "news-4c7f01f0",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Mr Slave married Lucy Liu, and she gave birth to a healthy baby while fighting malaria.",
+      "speak": "Mister Slave married Lucy Liu, and she gave birth to a healthy baby while fighting malaria."
+    },
+    {
+      "id": "news-3e607892",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Paul Walker and Dr. Quinn got engaged, then broke up a day later.",
+      "speak": "Paul Walker and Doctor Quinn got engaged, then broke up a day later."
+    },
+    {
+      "id": "news-95501500",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then a big mech raid hit while the ship was grounded and the walls were half built."
+    },
+    {
+      "id": "news-a4fa76c2",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Rhonda, the colony's leader and only tank, was killed. Lizo, of all people, patched up everyone else.",
+      "speak": "Rhonda, the colony's leader and only tank, was killed. Lizzo, of all people, patched up everyone else."
+    },
+    {
+      "id": "news-ca11ad75",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Fourteen colonists, one baby, and a search for a new leader."
     }
   ]
 }

@@ -57,7 +57,7 @@ Colonists (optional, drawn by `src/Colonist.jsx`):
 - `cast`: what each colonist looks like, keyed by name: `skin`, `hair`, `hair_style` (short, crop, long, bun,
   parted, bald), `beard` (colour), `headgear` (cowboy, combat-helmet) and `headgear_colour`, `apparel` (duster, armor,
   coat, tunic, suit) and `apparel_colour`, `shirt`, `accent`, `body` (normal, fat, thin), `fur` (a furry: muzzle,
-  ears, fangs, tail), `gear` (rifle, charge-rifle, spear, pistol, smg). Colours are `#rrggbb`. See
+  ears, fangs, tail), `gear` (rifle, charge-rifle, spear, sword, pistol, smg). Colours are `#rrggbb`. See
   `report-kotton-day2.json`.
 - **Only draw what you're told.** Transcripts say little about looks. Ask the user for the colonist bar (a
   description or a screenshot) and draw only colonists with a description; leave out anything not described (hair

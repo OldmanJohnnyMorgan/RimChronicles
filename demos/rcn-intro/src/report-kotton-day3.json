@@ -1,0 +1,202 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "Rim Correspondent"
+  },
+  "dateline": "Special Report · Stream Day 3",
+  "location": "DickNBalls 3.0 · Randy 500%",
+  "source": {
+    "title": "RimWorld - DickNBaws 3.0 - Day 3 - Ups and Downs",
+    "channel": "KottonVods",
+    "url": "https://www.youtube.com/watch?v=Y8-fgbsqokI",
+    "transcript": "YouTube auto-generated captions"
+  },
+  "pronounce": {
+    "3.0": "three point oh",
+    "EMP": "E M P",
+    "Mr Slave": "Mister Slave",
+    "Dr. Quinn": "Doctor Quinn",
+    "Lizo": "Lizzo",
+    "Halle": "Hally"
+  },
+  "cast": {
+    "Rhonda": {
+      "skin": "#e8c1a0",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#3a3d42",
+      "apparel": "armor",
+      "apparel_colour": "#4a4d52",
+      "accent": "#c8312b",
+      "gear": "sword"
+    }
+  },
+  "ticker": [
+    "Randy delivers 83 grav panels, no strings attached",
+    "Osama smashes the colony's mega screen TV",
+    "Pig doctor botches Osama's bionic leg surgery",
+    "Bella Ramsy pockets the helmet meant for Rhonda",
+    "Lucy Liu gets a new nose",
+    "A newcomer named Rice joins. Her name really is Rice."
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "title": "Ups and downs on day three",
+        "bullets": []
+      },
+      "lines": [
+        "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight: day three aboard the DickNBalls 3.0. A comeback, a crowded ship, and one more funeral."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "NEW FACES",
+        "title": "A comeback, one recruit at a time",
+        "bullets": [
+          "Halle Berry · Rhonda's niece · master crafter",
+          "Jodie Foster · raised in the jail, now priest",
+          "Lizo · pig sheriff · doctor and shooter",
+          "JLo · police officer · trigger happy",
+          "Rebecca Black · 17 · careful shooter"
+        ]
+      },
+      "lines": [
+        "After losing three of its best on day two, the crew rebuilt one recruit at a time.",
+        "Rhonda's niece Halle Berry turned out to be a master crafter, and a girl raised in the jail became the priest."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "ARMED UP",
+        "title": "Assault rifles for everyone",
+        "bullets": [
+          "Halle Berry crafts masterwork gear at speed",
+          "An assault rifle for every colonist",
+          "A big cotton harvest becomes flak armor",
+          "Rhonda: a mono sword and a legendary flak jacket"
+        ]
+      },
+      "lines": [
+        "Halle Berry made every colonist an assault rifle, and a big cotton harvest became flak armor.",
+        "Rhonda got a mono sword and a legendary flak jacket."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "WILDLIFE",
+        "title": "Snakes on a spaceship",
+        "bullets": [
+          "An insect infestation grows to 21 hives",
+          "The bugs break loose; the ship flees",
+          "76 manhunting snakes at the next stop",
+          "The crew hides in the ship until they tire"
+        ]
+      },
+      "lines": [
+        "An insect infestation grew to twenty-one hives before it broke loose, and the ship fled.",
+        "At the next stop, seventy-six manhunting snakes arrived, and the crew hid in the ship until they left."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "MECH RAID",
+        "title": "47 scythers meet an angry zoo",
+        "bullets": [
+          "An animal pulser turns the wildlife on the mechs",
+          "Mr Slave on EMP grenades",
+          "The walls fall; the line holds",
+          "A mountain of leather afterwards"
+        ]
+      },
+      "lines": [
+        "Then came forty-seven scythers. An animal pulser sent the local wildlife at them first.",
+        "Mr Slave threw EMP grenades, the line held, and nobody died."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE GLOW FOREST",
+        "title": "Treasure under the glow forest",
+        "bullets": [
+          "Dr. Quinn hacks the bunker doors",
+          "Grav panels, meds and an insanity lance",
+          "An archotech eye from an ancient danger"
+        ]
+      },
+      "lines": [
+        "In the glow forest, Dr. Quinn hacked her way through an old bunker full of grav panels.",
+        "The crew also opened an ancient danger and found an archotech eye."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "FAMILY NEWS",
+        "title": "A wedding, a baby, a breakup",
+        "bullets": [
+          "Mr Slave marries Lucy Liu",
+          "A healthy baby, born during malaria",
+          "The crib goes in the storage room",
+          "Paul Walker and Dr. Quinn: engaged, then not"
+        ]
+      },
+      "lines": [
+        "Mr Slave married Lucy Liu, and she gave birth to a healthy baby while fighting malaria.",
+        "Paul Walker and Dr. Quinn got engaged, then broke up a day later."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "TRAGEDY",
+        "title": "The leader falls",
+        "bullets": [
+          "A big mech raid during a psychic drone",
+          "The ship grounded, the walls half built",
+          "Lizo patches up everyone else"
+        ]
+      },
+      "pawns": [
+        {
+          "name": "Rhonda",
+          "dead": true,
+          "note": "leader · tank"
+        }
+      ],
+      "lines": [
+        "Then a big mech raid hit while the ship was grounded and the walls were half built.",
+        "Rhonda, the colony's leader and only tank, was killed. Lizo, of all people, patched up everyone else."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "STATUS",
+        "title": "End of day three",
+        "stats": [
+          [
+            "14",
+            "colonists"
+          ],
+          [
+            "1",
+            "baby"
+          ],
+          [
+            "47",
+            "scythers beaten"
+          ],
+          [
+            "118k",
+            "peak wealth"
+          ]
+        ]
+      },
+      "lines": [
+        "Fourteen colonists, one baby, and a search for a new leader.",
+        "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+      ]
+    }
+  ]
+}

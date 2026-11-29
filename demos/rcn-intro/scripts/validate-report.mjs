@@ -83,7 +83,7 @@ if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 1
 const ENUMS = {
   hair_style: ['short', 'crop', 'long', 'bun', 'parted', 'bald'], headgear: ['cowboy', 'combat-helmet'],
   apparel: ['duster', 'armor', 'coat', 'tunic', 'suit'], body: ['normal', 'fat', 'thin'],
-  gear: ['rifle', 'charge-rifle', 'spear', 'pistol', 'smg'],
+  gear: ['rifle', 'charge-rifle', 'spear', 'sword', 'pistol', 'smg'],
 };
 const COLOURS = ['skin', 'hair', 'beard', 'headgear_colour', 'apparel_colour', 'shirt', 'accent', 'fur'];
 for (const [who, look] of Object.entries(r.cast || {})) {

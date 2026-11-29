@@ -8,7 +8,7 @@ import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 // look: { skin, hair, hair_style: short|crop|long|bun|parted|bald, beard: colour,
 //         headgear: cowboy|combat-helmet, headgear_colour, apparel: duster|armor|coat|tunic|suit,
 //         apparel_colour, shirt, accent, body: normal|fat|thin, fur: colour (a furry: muzzle, ears, fangs, tail),
-//         gear: rifle|charge-rifle|spear|pistol|smg }
+//         gear: rifle|charge-rifle|spear|sword|pistol|smg }
 
 const OUT = '#16120f';
 const SW = 5;
@@ -136,6 +136,16 @@ const Gear = ({ gear }) => {
         <g transform="rotate(12 188 150)">
           <rect x="184" y="40" width="9" height="210" rx="3" fill="#6b4b2e" {...o} />
           <path d="M188 2 L200 40 L176 40 Z" fill="#b8bec6" {...o} />
+        </g>
+      );
+    case 'sword':
+      return (
+        <g transform="rotate(14 186 150)">
+          <rect x="183" y="30" width="8" height="150" rx="2" fill="#2b3038" {...o} />
+          <path d="M187 18 L193 32 L181 32 Z" fill="#2b3038" {...o} />
+          <rect x="172" y="178" width="30" height="8" rx="2" fill="#8a7a5a" {...o} />
+          <rect x="183" y="186" width="8" height="30" rx="2" fill="#5c4630" {...o} />
+          <path d="M187 34 L187 172" stroke="#9fe3ff" strokeWidth={2} opacity={0.7} />
         </g>
       );
     case 'rifle':
