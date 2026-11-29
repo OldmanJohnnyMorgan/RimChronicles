@@ -1,6 +1,6 @@
 // Synthesizes the video's sound from the manifest: no TTS, no samples, no ffmpeg.
-//   public/audio/music.wav  score + stings + letter chimes, following each shot's mood
-// There is no voice track: narration is subtitles only.
+//   public/audio/music.wav  score + stings + letter chimes, following each shot's mood, ducked under voiced lines
+// Voiced lines come from public/voice/voice.json (the voice tool); without it, narration is subtitles only.
 // Deterministic: the same manifest always gives the same audio.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -182,11 +182,20 @@ for (const s of tl) {
     chime(s.start + r.at, tone[0] + 12, 0.07, 1.0); chime(s.start + r.at + 0.12, tone[1] + 12, 0.06, 1.0);
   }
 }
-// Fade the score in and out.
+// Fade the score in and out, and duck it 9 dB under every voiced line with an 80 ms glide. The duck lives in the
+// file, sample by sample: a per-frame volume callback in Remotion steps the gain 30 times a second, which clicks.
 const fadeEnd = totalSeconds(manifest);
+const duck = new Float32Array(N).fill(1);
+for (const s of tl) for (const l of s.lines) if (l.audio) {
+  const a = Math.max(0, Math.floor((l.absStart - 0.15) * SR)), b = Math.min(N, Math.ceil((l.absEnd + 0.25) * SR));
+  for (let i = a; i < b; i++) duck[i] = 10 ** (-9 / 20);
+}
+const kG = 1 - Math.exp(-1 / (0.08 * SR));
+let g = 1;
 for (let i = 0; i < N; i++) {
+  g += kG * (duck[i] - g);
   const t = i / SR;
-  music[i] *= Math.min(1, t / 0.5, Math.max(0, (fadeEnd - t) / 3));
+  music[i] *= g * Math.min(1, t / 0.5, Math.max(0, (fadeEnd - t) / 3));
 }
 
 mkdirSync(resolve(root, 'public/audio'), { recursive: true });
