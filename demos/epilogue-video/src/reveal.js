@@ -10,6 +10,8 @@ export const eventRevealTimes = (shot, data) => {
   const n = events.length;
   const span = Math.max(1, shot.duration - 3);
   // The manifest may time the reveals itself (slots.reveal_at, seconds), e.g. to land a death on its line.
+  // A stretched shot (its lines run longer than planned) stretches fixed reveal times with it.
   const fixed = shot.slots.reveal_at;
-  return events.map((e, k) => ({ id: e.id, letter: e.letter || 'neutral', at: fixed?.[k] ?? 0.8 + (n > 1 ? (k * span) / n : 0) }));
+  const scale = shot.stretchedFrom ? shot.duration / shot.stretchedFrom : 1;
+  return events.map((e, k) => ({ id: e.id, letter: e.letter || 'neutral', at: fixed?.[k] != null ? fixed[k] * scale : 0.8 + (n > 1 ? (k * span) / n : 0) }));
 };

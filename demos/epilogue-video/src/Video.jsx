@@ -36,7 +36,7 @@ const Shot = ({ entry, data }) => {
   const { fps } = useVideoConfig();
   const t = f / fps;
   const T = TEMPLATES[entry.shot.template];
-  const frames = Math.round(entry.shot.duration * fps);
+  const frames = Math.round((entry.end - entry.start) * fps);
   const overlay = !NO_OVERLAY.has(entry.shot.template);
   return (
     <ShotFade frames={frames}>
@@ -63,7 +63,7 @@ export const Video = ({ manifest, chronicle, voice = null }) => {
   return (
     <AbsoluteFill style={{ background: '#07090d' }}>
       {tl.map((s) => (
-        <Sequence key={s.index} from={Math.round(s.start * fps)} durationInFrames={Math.round(s.shot.duration * fps)}>
+        <Sequence key={s.index} from={Math.round(s.start * fps)} durationInFrames={Math.round((s.end - s.start) * fps)}>
           <Shot entry={s} data={data} />
         </Sequence>
       ))}

@@ -94,15 +94,26 @@ export const timeShot = (shot, data, voice = null) => {
   });
 };
 
-/** Whole-video timeline: each shot's start and timed lines, in seconds. */
+/**
+ * Whole-video timeline: each shot's start and timed lines, in seconds. A manifest duration is a minimum: when a
+ * shot's lines (recorded or estimated) need longer, the shot stretches to its last line plus a short tail, and the
+ * entry's `shot` is a copy with the stretched `duration` (and `stretchedFrom`), so templates follow it.
+ */
+export const TAIL = 0.4;
 export const timeline = (manifest, data, voice = null) => {
   let t = 0;
   return manifest.shots.map((shot, i) => {
-    const lines = timeShot(shot, data, voice).map((l) => ({ ...l, absStart: t + l.start, absEnd: t + l.end }));
-    const out = { index: i, shot, start: t, end: t + shot.duration, lines };
-    t += shot.duration;
+    const timed = timeShot(shot, data, voice);
+    const need = timed.length ? Math.ceil((timed[timed.length - 1].end + TAIL) * 10) / 10 : 0;
+    const dur = Math.max(shot.duration, need);
+    const eff = dur === shot.duration ? shot : { ...shot, duration: dur, stretchedFrom: shot.duration };
+    const lines = timed.map((l) => ({ ...l, absStart: t + l.start, absEnd: t + l.end }));
+    const out = { index: i, shot: eff, start: t, end: t + dur, lines };
+    t += dur;
     return out;
   });
 };
 
-export const totalSeconds = (manifest) => manifest.shots.reduce((a, s) => a + s.duration, 0);
+/** The video's length: the manifest's durations, or with `data` (and the voice) the stretched timeline's. */
+export const totalSeconds = (manifest, data = null, voice = null) =>
+  data ? timeline(manifest, data, voice).at(-1).end : manifest.shots.reduce((a, s) => a + s.duration, 0);
