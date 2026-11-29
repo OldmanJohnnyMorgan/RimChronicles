@@ -5,7 +5,7 @@ import { Captions } from '../components/Ui.jsx';
 import { C, DISPLAY, MONO, SANS, clamp, ease } from '../theme.js';
 
 // news_bulletin (spec §5.1), from the approved RCN intro. Outlet, reporter and every text come from the chronicle:
-// the game's outlet is "the Rim Dispatch" and its reporter Ilse Varrow, so the brand follows them.
+// the game's outlet is "the Rim Dispatch", so the brand follows it, and the reporter is the chronicle's (Johnny Morgan here).
 // variant "full": logo slam first (once per video); "short": straight to the desk.
 
 const brand = (outlet) => {
