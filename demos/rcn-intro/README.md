@@ -75,6 +75,10 @@ uv run python -m rimchron_voice say --lines ../../demos/rcn-intro/lines.json --o
   --ref news=/mnt/c/RimworldMods/rc-voice/anchor.wav --takes 3
 ```
 
+**Pronunciation:** a report's `pronounce` list maps written text to how it's said, for example
+`"3.0": "three point oh"`. Subtitles keep the written form; the voice reads the spoken one. After changing the list,
+run `npm run lines` and `say` again: only the affected lines get new takes.
+
 Pick takes from `public\voice\review.html`, as for the epilogue video. With `public/voice/` present, each line plays
 at its time, the subtitle and the talking mouth last as long as the audio, the report's length follows the real
 delivery, and the music bed drops under the voice. Without it, the report is subtitles only, timed at about 2.7
