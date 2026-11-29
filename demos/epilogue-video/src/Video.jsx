@@ -53,16 +53,6 @@ export const Video = ({ manifest, chronicle, voice = null }) => {
   const data = useMemo(() => makeData(chronicle), [chronicle]);
   const tl = timeline(manifest, data, voice);
   const voiced = tl.flatMap((s) => s.lines.filter((l) => l.audio));
-  // The music drops under every recorded line, with short ramps either side.
-  const musicVolume = (f) => {
-    const t = f / fps;
-    let duck = 0;
-    for (const l of voiced) {
-      const k = Math.min(1, (t - (l.absStart - 0.3)) / 0.3, (l.absEnd + 0.4 - t) / 0.4);
-      if (k > duck) duck = k;
-    }
-    return 1 - 0.65 * Math.max(0, Math.min(1, duck));
-  };
   // Letters pile up across the whole video, as they would in a game.
   const letters = tl.flatMap((s) => eventRevealTimes(s.shot, data).map((r) => ({
     id: r.id, letter: r.letter, atFrame: Math.round((s.start + r.at) * fps),
@@ -82,10 +72,11 @@ export const Video = ({ manifest, chronicle, voice = null }) => {
           <OffsetStack letters={letters} offset={a} frames={b - a} />
         </Sequence>
       ))}
-      <Audio src={staticFile('audio/music.wav')} volume={voiced.length ? musicVolume : 1} />
+      {/* The music is ducked under voiced lines inside music.wav (make-audio.mjs), not here: per-frame volume steps click. */}
+      <Audio src={staticFile('audio/music.wav')} />
       {voiced.map((l) => (
         <Sequence key={`${l.id}-${l.absStart}`} from={Math.round(l.absStart * fps)} durationInFrames={Math.ceil((l.absEnd - l.absStart + 0.5) * fps)} layout="none">
-          <Audio src={staticFile(l.audio)} />
+          <Audio src={staticFile(l.audio)} volume={0.95} />
         </Sequence>
       ))}
     </AbsoluteFill>
