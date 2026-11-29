@@ -95,7 +95,7 @@ set as the voice README says:
 ```bash
 cd /mnt/c/RimworldMods/RimChronicles/RimChronicles/training/voice
 uv run python -m rimchron_voice say --lines ../../demos/rcn-intro/lines.json --out ../../demos/rcn-intro/public/voice \
-  --ref news=/mnt/c/RimworldMods/rc-voice/anchor.wav --takes 3
+  --ref male=/mnt/c/RimworldMods/rc-voice/anchor.wav --ref female=/mnt/c/RimworldMods/rc-voice/anchor.wav --takes 3
 ```
 
 Pick takes from `public\voice\review.html`. With `public/voice/` present, each line plays at its time, the subtitle

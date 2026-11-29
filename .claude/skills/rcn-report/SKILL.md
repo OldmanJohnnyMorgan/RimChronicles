@@ -39,7 +39,8 @@ Read all of `transcript.md`; a long stream needs several reads with offsets. Kee
 
 Shape (copy the example's keys):
 
-- `speakerLabel` `"MORGAN"`, `reporter` `{ "name": "Johnny Morgan", "title": "Rim Correspondent" }`.
+- `speakerLabel` `"MORGAN"`, `reporter` `{ "name": "Johnny Morgan", "pronoun": "he", "title": "Rim Correspondent" }`.
+  The reporter's pronoun picks the voice (he: the male clip, she: the female one; `"voice"` overrides it).
 - `dateline`: e.g. `"Special Report · Stream Day 2"`. `location`: colony or ship · storyteller and difficulty.
   Each at most 44 characters.
 - `pronounce`: written text → how to say it, for anything the voice might misread: version numbers
@@ -125,7 +126,7 @@ git pull
 ```bash
 cd /mnt/c/RimworldMods/RimChronicles/RimChronicles/training/voice
 export UV_PROJECT_ENVIRONMENT=$HOME/.venvs/rimchron-voice
-uv run python -m rimchron_voice say --lines ../../demos/rcn-intro/lines.json --out ../../demos/rcn-intro/public/voice --ref news=/mnt/c/RimworldMods/rc-voice/anchor.wav --takes 3
+uv run python -m rimchron_voice say --lines ../../demos/rcn-intro/lines.json --out ../../demos/rcn-intro/public/voice --ref male=/mnt/c/RimworldMods/rc-voice/anchor.wav --ref female=/mnt/c/RimworldMods/rc-voice/anchor.wav --takes 3
 ```
 
 Then they listen in `public\voice\review.html`, `pick` takes, and render:

@@ -34,11 +34,14 @@ export const spoken = (text, report) => {
 /** A report line's id comes from how it is said, so changing a pronunciation makes a new take. */
 const reportLineId = (text, report) => lineId('news', spoken(text, report));
 
-/** Every report line, with its id, for the voice tool. Report lines are all read by the news voice. */
+/** The reporter's voice: `reporter.voice`, else male unless the reporter's pronoun is "she". */
+export const reporterSpeaker = (report) => report.reporter?.voice || (report.reporter?.pronoun === 'she' ? 'female' : 'male');
+
+/** Every report line, with its id and speaker, for the voice tool. Report lines are all read by the reporter. */
 export const reportLines = (report) =>
   report.segments.flatMap((seg) => seg.lines).map((text) => {
     const speak = spoken(text, report);
-    return { id: lineId('news', speak), voice: 'news', text, ...(speak !== text ? { speak } : {}) };
+    return { id: lineId('news', speak), voice: 'news', speaker: reporterSpeaker(report), text, ...(speak !== text ? { speak } : {}) };
   });
 
 /** Turns the report JSON into absolute timings (seconds). `voice`: public/voice/voice.json or null. */
