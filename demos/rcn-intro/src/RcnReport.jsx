@@ -7,7 +7,10 @@ import { Pawn } from './Pawn';
 import { Backdrop, LogoSlam, Chrome, Ticker, C, DISPLAY, SANS } from './RcnIntro';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
-const BED_VOLUME = 0.85;
+// The bed is ducked under the lines inside the file itself (make-report-bed.mjs), sample by sample:
+// a per-frame volume callback steps the gain 30 times a second, which clicks on sustained notes.
+const BED_VOLUME = 0.8;
+const VOICE_VOLUME = 0.95;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 
 import { FPS, INTRO_SEC, buildTimeline, reportDuration } from './report-timeline.mjs';
@@ -142,13 +145,6 @@ export const RcnReport = ({ report, network, voice = null }) => {
   const tl = buildTimeline(report, voice);
   const allLines = tl.segments.flatMap((s) => s.lines);
   const voiced = allLines.filter((l) => l.audio);
-  // The bed drops under every recorded line, with short ramps either side.
-  const bedVolume = (frame) => {
-    const t = frame / fps;
-    let duck = 0;
-    for (const l of voiced) duck = Math.max(duck, Math.min(1, (t - (l.start - 0.3)) / 0.3, (l.end + 0.4 - t) / 0.4));
-    return BED_VOLUME * (1 - 0.7 * Math.max(0, Math.min(1, duck)));
-  };
   const fadeIn = interpolate(f, [0, 12], [0, 1], clamp);
   const fadeOut = interpolate(f, [durationInFrames - 24, durationInFrames - 1], [1, 0], clamp);
   const d = { ...network, ...report };
@@ -174,10 +170,10 @@ export const RcnReport = ({ report, network, voice = null }) => {
         })}
         <Subtitles lines={allLines} label={report.speakerLabel} />
       </AbsoluteFill>
-      <Audio src={staticFile('report-bed.wav')} volume={voiced.length ? bedVolume : BED_VOLUME} />
+      <Audio src={staticFile('report-bed.wav')} volume={BED_VOLUME} />
       {voiced.map((l) => (
         <Sequence key={l.id + l.start} from={Math.round(l.start * fps)} durationInFrames={Math.ceil((l.end - l.start + 0.5) * fps)} layout="none">
-          <Audio src={staticFile(l.audio)} />
+          <Audio src={staticFile(l.audio)} volume={VOICE_VOLUME} />
         </Sequence>
       ))}
     </AbsoluteFill>
