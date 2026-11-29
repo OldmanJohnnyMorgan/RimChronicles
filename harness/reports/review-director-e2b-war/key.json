@@ -57,7 +57,7 @@
       "case": "dir-s9001-00145",
       "group": "AwakenedEmpire/Act2",
       "model": "B",
-      "same": false
+      "same": true
     },
     {
       "item": 9,
@@ -78,7 +78,7 @@
       "case": "dir-s9001-00208",
       "group": "Nemesis/Complication",
       "model": "A",
-      "same": false
+      "same": true
     },
     {
       "item": 12,
@@ -204,7 +204,7 @@
       "case": "dir-s9001-c00082",
       "group": "ImperialCrisis/Complication",
       "model": "B",
-      "same": true
+      "same": false
     },
     {
       "item": 30,
@@ -246,7 +246,7 @@
       "case": "dir-s9001-c00207",
       "group": "ImperialCrisis/Site",
       "model": "B",
-      "same": false
+      "same": true
     },
     {
       "item": 36,
@@ -260,14 +260,14 @@
       "case": "dir-s9001-w00008",
       "group": "HollowChoir/Broken",
       "model": "B",
-      "same": true
+      "same": false
     },
     {
       "item": 38,
       "case": "dir-s9001-w00029",
       "group": "HollowChoir/Ascendant",
       "model": "A",
-      "same": false
+      "same": true
     },
     {
       "item": 39,
@@ -309,7 +309,7 @@
       "case": "dir-s9001-w00154",
       "group": "HollowChoir/Ascendant",
       "model": "A",
-      "same": false
+      "same": true
     },
     {
       "item": 45,
@@ -351,7 +351,7 @@
       "case": "dir-s9001-w00279",
       "group": "HollowChoir/Ascendant",
       "model": "A",
-      "same": false
+      "same": true
     }
   ]
 }
