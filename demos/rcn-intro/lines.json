@@ -1,5 +1,5 @@
 {
-  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json",
+  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json",
   "lines": [
     {
       "id": "news-6aee80c3",
@@ -299,6 +299,110 @@
       "voice": "news",
       "speaker": "male",
       "text": "Fourteen colonists, one baby, and a search for a new leader."
+    },
+    {
+      "id": "news-14e66d69",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Tonight: the last flight of the DickNBalls 3.0. We're sorry to report that nobody made it home.",
+      "speak": "Tonight: the last flight of the DickNBalls three point oh. We're sorry to report that nobody made it home."
+    },
+    {
+      "id": "news-e4f7a5fd",
+      "voice": "news",
+      "speaker": "male",
+      "text": "With Rhonda gone, the crew had no leader and no tank, and Randy's blight got into the rice."
+    },
+    {
+      "id": "news-ca1009af",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A tough, steadfast tribeswoman looked like the next leader. The kidnapping burned out her brain instead."
+    },
+    {
+      "id": "news-2100ea7c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "In better news, the ship finally got its head, after Kotton studied reference drawings on his phone."
+    },
+    {
+      "id": "news-ee46ec28",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The balls were enlarged to seventeen by seventeen. For the storage, he says."
+    },
+    {
+      "id": "news-c1595252",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Randy sent a seventy-three-man siege, and the ship fled. At the next stop: seventy rabid wargs."
+    },
+    {
+      "id": "news-401a2435",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The crew gave two unwanted recruits and a pile of gold to the pig people, and won an alliance."
+    },
+    {
+      "id": "news-a1b7c612",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then Yttakin raiders dropped right on top of the ship, carrying a triple rocket launcher nobody saw.",
+      "speak": "Then yittakin raiders dropped right on top of the ship, carrying a triple rocket launcher nobody saw."
+    },
+    {
+      "id": "news-4ad84a0a",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Dr. Quinn, the best doctor and builder, was killed, and so was Bella Ramsy, the potato kickboxer.",
+      "speak": "Doctor Quinn, the best doctor and builder, was killed, and so was Bella Ramsy, the potato kickboxer."
+    },
+    {
+      "id": "news-3aee7149",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A psychic drone and two funerals broke the crew. J-Lo broke Osama's bed while he was asleep in it.",
+      "speak": "A psychic drone and two funerals broke the crew. Jay Lo broke Osama's bed while he was asleep in it."
+    },
+    {
+      "id": "news-b5ba4eab",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Panels were stripped from one ball to repair the ship, and the DickNBalls flew west."
+    },
+    {
+      "id": "news-e57814f8",
+      "voice": "news",
+      "speaker": "male",
+      "text": "They landed with the engine on cooldown, and Randy sent two shielded Diabolus and ten lancers.",
+      "speak": "They landed with the engine on cooldown, and Randy sent two shielded die-ab-oh-luss and ten lancers."
+    },
+    {
+      "id": "news-10717253",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Mr Slave, now the main pilot, died first. Kotton's verdict: this might be GG.",
+      "speak": "Mister Slave, now the main pilot, died first. Kotton's verdict: this might be G G."
+    },
+    {
+      "id": "news-0c11a972",
+      "voice": "news",
+      "speaker": "male",
+      "text": "One by one they fell. Halle Berry, the crafter, was the last one standing. Baby Randall died too.",
+      "speak": "One by one they fell. Hally Berry, the crafter, was the last one standing. Baby Randall died too."
+    },
+    {
+      "id": "news-4d3a70e6",
+      "voice": "news",
+      "speaker": "male",
+      "text": "J-Lo's brother Zandy arrived in the middle of it all. The mechanoids found him too.",
+      "speak": "Jay Lo's brother Zandy arrived in the middle of it all. The mechanoids found him too."
+    },
+    {
+      "id": "news-9699464b",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The hull survived. Nothing else did. Kotton says next time, he might try Cassandra."
     }
   ]
 }
