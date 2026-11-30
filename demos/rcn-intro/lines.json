@@ -1,5 +1,5 @@
 {
-  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json",
+  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-ratknight-guardsman.json",
   "lines": [
     {
       "id": "news-6aee80c3",
@@ -416,6 +416,122 @@
       "voice": "news",
       "speaker": "male",
       "text": "For Rim Chronicle News, I'm Johnny Morgan, signing off. Stay safe out there on the Rim."
+    },
+    {
+      "id": "news-64101843",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Greetings, citizens of the Imperium. I'm Johnny Morgan, and this is Rim Chronicle News."
+    },
+    {
+      "id": "news-a43735cb",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Tonight, new to RCN: Rat Knight, as Commissar Corvin, holding a Rim valley against the greenskin horde."
+    },
+    {
+      "id": "news-7c96cf18",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Corvin's squad stands at five. The sixth was suspected of cowardice: he made too little noise at the latrine."
+    },
+    {
+      "id": "news-8f30fbd6",
+      "voice": "news",
+      "speaker": "male",
+      "text": "His welcome speech for the new recruit was brief, and in the finest traditions of the Commissariat."
+    },
+    {
+      "id": "news-fe8861c9",
+      "voice": "news",
+      "speaker": "male",
+      "text": "His orders from the colonel: raise a stronghold, hold back the waves, then strike down the Ork leadership."
+    },
+    {
+      "id": "news-32897990",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Two of four, so far. The Emperor expects the rest."
+    },
+    {
+      "id": "news-3bb435ae",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The guardsmen stripped an ancient ruin for steel and raised a fortress of four embrasured peaks."
+    },
+    {
+      "id": "news-0dbbd489",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Steel cots, a light in each room, at times a light to share. This, the commissar notes, is no beach vacation."
+    },
+    {
+      "id": "news-17eb63da",
+      "voice": "news",
+      "speaker": "male",
+      "text": "In the first wave, Corvin led the sneak attack on the xenos himself. Both legs and an arm paid the price.",
+      "speak": "In the first wave, Corvin led the sneak attack on the zee-nose himself. Both legs and an arm paid the price."
+    },
+    {
+      "id": "news-1323b2f6",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Lucan fell, Ingrid and Tobias purged the rest, and Tobias stripped Lucan on the battlefield. For the tending.",
+      "speak": "Loocan fell, Ingrid and Tobias purged the rest, and Tobias stripped Loocan on the battlefield. For the tending."
+    },
+    {
+      "id": "news-23f60302",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The Imperium sent Russell: gifted with plants and beasts, useless in combat. She got the dead conscript's vest."
+    },
+    {
+      "id": "news-793e2387",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Her service since: a femur shattered by an exploding Ork, the plague, and her quarters lost to the lieutenant."
+    },
+    {
+      "id": "news-e9cb0251",
+      "voice": "news",
+      "speaker": "male",
+      "text": "For each wave repelled, the Imperium provides: corpse starch, a vox caster, a bolter, and steel."
+    },
+    {
+      "id": "news-d2633ada",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Two heavy bolter turrets shredded the boss wave. The greenskins now come every two days."
+    },
+    {
+      "id": "news-208019fd",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then the Emperor provided: a lieutenant and more guardsmen, eleven men for six beds. Bunk beds were ordered."
+    },
+    {
+      "id": "news-53f2f16c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "In the latest wave, Nadia's flamer finally purged an Ork, and the Imperium paid in six plasteel."
+    },
+    {
+      "id": "news-8a9d33dc",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Next: the counter-offensive on the Ork camp, and crops before winter. The commissar has gone to find a tree."
+    },
+    {
+      "id": "news-df4a855c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Watch the whole campaign on Rat Knight's YouTube channel."
+    },
+    {
+      "id": "news-dd73ae35",
+      "voice": "news",
+      "speaker": "male",
+      "text": "For Rim Chronicle News, I'm Johnny Morgan. The Emperor protects."
     }
   ]
 }

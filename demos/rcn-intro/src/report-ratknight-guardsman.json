@@ -1,0 +1,238 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "War Correspondent",
+    "outfit": "commissar"
+  },
+  "dateline": "Special Report · New on RCN",
+  "location": "Imperial stronghold · Rat Knight",
+  "source": {
+    "title": "RimWorld Warhammer 40k I Became An Imperial Guardsman",
+    "channel": "Rat Knight",
+    "url": "https://www.youtube.com/watch?v=zrZw26ZSVsg",
+    "transcript": "YouTube auto-generated captions"
+  },
+  "pronounce": {
+    "Lucan": "Loocan",
+    "xenos": "zee-nose"
+  },
+  "ticker": [
+    "Commissar Corvin orders a stronghold raised in Ork country",
+    "Lucan down to one lung after the second greenskin wave",
+    "Imperium sends a vox caster; Ingrid takes the vox",
+    "Ork explodes on death, shattering a guardsman's femur",
+    "The Emperor provides: a lieutenant arrives",
+    "Plague in the barracks; all expected back on duty"
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "title": "A commissar's war",
+        "bullets": []
+      },
+      "pawns": [
+        {
+          "name": "Corvin",
+          "note": "commissar"
+        }
+      ],
+      "lines": [
+        "Greetings, citizens of the Imperium. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight, new to RCN: Rat Knight, as Commissar Corvin, holding a Rim valley against the greenskin horde."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "IN HIS OWN WORDS",
+        "quote": {
+          "text": "You go take a piss. It better sound like a waterfall or you'll be next.",
+          "by": "Commissar Corvin"
+        }
+      },
+      "lines": [
+        "Corvin's squad stands at five. The sixth was suspected of cowardice: he made too little noise at the latrine.",
+        "His welcome speech for the new recruit was brief, and in the finest traditions of the Commissariat."
+      ],
+      "pawns": [
+        {
+          "name": "Corvin"
+        }
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE ORDERS",
+        "title": "Hold the valley",
+        "orders": [
+          {
+            "text": "Build a stronghold in the valley",
+            "done": true
+          },
+          {
+            "text": "Hold off the Ork waves",
+            "done": true
+          },
+          {
+            "text": "Strike the Ork leadership",
+            "done": false
+          },
+          {
+            "text": "Destroy their war infrastructure",
+            "done": false
+          }
+        ]
+      },
+      "lines": [
+        "His orders from the colonel: raise a stronghold, hold back the waves, then strike down the Ork leadership.",
+        "Two of four, so far. The Emperor expects the rest."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE STRONGHOLD",
+        "title": "Steel cots and shared lamps",
+        "bullets": [
+          "Steel and stone stripped from an ancient ruin",
+          "Four defensive peaks lined with embrasures",
+          "Barbed wire and traps in the valley",
+          "A nutrient paste dispenser: no cooking"
+        ]
+      },
+      "lines": [
+        "The guardsmen stripped an ancient ruin for steel and raised a fortress of four embrasured peaks.",
+        "Steel cots, a light in each room, at times a light to share. This, the commissar notes, is no beach vacation."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "FIRST WAVE",
+        "title": "The commissar leads from the front",
+        "bullets": [
+          "A sneak attack with Lucan and Felix",
+          "Corvin: both legs and an arm hit",
+          "Lucan falls; Ingrid and Tobias purge the rest",
+          "Tobias strips Lucan on the battlefield"
+        ]
+      },
+      "lines": [
+        "In the first wave, Corvin led the sneak attack on the xenos himself. Both legs and an arm paid the price.",
+        "Lucan fell, Ingrid and Tobias purged the rest, and Tobias stripped Lucan on the battlefield. For the tending."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "NEW RECRUIT",
+        "title": "Russell reports for duty",
+        "bullets": [
+          "Great with plants and animals, not combat",
+          "Issued the last conscript's flak vest",
+          "A femur shattered by an exploding Ork",
+          "Plague, and a stab scar found in her brain",
+          "Her room goes to the new lieutenant"
+        ]
+      },
+      "lines": [
+        "The Imperium sent Russell: gifted with plants and beasts, useless in combat. She got the dead conscript's vest.",
+        "Her service since: a femur shattered by an exploding Ork, the plague, and her quarters lost to the lieutenant."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "CARE PACKAGES",
+        "title": "What each wave earned",
+        "columns": [
+          "Ork wave",
+          "The Imperium sent"
+        ],
+        "table": [
+          [
+            "Second wave",
+            "Corpse starch"
+          ],
+          [
+            "Third wave",
+            "A vox caster"
+          ],
+          [
+            "Night attack",
+            "A bolter"
+          ],
+          [
+            "Boss wave",
+            "Steel"
+          ],
+          [
+            "Warp gob wave",
+            "Reinforcements"
+          ]
+        ]
+      },
+      "lines": [
+        "For each wave repelled, the Imperium provides: corpse starch, a vox caster, a bolter, and steel.",
+        "Two heavy bolter turrets shredded the boss wave. The greenskins now come every two days."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "REINFORCEMENTS",
+        "title": "The Emperor provides",
+        "bullets": [
+          "A lieutenant and more guardsmen arrive",
+          "Eleven men, six beds: bunk beds ordered",
+          "Plague in the barracks; all pulling through",
+          "Artillery handed to Astrid. Regretted.",
+          "Nadia's flamer finally purges an Ork"
+        ]
+      },
+      "lines": [
+        "Then the Emperor provided: a lieutenant and more guardsmen, eleven men for six beds. Bunk beds were ordered.",
+        "In the latest wave, Nadia's flamer finally purged an Ork, and the Imperium paid in six plasteel."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "STATUS",
+        "title": "Ready to strike back",
+        "stats": [
+          [
+            "11",
+            "guardsmen"
+          ],
+          [
+            "2",
+            "heavy bolters"
+          ],
+          [
+            "2",
+            "days between waves"
+          ],
+          [
+            "1",
+            "lung left for Lucan"
+          ]
+        ]
+      },
+      "lines": [
+        "Next: the counter-offensive on the Ork camp, and crops before winter. The commissar has gone to find a tree.",
+        "Watch the whole campaign on Rat Knight's YouTube channel.",
+        "For Rim Chronicle News, I'm Johnny Morgan. The Emperor protects."
+      ]
+    }
+  ],
+  "cast": {
+    "Corvin": {
+      "skin": "#f4e6dc",
+      "hair": "#d2601e",
+      "hair_style": "short",
+      "beard": "#d2601e",
+      "headgear": "peaked-cap",
+      "headgear_colour": "#6f7277",
+      "apparel": "greatcoat",
+      "apparel_colour": "#7c7f85",
+      "accent": "#c0392b"
+    }
+  }
+}

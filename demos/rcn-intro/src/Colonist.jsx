@@ -6,8 +6,8 @@ import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 // report. Original drawing, not game art.
 //
 // look: { skin, hair, hair_style: short|crop|long|bun|parted|bald, beard: colour,
-//         headgear: cowboy|combat-helmet, headgear_colour, apparel: duster|armor|coat|tunic|suit,
-//         apparel_colour, shirt, accent, body: normal|fat|thin, fur: colour (a furry: muzzle, ears, fangs, tail),
+//         headgear: cowboy|combat-helmet|peaked-cap, headgear_colour, apparel: duster|armor|coat|tunic|suit|greatcoat,
+//         apparel_colour, shirt, accent (tie, cap band, greatcoat lapels), body: normal|fat|thin, fur: colour (a furry: muzzle, ears, fangs, tail),
 //         gear: rifle|charge-rifle|spear|sword|pistol|smg }
 
 const OUT = '#16120f';
@@ -57,6 +57,21 @@ const Body = ({ look }) => {
           <circle cx="114" cy="196" r="4" fill={OUT} /><circle cx="114" cy="222" r="4" fill={OUT} />
         </>
       );
+    case 'greatcoat': {
+      // An officer's greatcoat: pale breastplate between lapels in the accent colour, trimmed in gold, to the hem.
+      const red = look.accent || '#c0392b', gold = '#d9a93f';
+      return (
+        <>
+          <path d="M34 252 C32 200 42 160 70 146 C84 139 126 139 140 146 C168 160 178 200 176 252 Z" fill={c0} {...o} />
+          <path d="M84 148 L126 148 L128 214 L82 214 Z" fill={shade(c0, 1.3)} stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
+          <path d="M92 170 L118 170 L113 182 L97 182 Z" fill={gold} stroke={OUT} strokeWidth={2.5} strokeLinejoin="round" />
+          <path d="M82 214 L128 214" stroke={gold} strokeWidth={3} />
+          <path d="M70 147 C60 182 58 216 60 252 L80 252 C78 216 80 180 86 148 Z" fill={red} stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
+          <path d="M140 147 C150 182 152 216 150 252 L130 252 C132 216 130 180 124 148 Z" fill={red} stroke={OUT} strokeWidth={3.5} strokeLinejoin="round" />
+          <path d="M80 150 C75 182 73 216 74 250 M130 150 C135 182 137 216 136 250" fill="none" stroke={gold} strokeWidth={3} />
+        </>
+      );
+    }
     case 'suit':
       return (
         <>
@@ -125,6 +140,20 @@ const Headgear = ({ look }) => {
         <path d="M60 60 C80 50 130 50 150 60" fill="none" stroke={shade(c, 1.5)} strokeWidth={3} opacity={0.6} />
       </g>
     );
+  if (look.headgear === 'peaked-cap') {
+    // An officer's peaked cap: crown in headgear_colour, gold trim, a band in the accent colour with a winged badge.
+    const band = look.accent || '#c0392b', gold = '#d9a93f';
+    return (
+      <g strokeLinejoin="round">
+        <path d="M40 60 C30 30 72 10 105 10 C138 10 180 30 170 60 Z" fill={c} stroke={OUT} strokeWidth={SW} />
+        <path d="M42 56 C36 32 74 14 105 14 C136 14 174 32 168 56" fill="none" stroke={gold} strokeWidth={3} />
+        <rect x="54" y="52" width="102" height="16" rx="3" fill={band} stroke={OUT} strokeWidth={4} />
+        <path d="M105 59 C96 53 86 53 78 57 C86 59 92 63 98 65 Z M105 59 C114 53 124 53 132 57 C124 59 118 63 112 65 Z" fill={gold} stroke={OUT} strokeWidth={2} />
+        <circle cx="105" cy="60" r="5.5" fill={gold} stroke={OUT} strokeWidth={2.5} />
+        <path d="M58 70 C80 80 130 80 152 70 L154 76 C130 90 80 90 56 76 Z" fill={shade(c, 0.45)} stroke={OUT} strokeWidth={4} />
+      </g>
+    );
+  }
   return null;
 };
 
