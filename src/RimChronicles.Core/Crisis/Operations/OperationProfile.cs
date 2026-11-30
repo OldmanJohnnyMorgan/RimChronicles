@@ -120,8 +120,9 @@ public static class OperationProfiles
 {
     public const string Retreat = "retreat";
 
-    /// <summary>A probing raid looks for about two in-game hours, then leaves to report.</summary>
-    public const int ProbeTicks = 5000;
+    /// <summary>A probing raid looks for about six in-game hours, then leaves to report. Six, not two: on a big map the
+    /// walk in alone could take two hours, so it turned back before reaching the colony (playtest 2026-11-30).</summary>
+    public const int ProbeTicks = 15000;
 
     public const int HuntTicks = 10000;
     public const int RegroupTicks = 2500;

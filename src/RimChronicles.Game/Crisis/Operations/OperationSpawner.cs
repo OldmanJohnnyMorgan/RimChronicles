@@ -47,7 +47,7 @@ public static class OperationSpawner
             .ToList();
     }
 
-    /// <summary>A small force walks in from the edge, tests the defenses for about two hours, and pulls back to report.</summary>
+    /// <summary>A small force walks in from the edge, tests the defenses for about six hours, and pulls back to report.</summary>
     public static bool ProbingRaid(Map map, CrisisStage stage, float budget, bool dev)
     {
         if (EmpireDriver.EmpireFaction is not { } empire

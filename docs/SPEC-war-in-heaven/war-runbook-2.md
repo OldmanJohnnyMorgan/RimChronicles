@@ -29,7 +29,7 @@ sensitive colonists help for W7.6. **Choir crisis: fire operation** fires any op
 | # | Do | Pass when |
 | --- | --- | --- |
 | W7.1 | **Choir crisis: show state** before and after the Choir marches; let a few days pass | Stage none, then **probing** with a "Choir swarms" letter and a news line; the ChoirCrisis plot starts; "Decided by" names the director model with the E4B war preset |
-| W7.2 | **Choir crisis: fire operation** → ProbingSwarm → stage 1 | A "Choir swarm" letter; light mechs with one mechanitor (a chorister) walk in, test the defenses, and leave after about two hours or a quarter lost; **show state** lists it with its outcome |
+| W7.2 | **Choir crisis: fire operation** → ProbingSwarm → stage 1 | A "Choir swarm" letter; light mechs with one mechanitor (a chorister) walk in, test the defenses, and leave after about six hours or a quarter lost; **show state** lists it with its outcome |
 | W7.3 | Watch the chorister during W7.2 | It stays behind its mechs, on the far side from the colony, and falls back when a colonist gets within about 7 cells; it shoots from there |
 | W7.4 | Down or kill that chorister mid-fight | "With {name} down, N of the Choir's mechs fall silent"; its mechs stop where they stand ("Deactivated."), never go feral; right-click one with any colonist: "Disassemble" works |
 | W7.5 | TunnelBreach → stage 2 | A "Choir tunnel breach" letter; tunnels rumble beside the turrets (or walls) for about half a minute, then tunnelers come up; the rest walks in from the edge |
