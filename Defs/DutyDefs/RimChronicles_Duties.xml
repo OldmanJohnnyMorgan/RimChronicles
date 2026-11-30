@@ -37,6 +37,28 @@
     </constantThinkNode>
   </DutyDef>
   <DutyDef>
+    <!-- A siege force walking to its camp spot. Unlike vanilla's TravelOrLeave it never walks off the map when the spot
+         can't be reached: it fights back at close range, walks on through any danger, and goes for the colony if the
+         way to the spot is shut. The phase's timer still moves it on to the siege. -->
+    <defName>RimChronicles_Travel</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>12</targetAcquireRadius>
+          <targetKeepRadius>16</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_GotoTravelDestination">
+          <maxDanger>Deadly</maxDanger>
+        </li>
+        <li Class="JobGiver_AIGotoNearestHostile" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>8</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+  <DutyDef>
     <defName>RimChronicles_Command</defName>
     <alwaysShowWeapon>true</alwaysShowWeapon>
     <thinkNode Class="ThinkNode_Priority">
