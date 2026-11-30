@@ -1,0 +1,348 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "Rim Correspondent"
+  },
+  "dateline": "Final Report · Stream Day 4",
+  "location": "DickNBalls 3.0 · Randy 500%",
+  "source": {
+    "title": "The DickNBaws 3.0 - 500%/Randy - Rhonda Died :(",
+    "channel": "Kotton",
+    "url": "https://www.twitch.tv/videos/2944469116",
+    "transcript": "Whisper turbo"
+  },
+  "pronounce": {
+    "3.0": "three point oh",
+    "Mr Slave": "Mister Slave",
+    "Dr. Quinn": "Doctor Quinn",
+    "Halle": "Hally",
+    "J-Lo": "Jay Lo",
+    "Diabolus": "die-ab-oh-luss",
+    "Yttakin": "yittakin",
+    "GG": "G G",
+    "5504": "fifty-five oh four"
+  },
+  "cast": {
+    "Sigourney Weaver": {
+      "skin": "#f3e3b5",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#e9e9e6",
+      "gear": "rifle"
+    },
+    "Halle Berry": {
+      "skin": "#a5582a",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#e9e9e6",
+      "gear": "rifle"
+    },
+    "J-Lo": {
+      "skin": "#a5582a",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#e9e9e6",
+      "gear": "rifle"
+    },
+    "Lizzo": {
+      "skin": "#8f4a22",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "duster",
+      "apparel_colour": "#e2c27a",
+      "gear": "rifle"
+    },
+    "Jodie Foster": {
+      "skin": "#f3e3b5",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#c9c9c6",
+      "gear": "rifle"
+    },
+    "Zendaya": {
+      "skin": "#a5582a",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#c9c9c6",
+      "gear": "rifle"
+    },
+    "Osama": {
+      "fur": "#cfcfcf",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#e9e9e6",
+      "body": "fat",
+      "gear": "rifle"
+    },
+    "Lucy Lu": {
+      "skin": "#f3e3b5",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#e9e9e6",
+      "gear": "rifle"
+    },
+    "Rebecca Black": {
+      "skin": "#f3e3b5",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "duster",
+      "apparel_colour": "#c9a274",
+      "shirt": "#d98c8c",
+      "body": "thin",
+      "gear": "rifle"
+    },
+    "Britany Spears": {
+      "skin": "#f3e3b5",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#e9e9e6",
+      "gear": "rifle"
+    },
+    "Mr Slave": {
+      "skin": "#e6e0da",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#e9e9e6",
+      "body": "fat",
+      "gear": "rifle"
+    },
+    "Paul Walker": {
+      "skin": "#f3e3b5",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#c9c9c6",
+      "gear": "rifle"
+    }
+  },
+  "ticker": [
+    "DickNBalls 3.0 lost with all hands",
+    "Triple rocket launcher kills Dr. Quinn and Bella Ramsy",
+    "The ship finally gets its head; balls now 17 by 17",
+    "Pig people agree to an alliance after generous gifts",
+    "A newcomer named Rice is renamed Britany Spears",
+    "Mechanoids find no more targets and move on"
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "title": "The final voyage",
+        "bullets": []
+      },
+      "pawns": [
+        {
+          "name": "Sigourney Weaver"
+        },
+        {
+          "name": "Halle Berry"
+        },
+        {
+          "name": "J-Lo"
+        },
+        {
+          "name": "Lizzo"
+        },
+        {
+          "name": "Zendaya"
+        },
+        {
+          "name": "Osama"
+        },
+        {
+          "name": "Lucy Lu"
+        }
+      ],
+      "lines": [
+        "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight: the last flight of the DickNBalls 3.0. We're sorry to report that nobody made it home."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "NO LEADER",
+        "title": "Life after Rhonda",
+        "bullets": [
+          "No leader and no tank since Rhonda's death",
+          "Blight hits the rice; food runs short",
+          "Newcomer Rice is renamed Britany Spears",
+          "A kidnapping goes wrong: her brain burns"
+        ]
+      },
+      "lines": [
+        "With Rhonda gone, the crew had no leader and no tank, and Randy's blight got into the rice.",
+        "A tough, steadfast tribeswoman looked like the next leader. The kidnapping burned out her brain instead."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "SHIPYARD",
+        "title": "The ship finally gets its head",
+        "bullets": [
+          "Kotton studies reference drawings on his phone",
+          "The head goes on at last",
+          "The balls grow to 17 by 17, for storage",
+          "A grav extender goes right in the gooch"
+        ]
+      },
+      "lines": [
+        "In better news, the ship finally got its head, after Kotton studied reference drawings on his phone.",
+        "The balls were enlarged to seventeen by seventeen. For the storage, he says."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "ON THE RUN",
+        "title": "A siege, a warg pack and a new ally",
+        "bullets": [
+          "A 73-strong siege: the ship takes off",
+          "70 rabid wargs: everyone stays inside",
+          "Two unwanted recruits gifted to the pig people",
+          "Dusters and gold win a pig alliance"
+        ]
+      },
+      "lines": [
+        "Randy sent a seventy-three-man siege, and the ship fled. At the next stop: seventy rabid wargs.",
+        "The crew gave two unwanted recruits and a pile of gold to the pig people, and won an alliance."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "DROP-POD RAID",
+        "title": "One rocket launcher, two funerals",
+        "bullets": [
+          "Yttakin raiders drop right on top of the ship",
+          "A triple rocket launcher nobody saw",
+          "Dr. Quinn, best doctor and builder, killed",
+          "Bella Ramsy, the potato kickboxer, killed",
+          "Lungs, kidneys, ears and fingers lost"
+        ]
+      },
+      "lines": [
+        "Then Yttakin raiders dropped right on top of the ship, carrying a triple rocket launcher nobody saw.",
+        "Dr. Quinn, the best doctor and builder, was killed, and so was Bella Ramsy, the potato kickboxer."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "BREAKDOWN",
+        "title": "Tantrums, an overdose and a getaway",
+        "bullets": [
+          "A psychic drone sours the mostly female crew",
+          "J-Lo breaks Osama's bed while he sleeps in it",
+          "Sigourney Weaver overdoses on go-juice",
+          "A ball is stripped to rebuild the ship"
+        ]
+      },
+      "lines": [
+        "A psychic drone and two funerals broke the crew. J-Lo broke Osama's bed while he was asleep in it.",
+        "Panels were stripped from one ball to repair the ship, and the DickNBalls flew west."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "LAST STAND",
+        "title": "Two Diabolus, ten lancers",
+        "bullets": [
+          "The ship can't fly again for 2.2 days",
+          "Military aid can't draw the fire"
+        ]
+      },
+      "pawns": [
+        {
+          "name": "Mr Slave",
+          "dead": true,
+          "note": "vaporized"
+        }
+      ],
+      "lines": [
+        "They landed with the engine on cooldown, and Randy sent two shielded Diabolus and ten lancers.",
+        "Mr Slave, now the main pilot, was vaporized by a single Diabolus shot. Kotton's verdict: this might be GG."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE FALL",
+        "title": "The DickNBalls falls",
+        "bullets": [
+          "J-Lo's brother Zandy arrives; the mechs find him"
+        ]
+      },
+      "pawns": [
+        {
+          "name": "Jodie Foster",
+          "dead": true
+        },
+        {
+          "name": "Lizzo",
+          "dead": true
+        },
+        {
+          "name": "Britany Spears",
+          "dead": true
+        },
+        {
+          "name": "Lucy Lu",
+          "dead": true
+        },
+        {
+          "name": "Rebecca Black",
+          "dead": true
+        },
+        {
+          "name": "Paul Walker",
+          "dead": true
+        },
+        {
+          "name": "Halle Berry",
+          "dead": true,
+          "note": "the last one"
+        }
+      ],
+      "lines": [
+        "One by one they fell. Halle Berry, the crafter, was the last one standing. Baby Randall died too.",
+        "J-Lo's brother Zandy arrived in the middle of it all. The mechanoids found him too."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "3 SEPTEMBER 5504",
+        "title": "Lost with all hands",
+        "stats": [
+          [
+            "0",
+            "colonists left"
+          ],
+          [
+            "147k",
+            "colony wealth"
+          ],
+          [
+            "73",
+            "siege raiders"
+          ],
+          [
+            "70",
+            "rabid wargs"
+          ]
+        ]
+      },
+      "lines": [
+        "The DickNBalls 3.0 was lost on the third of September, 5504. The hull survived. Nothing else did.",
+        "Kotton says next time, he might try Cassandra. Tune in to Kotton on Twitch to see it live.",
+        "For Rim Chronicle News, I'm Johnny Morgan, signing off. Stay safe out there on the Rim."
+      ]
+    }
+  ]
+}
