@@ -40,6 +40,9 @@ Read all of `transcript.md`; a long stream needs several reads with offsets. Kee
 Shape (copy the example's keys):
 
 - `speakerLabel` `"MORGAN"`, `reporter` `{ "name": "Johnny Morgan", "pronoun": "he", "title": "Rim Correspondent" }`.
+  `reporter.outfit` dresses Johnny for the video: `"suit"` (the default) or `"commissar"` (peaked cap, grey
+  greatcoat with red lapels, for Warhammer 40k videos; see `report-ratknight-guardsman.json`). Match the title to
+  it if you like (`"War Correspondent"`).
   The reporter's pronoun picks the voice (he: the male clip, she: the female one; `"voice"` overrides it).
 - `dateline`: e.g. `"Special Report · Stream Day 2"`. `location`: colony or ship · storyteller and difficulty.
   Each at most 44 characters.
@@ -48,15 +51,22 @@ Shape (copy the example's keys):
   the written form.
 - `ticker`: 4–6 short headlines for the scrolling wire, each under 80 characters.
 - `segments`: 6–9 stories, each a `card` and 2 `lines` (1–3). A card has a `kicker` (upper case, at most 24
-  characters), a `title` (at most 54: two lines on screen), and either `bullets` (at most 5, each at most 52
-  characters) or `stats` (exactly 4 `["number", "label"]`, number at most 5 characters). Use `stats` for the closing
-  status card.
+  characters), a `title` (at most 54: two lines on screen), and one body:
+  - `bullets`: at most 5, each at most 52 characters. The default.
+  - `stats`: exactly 4 `["number", "label"]`, number at most 5 characters. Use it for the closing status card.
+  - `quote`: `{ "text": "…", "by": "Commissar Corvin" }`, the creator's own words, at most 150 characters, word for
+    word from the transcript (cut with "…"; the checker warns when it isn't verbatim). The title may be left out.
+    Good for a cold open, or a line the creator will be remembered for. Johnny's lines still carry the facts.
+  - `orders`: a checklist, `[{ "text": "Hold off the Ork waves", "done": true }]`, 1–5 items of at most 46
+    characters. For a challenge, a mission or a run's goals; ticks show what's done so far.
+  - `table`: a scoreboard, 2–5 `["left", "right"]` rows (at most 16 and 40 characters), with optional
+    `columns: ["Ork wave", "The Imperium sent"]`. For waves and rewards, raids and losses, before and after.
 
 Colonists (optional, drawn by `src/Colonist.jsx`):
 
 - `cast`: what each colonist looks like, keyed by name: `skin`, `hair`, `hair_style` (short, crop, long, bun,
-  parted, bald), `beard` (colour), `headgear` (cowboy, combat-helmet) and `headgear_colour`, `apparel` (duster, armor,
-  coat, tunic, suit) and `apparel_colour`, `shirt`, `accent`, `body` (normal, fat, thin), `fur` (a furry: muzzle,
+  parted, bald), `beard` (colour), `headgear` (cowboy, combat-helmet, peaked-cap) and `headgear_colour`, `apparel` (duster,
+  armor, coat, tunic, suit, greatcoat) and `apparel_colour`, `shirt`, `accent` (tie, cap band, greatcoat lapels), `body` (normal, fat, thin), `fur` (a furry: muzzle,
   ears, fangs, tail), `gear` (rifle, charge-rifle, spear, sword, pistol, smg). Colours are `#rrggbb`. See
   `report-kotton-day2.json`.
 - **Only draw what you're told.** Transcripts say little about looks. Ask the user for the colonist bar (a

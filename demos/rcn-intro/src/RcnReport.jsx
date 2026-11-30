@@ -47,6 +47,86 @@ const Portraits = ({ pawns, cast, from }) => {
   );
 };
 
+// A pull quote: the creator's own words, in big type, with who said it.
+const QuoteBlock = ({ quote }) => {
+  const f = useCurrentFrame();
+  const a = interpolate(f, [8, 26], [0, 1], { ...clamp, easing: ease });
+  const by = interpolate(f, [22, 36], [0, 1], clamp);
+  return (
+    <div style={{ marginTop: 26, maxWidth: 1060, opacity: a, transform: `translateY(${(1 - a) * 20}px)` }}>
+      <div style={{ display: 'flex', gap: 18 }}>
+        <div style={{ fontFamily: DISPLAY, fontSize: 150, lineHeight: 0.8, color: C.red, marginTop: 6 }}>“</div>
+        <div style={{
+          fontFamily: SANS, fontStyle: 'italic', fontWeight: 500, fontSize: 46, lineHeight: 1.28, color: C.ink,
+          textShadow: '0 6px 24px rgba(0,0,0,0.7)',
+        }}>{quote.text}</div>
+      </div>
+      {quote.by && (
+        <div style={{
+          marginTop: 18, marginLeft: 92, fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: 4,
+          color: C.gold, opacity: by,
+        }}>— {quote.by.toUpperCase()}</div>
+      )}
+    </div>
+  );
+};
+
+// Orders: a checklist of the mission, ticked where done.
+const OrdersBlock = ({ orders }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (
+    <div style={{ marginTop: 26, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      {orders.map((o, i) => {
+        const bi = interpolate(f, [12 + i * 9, 24 + i * 9], [0, 1], clamp);
+        const tick = spring({ frame: f - 22 - i * 9, fps, config: { damping: 11 } });
+        return (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 20, opacity: bi, transform: `translateX(${(1 - bi) * -24}px)` }}>
+            <div style={{
+              width: 40, height: 40, flexShrink: 0, border: `4px solid ${o.done ? C.gold : C.mute}`,
+              background: o.done ? 'rgba(227,176,75,0.16)' : 'rgba(7,9,13,0.6)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}>
+              {o.done && (
+                <svg viewBox="0 0 24 24" width={30} height={30} style={{ transform: `scale(${tick})` }}>
+                  <path d="M4 12.5 L10 18 L20 5" fill="none" stroke={C.gold} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </div>
+            <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 36, color: o.done ? C.ink : C.mute }}>{o.text}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// A scoreboard: two columns, e.g. each wave and what it earned.
+const TableBlock = ({ rows, columns }) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{ marginTop: 26, width: 1060, borderTop: `4px solid ${C.red}` }}>
+      {columns && (
+        <div style={{ display: 'flex', padding: '10px 18px 6px', fontFamily: SANS, fontWeight: 700, fontSize: 22, letterSpacing: 4, color: C.mute }}>
+          <div style={{ width: 300 }}>{columns[0].toUpperCase()}</div><div>{columns[1].toUpperCase()}</div>
+        </div>
+      )}
+      {rows.map(([left, right], i) => {
+        const bi = interpolate(f, [12 + i * 7, 22 + i * 7], [0, 1], clamp);
+        return (
+          <div key={i} style={{
+            display: 'flex', alignItems: 'baseline', padding: '8px 18px', opacity: bi,
+            background: i % 2 ? 'rgba(7,9,13,0.35)' : 'rgba(7,9,13,0.65)',
+          }}>
+            <div style={{ width: 300, flexShrink: 0, fontFamily: SANS, fontWeight: 700, fontSize: 32, color: C.gold }}>{left}</div>
+            <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 34, color: C.ink }}>{right}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const StoryCard = ({ seg, durFrames, cast }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -62,10 +142,14 @@ const StoryCard = ({ seg, durFrames, cast }) => {
         display: 'inline-block', fontFamily: SANS, fontWeight: 700, fontSize: 26, letterSpacing: 6,
         color: C.bg0, background: C.gold, padding: '6px 16px',
       }}>{card.kicker}</div>
-      <div style={{
+      {card.title && <div style={{
         fontFamily: DISPLAY, fontSize: 92, lineHeight: 1.02, color: C.ink, marginTop: 18,
         textShadow: '0 8px 30px rgba(0,0,0,0.7)', maxWidth: 1060,
-      }}>{card.title}</div>
+      }}>{card.title}</div>}
+
+      {card.quote && <QuoteBlock quote={card.quote} />}
+      {card.orders && <OrdersBlock orders={card.orders} />}
+      {card.table && <TableBlock rows={card.table} columns={card.columns} />}
 
       {card.bullets && card.bullets.length > 0 && (
         <div style={{ marginTop: 26, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -102,7 +186,7 @@ const StoryCard = ({ seg, durFrames, cast }) => {
       )}
 
       {seg.pawns && seg.pawns.length > 0 && (
-        <Portraits pawns={seg.pawns} cast={cast || {}} from={16 + (card.bullets?.length || 0) * 8} />
+        <Portraits pawns={seg.pawns} cast={cast || {}} from={16 + (card.bullets?.length || card.orders?.length || card.table?.length || 0) * 8} />
       )}
     </div>
   );
@@ -150,7 +234,7 @@ const Subtitles = ({ lines, label }) => {
 };
 
 // ── Reporter on set ──────────────────────────────────────────────
-const Reporter = ({ lines, startSec }) => {
+const Reporter = ({ lines, startSec, outfit }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = f / fps + startSec;
@@ -165,7 +249,7 @@ const Reporter = ({ lines, startSec }) => {
       <Pawn
         talking={talking} size={560}
         skin="#f3caa8" hair="#e8c766" hairShade="#b8913a" beard="#c49a3e" glasses
-        jacket="#2b2f38" jacketShade="#1f232b" tie="#c8312b"
+        jacket="#2b2f38" jacketShade="#1f232b" tie="#c8312b" outfit={outfit}
       />
     </div>
   );
@@ -189,7 +273,7 @@ export const RcnReport = ({ report, network, bed, voice = null }) => {
         <Backdrop />
         <Sequence durationInFrames={Math.round(INTRO_SEC * fps)}><LogoSlam d={d} /></Sequence>
         <Sequence from={showFrom}><Chrome d={d} /></Sequence>
-        <Sequence from={showFrom}><Reporter lines={allLines} startSec={showFrom / fps} /></Sequence>
+        <Sequence from={showFrom}><Reporter lines={allLines} startSec={showFrom / fps} outfit={report.reporter?.outfit} /></Sequence>
         <Sequence from={showFrom - 10}><Ticker d={d} /></Sequence>
         {tl.segments.map((seg, i) => {
           const from = Math.round(seg.start * fps);

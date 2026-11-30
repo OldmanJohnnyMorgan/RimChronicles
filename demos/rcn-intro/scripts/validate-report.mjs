@@ -29,10 +29,12 @@ const words = (s) => s.trim().split(/\s+/).length;
 // ── header ──
 // Limits come from the template: Anton 92 px titles across 1060 px fit about 27 characters a line, two lines at most;
 // Fira 36 px bullets about 55 a line; subtitles two lines of about 62 characters.
-const LIMITS = { kicker: 24, title: 54, bullet: 52, bullets: 5, statNum: 5, statLabel: 22, line: 130, lineWarn: 110, ticker: 80, head: 44 };
+const LIMITS = { kicker: 24, title: 54, bullet: 52, bullets: 5, statNum: 5, statLabel: 22, line: 130, lineWarn: 110, ticker: 80, head: 44,
+  quote: 150, quoteBy: 40, order: 46, orders: 5, tableLeft: 16, tableRight: 40, tableRows: 5, column: 20 };
 if (!str(r.speakerLabel)) fail('speakerLabel is missing (the subtitle label, e.g. MORGAN)');
 else if (r.speakerLabel !== r.speakerLabel.toUpperCase()) warn('speakerLabel is usually upper case (MORGAN)');
 if (!str(r.reporter?.name) || !str(r.reporter?.title)) fail('reporter needs a name and a title');
+if (r.reporter?.outfit != null && !['suit', 'commissar'].includes(r.reporter.outfit)) fail(`reporter.outfit "${r.reporter.outfit}" isn't one of suit, commissar`);
 for (const k of ['dateline', 'location']) {
   if (!str(r[k])) fail(`${k} is missing`);
   else if (r[k].length > LIMITS.head) fail(`${k} is ${r[k].length} characters; the corner fits ${LIMITS.head}`);
@@ -50,9 +52,35 @@ if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 1
     if (c.kicker.length > LIMITS.kicker) fail(`${at}: kicker "${c.kicker}" is ${c.kicker.length} characters (max ${LIMITS.kicker})`);
     if (c.kicker !== c.kicker.toUpperCase()) warn(`${at}: kickers are upper case`);
   }
-  if (!str(c.title)) fail(`${at}: card.title is missing`);
+  if (!str(c.title)) { if (!c.quote) fail(`${at}: card.title is missing (only a quote card may leave it out)`); }
   else if (c.title.length > LIMITS.title) fail(`${at}: title is ${c.title.length} characters; two lines fit about ${LIMITS.title}`);
-  if (c.bullets && c.stats) fail(`${at}: a card has bullets or stats, not both`);
+  const bodies = ['bullets', 'stats', 'quote', 'orders', 'table'].filter((k) => c[k] != null && !(Array.isArray(c[k]) && c[k].length === 0));
+  if (bodies.length > 1) fail(`${at}: a card shows one of bullets, stats, quote, orders or table, not ${bodies.join(' and ')}`);
+  if (c.quote != null) {
+    if (!str(c.quote?.text)) fail(`${at}: quote needs { "text": "…", "by": "who said it" }`);
+    else if (c.quote.text.length > LIMITS.quote) fail(`${at}: quote is ${c.quote.text.length} characters (max ${LIMITS.quote}); trim it with …`);
+    if (c.quote?.by != null && (!str(c.quote.by) || c.quote.by.length > LIMITS.quoteBy)) fail(`${at}: quote.by must be a name of at most ${LIMITS.quoteBy} characters`);
+    else if (c.quote?.by == null) warn(`${at}: the quote has no "by"`);
+  }
+  if (c.orders != null) {
+    if (!Array.isArray(c.orders) || c.orders.length < 1 || c.orders.length > LIMITS.orders) fail(`${at}: orders need 1–${LIMITS.orders} items`);
+    else c.orders.forEach((o, j) => {
+      if (!str(o?.text) || typeof o.done !== 'boolean') fail(`${at}: order ${j + 1} must be { "text": "…", "done": true|false }`);
+      else if (o.text.length > LIMITS.order) fail(`${at}: order ${j + 1} is ${o.text.length} characters (max ${LIMITS.order})`);
+    });
+  }
+  if (c.table != null) {
+    if (!Array.isArray(c.table) || c.table.length < 2 || c.table.length > LIMITS.tableRows) fail(`${at}: table needs 2–${LIMITS.tableRows} rows`);
+    else c.table.forEach((row, j) => {
+      if (!Array.isArray(row) || row.length !== 2 || !str(row[0]) || !str(row[1])) fail(`${at}: table row ${j + 1} must be ["left", "right"]`);
+      else {
+        if (row[0].length > LIMITS.tableLeft) fail(`${at}: table row ${j + 1} left cell is ${row[0].length} characters (max ${LIMITS.tableLeft})`);
+        if (row[1].length > LIMITS.tableRight) fail(`${at}: table row ${j + 1} right cell is ${row[1].length} characters (max ${LIMITS.tableRight})`);
+      }
+    });
+    if (c.columns != null && (!Array.isArray(c.columns) || c.columns.length !== 2 || !c.columns.every((h) => str(h) && h.length <= LIMITS.column)))
+      fail(`${at}: columns must be two headings of at most ${LIMITS.column} characters`);
+  } else if (c.columns != null) warn(`${at}: columns are only shown on a table card`);
   if (c.bullets) {
     if (!Array.isArray(c.bullets)) fail(`${at}: bullets must be a list`);
     else {
@@ -81,8 +109,8 @@ if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 1
 // ── colonists ──
 // cast: { name: look }, drawn by src/Colonist.jsx; a segment's pawns: [{ name, dead?, note? }] appear on its card.
 const ENUMS = {
-  hair_style: ['short', 'crop', 'long', 'bun', 'parted', 'bald'], headgear: ['cowboy', 'combat-helmet'],
-  apparel: ['duster', 'armor', 'coat', 'tunic', 'suit'], body: ['normal', 'fat', 'thin'],
+  hair_style: ['short', 'crop', 'long', 'bun', 'parted', 'bald'], headgear: ['cowboy', 'combat-helmet', 'peaked-cap'],
+  apparel: ['duster', 'armor', 'coat', 'tunic', 'suit', 'greatcoat'], body: ['normal', 'fat', 'thin'],
   gear: ['rifle', 'charge-rifle', 'spear', 'sword', 'pistol', 'smg'],
 };
 const COLOURS = ['skin', 'hair', 'beard', 'headgear_colour', 'apparel_colour', 'shirt', 'accent', 'fur'];
@@ -109,8 +137,12 @@ const titleLines = (t) => {
     if (p.note && p.note.length > 16) warn(`${at}: ${p.name}'s note is long (${p.note.length} characters; about 16 fit)`);
   });
   const c = seg.card || {};
-  const bottom = 210 + 45 + 18 + 94 * titleLines(c.title)
+  const quoteLines = c.quote?.text ? Math.ceil(c.quote.text.length / 40) : 0;
+  const bottom = 210 + 45 + (c.title ? 18 + 94 * titleLines(c.title) : 0)
     + (c.bullets?.length ? 26 + 56 * c.bullets.length - 12 : 0) + (c.stats ? 184 : 0)
+    + (quoteLines ? 26 + 59 * quoteLines + (c.quote.by ? 52 : 0) : 0)
+    + (c.orders?.length ? 26 + 54 * c.orders.length - 14 : 0)
+    + (c.table?.length ? 30 + (c.columns ? 40 : 0) + 54 * c.table.length : 0)
     + (seg.pawns.length ? (seg.pawns.some((p) => p.note) ? 230 : 210) : 0);
   if (bottom > 855) fail(`${at}: the portraits would run into the subtitles (card ends near ${bottom} px, limit 855). Shorten the title to one line or drop bullets.`);
 });
@@ -136,7 +168,17 @@ if (transcriptPath) {
   else {
     const t = readFileSync(transcriptPath, 'utf8').toLowerCase();
     const tWords = new Set(t.match(/[a-z][a-z'’-]+/g) || []);
-    const shown = [...allLines, ...(r.ticker || []), ...(r.segments || []).flatMap((s) => [s.card?.title, ...(s.card?.bullets || [])]).filter(str)];
+    const shown = [...allLines, ...(r.ticker || []), ...(r.segments || []).flatMap((s) => [s.card?.title, ...(s.card?.bullets || []),
+      ...(s.card?.orders || []).map((o) => o?.text), ...(s.card?.table || []).flat()]).filter(str)];
+    // A quote is the creator's own words: each piece between "…" should appear in the transcript as said.
+    const norm = (x) => x.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const tNorm = norm(t);
+    (r.segments || []).forEach((s, i) => {
+      const q = s.card?.quote?.text;
+      if (!str(q)) return;
+      const missing = q.split(/…|\.\.\./).map(norm).filter((piece) => piece && !tNorm.includes(piece));
+      if (missing.length) warn(`segment ${i + 1}: the quote isn't word for word in the transcript ("${missing[0].slice(0, 50)}…"); quote the creator exactly`);
+    });
     const COMMON = new Set(['Good', 'Tonight', 'The', 'A', 'An', 'And', 'But', 'For', 'Their', 'Sources', 'Six', 'Every', 'Rim', 'Chronicle', 'News',
       'RimWorld', 'RCN', 'Stay', 'In', 'On', 'At', 'It', 'He', 'She', 'They', 'We', 'I', 'This', 'That', 'End', 'Day', 'One', 'Two', 'Three', 'Newcomer',
       'Mortar', 'Status', 'Empire', 'Storyteller']);

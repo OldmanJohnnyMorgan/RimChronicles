@@ -418,23 +418,35 @@
       "text": "For Rim Chronicle News, I'm Johnny Morgan, signing off. Stay safe out there on the Rim."
     },
     {
-      "id": "news-92138888",
+      "id": "news-bb61a6b7",
       "voice": "news",
       "speaker": "male",
-      "text": "Tonight, a new creator: Rat Knight, playing a Warhammer 40k commissar on the Rim.",
-      "speak": "Tonight, a new creator: Rat Knight, playing a Warhammer forty K commissar on the Rim."
+      "text": "Tonight, a new creator: Rat Knight, playing Corvin, a Warhammer 40k commissar on the Rim.",
+      "speak": "Tonight, a new creator: Rat Knight, playing Corvin, a Warhammer forty K commissar on the Rim."
     },
     {
-      "id": "news-8768a2ee",
+      "id": "news-9f89241e",
       "voice": "news",
       "speaker": "male",
-      "text": "The commissar took a squad of five. The sixth, he says, made too little noise at the latrine."
+      "text": "Corvin's squad is down to five. The sixth, he says, made too little noise at the latrine."
     },
     {
-      "id": "news-38065572",
+      "id": "news-ca62ce25",
       "voice": "news",
       "speaker": "male",
-      "text": "Their orders: build a stronghold, hold off the Ork waves, then strike the Ork leadership."
+      "text": "His welcome speech for the new recruit was brief."
+    },
+    {
+      "id": "news-0db38888",
+      "voice": "news",
+      "speaker": "male",
+      "text": "His orders: build a stronghold, hold off the Ork waves, then strike the Ork leadership and their war machine."
+    },
+    {
+      "id": "news-138f914a",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Two out of four, so far."
     },
     {
       "id": "news-342539f5",
@@ -449,10 +461,10 @@
       "text": "The barracks offer steel cots and a light in each room. At times, a light to share."
     },
     {
-      "id": "news-729c2eca",
+      "id": "news-b308630c",
       "voice": "news",
       "speaker": "male",
-      "text": "In the first wave, the commissar led a sneak attack himself, and came back with both legs and an arm wounded."
+      "text": "In the first wave, Corvin led a sneak attack himself, and came back with both legs and an arm wounded."
     },
     {
       "id": "news-f002e3ee",
