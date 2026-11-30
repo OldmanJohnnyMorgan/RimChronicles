@@ -245,11 +245,11 @@
         ]
       },
       "pawns": [
-        { "name": "Mr Slave", "dead": true, "note": "main pilot" }
+        { "name": "Mr Slave", "dead": true, "note": "vaporized" }
       ],
       "lines": [
         "They landed with the engine on cooldown, and Randy sent two shielded Diabolus and ten lancers.",
-        "Mr Slave, now the main pilot, died first. Kotton's verdict: this might be GG."
+        "Mr Slave, now the main pilot, was vaporized by a single Diabolus shot. Kotton's verdict: this might be GG."
       ]
     },
     {
