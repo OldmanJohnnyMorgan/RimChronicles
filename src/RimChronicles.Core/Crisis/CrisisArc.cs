@@ -1,4 +1,5 @@
 using RimChronicles.Core.Plots;
+using RimChronicles.Core.Powers;
 
 namespace RimChronicles.Core.Crisis;
 
@@ -105,21 +106,21 @@ public static class CrisisArc
         return allowed;
     }
 
-    /// <summary>
-    /// True while the other power's crisis has an operation running, or started one within half the pacing gap (War in
-    /// Heaven W7, tech spec §10): the Empire's and the Choir's crises take turns, so a colony fighting both never faces
-    /// two operations at once. Never true while the other crisis has run nothing.
-    /// </summary>
-    public static bool OtherBusy(CrisisState other, int today, int gapDays)
-    {
-        if (other.Running is not null)
-        {
-            return true;
-        }
+    /// <summary>The chance, rolled once per operation, that the other power may strike while it's under way: both
+    /// forces land, and the colony is caught in a three-way fight (playtest 2026-11-30).</summary>
+    public const double JoinChance = 0.25;
 
-        var half = Math.Max(MinGapDays, Math.Clamp(gapDays, MinGapDays, MaxGapDays) / 2);
-        return other.LastOperationDay >= 0 && today - other.LastOperationDay < half;
-    }
+    /// <summary>
+    /// True while the other power's crisis has an operation under way that this one must wait out (War in Heaven W7,
+    /// tech spec §10). A colony fighting both powers faces them in turn: the moment one's operation ends, the other may
+    /// strike (each still keeps its own gap and cooldowns). One operation in four lets the other power join it
+    /// (<see cref="OperationRecord.JoinRoll"/> under <see cref="JoinChance"/>).
+    /// </summary>
+    public static bool OtherBusy(CrisisState other) => other.Running is { } running && running.JoinRoll >= JoinChance;
+
+    /// <summary>True for a crisis plot (the Imperial or the Choir's): crises keep their own pacing, so they skip the
+    /// story beats' spacing and don't wait on each other's raids (<see cref="PlotBook.DueToday"/>).</summary>
+    public static bool IsCrisis(Plot plot) => Power.All.Any(p => p.CrisisTemplateId == plot.Template);
 
     public static bool CooledDown(OperationSpec operation, CrisisState state, int today)
     {
@@ -128,9 +129,10 @@ public static class CrisisArc
     }
 
     /// <summary>An operation fired: it counts as the plot's beat, and the plot may wait again before the next one.</summary>
-    public static void OperationStarted(PlotBook book, Plot plot, OperationSpec operation, CrisisStage stage, float budget, CrisisState state, int today, int gapDays)
+    public static void OperationStarted(PlotBook book, Plot plot, OperationSpec operation, CrisisStage stage, float budget, CrisisState state, int today, int gapDays,
+        float joinRoll = 1)
     {
-        state.Started(operation.Step, stage, budget, today);
+        state.Started(operation.Step, stage, budget, today, joinRoll);
         plot.SetFact(PlotBook.WaitedOnBeat, "");
         book.Advance(plot, PlotBeat.Complication, today, gapDays, $"{operation.Id} at stage {CrisisStages.Label(stage)}, budget {budget:0}");
     }

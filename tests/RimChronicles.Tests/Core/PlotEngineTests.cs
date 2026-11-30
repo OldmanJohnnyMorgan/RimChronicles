@@ -83,6 +83,29 @@ public class PlotEngineTests
     }
 
     [Fact]
+    public void DueToday_CrisesSkipTheBeatSpacingAndAnswerToTheirOwnGate()
+    {
+        var crisisTemplate = new PlotTemplate { Id = RimChronicles.Core.Crisis.CrisisArc.TemplateId, CountsTowardCap = false };
+        var book = new PlotBook();
+        var story = book.Start(Nemesis, ProtagonistSlot.ForPawn("a", "A"), 0, 0, "x");
+        var crisis = book.Start(crisisTemplate, ProtagonistSlot.ForPawn("c", "Colony"), 0, 0, "x");
+        book.LastBeatDay = 9;
+
+        // A beat yesterday holds the story back, not the crisis.
+        Assert.Same(crisis, Assert.Single(book.DueToday(10, OpenGate.Instance, out _, RimChronicles.Core.Crisis.CrisisArc.IsCrisis, OpenGate.Instance)));
+
+        // A raid on the map holds the story back; the crisis answers to its own gate (which ignores the other power's raid).
+        book.LastBeatDay = -1;
+        Assert.Same(crisis, Assert.Single(book.DueToday(10, new ClosedGate("raid on the map"), out var why, RimChronicles.Core.Crisis.CrisisArc.IsCrisis, OpenGate.Instance)));
+        Assert.Equal("raid on the map", why);
+        Assert.Same(story, Assert.Single(book.DueToday(10, OpenGate.Instance, out _, RimChronicles.Core.Crisis.CrisisArc.IsCrisis, new ClosedGate("mood"))));
+
+        // Without a crisis test, every plot answers to the spacing and the one gate, as before.
+        book.LastBeatDay = 9;
+        Assert.Empty(book.DueToday(10, OpenGate.Instance, out _));
+    }
+
+    [Fact]
     public void Advance_AndEnd_MoveThePlotAlongAndLogIt()
     {
         var book = new PlotBook();

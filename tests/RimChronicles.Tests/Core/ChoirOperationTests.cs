@@ -243,19 +243,36 @@ public class ChoirOperationTests
         Assert.Equal(2, HumRules.Resonators(CrisisStage.War));
     }
 
-    // ---- the two crises take turns (tech spec §10)
+    // ---- the two crises take turns (tech spec §10), and sometimes pile on (playtest 2026-11-30)
 
     [Fact]
-    public void TheCrises_TakeTurns_ButNeverWaitOnACrisisThatHasRunNothing()
+    public void TheCrises_WaitOnlyWhileTheOtherIsUnderWay()
     {
         var other = new CrisisState();
-        Assert.False(CrisisArc.OtherBusy(other, 100, 8));
-        other.Started(CrisisOperations.ProbingRaid, CrisisStage.Probing, 1000, 100);
-        Assert.True(CrisisArc.OtherBusy(other, 101, 8)); // still running
+        Assert.False(CrisisArc.OtherBusy(other)); // it has run nothing
+        other.Started(CrisisOperations.ProbingRaid, CrisisStage.Probing, 1000, 100, joinRoll: 0.9f);
+        Assert.True(CrisisArc.OtherBusy(other)); // under way
         other.Ended(OperationOutcome.Repelled);
-        Assert.True(CrisisArc.OtherBusy(other, 103, 8)); // within half the gap
-        Assert.False(CrisisArc.OtherBusy(other, 104, 8));
-        Assert.True(CrisisArc.OtherBusy(other, 102, 2)); // never less than the minimum gap
+        Assert.False(CrisisArc.OtherBusy(other)); // over: the other power may strike at once
+    }
+
+    [Fact]
+    public void OneOperationInFour_LetsTheOtherPowerJoinIt()
+    {
+        var other = new CrisisState();
+        other.Started(CrisisOperations.Breach, CrisisStage.Reclamation, 1000, 100, joinRoll: (float)CrisisArc.JoinChance - 0.01f);
+        Assert.False(CrisisArc.OtherBusy(other)); // under way, but this one may be joined
+        other.Ended(OperationOutcome.Repelled);
+        other.Started(CrisisOperations.Breach, CrisisStage.Reclamation, 1000, 110, joinRoll: (float)CrisisArc.JoinChance);
+        Assert.True(CrisisArc.OtherBusy(other));
+    }
+
+    [Fact]
+    public void AnOperationFromAnOlderSave_IsNeverJoined()
+    {
+        var other = new CrisisState();
+        other.Started(CrisisOperations.Breach, CrisisStage.Reclamation, 1000, 100); // no roll given: as an older save loads
+        Assert.True(CrisisArc.OtherBusy(other));
     }
 
     // ---- stages and text

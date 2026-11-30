@@ -29,6 +29,7 @@ crisis:
       stage: Probing
       outcome: "repelled"
       budget: 800
+      joinRoll: 1
   announcedStage: Probing
   announcedDay: 128
   holds: []

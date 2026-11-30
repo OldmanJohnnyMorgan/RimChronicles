@@ -31,6 +31,10 @@ public sealed class OperationRecord : IArchivable
     public string Outcome = OperationOutcome.Running;
     public float Budget;
 
+    /// <summary>Rolled in [0, 1) when the operation starts: below <see cref="CrisisArc.JoinChance"/>, the other power's
+    /// crisis may strike while this one is still under way. Older saves load as 1 (never).</summary>
+    public float JoinRoll = 1;
+
     public void Expose(IArchive archive)
     {
         archive.Value(ref Day, "day");
@@ -38,6 +42,7 @@ public sealed class OperationRecord : IArchivable
         archive.Value(ref Stage, "stage", CrisisStage.None);
         archive.Value(ref Outcome, "outcome", OperationOutcome.Running);
         archive.Value(ref Budget, "budget");
+        archive.Value(ref JoinRoll, "joinRoll", 1f);
         Operation ??= "";
         Outcome ??= OperationOutcome.Running;
     }
@@ -232,9 +237,9 @@ public sealed class CrisisState : IArchivable
     /// <summary>The last day <paramref name="operation"/> ran, or -1.</summary>
     public int LastDayOf(string operation) => History.Where(h => h.Operation == operation).Select(h => h.Day).DefaultIfEmpty(-1).Max();
 
-    public OperationRecord Started(string operation, CrisisStage stage, float budget, int today)
+    public OperationRecord Started(string operation, CrisisStage stage, float budget, int today, float joinRoll = 1)
     {
-        var record = new OperationRecord { Day = today, Operation = operation, Stage = stage, Budget = budget };
+        var record = new OperationRecord { Day = today, Operation = operation, Stage = stage, Budget = budget, JoinRoll = joinRoll };
         History.Add(record);
         Forecast = new OperationForecast(); // the warning came true, or another operation came first: either way it's spent
         NextBudgetFactor = 1;

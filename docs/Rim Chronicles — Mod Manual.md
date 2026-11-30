@@ -140,7 +140,9 @@ A plot beat never fires while any of these is true:
 - Half or more of the colonists are in a mental break.
 - Another beat fired within the last **2 days**.
 
-Only one due plot fires per day: the oldest due one.
+The crises are paced separately: a crisis plot skips the 2-day spacing, and an attack by the other power's crisis doesn't close the gate for it. Each day, one story plot and one crisis plot may decide.
+
+Only one due story plot fires per day: the oldest due one.
 
 ### Minor plot limits
 
@@ -399,7 +401,7 @@ A score of 1,500 is the reference, for example 8 fighters in fair gear with a fe
 
 The director also gets one *Wait* option between operations. Captured intel can force the next operation (see Captives below).
 
-**Two crises at once.** If you're fighting both the Empire and the Choir, they take turns. Neither starts an operation while the other's is running, or within half the crisis gap of the other's last one.
+**Two crises at once.** If you're fighting both the Empire and the Choir, they usually take turns: one waits while the other's operation is under way, and may strike the day after it ends (each still keeps its own gap and cooldowns). One operation in four lets the other power join in while it's still running, so both forces land and the colony is caught in a three-way fight. The two powers are at war with each other too, so their troops fight each other as well as you. Crisis operations skip the 2-day spacing between story beats, and the other power's raid on the map doesn't hold a crisis back. Any other attack on the colony still does.
 
 ### Siege camps
 

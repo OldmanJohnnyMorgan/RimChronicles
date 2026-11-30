@@ -140,8 +140,11 @@ public sealed class PlotBook : IArchivable
     }
 
     /// <summary>The plots whose next beat may fire today, oldest first; empty when the gate is closed or a beat fired
-    /// in the last <see cref="BeatSpacingDays"/> days. Only the first is meant to fire today.</summary>
-    public IReadOnlyList<Plot> DueToday(int today, IPacingGate gate, out string? blockedBecause)
+    /// in the last <see cref="BeatSpacingDays"/> days. Only the first is meant to fire today. Plots matching
+    /// <paramref name="crisis"/> skip the spacing and answer to <paramref name="crisisGate"/> instead (crises keep their
+    /// own gap and cooldowns, and may strike while the other power's raid is on the map).</summary>
+    public IReadOnlyList<Plot> DueToday(int today, IPacingGate gate, out string? blockedBecause, Func<Plot, bool>? crisis = null,
+        IPacingGate? crisisGate = null)
     {
         blockedBecause = null;
         var due = Active.Where(p => !p.Ended && today >= p.NextBeatDay).OrderBy(p => p.NextBeatDay).ThenBy(p => p.StartDay).ToList();
@@ -150,14 +153,21 @@ public sealed class PlotBook : IArchivable
             return due;
         }
 
-        if (LastBeatDay >= 0 && today - LastBeatDay < BeatSpacingDays)
+        bool IsCrisis(Plot p) => crisis?.Invoke(p) == true;
+        string? storyBlock = null;
+        if (due.Any(p => !IsCrisis(p)))
         {
-            blockedBecause = $"a beat fired on day {LastBeatDay}";
-            return [];
+            storyBlock = LastBeatDay >= 0 && today - LastBeatDay < BeatSpacingDays ? $"a beat fired on day {LastBeatDay}" : gate.BlockReason();
         }
 
-        blockedBecause = gate.BlockReason();
-        return blockedBecause is null ? due : [];
+        string? crisisBlock = null;
+        if (due.Any(IsCrisis))
+        {
+            crisisBlock = (crisisGate ?? gate).BlockReason();
+        }
+
+        blockedBecause = storyBlock ?? crisisBlock;
+        return due.Where(p => IsCrisis(p) ? crisisBlock is null : storyBlock is null).ToList();
     }
 
     /// <summary>Records that <paramref name="plot"/> moved to <paramref name="beat"/> today. The next beat waits
