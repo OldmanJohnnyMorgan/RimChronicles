@@ -15,15 +15,15 @@
     "transcript": "YouTube auto-generated captions"
   },
   "pronounce": {
-    "40k": "forty K",
-    "Lucan": "Loocan"
+    "Lucan": "Loocan",
+    "xenos": "zee-nose"
   },
   "ticker": [
-    "Commissar Corvin orders a stronghold built in Ork country",
-    "Lucan down to one lung after the second Ork wave",
-    "Imperium sends a vox caster; Ingrid takes the radio",
+    "Commissar Corvin orders a stronghold raised in Ork country",
+    "Lucan down to one lung after the second greenskin wave",
+    "Imperium sends a vox caster; Ingrid takes the vox",
     "Ork explodes on death, shattering a guardsman's femur",
-    "A lieutenant arrives; bunk beds ordered",
+    "The Emperor provides: a lieutenant arrives",
     "Plague in the barracks; all expected back on duty"
   ],
   "segments": [
@@ -40,8 +40,8 @@
         }
       ],
       "lines": [
-        "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
-        "Tonight, a new creator: Rat Knight, playing Corvin, a Warhammer 40k commissar on the Rim."
+        "Greetings, citizens of the Imperium. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight, new to RCN: Rat Knight, as Commissar Corvin, holding a Rim valley against the greenskin horde."
       ]
     },
     {
@@ -53,8 +53,8 @@
         }
       },
       "lines": [
-        "Corvin's squad is down to five. The sixth, he says, made too little noise at the latrine.",
-        "His welcome speech for the new recruit was brief."
+        "Corvin's squad stands at five. The sixth was suspected of cowardice: he made too little noise at the latrine.",
+        "His welcome speech for the new recruit was brief, and in the finest traditions of the Commissariat."
       ],
       "pawns": [
         {
@@ -86,8 +86,8 @@
         ]
       },
       "lines": [
-        "His orders: build a stronghold, hold off the Ork waves, then strike the Ork leadership and their war machine.",
-        "Two out of four, so far."
+        "His orders from the colonel: raise a stronghold, hold back the waves, then strike down the Ork leadership.",
+        "Two of four, so far. The Emperor expects the rest."
       ]
     },
     {
@@ -102,8 +102,8 @@
         ]
       },
       "lines": [
-        "The squad stripped an ancient ruin for steel and built a fortress with four embrasured peaks.",
-        "The barracks offer steel cots and a light in each room. At times, a light to share."
+        "The guardsmen stripped an ancient ruin for steel and raised a fortress of four embrasured peaks.",
+        "Steel cots, a light in each room, at times a light to share. This, the commissar notes, is no beach vacation."
       ]
     },
     {
@@ -113,13 +113,13 @@
         "bullets": [
           "A sneak attack with Lucan and Felix",
           "Corvin: both legs and an arm hit",
-          "Lucan falls; Ingrid and Tobias finish it",
+          "Lucan falls; Ingrid and Tobias purge the rest",
           "Tobias strips Lucan on the battlefield"
         ]
       },
       "lines": [
-        "In the first wave, Corvin led a sneak attack himself, and came back with both legs and an arm wounded.",
-        "Lucan fell, Ingrid and Tobias finished the job, and Tobias stripped Lucan on the battlefield. For the tending."
+        "In the first wave, Corvin led the sneak attack on the xenos himself. Both legs and an arm paid the price.",
+        "Lucan fell, Ingrid and Tobias purged the rest, and Tobias stripped Lucan on the battlefield. For the tending."
       ]
     },
     {
@@ -135,8 +135,8 @@
         ]
       },
       "lines": [
-        "The Imperium sent Russell: great with plants and animals, no use in combat. She got the dead conscript's vest.",
-        "Since then: a femur shattered by an exploding Ork, the plague, and her room given to the new lieutenant."
+        "The Imperium sent Russell: gifted with plants and beasts, useless in combat. She got the dead conscript's vest.",
+        "Her service since: a femur shattered by an exploding Ork, the plague, and her quarters lost to the lieutenant."
       ]
     },
     {
@@ -171,25 +171,25 @@
         ]
       },
       "lines": [
-        "Each wave earned a care package from the Imperium: corpse starch, a vox caster, a bolter, and steel.",
-        "Two heavy bolter turrets shredded the boss wave. The Orks now attack every two days."
+        "For each wave repelled, the Imperium provides: corpse starch, a vox caster, a bolter, and steel.",
+        "Two heavy bolter turrets shredded the boss wave. The greenskins now come every two days."
       ]
     },
     {
       "card": {
         "kicker": "REINFORCEMENTS",
-        "title": "A lieutenant, at last",
+        "title": "The Emperor provides",
         "bullets": [
           "A lieutenant and more guardsmen arrive",
           "Eleven men, six beds: bunk beds ordered",
           "Plague in the barracks; all pulling through",
           "Artillery handed to Astrid. Regretted.",
-          "Nadia's flamer finally burns an Ork"
+          "Nadia's flamer finally purges an Ork"
         ]
       },
       "lines": [
-        "Then the Imperium sent a lieutenant and more guardsmen: eleven men for six beds. Bunk beds were ordered.",
-        "In the latest wave, Nadia's flamer finally burned an Ork, and the Imperium paid in six plasteel."
+        "Then the Emperor provided: a lieutenant and more guardsmen, eleven men for six beds. Bunk beds were ordered.",
+        "In the latest wave, Nadia's flamer finally purged an Ork, and the Imperium paid in six plasteel."
       ]
     },
     {
@@ -218,7 +218,7 @@
       "lines": [
         "Next: the counter-offensive on the Ork camp, and crops before winter. The commissar has gone to find a tree.",
         "Watch the whole campaign on Rat Knight's YouTube channel.",
-        "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+        "For Rim Chronicle News, I'm Johnny Morgan. The Emperor protects."
       ]
     }
   ],
