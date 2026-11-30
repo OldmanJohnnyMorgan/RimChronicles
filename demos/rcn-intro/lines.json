@@ -1,5 +1,5 @@
 {
-  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json",
+  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-ratknight-guardsman.json",
   "lines": [
     {
       "id": "news-6aee80c3",
@@ -416,6 +416,98 @@
       "voice": "news",
       "speaker": "male",
       "text": "For Rim Chronicle News, I'm Johnny Morgan, signing off. Stay safe out there on the Rim."
+    },
+    {
+      "id": "news-92138888",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Tonight, a new creator: Rat Knight, playing a Warhammer 40k commissar on the Rim.",
+      "speak": "Tonight, a new creator: Rat Knight, playing a Warhammer forty K commissar on the Rim."
+    },
+    {
+      "id": "news-8768a2ee",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The commissar took a squad of five. The sixth, he says, made too little noise at the latrine."
+    },
+    {
+      "id": "news-38065572",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Their orders: build a stronghold, hold off the Ork waves, then strike the Ork leadership."
+    },
+    {
+      "id": "news-342539f5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The squad stripped an ancient ruin for steel and built a fortress with four embrasured peaks."
+    },
+    {
+      "id": "news-2c78427b",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The barracks offer steel cots and a light in each room. At times, a light to share."
+    },
+    {
+      "id": "news-729c2eca",
+      "voice": "news",
+      "speaker": "male",
+      "text": "In the first wave, the commissar led a sneak attack himself, and came back with both legs and an arm wounded."
+    },
+    {
+      "id": "news-f002e3ee",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Lucan fell, Ingrid and Tobias finished the job, and Tobias stripped Lucan on the battlefield. For the tending.",
+      "speak": "Loocan fell, Ingrid and Tobias finished the job, and Tobias stripped Loocan on the battlefield. For the tending."
+    },
+    {
+      "id": "news-7df664f5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The Imperium sent Russell: great with plants and animals, no use in combat. She got the dead conscript's vest."
+    },
+    {
+      "id": "news-64413ad1",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Since then: a femur shattered by an exploding Ork, the plague, and her room given to the new lieutenant."
+    },
+    {
+      "id": "news-48a0f92c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Each wave earned a care package from the Imperium: corpse starch, a vox caster, a bolter, and steel."
+    },
+    {
+      "id": "news-0481d10a",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Two heavy bolter turrets shredded the boss wave. The Orks now attack every two days."
+    },
+    {
+      "id": "news-60982378",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then the Imperium sent a lieutenant and more guardsmen: eleven men for six beds. Bunk beds were ordered."
+    },
+    {
+      "id": "news-32bc437b",
+      "voice": "news",
+      "speaker": "male",
+      "text": "In the latest wave, Nadia's flamer finally burned an Ork, and the Imperium paid in six plasteel."
+    },
+    {
+      "id": "news-8a9d33dc",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Next: the counter-offensive on the Ork camp, and crops before winter. The commissar has gone to find a tree."
+    },
+    {
+      "id": "news-df4a855c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Watch the whole campaign on Rat Knight's YouTube channel."
     }
   ]
 }

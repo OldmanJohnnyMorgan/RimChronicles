@@ -1,0 +1,157 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "Rim Correspondent"
+  },
+  "dateline": "Special Report · New on RCN",
+  "location": "Imperial stronghold · Rat Knight",
+  "source": {
+    "title": "RimWorld Warhammer 40k I Became An Imperial Guardsman",
+    "channel": "Rat Knight",
+    "url": "https://www.youtube.com/watch?v=zrZw26ZSVsg",
+    "transcript": "YouTube auto-generated captions"
+  },
+  "pronounce": {
+    "40k": "forty K",
+    "Lucan": "Loocan"
+  },
+  "ticker": [
+    "Commissar orders a stronghold built in Ork country",
+    "Lucan down to one lung after the second Ork wave",
+    "Imperium sends a vox caster; Ingrid takes the radio",
+    "Ork explodes on death, shattering a guardsman's femur",
+    "A lieutenant arrives; bunk beds ordered",
+    "Plague in the barracks; all expected back on duty"
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "title": "A commissar's war on the Orks",
+        "bullets": []
+      },
+      "lines": [
+        "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight, a new creator: Rat Knight, playing a Warhammer 40k commissar on the Rim."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE ORDERS",
+        "title": "Build a stronghold. Hold the line.",
+        "bullets": [
+          "A squad of five, under one commissar",
+          "The sixth: a suspected deserter",
+          "Build a stronghold in Ork country",
+          "Hold off the waves, then strike their leaders"
+        ]
+      },
+      "lines": [
+        "The commissar took a squad of five. The sixth, he says, made too little noise at the latrine.",
+        "Their orders: build a stronghold, hold off the Ork waves, then strike the Ork leadership."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE STRONGHOLD",
+        "title": "Steel cots and shared lamps",
+        "bullets": [
+          "Steel and stone stripped from an ancient ruin",
+          "Four defensive peaks lined with embrasures",
+          "Barbed wire and traps in the valley",
+          "A nutrient paste dispenser: no cooking"
+        ]
+      },
+      "lines": [
+        "The squad stripped an ancient ruin for steel and built a fortress with four embrasured peaks.",
+        "The barracks offer steel cots and a light in each room. At times, a light to share."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "FIRST WAVE",
+        "title": "The commissar leads from the front",
+        "bullets": [
+          "A sneak attack with Lucan and Felix",
+          "The commissar: both legs and an arm hit",
+          "Lucan falls; Ingrid and Tobias finish it",
+          "Tobias strips Lucan on the battlefield"
+        ]
+      },
+      "lines": [
+        "In the first wave, the commissar led a sneak attack himself, and came back with both legs and an arm wounded.",
+        "Lucan fell, Ingrid and Tobias finished the job, and Tobias stripped Lucan on the battlefield. For the tending."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "NEW RECRUIT",
+        "title": "Russell reports for duty",
+        "bullets": [
+          "Great with plants and animals, not combat",
+          "Issued the last conscript's flak vest",
+          "A femur shattered by an exploding Ork",
+          "Plague, and a stab scar found in her brain",
+          "Her room goes to the new lieutenant"
+        ]
+      },
+      "lines": [
+        "The Imperium sent Russell: great with plants and animals, no use in combat. She got the dead conscript's vest.",
+        "Since then: a femur shattered by an exploding Ork, the plague, and her room given to the new lieutenant."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "CARE PACKAGES",
+        "title": "Every wave, a gift from the Imperium",
+        "bullets": [
+          "Wave two: Lucan loses a lung; corpse starch",
+          "Wave three: a vox caster for Ingrid",
+          "Wave four, from the trenches: a bolter",
+          "Boss wave: heavy bolters shred it; steel",
+          "Psychic warp gob: all survive; blueprints"
+        ]
+      },
+      "lines": [
+        "Each wave earned a care package from the Imperium: corpse starch, a vox caster, a bolter, and steel.",
+        "Two heavy bolter turrets shredded the boss wave. The Orks now attack every two days."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "REINFORCEMENTS",
+        "title": "A lieutenant, at last",
+        "bullets": [
+          "A lieutenant and more guardsmen arrive",
+          "Eleven men, six beds: bunk beds ordered",
+          "Plague in the barracks; all pulling through",
+          "Artillery handed to Astrid. Regretted.",
+          "Nadia's flamer finally burns an Ork"
+        ]
+      },
+      "lines": [
+        "Then the Imperium sent a lieutenant and more guardsmen: eleven men for six beds. Bunk beds were ordered.",
+        "In the latest wave, Nadia's flamer finally burned an Ork, and the Imperium paid in six plasteel."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "STATUS",
+        "title": "Ready to strike back",
+        "stats": [
+          ["11", "guardsmen"],
+          ["2", "heavy bolters"],
+          ["2", "days between waves"],
+          ["1", "lung left for Lucan"]
+        ]
+      },
+      "lines": [
+        "Next: the counter-offensive on the Ork camp, and crops before winter. The commissar has gone to find a tree.",
+        "Watch the whole campaign on Rat Knight's YouTube channel.",
+        "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+      ]
+    }
+  ]
+}
