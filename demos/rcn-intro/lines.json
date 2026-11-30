@@ -399,10 +399,23 @@
       "speak": "Jay Lo's brother Zandy arrived in the middle of it all. The mechanoids found him too."
     },
     {
-      "id": "news-9699464b",
+      "id": "news-98968d40",
       "voice": "news",
       "speaker": "male",
-      "text": "The hull survived. Nothing else did. Kotton says next time, he might try Cassandra."
+      "text": "The DickNBalls 3.0 was lost on the third of September, 5504. The hull survived. Nothing else did.",
+      "speak": "The DickNBalls three point oh was lost on the third of September, fifty-five oh four. The hull survived. Nothing else did."
+    },
+    {
+      "id": "news-e430043e",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Kotton says next time, he might try Cassandra. Tune in to Kotton on Twitch to see it live."
+    },
+    {
+      "id": "news-ace0992a",
+      "voice": "news",
+      "speaker": "male",
+      "text": "For Rim Chronicle News, I'm Johnny Morgan, signing off. Stay safe out there on the Rim."
     }
   ]
 }

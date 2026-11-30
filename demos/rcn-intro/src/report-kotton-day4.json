@@ -21,7 +21,8 @@
     "J-Lo": "Jay Lo",
     "Diabolus": "die-ab-oh-luss",
     "Yttakin": "yittakin",
-    "GG": "G G"
+    "GG": "G G",
+    "5504": "fifty-five oh four"
   },
   "cast": {
     "Sigourney Weaver": {
@@ -141,13 +142,27 @@
         "bullets": []
       },
       "pawns": [
-        { "name": "Sigourney Weaver" },
-        { "name": "Halle Berry" },
-        { "name": "J-Lo" },
-        { "name": "Lizzo" },
-        { "name": "Zendaya" },
-        { "name": "Osama" },
-        { "name": "Lucy Lu" }
+        {
+          "name": "Sigourney Weaver"
+        },
+        {
+          "name": "Halle Berry"
+        },
+        {
+          "name": "J-Lo"
+        },
+        {
+          "name": "Lizzo"
+        },
+        {
+          "name": "Zendaya"
+        },
+        {
+          "name": "Osama"
+        },
+        {
+          "name": "Lucy Lu"
+        }
       ],
       "lines": [
         "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
@@ -245,7 +260,11 @@
         ]
       },
       "pawns": [
-        { "name": "Mr Slave", "dead": true, "note": "vaporized" }
+        {
+          "name": "Mr Slave",
+          "dead": true,
+          "note": "vaporized"
+        }
       ],
       "lines": [
         "They landed with the engine on cooldown, and Randy sent two shielded Diabolus and ten lancers.",
@@ -261,13 +280,35 @@
         ]
       },
       "pawns": [
-        { "name": "Jodie Foster", "dead": true },
-        { "name": "Lizzo", "dead": true },
-        { "name": "Britany Spears", "dead": true },
-        { "name": "Lucy Lu", "dead": true },
-        { "name": "Rebecca Black", "dead": true },
-        { "name": "Paul Walker", "dead": true },
-        { "name": "Halle Berry", "dead": true, "note": "the last one" }
+        {
+          "name": "Jodie Foster",
+          "dead": true
+        },
+        {
+          "name": "Lizzo",
+          "dead": true
+        },
+        {
+          "name": "Britany Spears",
+          "dead": true
+        },
+        {
+          "name": "Lucy Lu",
+          "dead": true
+        },
+        {
+          "name": "Rebecca Black",
+          "dead": true
+        },
+        {
+          "name": "Paul Walker",
+          "dead": true
+        },
+        {
+          "name": "Halle Berry",
+          "dead": true,
+          "note": "the last one"
+        }
       ],
       "lines": [
         "One by one they fell. Halle Berry, the crafter, was the last one standing. Baby Randall died too.",
@@ -276,18 +317,31 @@
     },
     {
       "card": {
-        "kicker": "STATUS",
-        "title": "The end of the DickNBalls 3.0",
+        "kicker": "3 SEPTEMBER 5504",
+        "title": "Lost with all hands",
         "stats": [
-          ["0", "colonists left"],
-          ["147k", "colony wealth"],
-          ["73", "siege raiders"],
-          ["70", "rabid wargs"]
+          [
+            "0",
+            "colonists left"
+          ],
+          [
+            "147k",
+            "colony wealth"
+          ],
+          [
+            "73",
+            "siege raiders"
+          ],
+          [
+            "70",
+            "rabid wargs"
+          ]
         ]
       },
       "lines": [
-        "The hull survived. Nothing else did. Kotton says next time, he might try Cassandra.",
-        "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+        "The DickNBalls 3.0 was lost on the third of September, 5504. The hull survived. Nothing else did.",
+        "Kotton says next time, he might try Cassandra. Tune in to Kotton on Twitch to see it live.",
+        "For Rim Chronicle News, I'm Johnny Morgan, signing off. Stay safe out there on the Rim."
       ]
     }
   ]
