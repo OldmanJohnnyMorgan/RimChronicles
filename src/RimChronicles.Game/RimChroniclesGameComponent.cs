@@ -33,6 +33,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
     private Core.War.WarInHeaven _war = new();
     private SummonsBook _summons = new();
     private Liberations _liberations = new();
+    private Core.Video.EndingBook _endings = new();
     private List<Pawn> _tracked = [];
     private Pawn? _reporterPawn;
 
@@ -101,6 +102,9 @@ public sealed class RimChroniclesGameComponent : GameComponent
 
     /// <summary>Towns the powers conquered, told to the colony and offered back as liberation quests.</summary>
     public Liberations Liberations => _liberations;
+
+    /// <summary>How each book of the colony's story ended, and its recent losses (video plan V2).</summary>
+    public Core.Video.EndingBook Endings => _endings;
 
     /// <summary>The War in Heaven (W10).</summary>
     public Core.War.WarInHeaven War => _war;
@@ -198,6 +202,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
         ScribeArchive.Instance.Deep(ref _war, Core.War.WarInHeaven.PlotId);
         ScribeArchive.Instance.Deep(ref _summons, "summons");
         ScribeArchive.Instance.Deep(ref _liberations, "liberations");
+        ScribeArchive.Instance.Deep(ref _endings, "videoEndings");
         Scribe_Collections.Look(ref _tracked, "trackedPawns", LookMode.Reference);
         Scribe_References.Look(ref _reporterPawn, "reporterPawn");
         _news ??= new NewsLog();
@@ -214,6 +219,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
         _war ??= new Core.War.WarInHeaven();
         _summons ??= new SummonsBook();
         _liberations ??= new Liberations();
+        _endings ??= new Core.Video.EndingBook();
         _tracked ??= [];
         _tracked.RemoveAll(p => p is null);
     }

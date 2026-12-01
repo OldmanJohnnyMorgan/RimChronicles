@@ -1031,6 +1031,7 @@ Turn on **Development mode**. Every action below is in the debug menu under the 
 | Liberations | Liberations: show, tell and offer now (today's conquests too) |
 | Storyteller raids | Faces: show candidates, next raid brings a face (then fire a raid with vanilla's incident tools) |
 | War in Heaven | War in Heaven: show, show allegiance, set side, start now, move the front, destroy a power, reach an ending, send a summons now, return the summoned colonist now, convert the selected colonist |
+| Video endings | Video: show endings, record an ending card (any of the 21; no effect on the game), make the colony fall (by each cause, through vanilla's real game over), clear endings. Endings reached from Dev Mode, or with god mode on, are marked (dev) |
 | Testing | Spawn test squad (6 veterans, 1 psycaster); Dev: fail next daily step, daily step failures |
 
 In the settings, **Record director cases** (Dev Mode only) saves every director decision as a training case.

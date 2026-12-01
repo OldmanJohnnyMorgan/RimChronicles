@@ -45,6 +45,15 @@ public static class EmpireEndings
     /// epilogue, written by the model or the template, shown with the credits and kept as a letter and in the plot.</summary>
     public static void Epilogue(RimChroniclesGameComponent component, Plot plot, EpilogueCase c)
     {
+        try
+        {
+            Video.EndingRecorder.Mod(component, c); // seals the story's book (video V2)
+        }
+        catch (Exception ex)
+        {
+            Engine.Guard.Report("video ending", ex);
+        }
+
         var template = EpilogueTask.Template(c, Colony);
         var colony = Colony;
         if (Settings.ProviderFactory.CreateProse(RimChroniclesMod.Settings) is not null)
@@ -162,7 +171,11 @@ public static class EmpireEndings
         }
 
         Find.WindowStack.Add(new FloatMenu(new[] { EmpireEnding.Resistance, EmpireEnding.Imperial, EmpireEnding.Independence }
-            .Select(ending => new FloatMenuOption(ending, () => Finish(component, plot, ending, empire, GenDate.DaysPassed)))
+            .Select(ending => new FloatMenuOption(ending, () =>
+            {
+                using var dev = Video.EndingRecorder.Dev();
+                Finish(component, plot, ending, empire, GenDate.DaysPassed);
+            }))
             .ToList()));
     }
 }

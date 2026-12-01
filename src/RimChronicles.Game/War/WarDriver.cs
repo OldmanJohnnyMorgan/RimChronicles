@@ -478,6 +478,7 @@ public static class WarDriver
             return;
         }
 
+        using var dev = Game.Video.EndingRecorder.Dev();
         var today = GenDate.DaysPassed;
         Begin(component, today, "forced from Dev Mode");
         if (Plot(component) is not { } plot || component.War.State != WarState.Started)

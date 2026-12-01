@@ -1,0 +1,266 @@
+using RimChronicles.Core.Crisis;
+using RimChronicles.Core.Empire;
+using RimChronicles.Core.Plots.Nemesis;
+using RimChronicles.Core.Powers;
+using RimChronicles.Core.Snapshots;
+using RimChronicles.Core.Video;
+using RimChronicles.Game.Crisis.Operations;
+using RimChronicles.Game.Powers;
+using RimWorld;
+using Verse;
+
+namespace RimChronicles.Game.Video;
+
+/// <summary>
+/// Records how each book of the colony's story ends (video plan V2): the mod's victories, vanilla's endings and the
+/// colony's fall, as <see cref="GameEnd"/> records in <see cref="RimChroniclesGameComponent.Endings"/>, and the
+/// colonists' losses on the way. The chronicle writer (V4) and the export (V5) read them. Main thread only; called from
+/// guarded patches.
+/// </summary>
+public static class EndingRecorder
+{
+    private static int _devDepth;
+
+    /// <summary>Endings recorded inside this scope are Dev Mode endings (R4). Wrap every Dev Mode action that ends a
+    /// story in it.</summary>
+    public static IDisposable Dev()
+    {
+        _devDepth++;
+        return new DevScope();
+    }
+
+    private sealed class DevScope : IDisposable
+    {
+        private bool _done;
+
+        public void Dispose()
+        {
+            if (!_done)
+            {
+                _done = true;
+                _devDepth--;
+            }
+        }
+    }
+
+    /// <summary>Dev Mode is behind this: inside <see cref="Dev"/>, or god mode is on.</summary>
+    public static bool IsDev => _devDepth > 0 || DebugSettings.godMode;
+
+    public static string PawnId(Pawn pawn) => $"pawn-{pawn.thingIDNumber}";
+
+    public static string FactionId(Faction faction) => $"faction-{faction.loadID}";
+
+    // ---- Endings ----
+
+    /// <summary>One of the mod's endings, from its epilogue (every mod ending goes through
+    /// <see cref="Empire.EmpireEndings.Epilogue"/>).</summary>
+    public static void Mod(RimChroniclesGameComponent component, EpilogueCase c)
+    {
+        var rivalDestroyed = c.Rival is not null;
+        if (VideoEndings.ForMod(c.Ending, rivalDestroyed) is not { } card)
+        {
+            return;
+        }
+
+        var war = component.War;
+        var end = New(component, card.Id);
+        end.ModEnding = c.Ending;
+        if (rivalDestroyed)
+        {
+            end.Rival = c.Ending switch
+            {
+                EmpireEnding.Imperial => Power.Choir.Id,
+                Core.Choir.ChoirEnding.Choral => Power.Empire.Id,
+                _ => war.Destroyed.FirstOrDefault() ?? "",
+            };
+            if (card.Id == VideoEndings.IndependenceWar)
+            {
+                end.Survivor = Power.All.FirstOrDefault(p => !war.IsDestroyed(p))?.Id ?? "";
+            }
+        }
+
+        Seal(component, end);
+    }
+
+    /// <summary>One of vanilla's endings, as its credits are about to show.</summary>
+    public static void Vanilla(RimChroniclesGameComponent component, VanillaEnding ending, Pawn? pawn = null, string cerebrex = "")
+    {
+        var end = New(component, VideoEndings.ForVanilla(ending).Id);
+        end.Pawn = pawn is null ? "" : PawnId(pawn);
+        end.Cerebrex = cerebrex;
+        Seal(component, end);
+    }
+
+    /// <summary>The colony fell: vanilla's game over came (no free colonist left). <paramref name="anyFate"/> (Dev Mode's
+    /// record-only fall) counts colonists who are still alive and free.</summary>
+    public static void Fall(RimChroniclesGameComponent component, bool anyFate = false)
+    {
+        var fates = component.Endings.Fates.Last(anyFate ? _ => true : StillLost);
+        var (power, faction) = FinalOperation();
+        var end = GameEnd.ForFall(fates, power, faction);
+        Stamp(component, end);
+        end.Dev |= fates.Any(f => f.Dev);
+        Seal(component, end);
+    }
+
+    /// <summary>New wanderers took up a fallen colony: the next book begins.</summary>
+    public static void NewWanderers(RimChroniclesGameComponent component)
+    {
+        if (component.Endings.NewBook())
+        {
+            Log.Message($"[Rim Chronicles] New wanderers: the colony's story goes on as book {component.Endings.Book}.");
+        }
+    }
+
+    private static GameEnd New(RimChroniclesGameComponent component, string card)
+    {
+        var end = new GameEnd { Card = card };
+        Stamp(component, end);
+        return end;
+    }
+
+    private static void Stamp(RimChroniclesGameComponent component, GameEnd end)
+    {
+        end.Tick = Find.TickManager.TicksGame;
+        end.Day = GenDate.DaysPassed;
+        end.Dev = IsDev;
+        end.PowersStanding = Power.All.Where(p => Standing(component, p)).Select(p => p.Id).ToList();
+    }
+
+    private static bool Standing(RimChroniclesGameComponent component, Power power) =>
+        component.SagaOf(power).State is PowerState.Awakened or PowerState.Ascendant or PowerState.Broken && !component.War.IsDestroyed(power);
+
+    private static void Seal(RimChroniclesGameComponent component, GameEnd end)
+    {
+        if (component.Endings.Record(end))
+        {
+            Log.Message($"[Rim Chronicles] Ending card: {end.Describe()}");
+            if (end.Dev)
+            {
+                Messages.Message($"Rim Chronicles: ending card {end.CardTitle} recorded.", MessageTypeDefOf.NeutralEvent, historical: false);
+            }
+        }
+        else
+        {
+            Log.Message($"[Rim Chronicles] Ending {end.Card} not recorded: book {component.Endings.Book} already ended as {component.Endings.Sealed?.Card ?? "?"} (afterword).");
+        }
+    }
+
+    /// <summary>The power whose final operation (the Final Assault or Final Chorus) is on any map, and its faction.</summary>
+    private static (string? Power, string? Faction) FinalOperation()
+    {
+        foreach (var map in Find.Maps)
+        {
+            foreach (var lord in map.lordManager.lords)
+            {
+                if (lord.LordJob is LordJob_RcOperation { operation: CrisisOperations.FinalAssault or CrisisOperations.FinalChorus } job)
+                {
+                    return (job.power, lord.faction is { } f ? FactionId(f) : null);
+                }
+            }
+        }
+
+        return (null, null);
+    }
+
+    /// <summary>Not a free colonist of the player any more (dead, taken, gone).</summary>
+    private static bool StillLost(string pawnId) =>
+        !PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction.Any(p => p.IsFreeColonist && PawnId(p) == pawnId);
+
+    // ---- Losses ----
+
+    public static void Killed(RimChroniclesGameComponent component, Pawn pawn, DamageInfo? dinfo, Hediff? culprit)
+    {
+        var record = Record(pawn, Fate.Died);
+        if (dinfo?.Instigator is Pawn killer)
+        {
+            record.Fate = Fate.Killed;
+            Blame(component, record, killer);
+        }
+        else if (dinfo?.Instigator?.Faction is { } faction && faction != Faction.OfPlayer)
+        {
+            record.Fate = Fate.Killed; // a turret, a mortar shell, a trap
+            record.By = Culprit(faction);
+            record.Faction = FactionId(faction);
+        }
+
+        record.Cause = culprit?.def switch
+        {
+            null => dinfo is null ? RimCause.Unknown : RimCause.Accident,
+            var d when d == HediffDefOf.Malnutrition => RimCause.Hunger,
+            var d when d == HediffDefOf.Hypothermia => RimCause.Cold,
+            var d when d == HediffDefOf.Heatstroke => RimCause.Heat,
+            { makesSickThought: true } => RimCause.Disease,
+            _ => RimCause.Unknown,
+        };
+        if (record.Fate == Fate.Killed && record.By == Core.Video.Culprit.None)
+        {
+            record.Fate = Fate.Died; // killed by a colonist or a friend: no one to blame for the fall
+        }
+
+        component.Endings.Fates.Add(record);
+    }
+
+    public static void Kidnapped(RimChroniclesGameComponent component, Pawn pawn, Pawn? kidnapper, Faction? by)
+    {
+        var record = Record(pawn, Fate.Kidnapped);
+        if (kidnapper is not null)
+        {
+            Blame(component, record, kidnapper);
+        }
+        else if (by is not null)
+        {
+            record.By = Culprit(by);
+            record.Faction = FactionId(by);
+        }
+
+        component.Endings.Fates.Add(record);
+    }
+
+    public static void Left(RimChroniclesGameComponent component, Pawn pawn, Faction? to)
+    {
+        var record = Record(pawn, Fate.Left);
+        if (to is not null && Culprit(to) == Core.Video.Culprit.Choir)
+        {
+            record.Fate = Fate.Converted; // joined the Choir
+            record.By = Core.Video.Culprit.Choir;
+            record.Faction = FactionId(to);
+        }
+
+        component.Endings.Fates.Add(record);
+    }
+
+    private static FateRecord Record(Pawn pawn, Fate fate) =>
+        new() { Pawn = PawnId(pawn), Tick = Find.TickManager.TicksGame, Fate = fate, Dev = IsDev };
+
+    private static void Blame(RimChroniclesGameComponent component, FateRecord record, Pawn by)
+    {
+        if (by.RaceProps.Animal && by.Faction is null)
+        {
+            record.By = Core.Video.Culprit.Animal;
+            return;
+        }
+
+        if (by.Faction is { } faction && faction != Faction.OfPlayer)
+        {
+            record.By = Culprit(faction);
+            record.Faction = FactionId(faction);
+        }
+
+        if (component.Plots.Active.FirstOrDefault(p => p.Template == NemesisPlot.TemplateId && p.Fact(NemesisPlot.NemesisId) == by.ThingID) is not null)
+        {
+            record.ByNemesis = true;
+            record.Nemesis = PawnId(by);
+            if (record.By == Core.Video.Culprit.None)
+            {
+                record.By = Core.Video.Culprit.Faction;
+            }
+        }
+    }
+
+    private static Culprit Culprit(Faction faction) =>
+        faction == PowerFactions.Of(Power.Empire) ? Core.Video.Culprit.Empire
+        : faction == PowerFactions.Of(Power.Choir) ? Core.Video.Culprit.Choir
+        : faction == Faction.OfPlayer ? Core.Video.Culprit.None
+        : Core.Video.Culprit.Faction;
+}
