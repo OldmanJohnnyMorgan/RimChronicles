@@ -712,7 +712,8 @@ When a book of the story ends, `sealed.json` beside it records the ending card, 
 `RimChronicles/video/<colony>-day<N>/` in the save data folder, at any time: after an ending, or mid-game as "the story
 so far". Its `README.txt` gives three ways to use it: hand it to Claude or ChatGPT (`BRIEF.md` tells the AI what to
 do), render it yourself from the Rim Chronicles repository, or send it to Rim Chronicles News on YouTube (read
-`TERMS.txt` and fill in `submission.json`). The package also has a ready shot list (`manifest.json`, built from the
+`TERMS.txt` and fill in `submission.json`; or use **Send to RCN…** beside the export button, which shows the terms,
+takes your credit name and reply email, and zips the package ready to email). The package also has a ready shot list (`manifest.json`, built from the
 story's own words) and finished cards in `cards/`: the title, the ending card, the memorial, portraits of the people
 who mattered, the field reports and the credits, as SVG pictures any browser or video editor opens. The package holds
 the colony's story only, nothing about you. The vanilla endings still count. A ship launch wakes the Empire, and the Royal Ascent wakes the Choir.

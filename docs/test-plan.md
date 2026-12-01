@@ -351,7 +351,10 @@ The director presets are now named as on the Ollama registry (`oldmanjohnnymorga
      `chronicle-export.json`, `README.txt`, `BRIEF.md`, `TERMS.txt`, `submission.json`, `manifest.schema.json`,
      `manifest.json` (V7) and `cards/` (V6), with the colony's name filled in. Open the cards in a browser: the title,
      the ending card with its scene, the memorial, portraits and the credits, in the RCN fonts. After a fall, `sealed.json` sits beside the chronicle with the eulogy in it.
-  7. A real fall, no Dev Mode: lose a colony to raiders. The card is `fallen-raid` (or `fallen-nemesis`/`fallen-empire`
+  7. **Send to RCN…** (V11): the terms show; "Export and zip" stays grey until all three ticks and a reply email are
+     in. Then a zip appears beside the package folder, with `submission.json` filled in. On the codespace,
+     `npm run check-submission -- <unzipped folder>` in `video-pack/` passes.
+  8. A real fall, no Dev Mode: lose a colony to raiders. The card is `fallen-raid` (or `fallen-nemesis`/`fallen-empire`
      if they did it), not marked (dev).
 - **Release** (`docs/release.md`): a `Preview.png`, publish the directors to the Ollama registry, and the Workshop upload.
 - **Stage 5 proof run** (`docs/stage5-runbook.md`, M7) has no results file. Run it if it hasn't been.

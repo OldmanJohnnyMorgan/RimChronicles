@@ -18,9 +18,14 @@ public static class VideoExport
 {
     public const string RepoUrl = "https://github.com/OldmanJohnnyMorgan/RimChronicles";
 
+    /// <summary>Email attachments over this size often bounce (most providers cap them at about 25 MB).</summary>
+    public const int MaxZipMb = 20;
+
     public static string Root => Path.Combine(GenFilePaths.SaveDataFolderPath, "RimChronicles", "video");
 
-    public static void Run(RimChroniclesGameComponent component)
+    /// <summary>Writes the package. With <paramref name="submission"/> (from the Send to RCN dialog, V11), it also fills
+    /// in <c>submission.json</c> and zips the package beside its folder, ready to email.</summary>
+    public static void Run(RimChroniclesGameComponent component, JsonObject? submission = null)
     {
         ChronicleDriver.Daily(component); // today's news in too; repeats nothing
         var log = component.Chronicle;
@@ -89,6 +94,17 @@ public static class VideoExport
                     File.Copy(ofl, Path.Combine(cards, "FONTS-OFL.txt"), overwrite: true);
                 }
                 message = $"Rim Chronicles: video package written to {folder}";
+                if (submission is not null)
+                {
+                    File.WriteAllText(Path.Combine(folder, "submission.json"), submission.ToJsonString(ChronicleExport.Indented));
+                    var zip = folder + ".zip";
+                    File.Delete(zip);
+                    System.IO.Compression.ZipFile.CreateFromDirectory(folder, zip);
+                    var mb = new FileInfo(zip).Length / 1048576.0;
+                    message = mb > MaxZipMb
+                        ? $"Rim Chronicles: the package is zipped ({mb:0.0} MB), but that's over {MaxZipMb} MB for email: {zip}"
+                        : $"Rim Chronicles: ready to send. Email {zip} ({mb:0.0} MB) to the address on the mod's Workshop page.";
+                }
             }
             catch (Exception ex)
             {

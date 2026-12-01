@@ -42,6 +42,13 @@ public sealed class MainTabWindow_Chronicle : MainTabWindow
             Video.VideoExport.Run(component);
         }
 
+        var send = new Rect(export.x - 180f, inRect.y, 170f, 32f);
+        TooltipHandler.TipRegion(send, "Send this colony's story to Rim Chronicles News on YouTube: read the terms, then the package is exported and zipped, ready to email.");
+        if (Widgets.ButtonText(send, "Send to RCN…"))
+        {
+            Find.WindowStack.Add(new Video.Dialog_SendToRcn(component));
+        }
+
         var body = new Rect(inRect.x, inRect.y + 40f, inRect.width, inRect.height - 40f);
 
         // Running stories first, oldest first; then finished ones, the latest ending first.

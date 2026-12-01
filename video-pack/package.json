@@ -12,7 +12,8 @@
     "studio": "node scripts/use.mjs && remotion studio src/index.js",
     "validate": "node scripts/validate.mjs",
     "audio": "node scripts/make-audio.mjs",
-    "cards": "node scripts/cards.mjs"
+    "cards": "node scripts/cards.mjs",
+    "check-submission": "node scripts/check-submission.mjs"
   },
   "dependencies": {
     "@fontsource/anonymous-pro": "5.3.0",
