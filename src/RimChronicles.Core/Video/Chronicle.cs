@@ -252,7 +252,11 @@ public sealed class ChronicleLog : IArchivable
             o["name"] = f.Name;
             o["kind"] = f.Kind;
             Optional(o, "power", f.Power ?? "");
-            o["colours"] = Array(f.Colours);
+            if (f.Colours.Count > 0)
+            {
+                o["colours"] = Array(f.Colours);
+            }
+
             lines.Add(Line(o));
         }
 

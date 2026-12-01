@@ -27,10 +27,12 @@ public static class Eulogy
         var colony = Colony;
         var template = EulogyTask.Template(c, colony);
         var title = $"Rim Chronicles: {end.CardTitle}";
+        end.Meaning = EulogyTask.Meaning(c, colony);
+        EndingRecorder.WriteSealed(component, end);
         PlotNarrator.Run(component, "the eulogy", template,
             text => StoryLetters.Send(title, text, LetterDefOf.Death),
             (prompts, tier, fallback) => EulogyTask.Build(prompts, c, colony, tier, ThinkingMode.Off, fallback).Definition,
-            keep: end.KeepEpilogue);
+            keep: EndingRecorder.Keeper(component, end));
     }
 
     /// <summary>The eulogy's facts: the fall, who did it, up to four colonists who mattered (the stories' protagonists,

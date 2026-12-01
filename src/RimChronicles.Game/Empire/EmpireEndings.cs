@@ -65,7 +65,7 @@ public static class EmpireEndings
 
         PlotNarrator.Run(component, "the epilogue", template, text => Show(plot, c.Ending, text),
             (prompts, tier, fallback) => EpilogueTask.Build(prompts, c, colony, tier, ThinkingMode.Off, fallback).Definition,
-            keep: sealedEnd is null ? null : sealedEnd.KeepEpilogue); // kept for the video (V3)
+            keep: sealedEnd is null ? null : Video.EndingRecorder.Keeper(component, sealedEnd)); // kept for the video (V3, V5)
     }
 
     private static void Show(Plot plot, string ending, string text)

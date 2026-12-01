@@ -38,6 +38,9 @@ public static class ChronicleFiles
         });
     }
 
+    /// <summary>Runs <paramref name="work"/> on the writer, after everything asked before it. File work and plain data only.</summary>
+    public static void Do(Action work) => Enqueue(work);
+
     /// <summary>Writes a whole file (sealed.json, the export).</summary>
     public static void Write(string path, string text) => Enqueue(() =>
     {

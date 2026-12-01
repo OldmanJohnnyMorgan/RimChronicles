@@ -114,6 +114,13 @@ public sealed class GameEnd : IArchivable
 
     public List<FateRecord> Fates = [];
 
+    /// <summary>What the ending means, in a sentence or two (the epilogue's or eulogy's "how it ended").</summary>
+    public string Meaning = "";
+
+    /// <summary>The free colonists alive at the end, and every colonist who died in this book, in order.</summary>
+    public List<string> Roster = [];
+    public List<string> Memorial = [];
+
     /// <summary>The epilogue (a victory's) or eulogy (a fall's) as written, without notes; empty until it's written.</summary>
     public string EpilogueText = "";
 
@@ -199,6 +206,10 @@ public sealed class GameEnd : IArchivable
         archive.Value(ref Converted, "converted");
         archive.Value(ref Cause, "cause", "");
         archive.DeepList(ref Fates, "fates");
+        archive.Value(ref Meaning, "meaning", "");
+        archive.Strings(ref Roster, "roster");
+        archive.Strings(ref Memorial, "memorial");
+        Meaning ??= "";
         archive.Value(ref EpilogueText, "epilogueText", "");
         archive.Value(ref EpilogueSource, "epilogueSource", "");
         archive.Value(ref EpiloguePrompt, "epiloguePrompt", "");
@@ -228,6 +239,17 @@ public sealed class EndingBook : IArchivable
     public List<GameEnd> Ends = [];
     public FateLedger Fates = new();
 
+    /// <summary>Every colonist who died in the current book, in order (for the memorial roll).</summary>
+    public List<string> Memorial = [];
+
+    public void Died(string pawn)
+    {
+        if (!Memorial.Contains(pawn))
+        {
+            Memorial.Add(pawn);
+        }
+    }
+
     /// <summary>The ending that sealed the current book, or null while it's open.</summary>
     public GameEnd? Sealed => Ends.LastOrDefault(e => e.Book == Book);
 
@@ -243,6 +265,7 @@ public sealed class EndingBook : IArchivable
         }
 
         end.Book = Book;
+        end.Memorial = Memorial.ToList();
         Ends.Add(end);
         return true;
     }
@@ -257,6 +280,7 @@ public sealed class EndingBook : IArchivable
 
         Book++;
         Fates.Records.Clear();
+        Memorial.Clear();
         return true;
     }
 
@@ -265,6 +289,7 @@ public sealed class EndingBook : IArchivable
         archive.Value(ref Book, "book", 1);
         archive.DeepList(ref Ends, "ends");
         archive.Deep(ref Fates, "fates");
+        archive.Strings(ref Memorial, "memorial");
         if (Book < 1)
         {
             Book = 1;

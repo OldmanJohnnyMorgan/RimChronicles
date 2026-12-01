@@ -66,6 +66,7 @@ public static class EndingRecorder
         var war = component.War;
         var end = New(component, card.Id);
         end.ModEnding = c.Ending;
+        end.Meaning = EpilogueTask.Meaning(c, Faction.OfPlayer.Name);
         if (rivalDestroyed)
         {
             end.Rival = c.Ending switch
@@ -89,6 +90,9 @@ public static class EndingRecorder
         var end = New(component, VideoEndings.ForVanilla(ending).Id);
         end.Pawn = pawn is null ? "" : PawnId(pawn);
         end.Cerebrex = cerebrex;
+        var standing = end.PowersStanding.Select(id => Power.All.FirstOrDefault(p => p.Id == id) is { } p && PowerFactions.Of(p) is { } f ? f.Name : null)
+            .OfType<string>().ToList();
+        end.Meaning = EndingText.Meaning(end.Card, Faction.OfPlayer.Name, pawn?.LabelShort, standing);
         Seal(component, end);
     }
 
@@ -131,6 +135,7 @@ public static class EndingRecorder
         end.Day = GenDate.DaysPassed;
         end.Dev = IsDev;
         end.PowersStanding = Power.All.Where(p => Standing(component, p)).Select(p => p.Id).ToList();
+        end.Roster = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Select(PawnId).ToList();
     }
 
     private static bool Standing(RimChroniclesGameComponent component, Power power) =>
@@ -141,6 +146,7 @@ public static class EndingRecorder
         if (component.Endings.Record(end))
         {
             Log.Message($"[Rim Chronicles] Ending card: {end.Describe()}");
+            WriteSealed(component, end);
             ChronicleDriver.Write(component, (log, tick, day) =>
                 [log.Book(tick, day, "Sealed", end.Card, $"Book {end.Book} of {Faction.OfPlayer.Name} ended: {end.CardTitle}.", end.Dev)]);
             if (end.Dev)
@@ -154,6 +160,26 @@ public static class EndingRecorder
         Log.Message($"[Rim Chronicles] Ending {end.Card} not recorded: book {component.Endings.Book} already ended as {component.Endings.Sealed?.Card ?? "?"} (afterword).");
         return false;
     }
+
+    /// <summary>Writes the book's <c>sealed.json</c> beside the chronicle (again once its epilogue is written).</summary>
+    public static void WriteSealed(RimChroniclesGameComponent component, GameEnd end)
+    {
+        if (!component.Chronicle.Started)
+        {
+            return;
+        }
+
+        var json = SealedFile.Build(end, Engine.GameDates.Of(end.Day), end.Meaning, end.Roster, end.Memorial);
+        ChronicleFiles.Write(Path.Combine(ChronicleFiles.FolderOf(component.Chronicle.ColonyId), SealedFile.FileName(end.Book)),
+            json.ToJsonString(ChronicleExport.Indented));
+    }
+
+    /// <summary>Keeps an epilogue or eulogy in its record and rewrites <c>sealed.json</c> with it.</summary>
+    public static Action<string, string, string> Keeper(RimChroniclesGameComponent component, GameEnd end) => (text, source, prompt) =>
+    {
+        end.KeepEpilogue(text, source, prompt);
+        WriteSealed(component, end);
+    };
 
     /// <summary>The pawn with this <c>pawn-*</c> id, living or dead, or null.</summary>
     public static Pawn? FindPawn(string id) =>
@@ -256,6 +282,11 @@ public static class EndingRecorder
     private static void Lost(RimChroniclesGameComponent component, Pawn pawn, FateRecord record)
     {
         component.Endings.Fates.Add(record);
+        if (record.Fate is Fate.Killed or Fate.Died)
+        {
+            component.Endings.Died(record.Pawn);
+        }
+
         var phrase = Eulogy.FatePhrase(record) ?? "was lost";
         var kind = record.Fate switch
         {

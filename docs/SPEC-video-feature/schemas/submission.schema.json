@@ -8,6 +8,7 @@
   "additionalProperties": false,
   "properties": {
     "submission_version": { "const": 1 },
+    "terms": { "type": "string", "description": "The hosting terms the consent refers to, as written in TERMS.txt (plan §8)" },
     "credit": {
       "type": "object",
       "required": ["name"],
