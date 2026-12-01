@@ -15,11 +15,16 @@ The player has three ways to use it:
 | --- | --- | --- |
 | **A. Hand it to an AI** | Claude or ChatGPT reads `BRIEF.md` and the export, then writes the script and shot list. With Claude Code it can render too. | A Claude or ChatGPT plan |
 | **B. Render it yourself** | Fork the repo, run `npm run make -- <package>` in `video/`. A starter shot list is in the package, so this works with no AI at all. | Node 22, the repo |
-| **C. Submit to RCN** | The player zips the package with `submission.json` and sends it to John. John voices and renders it for the Rim Chronicles News YouTube channel. | Nothing beyond the mod |
+| **C. Submit to RCN** | The player zips the package with `submission.json` and emails it to the RCN submissions address. John voices and renders it for the Rim Chronicles News YouTube channel. | Nothing beyond the mod and email |
 
 Only path C gets John's voice, which stays in his private setup (`training/voice/`, `public/voice/` git-ignored). Paths A
 and B are captions over the music bed. A player can add their own TTS through `lines.json` (§6, V8), but the package and
 repo never ship a voice.
+
+**Branding follows the path (R1).** Self-made videos (paths A and B) use the in-game **Rim Dispatch** look, with the
+correspondent presenting, and end on a card pointing to the RCN channel. Hosted videos (path C) use the **RCN** desk
+with Johnny Morgan as the anchor and the correspondent as "our correspondent". RCN and Johnny never appear in a
+self-made video.
 
 ## 2. Endings: one card for each
 
@@ -72,12 +77,17 @@ cause from the last colonists' fates:
 | `fallen-captured` | Taken | No one dead at the end: the last colonists are prisoners or kidnapped | Empty colony, footprints leading away |
 | `fallen-rim` | The Rim Took Them | Hunger, cold, heat, disease, animals, mental breaks, accidents, or unknown | Snow over dark buildings, no lights |
 
-Every fall video ends the same way: the memorial roll (everyone who died, in order), then Johnny Morgan at the RCN desk
-reading the last bulletin: "Rim Chronicle News has lost contact with <colony>." If the Rim Dispatch correspondent ever
-hosted a field report there, her last report is quoted.
+Every fall video ends the same way: the memorial roll (everyone who died, in order), then the last bulletin from the
+news desk: "We have lost contact with <colony>." In a self-made video the Rim Dispatch correspondent reads it; in a
+hosted one Johnny Morgan reads it at the RCN desk. If the correspondent ever hosted a field report there, her last
+report is quoted.
 
 If the player then takes vanilla's offer of new wanderers, the chronicle carries on as **Book II**. The fall card
 becomes a chapter break, and the next ending seals both books.
+
+**Sealing (R3).** The chronicle seals when the ending's credits show. Many endings let play go on after the credits
+(the mod's own endings and Odyssey's Cerebrex): anything played after that goes to an **afterword**, which the export
+includes and the starter manifest leaves out.
 
 ### 2.4 Not an ending
 
@@ -144,28 +154,31 @@ Each step ends with the unit tests passing. The in-game test comes once, at the 
 | **V2** | Game hooks: patch `GameEnder.CheckOrUpdateGameOver` (the moment `gameEnding` turns true) and the vanilla credit callers; the mod's own endings already go through `EmpireEndings`. Dev Mode: "Reach an ending" gets every card id, falls included. Check every API against `reference/src`. | Each ending fires once in Dev Mode and logs its card id |
 | **V3** | Fall epilogue: new prompt version, template fallback, `snap-28-fallen-empire`, `snap-29-fallen-rim` and `snap-30-fallen-captured`. Stage 0 run on the PC. | Passes the epilogue bars |
 | **V4** | Chronicle writer: append-only `chronicle.jsonl` entries (event, plot, director, power, bulletin, field report, appearance, faction), background writer, reloads move later entries to `abandoned/`, Book II after new wanderers. | Under 1 ms per tick on the Stage 4 save |
-| **V5** | Sealing and export: `sealed.json` at every ending, including falls; the Export for video button; `story-so-far` exports mid-game; a long colony condenses by quadrum. | Export from a test save matches the schema |
+| **V5** | Sealing and export: `sealed.json` when the credits show, at every ending including falls; later play goes to the afterword (R3); the Export for video button; `story-so-far` exports mid-game; a long colony condenses by quadrum. | Export from a test save matches the schema |
 | **V6** | Cards: SVG templates with embedded fonts; `CardWriter` fills title, ending (all 22), memorial, pawn, field report and credits cards. Golden-file tests. | Every card renders in a browser with no missing font or slot |
 | **V7** | Starter manifest: a default 90–150 s shot list from the chronicle (title, founding, protagonists, big events, bulletins, field reports, ending card, memorial, credits). For a fall: the ending card, memorial roll, last bulletin. | `validate` passes on every test export |
 | **V8** | `video/` pack: merge the demos, read a package folder, `ending_card` looks for all card ids, the fall sequence, `npm run make` and `npm run stills`. `lines.json` accepts any TTS the player brings. | One-command render from a package, captions only |
 | **V9** | `BRIEF.md` and `README.txt` written by the mod; `skills/rim-chronicles-video/` for Claude Code. | Claude Code makes a video from a package following the skill alone |
 | **V10** | Test the chat paths: upload a package to claude.ai and to ChatGPT, see how far each gets (script only, cards to slideshow, full render), and write down what works in `README.txt`. | Each path documented as it really behaves |
-| **V11** | Submission: `submission.json` (credit name, handle, consent, contact), and **Zip for RCN** next to the export button. John's private side: a script that takes a submission and runs the voice tool and render. | One test submission goes end to end on the PC |
+| **V11** | Submission by email (R2): `submission.json` (credit name, handle, consent, reply-to email), and **Zip for RCN** next to the export button; `README.txt` gives the address and a size limit. John's private side: a script that takes a submission and runs the voice tool and render. | One test submission goes end to end on the PC |
 | **V12** | Test set: a synthetic export per card id (from snapgen and the harness), stills of every ending card, one full render per group (victory, vanilla, fall, story so far). | John reviews the stills and the four renders |
 | **V13** | In-game test on the PC: play to a victory and to a fall, export both, render both. Manual chapter, release zip with the skill, Workshop text. | Runbook passed; manual updated |
 
-## 7. Open questions
+## 7. Questions
 
-1. **Branding for videos players render themselves.** Johnny Morgan and RCN are the channel's brand. Should
-   self-rendered videos (paths A and B) carry the RCN desk and Johnny as the anchor, or use the in-game Rim Dispatch
-   look with the correspondent, keeping RCN and Johnny for hosted videos? Recommendation: Rim Dispatch for self-made,
-   with an end card pointing to the channel; RCN for hosted.
-2. **How submissions reach John:** email, a form, Discord, or a GitHub issue with the zip attached? It decides what
-   `README.txt` says, and whether `submission.json` needs a contact field.
-3. **Hosting consent:** what the player agrees to (the video on the channel, monetised or not, their credit name), in
+### Resolved
+
+| # | Question | Decision (2026-12-01) |
+| --- | --- | --- |
+| R1 | Branding for videos players render themselves | Rim Dispatch and the correspondent for self-made videos, with an end card pointing to the RCN channel; RCN and Johnny Morgan only for hosted videos (§1) |
+| R2 | How submissions reach John | Email, for now. A dedicated submissions address goes in `README.txt`, never John's personal address (the repo is public) |
+| R3 | When to seal, for endings that let play go on | Seal when the credits show; later play goes to an afterword (§2.3) |
+
+### Open
+
+1. **Hosting consent:** what the player agrees to (the video on the channel, monetised or not, their credit name), in
    one sentence for `submission.json`.
-4. **Vanilla endings that don't exit the game** (Odyssey's Cerebrex, and the mod's own endings, which also let play
-   continue): seal at the credits and put later play in an afterword, or seal only when the player exports? 
-   Recommendation: seal at the credits and add an afterword.
-5. **Dev Mode endings:** flag them in the chronicle and the video (rev. 7 open question 1)? Recommendation: flag them,
+2. **Dev Mode endings:** flag them in the chronicle and the video (rev. 7 open question 1)? Recommendation: flag them,
    so test videos say "(dev)" on the ending card.
+3. **The submissions address** and the zip size limit email allows (most providers cap attachments at about 25 MB, so
+   the package must stay well under it).
