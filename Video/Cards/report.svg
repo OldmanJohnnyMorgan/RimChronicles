@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs><style>{{style}}</style></defs>
+  <rect width="1920" height="1080" fill="#07090d"/>
+  <rect x="0" y="0" width="1920" height="120" fill="#121822"/>
+  <text x="80" y="80" font-family="Anton, sans-serif" font-size="56" letter-spacing="4" fill="{{accent}}">{{outlet}}</text>
+  <text x="1840" y="80" text-anchor="end" font-family="'Anonymous Pro', monospace" font-size="28" fill="#8f98a6">{{dateline}}</text>
+  <text x="80" y="260" font-family="'Fira Sans', sans-serif" font-size="30" letter-spacing="8" fill="#8f98a6">{{kicker}}</text>
+  <text x="80" y="380" font-family="Anton, sans-serif" font-size="104" letter-spacing="3" fill="#f2efe8">{{title}}</text>
+  <text x="80" y="480" font-family="'Fira Sans', sans-serif" font-size="36" fill="#f2efe8">{{lines}}</text>
+</svg>

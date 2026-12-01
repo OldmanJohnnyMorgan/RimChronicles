@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs><style>{{style}}</style></defs>
+  <rect width="1920" height="1080" fill="#07090d"/>
+  <text x="960" y="150" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-size="28" letter-spacing="10" fill="#8f98a6">{{kicker}}</text>
+  <text x="960" y="250" text-anchor="middle" font-family="Anton, sans-serif" font-size="96" letter-spacing="6" fill="#f2efe8">IN MEMORY</text>
+  <rect x="860" y="285" width="200" height="4" fill="#7d7f86"/>
+  <text x="960" y="380" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-size="40" fill="#f2efe8">{{names}}</text>
+</svg>

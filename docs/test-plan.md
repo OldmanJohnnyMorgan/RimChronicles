@@ -348,8 +348,9 @@ The director presets are now named as on the Ollama registry (`oldmanjohnnymorga
      play a day, load the save: the lines after the save move to `abandoned/<time>.jsonl`. In a long game, check
      there is no hitch at midnight when the daily sync runs.
   6. **Export for video** (V5), from the Chronicle tab's button: the message gives the folder. It holds
-     `chronicle-export.json`, `README.txt`, `BRIEF.md`, `TERMS.txt`, `submission.json` and `manifest.schema.json`, with
-     the colony's name filled in. After a fall, `sealed.json` sits beside the chronicle with the eulogy in it.
+     `chronicle-export.json`, `README.txt`, `BRIEF.md`, `TERMS.txt`, `submission.json`, `manifest.schema.json`,
+     `manifest.json` (V7) and `cards/` (V6), with the colony's name filled in. Open the cards in a browser: the title,
+     the ending card with its scene, the memorial, portraits and the credits, in the RCN fonts. After a fall, `sealed.json` sits beside the chronicle with the eulogy in it.
   7. A real fall, no Dev Mode: lose a colony to raiders. The card is `fallen-raid` (or `fallen-nemesis`/`fallen-empire`
      if they did it), not marked (dev).
 - **Release** (`docs/release.md`): a `Preview.png`, publish the directors to the Ollama registry, and the Workshop upload.

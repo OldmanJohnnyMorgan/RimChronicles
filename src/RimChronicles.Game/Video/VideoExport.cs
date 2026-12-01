@@ -10,7 +10,8 @@ namespace RimChronicles.Game.Video;
 /// <summary>
 /// Export for video (video plan V5): writes the colony's video package to
 /// <c>RimChronicles/video/&lt;colony-id&gt;-day&lt;N&gt;/</c> in the save data folder: the story file, the player's
-/// README, the AI's brief, the hosting terms, a blank submission and the shot-list schema. The game's facts are read
+/// README, the AI's brief, the hosting terms, a blank submission, the shot-list schema, a starter shot list (V7) and the
+/// finished cards (V6). The game's facts are read
 /// here on the main thread; the files are built and written on the chronicle's writer.
 /// </summary>
 public static class VideoExport
@@ -66,6 +67,27 @@ public static class VideoExport
                 }
 
                 File.WriteAllText(Path.Combine(folder, "submission.json"), BlankSubmission().ToJsonString(ChronicleExport.Indented));
+                File.WriteAllText(Path.Combine(folder, "manifest.json"), StarterManifest.Build(export).ToJsonString(ChronicleExport.Indented));
+                var cardsDir = Path.Combine(videoRoot, "Cards");
+                var kit = new CardKit
+                {
+                    Read = rel => File.Exists(Path.Combine(cardsDir, rel)) ? File.ReadAllText(Path.Combine(cardsDir, rel)) : null,
+                    Fonts = Directory.Exists(Path.Combine(cardsDir, "fonts"))
+                        ? Directory.GetFiles(Path.Combine(cardsDir, "fonts"), "*.woff2").ToDictionary(f => Path.GetFileName(f), f => Convert.ToBase64String(File.ReadAllBytes(f)))
+                        : new Dictionary<string, string>(),
+                };
+                var cards = Path.Combine(folder, "cards");
+                Directory.CreateDirectory(cards);
+                foreach (var (name, svg) in CardWriter.All(export, kit))
+                {
+                    File.WriteAllText(Path.Combine(cards, name), svg);
+                }
+
+                var ofl = Path.Combine(cardsDir, "fonts", "OFL.txt");
+                if (File.Exists(ofl))
+                {
+                    File.Copy(ofl, Path.Combine(cards, "FONTS-OFL.txt"), overwrite: true);
+                }
                 message = $"Rim Chronicles: video package written to {folder}";
             }
             catch (Exception ex)
