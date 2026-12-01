@@ -255,7 +255,30 @@ public sealed class MapComponent_RcStrikes(Map map) : MapComponent(map)
 
         candidates.AddRange(colonists.Select(c => Make(c, StrikeTargetKind.Cluster, 1f)));
         candidates.AddRange(GoalTargets(goal).Select(t => Make(t.Cell, t.Kind, t.Value)));
+        candidates.AddRange(KillBoxTargets(empire).Select(t => Make(t.Cell, t.Kind, t.Value)));
         return candidates;
+    }
+
+    /// <summary>When the power's scouts found a kill box (scouting rework, 2026-12-01): the known traps still standing,
+    /// worth more where they bunch up, and the wall the siege means to break. Empty otherwise.</summary>
+    private IEnumerable<(IntVec3 Cell, StrikeTargetKind Kind, float Value)> KillBoxTargets(Faction faction)
+    {
+        var power = Operations.KillBoxTargets.PowerOf(faction);
+        if (Operations.KillBoxTargets.StateOf(power) is not { KillBox: true })
+        {
+            return [];
+        }
+
+        var traps = Operations.KillBoxTargets.KnownTraps(map, power);
+        var targets = traps
+            .Select(t => (t.Position, StrikeTargetKind.Trap, 1f + (traps.Count(o => o != t && o.Position.DistanceTo(t.Position) <= StrikeRules.BlastRadius) / 2f)))
+            .OrderByDescending(t => t.Item3).Take(MaxGoalTargets).ToList();
+        if (Operations.KillBoxTargets.BreachWall(map, power) is { } wall)
+        {
+            targets.Add((wall.Position, StrikeTargetKind.Breach, 1f));
+        }
+
+        return targets;
     }
 
     private const int MaxGoalTargets = 15;

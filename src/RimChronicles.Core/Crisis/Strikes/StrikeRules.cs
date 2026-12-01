@@ -21,6 +21,12 @@ public enum StrikeTargetKind
     Wall,
     Food,
     Leader,
+
+    /// <summary>A trap the power's scouts reported (scouting rework, 2026-12-01).</summary>
+    Trap,
+
+    /// <summary>The colony wall a siege means to break, when its scouts found a kill box.</summary>
+    Breach,
 }
 
 /// <summary>A siege's goal (crisis spec §5.5): it changes what strikes aim at, not the camp. The director picks it from C11.</summary>
@@ -187,11 +193,13 @@ public static class StrikeRules
             StrikeTargetKind.Wall => 0.5f * c.Value,
             StrikeTargetKind.Food => c.Value,
             StrikeTargetKind.Leader => 2 * c.Value,
+            StrikeTargetKind.Trap => 1.5f * c.Value,
+            StrikeTargetKind.Breach => 4 * c.Value,
             _ => 0,
         } + (c.Kind != StrikeTargetKind.Cluster ? 0.5f * c.Colonists : 0);
         var factor = (goal, c.Kind) switch
         {
-            (SiegeGoal.BreakWalls, StrikeTargetKind.Wall or StrikeTargetKind.Turret) => 2f,
+            (SiegeGoal.BreakWalls, StrikeTargetKind.Wall or StrikeTargetKind.Turret or StrikeTargetKind.Breach) => 2f,
             (SiegeGoal.Starve, StrikeTargetKind.Food or StrikeTargetKind.Power) => 3f,
             (SiegeGoal.KillLeader, StrikeTargetKind.Leader) => 3f,
             _ => 1f,
@@ -203,7 +211,7 @@ public static class StrikeRules
     /// where no Empire unit is within its fires.</summary>
     public static StrikeKind KindFor(StrikeCandidate c) => c.Kind switch
     {
-        StrikeTargetKind.Cluster or StrikeTargetKind.Wall => StrikeKind.Salvo,
+        StrikeTargetKind.Cluster or StrikeTargetKind.Wall or StrikeTargetKind.Trap => StrikeKind.Salvo,
         StrikeTargetKind.Food when c.AlliesNearBeam == 0 => StrikeKind.Beam,
         StrikeTargetKind.Food => StrikeKind.Salvo,
         _ => StrikeKind.Shell,

@@ -110,6 +110,19 @@ public sealed class CrisisState : IArchivable
 
     public const int MaxEntrances = 6;
 
+    /// <summary>The colony's traps the same probe's escaped scouts saw: the power's troops know them, walk around them
+    /// and never spring them (scouting rework, 2026-12-01). Replaced, never changed in place: the trap check reads it
+    /// from the pathfinder's worker threads through a snapshot.</summary>
+    public List<EntranceCell> Traps = [];
+
+    public int TrapsDay = -1;
+
+    /// <summary>The escaped scouts found a kill box (<see cref="KillBoxRules"/>): Imperial assaults breach the walls,
+    /// and sieges and cluster drops aim at the traps and the wall to break.</summary>
+    public bool KillBox;
+
+    public const int MaxTraps = 40;
+
     // ---- captives, intel and defectors (C10)
 
     public const int MaxIntel = 40;
@@ -228,6 +241,15 @@ public sealed class CrisisState : IArchivable
         EntrancesDay = today;
     }
 
+    /// <summary>The same probe reports the traps it saw and whether the way in is a kill box: the newest report
+    /// replaces the last.</summary>
+    public void LearnedDefences(IEnumerable<(int X, int Z)> traps, bool killBox, int today)
+    {
+        Traps = traps.Take(MaxTraps).Select(c => new EntranceCell { X = c.X, Z = c.Z }).ToList();
+        TrapsDay = today;
+        KillBox = killBox;
+    }
+
     public int LastOperationDay => History.Count == 0 ? -1 : History.Max(h => h.Day);
 
     public int OperationsSurvived => History.Count(h => h.Outcome == OperationOutcome.Repelled);
@@ -294,6 +316,9 @@ public sealed class CrisisState : IArchivable
         archive.DeepList(ref Holds, "holds");
         archive.DeepList(ref Entrances, "entrances");
         archive.Value(ref EntrancesDay, "entrancesDay", -1);
+        archive.DeepList(ref Traps, "traps");
+        archive.Value(ref TrapsDay, "trapsDay", -1);
+        archive.Value(ref KillBox, "killBox");
         archive.DeepList(ref Captives, "captives");
         archive.DeepList(ref Defectors, "defectors");
         archive.DeepList(ref Intel, "intel");
@@ -322,5 +347,6 @@ public sealed class CrisisState : IArchivable
         History ??= [];
         Holds ??= [];
         Entrances ??= [];
+        Traps ??= [];
     }
 }

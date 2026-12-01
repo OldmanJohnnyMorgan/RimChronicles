@@ -24,7 +24,7 @@ namespace RimChronicles.Game.Crisis.Operations;
 /// reserve after a regroup, has a probe's scouts note the doors they see and report those that got away with, and
 /// records how the operation ended.
 /// </summary>
-public sealed class LordJob_RcOperation : LordJob
+public sealed class LordJob_RcOperation : LordJob, ILordAvoidTraps
 {
     private const int FocusTicks = 250;
 
@@ -68,6 +68,11 @@ public sealed class LordJob_RcOperation : LordJob
 
     private const int ScoutTicks = 250;
 
+    /// <summary>Whether the assault breaches the walls (an Imperial operation, other than the psychic assault, whose
+    /// scouts found a kill box): 1 yes,
+    /// 0 no, -1 not decided yet (decided once, when the graph is first built). Older saves load as 0.</summary>
+    public int breachWalls = -1;
+
     private bool _scoutingDone;
     private bool _ended;
     private bool _reserveSent;
@@ -90,6 +95,10 @@ public sealed class LordJob_RcOperation : LordJob
     }
 
     public override bool GuiltyOnDowned => true;
+
+    /// <summary>As vanilla's smart raids: the troops know about 3 traps in 10 by chance, as well as every trap their
+    /// scouts reported (<see cref="TrapKnowledge"/>).</summary>
+    public float AvoidTrapRatio => 0.3f;
 
     public bool IsChoir => power == Power.Choir.Id;
 
@@ -168,6 +177,14 @@ public sealed class LordJob_RcOperation : LordJob
     {
         var graph = new StateGraph();
         var profile = Profile;
+        if (breachWalls < 0)
+        {
+            // The psychic assault keeps its walk behind the Praetorians (it still knows the scouted traps): breaching
+            // would make every Reclamation attack a breach raid.
+            breachWalls = !IsChoir && operation != CrisisOperations.PsychicAssault && profile.Phases.Any(p => p.Kind == PhaseKind.Assault)
+                && StateFor(power) is { KillBox: true } ? 1 : 0;
+        }
+
         var toils = new Dictionary<string, LordToil>();
         foreach (var phase in profile.Phases)
         {
@@ -179,6 +196,7 @@ public sealed class LordJob_RcOperation : LordJob
                 PhaseKind.Travel => new LordToil_RcTravel(siege?.spot ?? cluster?.spot ?? staging),
                 PhaseKind.Siege => cluster is not null ? new Choir.LordToil_RcClusterSiege() : new LordToil_RcSiege(),
                 PhaseKind.Retrieve => new LordToil_RcRetrieve(),
+                PhaseKind.Assault when breachWalls == 1 => new LordToil_RcBreach(),
                 _ => new LordToil_RcAssault(),
             };
             toils[phase.Name] = toil;
@@ -281,9 +299,13 @@ public sealed class LordJob_RcOperation : LordJob
     public override void LordJobTick()
     {
         base.LordJobTick();
-        if (scouting && lord.CurLordToil is LordToil_RcAssault && Find.TickManager.TicksGame % ScoutTicks == 0)
+        if (Find.TickManager.TicksGame % ScoutTicks == 0 && Map is { } here)
         {
-            Look();
+            TrapKnowledge.Refresh(here); // the troops know what their scouts reported
+            if (scouting && lord.CurLordToil is LordToil_RcAssault)
+            {
+                Look();
+            }
         }
 
         if (operation == CrisisOperations.Retrieval && Find.TickManager.TicksGame % 60 == 0)
@@ -358,7 +380,7 @@ public sealed class LordJob_RcOperation : LordJob
         End(OperationOutcome.Repelled);
     }
 
-    /// <summary>Each scout on its feet notes the colony's doors it can see: within <see cref="ScoutSight"/> cells,
+    /// <summary>Each scout on its feet notes the colony's doors and traps it can see: within <see cref="ScoutSight"/> cells,
     /// with nothing that blocks sight in between (the door itself doesn't count).</summary>
     private void Look()
     {
@@ -368,7 +390,8 @@ public sealed class LordJob_RcOperation : LordJob
         }
 
         var doors = map.listerBuildings.allBuildingsColonist.OfType<Building_Door>().ToList();
-        if (doors.Count == 0)
+        var traps = map.listerBuildings.allBuildingsColonist.OfType<Building_Trap>().ToList();
+        if (doors.Count == 0 && traps.Count == 0)
         {
             return;
         }
@@ -388,6 +411,15 @@ public sealed class LordJob_RcOperation : LordJob
                     scouts.Saw(scout.thingIDNumber, door.Position.x, door.Position.z);
                 }
             }
+
+            foreach (var trap in traps)
+            {
+                if (scout.Position.DistanceTo(trap.Position) <= ScoutSight
+                    && GenSight.LineOfSight(scout.Position, trap.Position, map, skipFirstCell: true))
+                {
+                    scouts.Saw(scout.thingIDNumber, trap.Position.x, trap.Position.z, ScoutLog.Trap);
+                }
+            }
         }
     }
 
@@ -403,20 +435,33 @@ public sealed class LordJob_RcOperation : LordJob
         _scoutingDone = true;
         var lastDay = state.EntrancesDay;
         var report = scouts.Report(staging.x, staging.z);
+        var traps = scouts.TrapReport(staging.x, staging.z);
+        var (pathCells, straight) = scouts.Escaped.Count > 0 ? Route() : (-1, 0f);
+        var killBox = scouts.Escaped.Count > 0 && KillBoxRules.IsKillBox(traps.Count, pathCells, straight);
         if (report.Count > 0)
         {
             state.Learned(report, GenDate.DaysPassed);
         }
 
-        var (label, text) = ScoutText.Letter(IsChoir, scouts.Escaped.Count, report.Count, lastDay);
-        var def = ScoutText.Outcome(scouts.Escaped.Count, report.Count) switch
+        if (report.Count + traps.Count > 0)
         {
-            ScoutOutcome.Reported => LetterDefOf.NegativeEvent,
+            state.LearnedDefences(traps, killBox, GenDate.DaysPassed); // scouts who got close: their word replaces the last
+        }
+
+        if (Map is { } here)
+        {
+            TrapKnowledge.Refresh(here);
+        }
+
+        var (label, text) = ScoutText.Letter(IsChoir, scouts.Escaped.Count, report.Count, traps.Count, killBox, lastDay);
+        var def = ScoutText.Outcome(scouts.Escaped.Count, report.Count + traps.Count) switch
+        {
+            ScoutOutcome.Reported => killBox ? LetterDefOf.ThreatBig : LetterDefOf.NegativeEvent,
             ScoutOutcome.SawNothing => LetterDefOf.NeutralEvent,
             _ => LetterDefOf.PositiveEvent,
         };
-        LookTargets? targets = Map is { } map && report.Count > 0
-            ? new LookTargets(report.Select(c => new TargetInfo(new IntVec3(c.X, 0, c.Z), map)))
+        LookTargets? targets = Map is { } map && report.Count + traps.Count > 0
+            ? new LookTargets(report.Concat(traps).Select(c => new TargetInfo(new IntVec3(c.X, 0, c.Z), map)))
             : null;
         if (IsChoir)
         {
@@ -430,8 +475,23 @@ public sealed class LordJob_RcOperation : LordJob
         if (Prefs.DevMode)
         {
             Log.Message($"[Rim Chronicles] Scouting ({power} {operation}): {scouts.Seen.Count()} door(s) seen, "
-                + $"{scouts.Escaped.Count} scout(s) got away, {report.Count} door(s) reported.");
+                + $"{scouts.SeenTraps.Count()} trap(s) seen, {scouts.Escaped.Count} scout(s) got away, {report.Count} door(s) and "
+                + $"{traps.Count} trap(s) reported; route {pathCells} cells against {straight:0} straight; kill box: {(killBox ? "yes" : "no")}.");
         }
+    }
+
+    /// <summary>The walk the scouts took: from where they came in to the colony's centre through the doors, in cells
+    /// (-1 if there's none), against the straight line. A snaking corridor makes it far longer.</summary>
+    private (int Cells, float Straight) Route()
+    {
+        if (Map is not { } map || SiegeSpotSampler.ColonyCentre(map) is not { } centre || !staging.InBounds(map))
+        {
+            return (-1, 0f);
+        }
+
+        var straight = staging.DistanceTo(centre);
+        using var path = map.pathFinder.FindPathNow(staging, centre, TraverseParms.For(TraverseMode.PassDoors));
+        return (path is { Found: true } ? path.NodesLeftCount : -1, straight);
     }
 
     private void SendReserve()
@@ -514,6 +574,8 @@ public sealed class LordJob_RcOperation : LordJob
         Scribe_Collections.Look(ref scouts.Scouts, "scoutIds", LookMode.Value);
         Scribe_Collections.Look(ref scouts.Xs, "scoutXs", LookMode.Value);
         Scribe_Collections.Look(ref scouts.Zs, "scoutZs", LookMode.Value);
+        Scribe_Collections.Look(ref scouts.Kinds, "scoutKinds", LookMode.Value);
+        Scribe_Values.Look(ref breachWalls, "breachWalls", 0);
         Scribe_Collections.Look(ref scouts.Escaped, "scoutsEscaped", LookMode.Value);
         scouts.Repair();
         operation ??= "";
@@ -545,6 +607,13 @@ public sealed class LordJob_RcOperation : LordJob
 public sealed class LordToil_RcAssault : LordToil
 {
     private const float EscortRadius = 5f;
+
+    /// <summary>As vanilla's smart raids, the troops keep out of the colony turrets' reach where they can (the map's
+    /// avoid grid).</summary>
+    public LordToil_RcAssault()
+    {
+        useAvoidGrid = true;
+    }
 
     public override bool AllowSatisfyLongNeeds => false;
 
@@ -698,6 +767,28 @@ public static class ScoutingDebug
 {
     private const int Frames = 600;
 
+    [DebugAction("Rim Chronicles", "Crisis: report a kill box (Empire)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    public static void KillBoxEmpire() => ReportKillBox(Power.Empire);
+
+    [DebugAction("Rim Chronicles", "Choir crisis: report a kill box", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    public static void KillBoxChoir() => ReportKillBox(Power.Choir);
+
+    /// <summary>As if the power's scouts got away having seen every trap on the map and a kill box: for testing sieges,
+    /// strikes and breaching without a probe.</summary>
+    private static void ReportKillBox(Power power)
+    {
+        if (RimChroniclesGameComponent.Current is not { } component || Find.CurrentMap is not { } map)
+        {
+            return;
+        }
+
+        var traps = map.listerBuildings.allBuildingsColonist.OfType<Building_Trap>().Select(t => (t.Position.x, t.Position.z)).ToList();
+        component.CrisisOf(power).LearnedDefences(traps, killBox: true, GenDate.DaysPassed);
+        TrapKnowledge.Refresh(map);
+        Messages.Message($"Rim Chronicles: {power} now knows {Math.Min(traps.Count, CrisisState.MaxTraps)} trap(s) and a kill box.",
+            MessageTypeDefOf.TaskCompletion, historical: false);
+    }
+
     [DebugAction("Rim Chronicles", "Crisis: show scouting report", allowedGameStates = AllowedGameStates.PlayingOnMap)]
     public static void Show()
     {
@@ -718,22 +809,44 @@ public static class ScoutingDebug
                 lines.Add($"  door at ({e.X}, {e.Z})");
                 map.debugDrawer.FlashCell(new IntVec3(e.X, 0, e.Z), 0.5f, name == "The Empire" ? "E door" : "C door", Frames);
             }
+
+            var power = name == "The Empire" ? Power.Empire : Power.Choir;
+            var standing = KillBoxTargets.KnownTraps(map, power);
+            lines.Add(state.TrapsDay < 0
+                ? "  traps: none reported."
+                : $"  traps: {state.Traps.Count} reported on day {state.TrapsDay}, {standing.Count} still standing; kill box: {(state.KillBox ? "yes" : "no")}.");
+            foreach (var t in standing)
+            {
+                map.debugDrawer.FlashCell(t.Position, 0.1f, "trap", Frames);
+            }
+
+            if (KillBoxTargets.BreachWall(map, power) is { } wall)
+            {
+                lines.Add($"  wall to break: {wall.LabelShort} at {wall.Position}.");
+                map.debugDrawer.FlashCell(wall.Position, 0f, "BREACH", Frames);
+            }
         }
 
         foreach (var job in map.lordManager.lords.Select(l => l.LordJob).OfType<LordJob_RcOperation>().Where(j => j.scouting))
         {
             lines.Add("");
-            lines.Add($"Probe under way ({job.power}, {job.operation}): {job.scouts.Seen.Count()} door(s) seen so far.");
+            lines.Add($"Probe under way ({job.power}, {job.operation}): {job.scouts.Seen.Count()} door(s) and {job.scouts.SeenTraps.Count()} trap(s) seen so far.");
             foreach (var id in job.scouts.Scouts.Distinct())
             {
                 lines.Add($"  scout {id}: saw {job.scouts.SeenBy(id)}{(job.scouts.Escaped.Contains(id) ? ", got away" : "")}");
             }
 
             lines.Add($"  got away: {job.scouts.Escaped.Count}; would report {job.scouts.Report(job.staging.x, job.staging.z).Count} door(s) now.");
-            foreach (var (x, z) in job.scouts.Seen)
+            foreach (var (x, z) in job.scouts.Seen.Concat(job.scouts.SeenTraps))
             {
                 map.debugDrawer.FlashCell(new IntVec3(x, 0, z), 0.9f, "seen", Frames);
             }
+        }
+
+        foreach (var job in map.lordManager.lords.Select(l => l.LordJob).OfType<LordJob_RcOperation>().Where(j => j.breachWalls == 1))
+        {
+            lines.Add("");
+            lines.Add($"Breaching assault ready: {job.operation} ({job.power}) will cut through the walls toward the colony's centre.");
         }
 
         Find.WindowStack.Add(new Dialog_MessageBox(string.Join("\n", lines)));
