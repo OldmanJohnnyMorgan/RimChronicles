@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const outAt = args.indexOf('--out');
-const folder = args.find((a, i) => !a.startsWith('--') && i !== outAt + 1);
+const folder = args.find((a, i) => !a.startsWith('--') && (outAt < 0 || i !== outAt + 1));
 const { pkg } = usePackage(folder);
 const out = outAt >= 0 ? resolve(args[outAt + 1]) : resolve(pkg, 'stills');
 mkdirSync(out, { recursive: true });

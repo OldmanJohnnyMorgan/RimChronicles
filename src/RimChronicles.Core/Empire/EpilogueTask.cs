@@ -33,7 +33,8 @@ public static class EpilogueTask
 
     /// <summary>What the ending means, for the prompt and the template. With a rival, the story ended in the War in
     /// Heaven (W11), and the meaning says how the rival fell.</summary>
-    public static string Meaning(EpilogueCase c, string colony) => (c.Ending, c.Rival) switch
+    /// <summary>What happened, in a sentence or two. A power's name can start with "the", so the first letter is raised.</summary>
+    public static string Meaning(EpilogueCase c, string colony) => Video.EndingText.UpperFirst((c.Ending, c.Rival) switch
     {
         (EmpireEnding.Resistance, _) => $"{colony} and its allies destroyed the capital of {c.Empire}, and the Empire fell.",
         (EmpireEnding.Imperial, { } rival) => $"{c.Empire} won the War in Heaven with {colony} at its side, and {rival} was destroyed. "
@@ -46,7 +47,7 @@ public static class EpilogueTask
         (War.WarEnding.IndependenceTotal, { } rival) => $"{colony} brought down both great powers, {c.Empire} and {rival}. No one is left on the rim to rule it.",
         (_, { } rival) => $"With {rival} destroyed in the War in Heaven, {c.Empire}, the last power left, signed a treaty recognising {colony} as a free state.",
         _ => $"{c.Empire} signed a treaty recognising {colony} as a free state, bound to no one.",
-    };
+    });
 
     public static string Template(EpilogueCase c, string colony)
     {

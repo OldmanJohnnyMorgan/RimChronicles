@@ -149,6 +149,15 @@ public class ExportTests
     public void EndingText_ForTheEndingsWithoutAnEpilogue(string card, string text) =>
         Assert.Equal(text, EndingText.Meaning(card, "Ashford", "Tamsin", ["The Sun Throne"]));
 
+    [Fact]
+    public void Meanings_OpenWithACapital_WhenANameStartsWithThe()
+    {
+        Assert.StartsWith("The Red Knives carried off", EulogyTask.Meaning(new RimChronicles.Core.Snapshots.EulogyCase { Card = VideoEndings.FallenCaptured, Enemy = "the Red Knives" }, "Ashford"));
+        Assert.StartsWith("The Hollow Choir won", RimChronicles.Core.Empire.EpilogueTask.Meaning(
+            new RimChronicles.Core.Snapshots.EpilogueCase { Ending = RimChronicles.Core.Choir.ChoirEnding.Choral, Empire = "the Hollow Choir", Rival = "The Sun Throne" }, "Ashford"));
+        Assert.Equal("", EndingText.UpperFirst(""));
+    }
+
     /// <summary>Writes a sample package's JSON when VIDEO_SAMPLE_DIR is set, to check against the JSON schemas by hand.</summary>
     [Fact]
     public void Sample_ForTheSchemaCheck()

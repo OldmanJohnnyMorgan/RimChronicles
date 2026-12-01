@@ -8,6 +8,11 @@ namespace RimChronicles.Core.Video;
 /// meaning, and the stand-in epilogue in <c>sealed.json</c>.</summary>
 public static class EndingText
 {
+    /// <summary>The text with its first letter in upper case, for a sentence that opens with a name such as
+    /// "the Hollow Choir".</summary>
+    public static string UpperFirst(string text) =>
+        text.Length > 0 && char.IsLower(text[0]) ? char.ToUpperInvariant(text[0]) + text[1..] : text;
+
     /// <summary>One or two sentences on what happened. <paramref name="pawn"/> is the colonist at its centre, if any;
     /// <paramref name="standing"/> the powers still standing, by name.</summary>
     public static string Meaning(string card, string colony, string? pawn, IReadOnlyList<string> standing)

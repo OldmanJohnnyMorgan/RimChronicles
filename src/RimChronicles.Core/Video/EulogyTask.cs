@@ -27,7 +27,7 @@ public static class EulogyTask
     public static string Meaning(EulogyCase c, string colony)
     {
         var enemy = c.Enemy is { Length: > 0 } e ? e : null;
-        return c.Card switch
+        return EndingText.UpperFirst(c.Card switch
         {
             VideoEndings.FallenEmpire => $"{enemy ?? "The Empire"} took {colony}. No one was left to hold the gate.",
             VideoEndings.FallenChoir when c.Converted => $"The last of {colony}'s people went over to {enemy ?? "the Hollow Choir"}. No one was left in the colony.",
@@ -46,7 +46,7 @@ public static class EulogyTask
                 "accident" => $"An accident took the last of {colony}'s people.",
                 _ => $"The rim took the last of {colony}'s people.",
             },
-        };
+        });
     }
 
     public static string Template(EulogyCase c, string colony)

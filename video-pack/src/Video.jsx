@@ -27,7 +27,7 @@ const TEMPLATES = {
   field_report: FieldReport, last_bulletin: LastBulletin, plot_handoff: PlotHandoff, quote_card: QuoteCard,
 };
 // Shots that draw their own text or chrome get no game overlays (letters, date) or subtitles.
-const NO_OVERLAY = new Set(['news_bulletin', 'title_card', 'ending_card', 'credits', 'field_report', 'last_bulletin', 'quote_card']);
+const NO_OVERLAY = new Set(['news_bulletin', 'title_card', 'ending_card', 'memorial_roll', 'credits', 'field_report', 'last_bulletin', 'quote_card']);
 const OWN_CAPTIONS = new Set(['news_bulletin', 'ending_card']);
 
 const LETTER_LABEL = {

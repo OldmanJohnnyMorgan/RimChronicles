@@ -16,8 +16,6 @@ namespace RimChronicles.Game.Video;
 /// </summary>
 public static class VideoExport
 {
-    public const string RepoUrl = "https://github.com/OldmanJohnnyMorgan/RimChronicles";
-
     /// <summary>Email attachments over this size often bounce (most providers cap them at about 25 MB).</summary>
     public const int MaxZipMb = 20;
 
@@ -39,13 +37,7 @@ public static class VideoExport
         var folder = Path.Combine(Root, $"{log.ColonyId}-day{GenDate.DaysPassed}");
         var chronicle = ChronicleFiles.LogOf(log.ColonyId);
         var videoRoot = RimChroniclesMod.VideoRoot ?? "";
-        var schemaDir = SchemaFolder();
-        var slots = new Dictionary<string, string>
-        {
-            ["colony"] = context.Colony, ["card"] = context.Card, ["card_title"] = context.CardTitle,
-            ["founded_day"] = context.Founded.Day.ToString(), ["last_day"] = (context.Ended?.Day ?? context.Exported.Day).ToString(),
-            ["reporter"] = context.ReporterName, ["outlet"] = context.Outlet, ["repo"] = RepoUrl,
-        };
+        var schema = Path.Combine(SchemaFolder(), "manifest.schema.json");
         var main = component.MainThread;
 
         ChronicleFiles.Do(() =>
@@ -55,44 +47,21 @@ public static class VideoExport
             {
                 Directory.CreateDirectory(folder);
                 var export = ChronicleExport.Build(File.Exists(chronicle) ? File.ReadAllLines(chronicle) : [], context);
-                File.WriteAllText(Path.Combine(folder, "chronicle-export.json"), export.ToJsonString(ChronicleExport.Indented));
-                foreach (var name in new[] { "README.txt", "BRIEF.md", "TERMS.txt" })
+                var fonts = Path.Combine(videoRoot, "Cards", "fonts");
+                var kit = new PackageKit
                 {
-                    var source = Path.Combine(videoRoot, name);
-                    if (File.Exists(source))
-                    {
-                        File.WriteAllText(Path.Combine(folder, name), Fill(File.ReadAllText(source), slots));
-                    }
-                }
-
-                var schema = Path.Combine(schemaDir, "manifest.schema.json");
-                if (File.Exists(schema))
-                {
-                    File.Copy(schema, Path.Combine(folder, "manifest.schema.json"), overwrite: true);
-                }
-
-                File.WriteAllText(Path.Combine(folder, "submission.json"), BlankSubmission().ToJsonString(ChronicleExport.Indented));
-                File.WriteAllText(Path.Combine(folder, "manifest.json"), StarterManifest.Build(export).ToJsonString(ChronicleExport.Indented));
-                var cardsDir = Path.Combine(videoRoot, "Cards");
-                var kit = new CardKit
-                {
-                    Read = rel => File.Exists(Path.Combine(cardsDir, rel)) ? File.ReadAllText(Path.Combine(cardsDir, rel)) : null,
-                    Fonts = Directory.Exists(Path.Combine(cardsDir, "fonts"))
-                        ? Directory.GetFiles(Path.Combine(cardsDir, "fonts"), "*.woff2").ToDictionary(f => Path.GetFileName(f), f => Convert.ToBase64String(File.ReadAllBytes(f)))
+                    ReadVideo = rel => File.Exists(Path.Combine(videoRoot, rel)) ? File.ReadAllText(Path.Combine(videoRoot, rel)) : null,
+                    Schema = File.Exists(schema) ? File.ReadAllText(schema) : null,
+                    Fonts = Directory.Exists(fonts)
+                        ? Directory.GetFiles(fonts, "*.woff2").ToDictionary(f => Path.GetFileName(f), f => Convert.ToBase64String(File.ReadAllBytes(f)))
                         : new Dictionary<string, string>(),
                 };
-                var cards = Path.Combine(folder, "cards");
-                Directory.CreateDirectory(cards);
-                foreach (var (name, svg) in CardWriter.All(export, kit))
+                Directory.CreateDirectory(Path.Combine(folder, "cards"));
+                foreach (var (path, text) in VideoPackage.Files(export, kit))
                 {
-                    File.WriteAllText(Path.Combine(cards, name), svg);
+                    File.WriteAllText(Path.Combine(folder, path), text);
                 }
 
-                var ofl = Path.Combine(cardsDir, "fonts", "OFL.txt");
-                if (File.Exists(ofl))
-                {
-                    File.Copy(ofl, Path.Combine(cards, "FONTS-OFL.txt"), overwrite: true);
-                }
                 message = $"Rim Chronicles: video package written to {folder}";
                 if (submission is not null)
                 {
@@ -157,26 +126,6 @@ public static class VideoExport
         var shipped = Path.Combine(RimChroniclesMod.VideoRoot ?? "", "schemas");
         return Directory.Exists(shipped) ? shipped : Path.Combine(RimChroniclesMod.RootDir ?? "", "docs", "SPEC-video-feature", "schemas");
     }
-
-    public static string Fill(string template, IReadOnlyDictionary<string, string> slots)
-    {
-        foreach (var (key, value) in slots)
-        {
-            template = template.Replace("{{" + key + "}}", value, StringComparison.Ordinal);
-        }
-
-        return template;
-    }
-
-    private static JsonObject BlankSubmission() => new()
-    {
-        ["submission_version"] = 1,
-        ["terms"] = "TERMS.txt, consent version 1",
-        ["credit"] = new JsonObject { ["name"] = "Anonymous", ["channel"] = "" },
-        ["reply_to"] = "",
-        ["notes"] = "",
-        ["consent"] = new JsonObject { ["consent_version"] = 1, ["agree_terms"] = false, ["age_ok"] = false, ["own_game"] = false },
-    };
 
     [DebugAction("Rim Chronicles", "Video: export for video", allowedGameStates = AllowedGameStates.Playing)]
     public static void DevExport()

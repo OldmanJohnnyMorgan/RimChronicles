@@ -64,4 +64,8 @@ cards. Fonts (Anton, Fira Sans, Anonymous Pro) are bundled through Fontsource; t
 | `src/timing.js`, `src/reveal.js` | When each line is spoken and each letter lands; shared by the video and the music |
 | `scripts/` | `use`, `validate`, `make`, `stills`, `cards`, `make-audio`, `export-lines` |
 | `sample/` | A small package (a colony that falls to the Empire), used when no package is given |
+
+A package for every ending card, to test the templates against: `dotnet run --project harness/RimChronicles.Eval -- video-gen`
+from the repository root writes them to `results/video/seed-1/<card>/` (synthetic stories, built the same way as Export
+for video).
 | `input/` | The package in use (git-ignored) |
