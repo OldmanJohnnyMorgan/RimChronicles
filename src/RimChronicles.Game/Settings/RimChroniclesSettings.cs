@@ -21,6 +21,9 @@ public sealed class RimChroniclesSettings : ModSettings
     /// <summary>The Awakened Empire major plot (Stage 5); it also needs Royalty.</summary>
     public bool MajorPlot = true;
 
+    /// <summary>Plot characters may ride in the storyteller's own raids (docs/SPEC-storyteller-faces).</summary>
+    public bool StorytellerFaces = true;
+
     /// <summary>How fast the whole story moves: plot starts, beat gaps, stirring, expansion and the War in Heaven's odds
     /// (<see cref="Core.Plots.StoryIntensity"/>).</summary>
     public float StoryIntensity = Core.Plots.StoryIntensity.Default;
@@ -155,6 +158,7 @@ public sealed class RimChroniclesSettings : ModSettings
         Scribe_Values.Look(ref ApiKey, "apiKey", "");
         Scribe_Values.Look(ref NewsCadenceDays, "newsCadenceDays", DefaultNewsCadenceDays);
         Scribe_Values.Look(ref MajorPlot, "majorPlot", true);
+        Scribe_Values.Look(ref StorytellerFaces, "storytellerFaces", true);
         Scribe_Values.Look(ref StoryIntensity, "storyIntensity", Core.Plots.StoryIntensity.Default);
         Scribe_Values.Look(ref Crisis, "crisis", true);
         Scribe_Values.Look(ref HollowChoir, "hollowChoir", true);
