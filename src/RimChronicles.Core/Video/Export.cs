@@ -215,7 +215,7 @@ public static class ChronicleExport
             {
                 var id = (string?)o["pawn"] ?? "";
                 var p = pawns.TryGetValue(id, out var existing) ? existing : new JsonObject { ["id"] = id };
-                foreach (var key in new[] { "name", "pronoun", "role", "founder" })
+                foreach (var key in new[] { "name", "full_name", "pronoun", "age", "traits", "backstory", "role", "title", "founder" })
                 {
                     if (o[key] is { } v)
                     {

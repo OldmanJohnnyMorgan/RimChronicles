@@ -63,8 +63,13 @@
         "properties": {
           "id": { "type": "string", "pattern": "^pawn-" },
           "name": { "type": "string" },
+          "full_name": { "type": "string" },
           "pronoun": { "type": "string" },
+          "age": { "type": "integer" },
+          "traits": { "type": "array", "items": { "type": "string" } },
+          "backstory": { "type": "string" },
           "role": { "type": "string" },
+          "title": { "type": "string" },
           "founder": { "type": "boolean" },
           "dead": { "type": "boolean" },
           "died_day": { "type": "integer" }

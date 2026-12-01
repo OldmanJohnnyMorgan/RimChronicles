@@ -98,6 +98,8 @@ public class CardTests
         Assert.Contains("OREN &amp; SONS", cards.Single(c => c.Name == "11-pawn-oren-sons.svg").Svg);
         var ending = cards.Single(c => c.Name.StartsWith("02-", StringComparison.Ordinal)).Svg;
         Assert.Contains("…</tspan>", ending); // the long epilogue is cut to fit above the scene
+        Assert.DoesNotContain(">…</tspan>", ending); // the ellipsis ends a line of text, not a line of its own
+        Assert.Contains(">\u00a0</tspan>", ending); // a blank line between paragraphs
 
         var lines = CardWriter.Wrap("one two three four five six\n\nseven", 9);
         Assert.Equal(["one two", "three", "four five", "six", "", "seven"], lines);

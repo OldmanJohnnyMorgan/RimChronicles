@@ -1,0 +1,27 @@
+{
+  "name": "rimchronicles-video",
+  "private": true,
+  "type": "module",
+  "description": "Rim Chronicles video pack: turns a video package from the mod (Export for video) into an MP4 with Remotion",
+  "scripts": {
+    "use": "node scripts/use.mjs",
+    "check": "node scripts/make.mjs --check-only",
+    "make": "node scripts/make.mjs",
+    "stills": "node scripts/stills.mjs",
+    "lines": "node scripts/export-lines.mjs",
+    "studio": "node scripts/use.mjs && remotion studio src/index.js",
+    "validate": "node scripts/validate.mjs",
+    "audio": "node scripts/make-audio.mjs",
+    "cards": "node scripts/cards.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anonymous-pro": "5.3.0",
+    "@fontsource/anton": "5.3.0",
+    "@fontsource/fira-sans": "5.3.0",
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.547"
+  }
+}

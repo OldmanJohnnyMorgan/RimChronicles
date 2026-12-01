@@ -32,6 +32,8 @@ dotnet run --project harness/RimChronicles.Eval -- director-report --models gemm
 dotnet run --project harness/RimChronicles.Eval -- director-review --models <id>   # D9: blind review page; then --answers <file> to score it
 ```
 
+Video pack (video feature V8): `cd video-pack && npm install && npm run make -- <package folder>` renders a package from the mod's Export for video; `npm run check`, `stills`, `cards`; see `video-pack/README.md`.
+
 Release: `docs/release.md` (package with `dotnet build src/RimChronicles.Game -c Release -t:PackageRelease`; directors go to the Ollama registry under `TierPresets.RegistryNamespace`).
 
 The real evaluation runs on the reference PC, not in the codespace: set the PC up with `docs/local-setup.md`, then follow `docs/stage0-runbook.md`.
@@ -56,6 +58,8 @@ The decompiled 1.7 source is in `/workspaces/reference/src/` (Assembly-CSharp, R
 | `tests/` | Unit tests for Llm, Core and harness | No |
 | `prompts/` | Versioned prompt templates | No |
 | `training/` | Director-model fine-tuning (Python, WSL2 on the PC; never shipped) | No |
+| `Video/` | The video package's README, AI brief, hosting terms and card templates (shipped with the mod) | No |
+| `video-pack/` | The video pack: Remotion project that renders a package (Node; never shipped) | No |
 | `About/`, `1.7/Assemblies/` | Mod metadata; built DLLs (git-ignored) | Loaded by the game |
 
 Package versions are central in `Directory.Packages.props`. Llm, Core and Game must not reference any NuGet package (`LayeringTests` enforces this for Llm and Core).

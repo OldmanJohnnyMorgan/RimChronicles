@@ -15,7 +15,7 @@ in this folder. Read this brief, then `chronicle-export.json`.
    seconds unless they ask otherwise), the mood and the format (16:9, or 9:16 for vertical clips).
 2. Write a shot list in `manifest.json`, following `manifest.schema.json`. A starter shot list is already there: keep
    its shape and improve it, or replace it.
-3. If you can run commands (Claude Code), check it with the repository's validator: in `video/`,
+3. If you can run commands (Claude Code), check it with the repository's validator: in `video-pack/`,
    `npm run check -- "<this folder>"`. Fix every failure.
 4. Render (`npm run make -- "<this folder>"`) or, without a renderer, give the player the shot list, the script and
    the cards in `cards/` to cut together themselves.

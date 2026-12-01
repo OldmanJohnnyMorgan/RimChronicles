@@ -23,11 +23,11 @@ There are three ways to make the video.
 2. RENDER IT YOURSELF
    You need Node.js 22 and a copy of the Rim Chronicles repository:
      {{repo}}
-   Then, in the repository's video/ folder:
+   Then, in the repository's video-pack/ folder:
      npm install
      npm run make -- "<path to this folder>"
    The video comes out as an MP4 with captions and music. No AI or account needed.
-   To add a voice, see video/README.md: you can plug in any text-to-speech you like.
+   To add a voice, see video-pack/README.md: you can plug in any text-to-speech you like.
 
 3. SEND IT TO RIM CHRONICLES NEWS
    Rim Chronicles News (RCN) on YouTube turns players' colonies into voiced news reports.

@@ -287,6 +287,11 @@ public static class CardWriter
         if (lines.Count > maxLines)
         {
             lines = lines.Take(maxLines).ToList();
+            while (lines.Count > 1 && lines[^1].Length == 0)
+            {
+                lines.RemoveAt(lines.Count - 1); // never end on a blank line
+            }
+
             lines[^1] = lines[^1].TrimEnd('.', ',', ';') + "…";
         }
 
@@ -294,7 +299,8 @@ public static class CardWriter
     }
 
     public static string Rows(IReadOnlyList<string> lines, int x, int lineHeight) =>
-        string.Concat(lines.Select((l, i) => $"<tspan x=\"{x}\" dy=\"{(i == 0 ? 0 : lineHeight)}\">{Esc(l)}</tspan>"));
+        // A blank line holds a no-break space: an empty tspan's dy is dropped, and the paragraphs would run together.
+        string.Concat(lines.Select((l, i) => $"<tspan x=\"{x}\" dy=\"{(i == 0 ? 0 : lineHeight)}\">{(l.Length == 0 ? "\u00a0" : Esc(l))}</tspan>"));
 
     public static string Esc(string text) => WebUtility.HtmlEncode(text);
 
