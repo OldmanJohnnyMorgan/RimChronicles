@@ -41,6 +41,10 @@ public static class WarDriver
         Opposed = Power.All.Where(p => component.Allegiance.StanceToward(p) == PowerStance.Oppose).ToList(),
     };
 
+    /// <summary>The first day either power's Act 3 began, or -1.</summary>
+    public static int Act3Day(RimChroniclesGameComponent component) =>
+        new[] { component.Empire.Act3Day, component.Choir.Act3Day }.Where(d => d >= 0).DefaultIfEmpty(-1).Min();
+
     public static Plot? Plot(RimChroniclesGameComponent component) =>
         component.Plots.Active.FirstOrDefault(p => p.Template == WarInHeaven.TemplateId);
 
@@ -56,10 +60,14 @@ public static class WarDriver
         if (war.State == WarState.NotYet)
         {
             var since = component.Allegiance.WarSince();
+            var act3 = Act3Day(component);
+            var certainDay = RimChroniclesMod.Settings.WarCertainDay;
             if (war.CanStart(component.Empire, component.Choir, since >= 0)
-                && WarInHeaven.StartsToday(today, today - since, Rand.Value, PlotGaps.WarSteepness(), RimChroniclesMod.Settings.WarCertainDay))
+                && WarInHeaven.StartsToday(today, today - since, Rand.Value, PlotGaps.WarSteepness(), certainDay, act3))
             {
-                Begin(component, today, today >= RimChroniclesMod.Settings.WarCertainDay ? $"day {today}" : $"the colony's war went on for {today - since} days");
+                Begin(component, today, today >= certainDay ? $"day {today}"
+                    : WarInHeaven.CertainToday(today, certainDay, act3) ? $"{WarInHeaven.DaysAfterReckoning} days after the reckoning"
+                    : $"the colony's war went on for {today - since} days");
             }
         }
         else if (war.State == WarState.Started && component.Plots.Active.Concat(component.Plots.Finished).All(p => p.Template != WarInHeaven.TemplateId))
@@ -427,7 +435,8 @@ public static class WarDriver
             $"Running: {(Available ? "yes" : "no (needs the major plot, the War in Heaven and Hollow Choir settings, Royalty and Biotech)")}.",
             $"State: {war.State}{(war.StartDay >= 0 ? $" since day {war.StartDay} ({war.Cause})" : "")}. Front: {war.Front}. Destroyed: {string.Join(", ", war.Destroyed.DefaultIfEmpty("none"))}.",
             $"Can start: {war.CanStart(component.Empire, component.Choir, since >= 0)}; the colony's war since day {since}; "
-                + $"odds today {WarInHeaven.Odds(since < 0 ? 0 : today - since, PlotGaps.WarSteepness()):P1}; certain on day {RimChroniclesMod.Settings.WarCertainDay}.",
+                + $"odds today {WarInHeaven.Odds(since < 0 ? 0 : today - since, PlotGaps.WarSteepness()):P1}; certain on day {RimChroniclesMod.Settings.WarCertainDay}"
+                + (Act3Day(component) is var a3 && a3 >= 0 ? $" or day {a3 + WarInHeaven.DaysAfterReckoning} (30 days after the reckoning)" : "") + ".",
             $"Side: {c.Side}; opposed: {string.Join(", ", c.Opposed.Select(p => p.Id).DefaultIfEmpty("none"))}. "
                 + $"Crises send {war.BudgetFactor(RimChroniclesMod.Settings.WarFrontFactor):P0} at the colony.",
             $"Plot: {(Plot(component) is { } plot ? $"{plot.Id}, {plot.Beat}, next beat day {plot.NextBeatDay}, job {plot.Fact(PowerArc.Job)}" : "none")}.",

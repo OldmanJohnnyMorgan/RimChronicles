@@ -2,6 +2,7 @@
 empire:
   state: Awakened
   stateDay: 120
+  reckonDay: -1
   nextStateDay: -1
   nextRumourDay: -1
   trigger: "Wealth"

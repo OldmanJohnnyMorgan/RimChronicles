@@ -187,13 +187,14 @@ public static partial class WorldSummarizer
 
         return Build(new()
         {
-            ["arc"] = c.Template switch
+            ["arc"] = Powers.RumourLetters.Handles(c) ? Powers.RumourLetters.Arc(c.Template) : c.Template switch
             {
                 Plots.Nemesis.NemesisPlot.TemplateId => "Nemesis: a raider who killed or maimed one of the colonists escaped, and the colony has not forgotten.",
                 Plots.LostFamily.LostFamilyArc.TemplateId => "Lost Family: a colonist has a living relative in another faction, far from the colony.",
                 _ => c.Template,
             },
-            ["purpose"] = c.Template == Plots.LostFamily.LostFamilyArc.TemplateId
+            ["purpose"] = Powers.RumourLetters.Handles(c) ? Powers.RumourLetters.Purpose
+                : c.Template == Plots.LostFamily.LostFamilyArc.TemplateId
                 ? Plots.LostFamily.LostFamilyLetters.Purpose(c.Step)
                 : Plots.Nemesis.NemesisLetters.Purpose(c.Step),
             ["facts"] = facts.ToString().TrimEnd(),
@@ -250,6 +251,8 @@ public static partial class WorldSummarizer
         "kinFaction" => "Relative's faction",
         "kinPronoun" => "Relative's pronoun",
         "captor" => "Captors",
+        Powers.RumourLetters.FactionFact => "The power stirring",
+        Powers.RumourLetters.RumourFact => "The rumour",
         _ => key,
     };
 

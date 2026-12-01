@@ -72,11 +72,7 @@ public static class ChoirDriver
 
                 break;
             case PowerState.Stirring:
-                if (saga.Rumour(today, Name, Neighbours(), n => Rand.Range(0, n), Rand.RangeInclusive(PowerSaga.MinRumourGapDays, PowerSaga.MaxRumourGapDays)) is { } rumour)
-                {
-                    Show(component, rumour, today);
-                }
-
+                PowerRumours.TryTell(component, Choir, Name, Neighbours(), ChoirBeats.Current(component), null);
                 break;
             case PowerState.Awakened or PowerState.Ascendant when saga.NextShipRaidDay >= 0 && ChoirFaction.Existing is { } raider:
                 AscentRaids(component, raider, today);
@@ -102,6 +98,7 @@ public static class ChoirDriver
         var ev = component.Choir.Awaken(trigger, detail, today, PlotGaps.Stirring(), Colony);
         Show(component, ev, today);
         ChoirBeats.EnsurePlot(component, today);
+        PowerRumours.TryTell(component, Choir, Name, Neighbours(), ChoirBeats.Current(component), null); // the first, today
         Record(component, today, $"Awaken:{trigger}", Choir.Text.TriggerWhy(trigger, detail, Colony), source, options);
         component.Plots.LastBeatDay = today;
     }

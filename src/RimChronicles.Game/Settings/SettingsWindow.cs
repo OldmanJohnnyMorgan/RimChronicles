@@ -139,10 +139,10 @@ public static class SettingsWindow
                     + "other, rising the longer the colony's war goes on. Your side's victory ends the story.");
                 if (settings.WarInHeaven)
                 {
-                    settings.WarCertainDay = (int)Math.Round(list.SliderLabeled($"    It starts for certain on game day {settings.WarCertainDay}",
+                    settings.WarCertainDay = (int)Math.Round(list.SliderLabeled($"    It starts for certain on game day {settings.WarCertainDay}, or {Core.War.WarInHeaven.DaysAfterReckoning} days after a power's Act 3",
                         settings.WarCertainDay, RimChroniclesSettings.MinWarCertainDay, RimChroniclesSettings.MaxWarCertainDay) / 10f) * 10;
                     settings.WarOddsSteepness = (float)Math.Round(list.SliderLabeled($"    Odds before then: {settings.WarOddsSteepness:0.0}×",
-                        settings.WarOddsSteepness, 0f, 3f, tooltip: "0: only on the certain day. 1: about 5% a day after five and a half months of the colony's war (times the story intensity)."), 1);
+                        settings.WarOddsSteepness, 0f, 3f, tooltip: "0: only on the certain day. 1: about 5% a day after 70 days of the colony's war (times the story intensity)."), 1);
                     settings.WarFrontFactor = (float)Math.Round(list.SliderLabeled($"    While it's on, crises send {settings.WarFrontFactor:P0} of their forces at the colony",
                         settings.WarFrontFactor, 0.5f, 1f, tooltip: "The rest is pulled away to the front."), 2);
                 }

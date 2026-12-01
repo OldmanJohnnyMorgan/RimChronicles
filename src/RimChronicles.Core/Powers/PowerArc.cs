@@ -110,7 +110,7 @@ public static class PowerArc
     /// <summary>Act 2 ends when this many expansions have happened, or the colony has finished this many jobs.</summary>
     public const int ExpansionsForReckoning = 5;
 
-    public const int JobsForReckoning = 3;
+    public const int JobsForReckoning = 4;
 
     /// <summary>Days the Act 1 envoy waits for an answer before the colony counts as neutral.</summary>
     public const int EnvoyTimeoutDays = 5;

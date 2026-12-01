@@ -70,18 +70,18 @@ public class EmpireSagaTests
     public void Awaken_StirsForTheGivenDays_ThenWakes()
     {
         var saga = new PowerSaga();
-        var ev = saga.Awaken(AwakeningTrigger.Wealth, "152000", 40, 25, "Wyrmfold");
+        var ev = saga.Awaken(AwakeningTrigger.Wealth, "152000", 40, 8, "Wyrmfold");
 
         Assert.Equal(PowerState.Stirring, saga.State);
         Assert.Equal(EmpireText.StirringNews, ev.NewsText);
         Assert.Null(ev.LetterLabel);
         Assert.Contains("Wyrmfold's wealth (152000 silver)", saga.Log[^1]);
-        Assert.False(saga.StirringOver(64));
-        Assert.True(saga.StirringOver(65));
+        Assert.False(saga.StirringOver(47));
+        Assert.True(saga.StirringOver(48));
 
-        var woke = saga.Wake(65, "the Sovereign Empire");
+        var woke = saga.Wake(48, "the Sovereign Empire");
         Assert.Equal(PowerState.Awakened, saga.State);
-        Assert.Equal(65, saga.StateDay);
+        Assert.Equal(48, saga.StateDay);
         Assert.Equal("The Empire awakens", woke.LetterLabel);
         Assert.False(saga.StirringOver(100));
     }
@@ -92,27 +92,27 @@ public class EmpireSagaTests
         var saga = new PowerSaga();
         Assert.Null(saga.Rumour(10, "the Empire", ["the Ochre Hand"], _ => 0, 6)); // dormant
 
-        saga.Awaken(AwakeningTrigger.Dev, "", 40, 30, "Wyrmfold");
-        Assert.Null(saga.Rumour(40 + PowerSaga.MinRumourGapDays - 1, "the Empire", ["the Ochre Hand"], _ => 0, 6));
-
-        var rumour = saga.Rumour(45, "the Empire", ["the Ochre Hand"], n => n - 1, 6);
+        saga.Awaken(AwakeningTrigger.Dev, "", 40, 10, "Wyrmfold");
+        var rumour = saga.Rumour(40, "the Empire", ["the Ochre Hand"], n => n - 1, 2); // the first comes the day it stirs
         Assert.Equal("the Empire demanded tribute from the Ochre Hand", rumour?.NewsText);
-        Assert.Null(saga.Rumour(50, "the Empire", ["the Ochre Hand"], _ => 0, 6));
-        Assert.NotNull(saga.Rumour(51, "the Empire", ["the Ochre Hand"], _ => 0, 6));
+        Assert.Null(saga.Rumour(41, "the Empire", ["the Ochre Hand"], _ => 0, 3));
+        Assert.NotNull(saga.Rumour(42, "the Empire", ["the Ochre Hand"], _ => 0, 3));
+        Assert.Null(saga.Rumour(44, "the Empire", ["the Ochre Hand"], _ => 0, 3));
+        Assert.NotNull(saga.Rumour(45, "the Empire", ["the Ochre Hand"], _ => 0, 3));
     }
 
     [Fact]
     public void Expose_RoundTrips_AndToleratesAnOldSave()
     {
         var saga = new PowerSaga { TitleRefusedBy = "Ada" };
-        saga.Awaken(AwakeningTrigger.TitleRefused, "Ada", 40, 30, "Wyrmfold");
+        saga.Awaken(AwakeningTrigger.TitleRefused, "Ada", 40, 10, "Wyrmfold");
         var saving = new DictionaryArchive(ArchiveMode.Saving);
         saga.Expose(saving);
 
         var loaded = new PowerSaga();
         loaded.Expose(new DictionaryArchive(ArchiveMode.Loading, saving.Data));
         Assert.Equal(PowerState.Stirring, loaded.State);
-        Assert.Equal(70, loaded.NextStateDay);
+        Assert.Equal(50, loaded.NextStateDay);
         Assert.Equal(AwakeningTrigger.TitleRefused, loaded.Trigger);
         Assert.Equal("Ada", loaded.TitleRefusedBy);
         Assert.Equal(saga.Log, loaded.Log);

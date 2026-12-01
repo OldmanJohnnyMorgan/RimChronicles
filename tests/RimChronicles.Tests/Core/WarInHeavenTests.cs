@@ -32,21 +32,42 @@ public class WarInHeavenTests
 
     [Theory]
     [InlineData(0, 0)]
-    [InlineData(14, 0)]
-    [InlineData(15, 0)]
-    [InlineData(90, 0.025)]
-    [InlineData(165, 0.05)]
+    [InlineData(9, 0)]
+    [InlineData(10, 0)]
+    [InlineData(40, 0.025)]
+    [InlineData(70, 0.05)]
     [InlineData(1000, 0.1)] // capped
     public void TheOdds_RiseWithTheLengthOfTheWar(int warDays, double odds) =>
         Assert.Equal(odds, WarInHeaven.Odds(warDays), 6);
 
     [Fact]
-    public void Day600_StartsItForCertain()
+    public void Day180_StartsItForCertain()
     {
-        Assert.True(WarInHeaven.StartsToday(600, 0, 0.99));
-        Assert.False(WarInHeaven.StartsToday(599, 0, 0.0001));
-        Assert.True(WarInHeaven.StartsToday(400, 165, 0.04));
-        Assert.False(WarInHeaven.StartsToday(400, 165, 0.06));
+        Assert.True(WarInHeaven.StartsToday(180, 0, 0.99));
+        Assert.False(WarInHeaven.StartsToday(179, 0, 0.0001));
+        Assert.True(WarInHeaven.StartsToday(150, 70, 0.04));
+        Assert.False(WarInHeaven.StartsToday(150, 70, 0.06));
+        Assert.True(WarInHeaven.StartsToday(600, 0, 0.99, certainDay: 600)); // the setting moves it
+    }
+
+    [Fact]
+    public void ThirtyDaysAfterTheFirstReckoning_StartsItForCertain()
+    {
+        Assert.False(WarInHeaven.StartsToday(119, 0, 0.99, act3Day: 90));
+        Assert.True(WarInHeaven.StartsToday(120, 0, 0.99, act3Day: 90));
+        Assert.False(WarInHeaven.StartsToday(120, 0, 0.99, act3Day: -1)); // no reckoning yet
+    }
+
+    [Fact]
+    public void TheAct3Day_IsTheReckoning_OrTheStateDayInAnOlderSave()
+    {
+        var saga = Awake(Power.Empire);
+        Assert.Equal(-1, saga.Act3Day);
+        saga.Reckon(ascendant: true, 95);
+        Assert.Equal(95, saga.Act3Day);
+
+        var old = new PowerSaga { State = PowerState.Broken, StateDay = 88 }; // reckoned before ReckonDay was saved
+        Assert.Equal(88, old.Act3Day);
     }
 
     [Fact]

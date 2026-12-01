@@ -21,9 +21,10 @@ public class StoryIntensityTests
         var template = new PlotTemplate { Id = "Nemesis" };
         book.Start(template, ProtagonistSlot.ForPawn("p1", "Anouk"), 10, 0, "first");
 
-        Assert.NotNull(book.CannotStart(template, 20, _ => template)); // default: 15 days
-        Assert.Null(book.CannotStart(template, 20, _ => template, intensity: 2f)); // 8 days
-        Assert.Contains("day 40", book.CannotStart(template, 30, _ => template, intensity: 0.5f)); // 30 days
+        Assert.NotNull(book.CannotStart(template, 19, _ => template)); // default: 10 days
+        Assert.Null(book.CannotStart(template, 20, _ => template));
+        Assert.Null(book.CannotStart(template, 15, _ => template, intensity: 2f)); // 5 days
+        Assert.Contains("day 30", book.CannotStart(template, 25, _ => template, intensity: 0.5f)); // 20 days
     }
 
     [Theory]
