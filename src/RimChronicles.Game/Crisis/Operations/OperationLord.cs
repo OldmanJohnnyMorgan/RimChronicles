@@ -9,6 +9,8 @@ using RimChronicles.Game.Crisis.Psykers;
 using RimChronicles.Game.Crisis.Siege;
 using RimChronicles.Game.Crisis.Units;
 using RimChronicles.Game.Empire;
+using RimChronicles.Game.Engine;
+using LudeonTK;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -19,7 +21,8 @@ namespace RimChronicles.Game.Crisis.Operations;
 /// <summary>
 /// A crisis operation's lord (crisis C6): its state graph is built from Core's <see cref="OperationProfile"/>, so the
 /// phases and the retreat rules tested there are the ones that run. It keeps the squad's focus target, sends in the
-/// reserve after a regroup, has a probe report the colony's entrances, and records how the operation ended.
+/// reserve after a regroup, has a probe's scouts note the doors they see and report those that got away with, and
+/// records how the operation ended.
 /// </summary>
 public sealed class LordJob_RcOperation : LordJob
 {
@@ -53,6 +56,19 @@ public sealed class LordJob_RcOperation : LordJob
 
     public List<Pawn?> commandedBy = [];
 
+    /// <summary>A probe made since the scouting rework (2026-12-01): its scouts note the doors they see, and only what
+    /// the ones who got away saw is reported. False for older saves' operations, which report nothing.</summary>
+    public bool scouting;
+
+    /// <summary>The probe's sightings and who got away.</summary>
+    public ScoutLog scouts = new();
+
+    /// <summary>A scout sees a door this close, with a clear line to it.</summary>
+    public const float ScoutSight = 20f;
+
+    private const int ScoutTicks = 250;
+
+    private bool _scoutingDone;
     private bool _ended;
     private bool _reserveSent;
     private int _focusTick = -1;
@@ -70,6 +86,7 @@ public sealed class LordJob_RcOperation : LordJob
         this.staging = staging;
         this.target = target;
         this.dev = dev;
+        scouting = OperationProfiles.For(operation) is { } profile && profile.Find(profile.Start)?.Kind == PhaseKind.Probe;
     }
 
     public override bool GuiltyOnDowned => true;
@@ -104,6 +121,15 @@ public sealed class LordJob_RcOperation : LordJob
     public override void Notify_PawnLost(Pawn p, PawnLostCondition condition)
     {
         base.Notify_PawnLost(p, condition);
+        if (scouting && condition == PawnLostCondition.ExitedMap)
+        {
+            scouts.GotAway(p.thingIDNumber);
+            if (p.carryTracker?.CarriedThing is Pawn { Dead: false } carried)
+            {
+                scouts.GotAway(carried.thingIDNumber); // a downed scout carried off by a comrade gets away too
+            }
+        }
+
         if (!IsChoir || condition is not (PawnLostCondition.Killed or PawnLostCondition.Incapped or PawnLostCondition.MadePrisoner))
         {
             return;
@@ -219,9 +245,9 @@ public sealed class LordJob_RcOperation : LordJob
 
     private void OnLink(Phase from, PhaseLink link)
     {
-        if (from.Kind == PhaseKind.Probe)
+        if (from.Kind == PhaseKind.Probe && scouting)
         {
-            ReportEntrances();
+            Look(); // a last look before pulling back
         }
 
         var to = Profile.Find(link.To)?.Kind;
@@ -255,6 +281,11 @@ public sealed class LordJob_RcOperation : LordJob
     public override void LordJobTick()
     {
         base.LordJobTick();
+        if (scouting && lord.CurLordToil is LordToil_RcAssault && Find.TickManager.TicksGame % ScoutTicks == 0)
+        {
+            Look();
+        }
+
         if (operation == CrisisOperations.Retrieval && Find.TickManager.TicksGame % 60 == 0)
         {
             TryFree();
@@ -323,24 +354,83 @@ public sealed class LordJob_RcOperation : LordJob
     public override void Cleanup()
     {
         base.Cleanup();
+        FinishScouting();
         End(OperationOutcome.Repelled);
     }
 
-    /// <summary>A probe found the colony's doors: the ones nearest where it came in are what later raids aim for.</summary>
-    private void ReportEntrances()
+    /// <summary>Each scout on its feet notes the colony's doors it can see: within <see cref="ScoutSight"/> cells,
+    /// with nothing that blocks sight in between (the door itself doesn't count).</summary>
+    private void Look()
     {
-        if (StateFor(power) is not { } state || Map is null)
+        if (Map is not { } map)
         {
             return;
         }
 
-        var doors = Map.listerBuildings.allBuildingsColonist.OfType<Building_Door>()
-            .OrderBy(d => d.Position.DistanceTo(staging))
-            .Select(d => (d.Position.x, d.Position.z))
-            .ToList();
-        if (doors.Count > 0)
+        var doors = map.listerBuildings.allBuildingsColonist.OfType<Building_Door>().ToList();
+        if (doors.Count == 0)
         {
-            state.Learned(doors, GenDate.DaysPassed);
+            return;
+        }
+
+        foreach (var scout in lord.ownedPawns)
+        {
+            if (!scout.Spawned || scout.Downed || scout.Dead || scout.Map != map)
+            {
+                continue;
+            }
+
+            foreach (var door in doors)
+            {
+                if (scout.Position.DistanceTo(door.Position) <= ScoutSight
+                    && GenSight.LineOfSight(scout.Position, door.Position, map, skipFirstCell: true))
+                {
+                    scouts.Saw(scout.thingIDNumber, door.Position.x, door.Position.z);
+                }
+            }
+        }
+    }
+
+    /// <summary>The probe is over (everyone gone): the doors its escaped scouts saw become the power's report, nearest
+    /// where it came in first, and a letter tells the colony how it went.</summary>
+    private void FinishScouting()
+    {
+        if (!scouting || _scoutingDone || StateFor(power) is not { } state)
+        {
+            return;
+        }
+
+        _scoutingDone = true;
+        var lastDay = state.EntrancesDay;
+        var report = scouts.Report(staging.x, staging.z);
+        if (report.Count > 0)
+        {
+            state.Learned(report, GenDate.DaysPassed);
+        }
+
+        var (label, text) = ScoutText.Letter(IsChoir, scouts.Escaped.Count, report.Count, lastDay);
+        var def = ScoutText.Outcome(scouts.Escaped.Count, report.Count) switch
+        {
+            ScoutOutcome.Reported => LetterDefOf.NegativeEvent,
+            ScoutOutcome.SawNothing => LetterDefOf.NeutralEvent,
+            _ => LetterDefOf.PositiveEvent,
+        };
+        LookTargets? targets = Map is { } map && report.Count > 0
+            ? new LookTargets(report.Select(c => new TargetInfo(new IntVec3(c.X, 0, c.Z), map)))
+            : null;
+        if (IsChoir)
+        {
+            StoryLetters.ChoirCrisis(label, text, def, targets, record: false);
+        }
+        else
+        {
+            StoryLetters.Crisis(label, text, def, targets, record: false);
+        }
+
+        if (Prefs.DevMode)
+        {
+            Log.Message($"[Rim Chronicles] Scouting ({power} {operation}): {scouts.Seen.Count()} door(s) seen, "
+                + $"{scouts.Escaped.Count} scout(s) got away, {report.Count} door(s) reported.");
         }
     }
 
@@ -418,6 +508,14 @@ public sealed class LordJob_RcOperation : LordJob
         Scribe_Values.Look(ref power, "power", Power.Empire.Id);
         Scribe_Collections.Look(ref commanded, "commanded", LookMode.Reference);
         Scribe_Collections.Look(ref commandedBy, "commandedBy", LookMode.Reference);
+        Scribe_Values.Look(ref scouting, "scouting");
+        Scribe_Values.Look(ref _scoutingDone, "scoutingDone");
+        scouts ??= new ScoutLog();
+        Scribe_Collections.Look(ref scouts.Scouts, "scoutIds", LookMode.Value);
+        Scribe_Collections.Look(ref scouts.Xs, "scoutXs", LookMode.Value);
+        Scribe_Collections.Look(ref scouts.Zs, "scoutZs", LookMode.Value);
+        Scribe_Collections.Look(ref scouts.Escaped, "scoutsEscaped", LookMode.Value);
+        scouts.Repair();
         operation ??= "";
         power ??= Power.Empire.Id;
         commanded ??= [];
@@ -593,4 +691,51 @@ public static class CrisisDefs
     public static DutyDef RimChronicles_Command = null!;
 
     static CrisisDefs() => DefOfHelper.EnsureInitializedInCtor(typeof(CrisisDefs));
+}
+
+/// <summary>Dev Mode: what each power's scouts know about the colony, and what a probe under way has seen so far.</summary>
+public static class ScoutingDebug
+{
+    private const int Frames = 600;
+
+    [DebugAction("Rim Chronicles", "Crisis: show scouting report", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    public static void Show()
+    {
+        if (RimChroniclesGameComponent.Current is not { } component || Find.CurrentMap is not { } map)
+        {
+            return;
+        }
+
+        var today = GenDate.DaysPassed;
+        var lines = new List<string>();
+        foreach (var (name, state) in new[] { ("The Empire", component.Crisis), ("The Hollow Choir", component.ChoirCrisis) })
+        {
+            lines.Add(state.EntrancesDay < 0
+                ? $"{name}: no report."
+                : $"{name}: {state.Entrances.Count} door(s), reported on day {state.EntrancesDay} ({today - state.EntrancesDay} day(s) ago).");
+            foreach (var e in state.Entrances)
+            {
+                lines.Add($"  door at ({e.X}, {e.Z})");
+                map.debugDrawer.FlashCell(new IntVec3(e.X, 0, e.Z), 0.5f, name == "The Empire" ? "E door" : "C door", Frames);
+            }
+        }
+
+        foreach (var job in map.lordManager.lords.Select(l => l.LordJob).OfType<LordJob_RcOperation>().Where(j => j.scouting))
+        {
+            lines.Add("");
+            lines.Add($"Probe under way ({job.power}, {job.operation}): {job.scouts.Seen.Count()} door(s) seen so far.");
+            foreach (var id in job.scouts.Scouts.Distinct())
+            {
+                lines.Add($"  scout {id}: saw {job.scouts.SeenBy(id)}{(job.scouts.Escaped.Contains(id) ? ", got away" : "")}");
+            }
+
+            lines.Add($"  got away: {job.scouts.Escaped.Count}; would report {job.scouts.Report(job.staging.x, job.staging.z).Count} door(s) now.");
+            foreach (var (x, z) in job.scouts.Seen)
+            {
+                map.debugDrawer.FlashCell(new IntVec3(x, 0, z), 0.9f, "seen", Frames);
+            }
+        }
+
+        Find.WindowStack.Add(new Dialog_MessageBox(string.Join("\n", lines)));
+    }
 }
