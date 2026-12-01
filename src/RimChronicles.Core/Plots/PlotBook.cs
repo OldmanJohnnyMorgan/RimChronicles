@@ -12,7 +12,7 @@ namespace RimChronicles.Core.Plots;
 public sealed class PlotBook : IArchivable
 {
     public const int MaxActive = 3;
-    public const int NewPlotGapDays = 15;
+    public const int NewPlotGapDays = 10;
     public const int BeatSpacingDays = 2;
 
     /// <summary>A plot with a job under way (a quest, or a letter awaiting its answer) is checked this often, so the

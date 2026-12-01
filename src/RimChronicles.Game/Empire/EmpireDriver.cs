@@ -70,11 +70,7 @@ public static class EmpireDriver
                 ExpandOnce(component, empire, today);
                 break;
             case PowerState.Stirring:
-                if (saga.Rumour(today, empire.Name, Neighbours(empire), n => Rand.Range(0, n), Rand.RangeInclusive(PowerSaga.MinRumourGapDays, PowerSaga.MaxRumourGapDays)) is { } rumour)
-                {
-                    Show(component, rumour, today, empire);
-                }
-
+                Powers.PowerRumours.TryTell(component, Power.Empire, empire.Name, Neighbours(empire), EmpireBeats.Current(component), empire);
                 break;
         }
     }
@@ -225,6 +221,7 @@ public static class EmpireDriver
             PlotGaps.Stirring(), Colony);
         Show(component, ev, today, empire);
         EmpireBeats.EnsurePlot(component, today);
+        Powers.PowerRumours.TryTell(component, Power.Empire, empire.Name, Neighbours(empire), EmpireBeats.Current(component), empire); // the first, today
         Record(component, today, $"Awaken:{trigger}", EmpireText.TriggerWhy(trigger, detail, Colony), source, options);
         component.Plots.LastBeatDay = today;
         if (Prefs.DevMode)

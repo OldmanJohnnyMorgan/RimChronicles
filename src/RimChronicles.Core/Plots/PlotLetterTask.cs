@@ -22,6 +22,11 @@ public static class PlotLetterTask
     /// <summary>The template letter for a case: the fallback, and the plain version given to the model.</summary>
     public static (string Label, string Text) Template(PlotLetterCase c, string colony)
     {
+        if (Powers.RumourLetters.Handles(c))
+        {
+            return Powers.RumourLetters.Template(c, colony);
+        }
+
         return c.Template switch
         {
             NemesisPlot.TemplateId => NemesisLetters.ForStep(c.Step, NemesisLetters.Facts.From(c.Facts, c.Protagonist, colony), BountyCost(c)),

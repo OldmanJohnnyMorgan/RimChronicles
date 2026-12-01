@@ -4,8 +4,8 @@
     <defName>Nemesis</defName>
     <label>nemesis</label>
     <description>A raider who killed or maimed a colonist and escaped comes back into the colony's story.</description>
-    <minGapDays>5</minGapDays>
-    <maxGapDays>15</maxGapDays>
+    <minGapDays>3</minGapDays>
+    <maxGapDays>8</maxGapDays>
     <inheritanceMutation>the hunt becomes revenge, carried by the heir</inheritanceMutation>
   </RimChronicles.Game.Plots.PlotTemplateDef>
   <RimChronicles.Game.Plots.PlotTemplateDef>
@@ -13,15 +13,15 @@
     <label>silent press</label>
     <description>The colony silenced the reporter. The news stops; clues follow; then the outlet sends an envoy.</description>
     <countsTowardCap>false</countsTowardCap>
-    <minGapDays>4</minGapDays>
-    <maxGapDays>8</maxGapDays>
+    <minGapDays>3</minGapDays>
+    <maxGapDays>5</maxGapDays>
   </RimChronicles.Game.Plots.PlotTemplateDef>
   <RimChronicles.Game.Plots.PlotTemplateDef>
     <defName>LostFamily</defName>
     <label>lost family</label>
     <description>A colonist has living kin in another faction. Letters come; then the kin is taken captive, and a rescue is possible.</description>
-    <minGapDays>4</minGapDays>
-    <maxGapDays>10</maxGapDays>
+    <minGapDays>3</minGapDays>
+    <maxGapDays>6</maxGapDays>
     <inheritanceMutation>the search for the relative passes to the heir</inheritanceMutation>
   </RimChronicles.Game.Plots.PlotTemplateDef>
   <RimChronicles.Game.Plots.PlotTemplateDef>
@@ -29,16 +29,16 @@
     <label>awakened empire</label>
     <description>The major plot: the Empire wakes, asks the colony's stance, and takes the rim settlement by settlement.</description>
     <countsTowardCap>false</countsTowardCap>
-    <minGapDays>6</minGapDays>
-    <maxGapDays>12</maxGapDays>
+    <minGapDays>4</minGapDays>
+    <maxGapDays>8</maxGapDays>
   </RimChronicles.Game.Plots.PlotTemplateDef>
   <RimChronicles.Game.Plots.PlotTemplateDef>
     <defName>HollowChoir</defName>
     <label>hollow choir</label>
     <description>The Empire's old enemy (War in Heaven): the Choir wakes, asks the colony's stance, and takes the rim settlement by settlement.</description>
     <countsTowardCap>false</countsTowardCap>
-    <minGapDays>6</minGapDays>
-    <maxGapDays>12</maxGapDays>
+    <minGapDays>4</minGapDays>
+    <maxGapDays>8</maxGapDays>
   </RimChronicles.Game.Plots.PlotTemplateDef>
   <RimChronicles.Game.Plots.PlotTemplateDef>
     <defName>ImperialCrisis</defName>
@@ -61,7 +61,7 @@
     <label>war in heaven</label>
     <description>The Empire and the Hollow Choir at war in full (War in Heaven W10): the colony's side gives it jobs against the rival, up to the final push on the rival's capital, and the war ends in the side's victory, or the colony's independence.</description>
     <countsTowardCap>false</countsTowardCap>
-    <minGapDays>6</minGapDays>
-    <maxGapDays>12</maxGapDays>
+    <minGapDays>4</minGapDays>
+    <maxGapDays>8</maxGapDays>
   </RimChronicles.Game.Plots.PlotTemplateDef>
 </Defs>

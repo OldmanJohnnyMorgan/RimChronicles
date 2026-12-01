@@ -106,6 +106,8 @@ public class EmpireArcTests
         book.Advance(plot, PlotBeat.Complication, 60, 6, "marches");
         plot.SetFact(PowerArc.Wins, "2");
         plot.SetFact(PowerArc.Losses, "1");
+        Assert.DoesNotContain("Act3:Reckoning", Ids(plot, saga)); // 3 jobs: not yet (4 since the pacing pass)
+        plot.SetFact(PowerArc.Losses, "2");
         Assert.Equal(["Act3:Reckoning"], Ids(plot, saga));
 
         plot.SetFact(PowerArc.Wins, "0");

@@ -38,8 +38,8 @@ public class PlotEngineTests
         Assert.Null(book.CannotStart(Nemesis, 0, Lookup));
 
         book.Start(Nemesis, ProtagonistSlot.ForPawn("a", "A"), 0, 1, "x");
-        Assert.Contains("next may start on day 15", book.CannotStart(Nemesis, 14, Lookup));
-        Assert.Null(book.CannotStart(Nemesis, 15, Lookup));
+        Assert.Contains("next may start on day 10", book.CannotStart(Nemesis, 9, Lookup));
+        Assert.Null(book.CannotStart(Nemesis, 10, Lookup));
 
         book.Start(Nemesis, ProtagonistSlot.ForPawn("b", "B"), 15, 1, "x");
         book.Start(Nemesis, ProtagonistSlot.ForPawn("c", "C"), 30, 1, "x");

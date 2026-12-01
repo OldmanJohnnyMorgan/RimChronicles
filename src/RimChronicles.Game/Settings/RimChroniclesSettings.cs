@@ -34,8 +34,16 @@ public sealed class RimChroniclesSettings : ModSettings
     /// <summary>The War in Heaven (W10): the Empire and the Hollow Choir fight it out once both are awake.</summary>
     public bool WarInHeaven = true;
 
-    public const int MinWarCertainDay = 200;
-    public const int MaxWarCertainDay = 1500;
+    public const int MinWarCertainDay = 120;
+    public const int MaxWarCertainDay = 600;
+
+    /// <summary>The certain day's default before the pacing pass of 2026-12-01; a config still on it moves to the new one.</summary>
+    private const int OldWarCertainDay = 600;
+
+    /// <summary>Which pacing defaults this config has seen: 0 before 2026-12-01, 1 since.</summary>
+    private int _pacingVersion = PacingVersion;
+
+    private const int PacingVersion = 1;
 
     /// <summary>The game day it starts for certain (spec D3: 600).</summary>
     public int WarCertainDay = Core.War.WarInHeaven.CertainDay;
@@ -176,6 +184,18 @@ public sealed class RimChroniclesSettings : ModSettings
         Scribe_Values.Look(ref DirectorApiKey, "directorApiKey", "");
         Scribe_Values.Look(ref DirectorTier, "directorTier", ModelTier.Minimum);
         Scribe_Values.Look(ref RecordDirectorCases, "recordDirectorCases", false);
+        Scribe_Values.Look(ref _pacingVersion, "pacingVersion", 0);
+        if (Scribe.mode == LoadSaveMode.LoadingVars && _pacingVersion < PacingVersion)
+        {
+            if (WarCertainDay == OldWarCertainDay)
+            {
+                WarCertainDay = Core.War.WarInHeaven.CertainDay; // the old default: take the new one
+            }
+
+            _pacingVersion = PacingVersion;
+        }
+
+        WarCertainDay = Math.Clamp(WarCertainDay, MinWarCertainDay, MaxWarCertainDay);
 
         Endpoint = string.IsNullOrWhiteSpace(Endpoint) ? TierPresets.DefaultEndpoint : Endpoint.Trim();
         Model = string.IsNullOrWhiteSpace(Model) ? TierPresets.ModelFor(ModelTier.Recommended)! : Model.Trim();

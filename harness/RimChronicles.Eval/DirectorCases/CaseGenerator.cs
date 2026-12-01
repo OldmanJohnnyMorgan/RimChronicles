@@ -551,7 +551,10 @@ public static class CaseGenerator
             var startDay = _day - daysInBeat - rng.Next(20, 120);
 
             var war = new WarInHeaven { Front = push ? rng.Next(WarArc.FrontForPush, WarArc.FrontForPush + 4) : rng.Next(-3, WarArc.FrontForPush) };
-            var cause = startDay >= WarInHeaven.CertainDay ? $"day {WarInHeaven.CertainDay} came" : "the war on the rim went on too long";
+            // The certain day the director models were trained with (600; the game's default moved to 180 on 2026-12-01).
+            // Pinned so the generated cases, and the frozen test split, stay as they were.
+            const int TrainedCertainDay = 600;
+            var cause = startDay >= TrainedCertainDay ? $"day {TrainedCertainDay} came" : "the war on the rim went on too long";
             war.Start(startDay, cause);
 
             var allegiance = new Allegiance();
