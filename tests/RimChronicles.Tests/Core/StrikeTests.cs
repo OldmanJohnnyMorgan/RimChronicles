@@ -139,4 +139,23 @@ public class StrikeTests
         Assert.Equal(-1, fresh.State.LastStrikeTick);
         Assert.Null(fresh.State.LastCell);
     }
+
+    [Fact]
+    public void KillBox_TheBreachWallComesFirst_ThenTrapsBunchedTogether()
+    {
+        var candidates = new[] { Target(0, StrikeTargetKind.Trap, value: 2f), Target(20, StrikeTargetKind.Breach), Target(40, StrikeTargetKind.Wall) };
+        var pick = StrikeRules.Pick(candidates, new StrikeState());
+        Assert.Equal(StrikeTargetKind.Breach, pick!.Value.Target.Kind);
+        Assert.Equal(StrikeKind.Shell, pick.Value.Kind);
+        Assert.Equal(StrikeKind.Salvo, StrikeRules.KindFor(Target(0, StrikeTargetKind.Trap)));
+        Assert.Equal(StrikeTargetKind.Trap, StrikeRules.Pick(candidates.Take(1).Concat(candidates.Skip(2)), new StrikeState())!.Value.Target.Kind);
+        Assert.True(StrikeRules.Score(Target(0, StrikeTargetKind.Breach), SiegeGoal.BreakWalls) > StrikeRules.Score(Target(0, StrikeTargetKind.Breach), SiegeGoal.None));
+    }
+
+    [Fact]
+    public void KillBox_ATurretStillOutranksASingleTrap()
+    {
+        var pick = StrikeRules.Pick([Target(0, StrikeTargetKind.Trap), Target(20, StrikeTargetKind.Turret)], new StrikeState());
+        Assert.Equal(StrikeTargetKind.Turret, pick!.Value.Target.Kind);
+    }
 }

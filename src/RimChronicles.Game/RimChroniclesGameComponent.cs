@@ -46,6 +46,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
         // Static Dev Mode and lookup state from the last game (code review fix 9). Maps load after this.
         Game.Crisis.Psykers.PsykerLog.Reset();
         Game.Crisis.Sites.MapComponent_RcCitadel.Shielded.Clear();
+        Game.Crisis.Operations.TrapKnowledge.Clear();
     }
 
     /// <summary>The game is over (quit to the main menu, or another game replaced it): stops its background work and

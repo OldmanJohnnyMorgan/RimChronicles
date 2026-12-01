@@ -36,6 +36,9 @@ crisis:
   holds: []
   entrances: []
   entrancesDay: -1
+  traps: []
+  trapsDay: -1
+  killBox: False
   captives: []
   defectors: []
   intel: []

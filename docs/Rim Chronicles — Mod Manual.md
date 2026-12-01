@@ -469,8 +469,8 @@ The siege planner samples spots around the colony. It scores them on staying out
 - **Cooldown:** 1,800 ticks (about 30 s) between strikes on a map.
 - **Cap per raid:** the budget ÷ 1,200, rounded, between 1 and 6.
 - **Never** within 4 cells of the last strike, under overhead mountain, or anywhere an Empire unit is in the blast.
-- **Target scores:** turret 3 × value, a group of 2+ colonists 2 per colonist, power 2 × value, leader 2 × value, food 1 × value, wall 0.5 × value, plus 0.5 for each colonist nearby. The siege goal multiplies these.
-- **Strike type:** a single **shell** for precise targets, a **salvo** for groups and walls, and a **power beam** for fields and stores, but only when no ally is within its 15-cell fires.
+- **Target scores:** turret 3 × value, a group of 2+ colonists 2 per colonist, power 2 × value, leader 2 × value, food 1 × value, wall 0.5 × value, plus 0.5 for each colonist nearby. With a kill box on the scouting report, also the wall to break 4 × value and known traps 1.5 × value (see *Scouting*). The siege goal multiplies these.
+- **Strike type:** a single **shell** for precise targets (including the wall to break), a **salvo** for groups, walls and traps, and a **power beam** for fields and stores, but only when no ally is within its 15-cell fires.
 
 ### Captives, interrogation and intel
 
@@ -900,7 +900,24 @@ In RimWorld, a *lord* is the group brain that runs a raid. It moves through *toi
 
 **How results count.** A loss threshold counts as *repelled*, and *Abandoned* counts as *aborted*. Anything else counts as *succeeded*: a probe running out its timer, a hunt that downs its target, a retrieval that frees its captive. If the lord disappears without ending properly (everyone dead, downed or gone), it counts as repelled. Two repelled operations move the crisis from Probing to Reclamation; a probe that leaves on its timer doesn't count.
 
-**Scouting.** A probing raid or swarm only learns what its scouts see and bring home. Each scout notes the doors it can see (within 20 cells, with nothing blocking the view), and only the doors seen by scouts who got off the map alive go into the report; a downed scout carried off by a comrade counts. Kill or capture the whole probe and it learns nothing: the power keeps its older report, if it had one. A new report replaces the old one. A letter tells you how it went: *Scouts got away* (or *The Choir has your doors*) when the report is new, *Scouts saw nothing*, or *No scouts got away*. The report only steers where a siege camp is placed, facing the known doors; the director model never sees it. Moving or walling off reported doors spoils it.
+**Scouting.** A probing raid or swarm only learns what its scouts see and bring home. Each scout notes the doors and traps it can see (within 20 cells, with nothing blocking the view, every 250 ticks), and only what scouts who got off the map alive saw goes into the report; a downed scout carried off by a comrade counts. Kill or capture the whole probe and it learns nothing: the power keeps its older report, if it had one. A probe whose escaped scouts got close (saw a door or a trap) replaces the old report.
+
+The report holds:
+
+- **Doors** (up to 6, nearest the probe's entry first): a siege camp faces them.
+- **Traps** (up to 40): the power's troops know them. As in vanilla, a raider who knows a trap walks around it where it can and never sets it off. Traps the scouts didn't see still work, and so does a trap moved since.
+- **Kill box: yes or no.** It's a kill box when the escaped scouts saw **3 or more traps**, or when the walk from their entry to the colony's centre through the doors is at least **40 cells longer and 1.4 times as long** as the straight line (a snaking corridor).
+
+With a kill box on the report:
+
+- **Imperial assaults breach.** Every Imperial operation with an assault phase (standard raids, a siege's final assault, the final assault) uses vanilla's breaching assault instead, aimed at the colony's centre along the straight line from where the troops stand: they cut through the walls rather than walk the corridor. This is decided when the operation starts.
+- **Siege mortars** put 60% of their shots on the kill box: half on **the wall to break** (the first colony wall on the straight line from the camp to the colony's centre), half on the known traps. Mortars scatter up to 9 cells, so this wears the area down rather than picks off single traps.
+- **Orbital strikes and cluster drops** add the wall to break (score 4 × value, a precise shell; ×2 with `Goal:BreakWalls`) and the known traps (1.5 × value, worth more where traps bunch up; a salvo) to their targets. They still need a Herald, Cantor or uplink that can see the target.
+- **The Choir doesn't breach**: its commander AI keeps its mechanitors back. Its cluster drops land near the traps and the wall instead.
+
+All crisis troops also do what vanilla's smart raiders do, report or not: they know about 3 traps in 10 by chance, and keep out of your turrets' reach where they can (the avoid grid).
+
+A letter tells you how the probe went: *Scouts got away* (or *The Choir has your doors*), *They found the kill box*, *Scouts saw nothing*, or *No scouts got away*. The director model never sees the report. Moving the doors and traps the scouts saw spoils it.
 
 ### Duties
 
@@ -1049,11 +1066,11 @@ Turn on **Development mode**. Every action below is in the debug menu under the 
 | Minor arcs | Nemesis: force seed, show grudges; Lost Family: force seed; Silent Press: silence the reporter, advance |
 | Quests | Quest: Hunt, Rescue, Deliver, Escort, Defend ally, Sabotage, Choice letter (each as a test); test (oldest plot); show links |
 | Empire | Empire: show state, trigger awakening, end stirring now, expansion tick, set stance, promote a minor plot, reach an ending |
-| Imperial crisis | Crisis: show state, decide now, fire operation, fire siege with goal, ask director for a siege goal, ask director for a site, call orbital strike, strike state, show siege scoring, show scouting report (both powers) |
+| Imperial crisis | Crisis: show state, decide now, fire operation, fire siege with goal, ask director for a siege goal, ask director for a site, call orbital strike, strike state, show siege scoring, show scouting report (both powers: doors, traps, kill box, the wall to break), report a kill box (Empire) |
 | Crisis units | Crisis: spawn unit, spawn psyker squad, spawn captive, spawn High Stellarch, Stellarch state, check units, check psycasts, psyker report, psyker debug on/off, grant intel |
 | Crisis maps | Crisis: generate site, batch sites, generate Citadel, batch Citadels, Citadel state, stamp piece, stamp piece as Imperial blueprints, turn pieces, check pieces |
 | Hollow Choir | Hollow Choir: show, create faction, trigger stirring, wake now, expand now, raid (1,500 points), grant rank favor, react to the Royal Ascent |
-| Choir crisis | Choir crisis: show state, decide now, fire operation, fire cluster siege with goal, show cluster siege scoring, call cluster drop, drop a resonator, spawn unit, First Voice state, generate Cathedral |
+| Choir crisis | Choir crisis: show state, decide now, fire operation, fire cluster siege with goal, show cluster siege scoring, report a kill box, call cluster drop, drop a resonator, spawn unit, First Voice state, generate Cathedral |
 | Liberations | Liberations: show, tell and offer now (today's conquests too) |
 | Storyteller raids | Faces: show candidates, next raid brings a face (then fire a raid with vanilla's incident tools) |
 | War in Heaven | War in Heaven: show, show allegiance, set side, start now, move the front, destroy a power, reach an ending, send a summons now, return the summoned colonist now, convert the selected colonist |

@@ -17,7 +17,7 @@ part ends with what to send Claude Code. Finished work moves to the record at th
 **Order:**
 
 1. **Part 1: the playtest round**: sieges, crises piling on, liberation quests, faces in raids, pacing, the reporter's
-   hosting quest, scouting.
+   hosting quest, scouting, kill boxes.
 2. **Part 2: the video feature**: endings, the chronicle, Export for video (V13), then the package in Claude (V10).
 3. **Part 3: Stage 0 run for eulogy v1**: a harness run, no API spend.
 5. **Later:** the release, and the topics on hold.
@@ -135,6 +135,30 @@ A probing raid (Empire) or probing swarm (Choir) now reports only the doors its 
 - [ ] 5. The same for the Choir (**Choir crisis: fire operation** → ProbingSwarm): letters say "the Hollow Choir", and
       the Choir's report is separate from the Empire's.
 - [ ] 6. Save and reload mid-probe: the sightings survive (**show scouting report**), and the letter still comes.
+
+### 1h. Kill boxes: known traps, breaching, sieges on the kill box
+
+Build a kill box on a test colony: a wall all round, one opening, a snaking corridor with 4 or more spike traps,
+turrets at the end. Dev Mode on.
+
+- [ ] 1. **Crisis: fire operation** → ProbingRaid, and let some scouts walk the corridor and leave. Letter "They found
+      the kill box": it counts the doors and traps they saw and warns that the Empire will come through the walls.
+      **Crisis: show scouting report**: the traps ("trap"), "kill box: yes", and the wall to break ("BREACH") once a
+      siege camp stands. Player.log has the "Scouting" line with the route length against the straight line.
+- [ ] 2. A second probe: its raiders walk past the traps they know without setting them off (they step round where
+      the corridor is wide enough). A trap you moved or added since still catches them.
+- [ ] 3. **Crisis: fire operation** → a standard raid: its assault breaches (breachers and grenades on the walls),
+      cutting toward the colony's centre on the straight line instead of taking the corridor.
+- [ ] 4. **Crisis: fire siege with goal** (any goal): while the camp stands, most mortar shells land on the
+      corridor's traps and around the wall to break, not across the colony. When it assaults, it breaches.
+- [ ] 5. With a Herald up and seeing the area: orbital strikes hit the wall to break first, then trap clusters.
+- [ ] 6. The Choir (**Choir crisis: report a kill box**, then a cluster siege or any operation with a Cantor up):
+      cluster drops land near the traps and the wall; Choir assaults don't breach.
+- [ ] 7. Without a report (new colony, no probe): crisis raiders still avoid the turrets' field where they can and
+      know some traps (about 3 in 10), as vanilla's smart raids do.
+- [ ] 8. A turret-only kill box (no traps, a long snaking corridor): the probe's letter still says kill box.
+      If it doesn't, send the "Scouting" log line: the route thresholds may need tuning.
+- [ ] 9. Save and reload mid-siege and mid-breach: no errors; the assault still breaches.
 
 **Send Claude Code:** each step's number with pass or fail, what happened, any "Siege travel:" lines, and any red error
 in the log (copy the text).
