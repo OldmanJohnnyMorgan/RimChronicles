@@ -114,6 +114,23 @@ public sealed class GameEnd : IArchivable
 
     public List<FateRecord> Fates = [];
 
+    /// <summary>The epilogue (a victory's) or eulogy (a fall's) as written, without notes; empty until it's written.</summary>
+    public string EpilogueText = "";
+
+    /// <summary>"model" or "template".</summary>
+    public string EpilogueSource = "";
+
+    /// <summary>The prompt id and version ("eulogy/v1"); empty for the template.</summary>
+    public string EpiloguePrompt = "";
+
+    /// <summary>Keeps the epilogue or eulogy once it's written.</summary>
+    public void KeepEpilogue(string text, string source, string prompt)
+    {
+        EpilogueText = text ?? "";
+        EpilogueSource = source ?? "";
+        EpiloguePrompt = prompt ?? "";
+    }
+
     public VideoEnding Ending => VideoEndings.Get(Card);
 
     public string CardTitle => VideoEndings.TryGet(Card, out var e) ? e!.CardTitle(Dev) : Card;
@@ -182,6 +199,12 @@ public sealed class GameEnd : IArchivable
         archive.Value(ref Converted, "converted");
         archive.Value(ref Cause, "cause", "");
         archive.DeepList(ref Fates, "fates");
+        archive.Value(ref EpilogueText, "epilogueText", "");
+        archive.Value(ref EpilogueSource, "epilogueSource", "");
+        archive.Value(ref EpiloguePrompt, "epiloguePrompt", "");
+        EpilogueText ??= "";
+        EpilogueSource ??= "";
+        EpiloguePrompt ??= "";
         Card ??= "";
         ModEnding ??= "";
         Rival ??= "";

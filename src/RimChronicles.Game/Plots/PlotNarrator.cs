@@ -31,15 +31,18 @@ public static class PlotNarrator
             (prompts, tier, fallback) => PlotLetterTask.Build(prompts, c, colony, tier, ThinkingMode.Off, fallback).Definition);
 
     /// <summary>Runs a prose task on a background task and hands the text (model or template) to <paramref name="deliver"/>
-    /// on the main thread. <paramref name="build"/> runs on the background task and must use only plain data.</summary>
+    /// on the main thread. <paramref name="build"/> runs on the background task and must use only plain data.
+    /// <paramref name="keep"/>, if given, also gets the text without the Dev Mode footer, its source ("model" or
+    /// "template") and the prompt version (empty for the template), on the main thread before <paramref name="deliver"/>.</summary>
     public static void Run(RimChroniclesGameComponent component, string what, string templateText, Action<string> deliver,
-        Func<Llm.Prompts.PromptLibrary, ModelTier, IFallback<string>, TaskDefinition<string>> build)
+        Func<Llm.Prompts.PromptLibrary, ModelTier, IFallback<string>, TaskDefinition<string>> build, Action<string, string, string>? keep = null)
     {
         var settings = RimChroniclesMod.Settings;
         var provider = ProviderFactory.CreateProse(settings);
         var prompts = PromptStore.Library;
         if (provider is null || prompts is null)
         {
+            Keep(keep, what, templateText, "template", "");
             deliver(templateText + Footer(Prefs.DevMode, nameof(OutcomeSource.Template), ""));
             return;
         }
@@ -51,12 +54,14 @@ public static class PlotNarrator
         Task.Run(async () =>
         {
             string text;
+            (string Text, string Source, string Version) kept;
             try
             {
                 var definition = build(prompts, tier, new DelegateFallback<string>(() => templateText));
                 var outcome = await new LlmTaskRunner(provider).RunAsync(definition, token).ConfigureAwait(false);
                 ModelNotices.Post(mainThread, outcome.Attempts, "narration");
                 text = outcome.Value + Footer(devMode, outcome.Source.ToString(), outcome.Source == OutcomeSource.Template ? "" : outcome.PromptVersion);
+                kept = outcome.Source == OutcomeSource.Template ? (outcome.Value, "template", "") : (outcome.Value, "model", outcome.PromptVersion);
                 if (outcome.Source == OutcomeSource.Template && devMode)
                 {
                     var why = outcome.Attempts.LastOrDefault() is { } last ? last.Result.Ok ? string.Join("; ", last.Failures) : last.Result.Error : "no attempt";
@@ -71,10 +76,28 @@ public static class PlotNarrator
             {
                 mainThread.Post(() => Log.Error($"[Rim Chronicles] Writing {what} failed; using the template. {ex}"));
                 text = templateText + Footer(devMode, nameof(OutcomeSource.Template), "");
+                kept = (templateText, "template", "");
             }
 
-            mainThread.Post(() => deliver(text));
+            mainThread.Post(() =>
+            {
+                Keep(keep, what, kept.Text, kept.Source, kept.Version);
+                deliver(text);
+            });
         }, token);
+    }
+
+    /// <summary>Hands the text to <paramref name="keep"/>; its failure never stops the delivery.</summary>
+    private static void Keep(Action<string, string, string>? keep, string what, string text, string source, string version)
+    {
+        try
+        {
+            keep?.Invoke(text, source, version);
+        }
+        catch (Exception ex)
+        {
+            Guard.Report($"Keeping {what}", ex);
+        }
     }
 
     /// <summary>In Dev Mode, a grey note of who wrote the letter, as on bulletins.</summary>

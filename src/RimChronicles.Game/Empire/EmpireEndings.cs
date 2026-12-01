@@ -45,9 +45,10 @@ public static class EmpireEndings
     /// epilogue, written by the model or the template, shown with the credits and kept as a letter and in the plot.</summary>
     public static void Epilogue(RimChroniclesGameComponent component, Plot plot, EpilogueCase c)
     {
+        Core.Video.GameEnd? sealedEnd = null;
         try
         {
-            Video.EndingRecorder.Mod(component, c); // seals the story's book (video V2)
+            sealedEnd = Video.EndingRecorder.Mod(component, c); // seals the story's book (video V2)
         }
         catch (Exception ex)
         {
@@ -63,7 +64,8 @@ public static class EmpireEndings
         }
 
         PlotNarrator.Run(component, "the epilogue", template, text => Show(plot, c.Ending, text),
-            (prompts, tier, fallback) => EpilogueTask.Build(prompts, c, colony, tier, ThinkingMode.Off, fallback).Definition);
+            (prompts, tier, fallback) => EpilogueTask.Build(prompts, c, colony, tier, ThinkingMode.Off, fallback).Definition,
+            keep: sealedEnd is null ? null : sealedEnd.KeepEpilogue); // kept for the video (V3)
     }
 
     private static void Show(Plot plot, string ending, string text)

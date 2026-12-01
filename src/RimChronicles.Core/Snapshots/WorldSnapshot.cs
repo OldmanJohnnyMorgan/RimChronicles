@@ -55,6 +55,9 @@ public sealed record WorldSnapshot
     /// <summary>An epilogue to write (the epilogue task, Stage 5 M5), or null.</summary>
     public EpilogueCase? Epilogue { get; init; }
 
+    /// <summary>The colony's fall, for its eulogy (video plan V3); null in other snapshots.</summary>
+    public EulogyCase? Eulogy { get; init; }
+
     /// <summary>The director's decision (prompt v2): which plot decides, and what each allowed option would do.</summary>
     public DirectorCase? Director { get; init; }
 
@@ -283,6 +286,34 @@ public sealed record EpilogueCase
     public IReadOnlyList<EpiloguePerson> People { get; init; } = [];
 
     /// <summary>Plain sentences of what happened in the story, oldest first.</summary>
+    public IReadOnlyList<string> Events { get; init; } = [];
+}
+
+/// <summary>The colony's fall, for its eulogy (video plan V3): which fall card, who did it, and the colonists who
+/// mattered. The eulogy is the fall's epilogue.</summary>
+public sealed record EulogyCase
+{
+    /// <summary>The fall's ending card: <c>fallen-empire</c>, <c>fallen-choir</c>, <c>fallen-nemesis</c>,
+    /// <c>fallen-raid</c>, <c>fallen-captured</c> or <c>fallen-rim</c>.</summary>
+    public required string Card { get; init; }
+
+    /// <summary>The faction behind the fall (the Empire's or the Choir's name, the raiders' or the captors'); null for
+    /// a fall to the rim.</summary>
+    public string? Enemy { get; init; }
+
+    /// <summary>The nemesis's name, for <c>fallen-nemesis</c>.</summary>
+    public string? Nemesis { get; init; }
+
+    /// <summary>For <c>fallen-choir</c>: the last colonists were converted, not killed.</summary>
+    public bool Converted { get; init; }
+
+    /// <summary>For <c>fallen-rim</c>: hunger, cold, heat, disease, animals, mental, accident or unknown.</summary>
+    public string Cause { get; init; } = "unknown";
+
+    /// <summary>Up to four colonists, most important first.</summary>
+    public IReadOnlyList<EpiloguePerson> People { get; init; } = [];
+
+    /// <summary>Plain sentences of what happened, oldest first.</summary>
     public IReadOnlyList<string> Events { get; init; } = [];
 }
 

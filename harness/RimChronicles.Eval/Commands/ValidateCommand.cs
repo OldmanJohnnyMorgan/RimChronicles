@@ -118,6 +118,7 @@ public static class ValidateCommand
                 WorldSummarizer.NewsBulletinTask => WorldSummarizer.ForNewsBulletin(s, tier),
                 RimChronicles.Core.Plots.PlotLetterTask.TaskName => WorldSummarizer.ForPlotLetter(s.PlotLetter!, s.Colony.Name),
                 RimChronicles.Core.Empire.EpilogueTask.TaskName => WorldSummarizer.ForEpilogue(s.Epilogue!, s.Colony.Name),
+                RimChronicles.Core.Video.EulogyTask.TaskName => WorldSummarizer.ForEulogy(s.Eulogy!, s.Colony.Name),
                 _ => WorldSummarizer.ForHandoff(s),
             };
         }

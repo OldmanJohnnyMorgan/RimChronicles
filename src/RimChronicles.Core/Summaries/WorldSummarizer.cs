@@ -233,6 +233,25 @@ public static partial class WorldSummarizer
         });
     }
 
+    /// <summary>The eulogy's input (video plan V3): the colony, what took it, the colonists who mattered and the story's
+    /// events. As the epilogue's, with the fall's meaning in place of the ending's.</summary>
+    public static TaskPromptInput ForEulogy(EulogyCase c, string colony)
+    {
+        var people = new StringBuilder();
+        foreach (var p in c.People)
+        {
+            people.Append(CultureInfo.InvariantCulture, $"- {p.Name} ({p.Pronoun}): {p.Deed}{(p.Dead ? ", and died" : "")}\n");
+        }
+
+        return Build(new()
+        {
+            ["colony"] = colony,
+            ["fall"] = Video.EulogyTask.Meaning(c, colony),
+            ["people"] = people.Length == 0 ? "- (none named)" : people.ToString().TrimEnd(),
+            ["events"] = c.Events.Count == 0 ? "- (none recorded)" : string.Join("\n", c.Events.Select(e => $"- {e}")),
+        });
+    }
+
     private static string FactLabel(string key, string template) => key switch
     {
         "relation" when template == Plots.LostFamily.LostFamilyArc.TemplateId => "Relative's relation to the protagonist",

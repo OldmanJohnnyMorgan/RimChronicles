@@ -54,12 +54,13 @@ public static class EndingRecorder
 
     /// <summary>One of the mod's endings, from its epilogue (every mod ending goes through
     /// <see cref="Empire.EmpireEndings.Epilogue"/>).</summary>
-    public static void Mod(RimChroniclesGameComponent component, EpilogueCase c)
+    /// <returns>The record, if this ending sealed the book (to keep the epilogue in once it's written).</returns>
+    public static GameEnd? Mod(RimChroniclesGameComponent component, EpilogueCase c)
     {
         var rivalDestroyed = c.Rival is not null;
         if (VideoEndings.ForMod(c.Ending, rivalDestroyed) is not { } card)
         {
-            return;
+            return null;
         }
 
         var war = component.War;
@@ -79,7 +80,7 @@ public static class EndingRecorder
             }
         }
 
-        Seal(component, end);
+        return Seal(component, end) ? end : null;
     }
 
     /// <summary>One of vanilla's endings, as its credits are about to show.</summary>
@@ -100,7 +101,10 @@ public static class EndingRecorder
         var end = GameEnd.ForFall(fates, power, faction);
         Stamp(component, end);
         end.Dev |= fates.Any(f => f.Dev);
-        Seal(component, end);
+        if (Seal(component, end))
+        {
+            Eulogy.Write(component, end);
+        }
     }
 
     /// <summary>New wanderers took up a fallen colony: the next book begins.</summary>
@@ -130,7 +134,7 @@ public static class EndingRecorder
     private static bool Standing(RimChroniclesGameComponent component, Power power) =>
         component.SagaOf(power).State is PowerState.Awakened or PowerState.Ascendant or PowerState.Broken && !component.War.IsDestroyed(power);
 
-    private static void Seal(RimChroniclesGameComponent component, GameEnd end)
+    private static bool Seal(RimChroniclesGameComponent component, GameEnd end)
     {
         if (component.Endings.Record(end))
         {
@@ -139,12 +143,25 @@ public static class EndingRecorder
             {
                 Messages.Message($"Rim Chronicles: ending card {end.CardTitle} recorded.", MessageTypeDefOf.NeutralEvent, historical: false);
             }
+
+            return true;
         }
-        else
-        {
-            Log.Message($"[Rim Chronicles] Ending {end.Card} not recorded: book {component.Endings.Book} already ended as {component.Endings.Sealed?.Card ?? "?"} (afterword).");
-        }
+
+        Log.Message($"[Rim Chronicles] Ending {end.Card} not recorded: book {component.Endings.Book} already ended as {component.Endings.Sealed?.Card ?? "?"} (afterword).");
+        return false;
     }
+
+    /// <summary>The pawn with this <c>pawn-*</c> id, living or dead, or null.</summary>
+    public static Pawn? FindPawn(string id) =>
+        id.StartsWith("pawn-", StringComparison.Ordinal) && int.TryParse(id.AsSpan(5), out var n)
+            ? PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead.FirstOrDefault(p => p.thingIDNumber == n)
+            : null;
+
+    /// <summary>The faction with this <c>faction-*</c> id, or null.</summary>
+    public static Faction? FindFaction(string id) =>
+        id.StartsWith("faction-", StringComparison.Ordinal) && int.TryParse(id.AsSpan(8), out var n)
+            ? Find.FactionManager.AllFactions.FirstOrDefault(f => f.loadID == n)
+            : null;
 
     /// <summary>The power whose final operation (the Final Assault or Final Chorus) is on any map, and its faction.</summary>
     private static (string? Power, string? Faction) FinalOperation()

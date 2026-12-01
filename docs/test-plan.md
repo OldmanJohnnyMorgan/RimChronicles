@@ -332,13 +332,18 @@ The director presets are now named as on the Ollama registry (`oldmanjohnnymorga
 - **Stage 0 run for epilogue v3** (rule 8, zero API spend): on the PC, `dotnet run --project harness/RimChronicles.Eval -- run --tasks epilogue --models gemma4-e2b,gemma4-e4b,gemma4-12b` (no `claude-ref`, which calls the paid API);
   send Claude Code the run folder's `raw/` to review.
 - **W14**: the balance pass and a full proof run per side; then `war-in-heaven` merges into `main`.
+- **Stage 0 run for eulogy v1** (video V3, rule 8, zero API spend): on the PC,
+  `dotnet run --project harness/RimChronicles.Eval -- run --tasks eulogy --models gemma4-e2b,gemma4-e4b,gemma4-12b`
+  (three fall snapshots: snap-28 to snap-30). Send Claude Code the run folder's `raw/` to review.
 - **Video endings (V2, built; test at V13 with the rest of the video feature)**, in a throwaway save with Dev Mode on:
   1. **Video: record an ending card** → each card in turn, with **Video: clear endings** between: the log shows
      `[Rim Chronicles] Ending card: <id> (dev)` once, and **Video: show endings** lists it.
   2. **Video: make the colony fall** → each cause (reload between): the game over letter comes, then the log line shows
      the matching `fallen-*` card. Pick **create new wanderers**: the log says the story goes on as book 2.
   3. **Empire: reach an ending** and **War in Heaven: reach an ending**: the victory card is recorded, marked (dev).
-  4. A real fall, no Dev Mode: lose a colony to raiders. The card is `fallen-raid` (or `fallen-nemesis`/`fallen-empire`
+  4. After each fall, a letter with the eulogy follows the game over letter (V3); **Video: show endings** keeps its
+     text. **Video: write the eulogy again** sends it again.
+  5. A real fall, no Dev Mode: lose a colony to raiders. The card is `fallen-raid` (or `fallen-nemesis`/`fallen-empire`
      if they did it), not marked (dev).
 - **Release** (`docs/release.md`): a `Preview.png`, publish the directors to the Ollama registry, and the Workshop upload.
 - **Stage 5 proof run** (`docs/stage5-runbook.md`, M7) has no results file. Run it if it hasn't been.
