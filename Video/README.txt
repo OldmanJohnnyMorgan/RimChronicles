@@ -17,7 +17,8 @@ There are three ways to make the video.
 1. HAND IT TO AN AI
    Give this whole folder (or a zip of it) to Claude or ChatGPT and ask for a video, for example:
    "Read BRIEF.md and make a 2-minute video of this colony. Keep it sombre."
-   The AI writes the script and the shot list. Claude Code on your PC can also render it (way 2) for you.
+   The AI writes the script and the shot list. Claude Code, opened in a clone of the repository, also has a
+   Rim Chronicles video skill: it checks and renders the video (way 2) for you.
    Chat apps can usually only write the script and shot list, or make a slideshow from the cards.
 
 2. RENDER IT YOURSELF
