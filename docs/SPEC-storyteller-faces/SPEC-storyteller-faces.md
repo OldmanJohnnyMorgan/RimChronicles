@@ -1,6 +1,6 @@
 # Faces in the storyteller's raids: spec
 
-**Date:** 2026-12-01. **Status:** draft 1, for review. **Branch:** milestone PRs off `main` (small track, no
+**Date:** 2026-12-01. **Status:** draft 2: open questions answered 2026-12-01 (§11). **Branch:** milestone PRs off `main` (small track, no
 integration branch).
 
 ## 1. Why
@@ -53,6 +53,11 @@ A raid can carry a face only if all of these hold:
   operations) and it isn't part of a quest (`parms.quest` is null).
 - It arrives through a `PawnsArrivalModeWorker` (walk-in, drop pods, tunnels and the rest). Raids that make their own
   threats without an arrival, such as mech clusters, never carry a face.
+- **It attacks right away.** Its raid strategy is one of `ImmediateAttack`, `ImmediateAttackSmart`,
+  `ImmediateAttackSappers`, `ImmediateAttackBreaching`, `ImmediateAttackBreachingSmart` or Odyssey's
+  `EmergeFromWater`, by def name. Sieges, `StageThenAttack`, friendly raids and any strategy from another mod are left
+  alone. Vanilla's strategy classes share no common base, so a name list is the only reliable test.
+- **It has at least 3 raiders** before the face joins, so a nemesis never arrives almost alone.
 - No face has joined a raid today.
 
 ### When a plot is ready
@@ -140,7 +145,7 @@ The pawn is spawned by vanilla's arrival code from the world, as `NemesisBeats.T
   not, and why.
 - `FaceRules.Pick(candidates, raidFaction, roll, today, force)`: the eligibility, priority, chance and "one a day"
   rules of §4, on plain data. `FaceRules.Ready(plot, template, today, intensity)` is the readiness rule.
-- Unit tests for each rule: faction match, readiness (including the hunt and the open bounty letter), chance edges,
+- Unit tests for each rule: faction match, the strategy list, the 3-raider minimum, readiness (including the hunt and the open bounty letter), chance edges,
   priority, one a day, the plot cap for returning raiders, and the forced next raid.
 
 ### Game
@@ -178,17 +183,15 @@ F2–F3 are tested together in one PC session.
 2. Run **Faces: next raid brings a face**, then *Execute incident → Raid (enemy)* for the nemesis's faction. Check the
    raid letter's extra line, the plot letter, the nemesis arriving with the raid (try a drop-pod arrival too), and
    **Show plots** at Complication with source `Storyteller`.
-3. Fire a raid from another faction: no face.
+3. Fire a raid from another faction: no face. Fire a siege, and a raid of 2 pawns, from the nemesis's faction: no
+   face.
 4. Fire the plot's own raid (**Plot: advance beat**): no double face.
 5. Get a raider to maim a colonist and escape, then fire a raid by their faction with the face forced: a new
    Nemesis plot starts at Complication.
 6. Turn the setting off: raids carry no faces.
 
-## 11. Open questions
+## 11. Decisions (2026-12-01)
 
-1. **Chances.** 50% for a nemesis and 35% for a returning raider are first guesses. Is the returning raider too
-   frequent, given that it starts a new plot?
-2. **Sieges and breach raids.** A face joining a vanilla siege sits in the siege camp. Fine, or should a face only join
-   attack-style raids?
-3. **Small raids.** Should a face skip raids below some size (for example under 3 raiders), so a lone raider doesn't
-   become a nemesis's whole escort?
+1. **Chances:** keep 50% for a nemesis and 35% for a returning raider for now, and judge them in play.
+2. **Sieges:** a face only joins raids that attack right away (§4, "Which raids").
+3. **Small raids:** a face skips raids of fewer than 3 raiders (§4).
