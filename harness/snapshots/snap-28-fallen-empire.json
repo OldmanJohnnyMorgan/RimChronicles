@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "snap-28-fallen-empire",
+  "day": 214,
+  "season": "Septober",
+  "year": 5503,
+  "colony": {
+    "name": "Ashford",
+    "wealth": 48000,
+    "population": 0,
+    "mood": "desperate"
+  },
+  "pawns": [
+    {
+      "id": "p1",
+      "name": "Tamsin",
+      "age": 34,
+      "traits": ["Tough", "Kind"],
+      "backstory": "Field medic",
+      "ideoRole": "Leader",
+      "status": "dead"
+    },
+    {
+      "id": "p2",
+      "name": "Oren",
+      "age": 29,
+      "traits": ["Brawler"],
+      "backstory": "Hunter",
+      "status": "dead"
+    },
+    {
+      "id": "p3",
+      "name": "Wren",
+      "age": 22,
+      "traits": ["Industrious"],
+      "backstory": "Farmer",
+      "status": "dead"
+    }
+  ],
+  "tales": [
+    {
+      "day": 120,
+      "type": "EnvoyRefused",
+      "actor": "The Sun Throne",
+      "victim": "colony"
+    },
+    {
+      "day": 214,
+      "type": "Died",
+      "actor": "The Sun Throne",
+      "victim": "p1"
+    }
+  ],
+  "factions": [
+    {
+      "name": "The Sun Throne",
+      "kind": "Empire",
+      "goodwill": -100,
+      "plotState": "Ascendant",
+      "settlements": 14,
+      "atWarWith": ["Ashford"]
+    },
+    {
+      "name": "Red Hollow Tribe",
+      "kind": "Tribe",
+      "goodwill": 20,
+      "settlements": 3
+    }
+  ],
+  "activePlots": [],
+  "recentEvents": [
+    "The Sun Throne's Final Assault broke through Ashford's gate on day 214",
+    "Oren died at the gate",
+    "Tamsin died in the infirmary"
+  ],
+  "publicEvents": [
+    "The Sun Throne took Ashford",
+    "Ashford had refused the Empire's envoy"
+  ],
+  "reportedEvents": [
+    "Ashford had refused the Empire's envoy"
+  ],
+  "allowedTransitions": ["Wait"],
+  "previousBulletins": [
+    "Ashford sent the Imperial envoy home with a polite note and a jar of pickles. The Sun Throne has not replied in writing."
+  ],
+  "reporter": {
+    "name": "Ilse Varrow",
+    "outlet": "the Rim Dispatch",
+    "persona": "dry, wry and slightly cynical"
+  },
+  "eulogy": {
+    "card": "fallen-empire",
+    "enemy": "The Sun Throne",
+    "people": [
+      {
+        "name": "Tamsin",
+        "pronoun": "she",
+        "deed": "founded Ashford and kept its wounded alive",
+        "dead": true
+      },
+      {
+        "name": "Oren",
+        "pronoun": "he",
+        "deed": "held the gate in the Final Assault",
+        "dead": true
+      },
+      {
+        "name": "Wren",
+        "pronoun": "they",
+        "deed": "planted the colony's first fields",
+        "dead": true
+      }
+    ],
+    "events": [
+      "Tamsin, Oren and Wren founded Ashford.",
+      "Ashford refused the Sun Throne's envoy on day 120.",
+      "The Sun Throne's crisis against Ashford grew for three seasons.",
+      "The Final Assault broke through the gate on day 214."
+    ]
+  }
+}

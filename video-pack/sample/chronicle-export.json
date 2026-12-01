@@ -1,0 +1,208 @@
+{
+  "export_version": 1,
+  "chronicle_version": 1,
+  "header": {
+    "colony": "Ashford",
+    "colony_id": "ashford-1a2b",
+    "founded": {
+      "day": 0,
+      "date": "1st of Aprimay, 5500"
+    },
+    "ended": {
+      "day": 1,
+      "date": "2nd of Aprimay, 5500"
+    },
+    "exported": {
+      "day": 1,
+      "date": "2nd of Aprimay, 5500"
+    },
+    "card": "fallen-empire",
+    "card_title": "Fallen to the Empire",
+    "dev": false,
+    "brand": "dispatch",
+    "reporter": {
+      "name": "Ilse Varrow",
+      "pronoun": "she",
+      "outlet": "the Rim Dispatch",
+      "title": "Correspondent"
+    },
+    "partial": false,
+    "books": 1,
+    "roster_final": 0,
+    "condensed": false,
+    "mod_version": "",
+    "dlc": []
+  },
+  "factions": [
+    {
+      "id": "faction-7",
+      "name": "The Sun Throne",
+      "kind": "Empire",
+      "power": "empire",
+      "colours": []
+    }
+  ],
+  "pawns": [
+    {
+      "id": "pawn-1",
+      "name": "Tamsin",
+      "pronoun": "they",
+      "role": "Founder",
+      "founder": true,
+      "dead": true,
+      "died_day": 1
+    },
+    {
+      "id": "pawn-2",
+      "name": "Oren",
+      "pronoun": "they",
+      "role": "Founder",
+      "founder": true,
+      "dead": true,
+      "died_day": 1
+    }
+  ],
+  "entries": [
+    {
+      "type": "appearance",
+      "id": "look-0003",
+      "tick": 0,
+      "day": 0,
+      "pawn": "pawn-1",
+      "hair_style": "bun",
+      "beard": false,
+      "apparel": "duster",
+      "gear": "rifle",
+      "body": "average"
+    },
+    {
+      "type": "appearance",
+      "id": "look-0005",
+      "tick": 0,
+      "day": 0,
+      "pawn": "pawn-2",
+      "hair_style": "bun",
+      "beard": false,
+      "apparel": "duster",
+      "gear": "rifle",
+      "body": "average"
+    },
+    {
+      "type": "event",
+      "id": "event-0006",
+      "tick": 0,
+      "day": 0,
+      "kind": "Founding",
+      "letter": "positive",
+      "text": "Tamsin and Oren founded Ashford.",
+      "pawns": [
+        "pawn-1",
+        "pawn-2"
+      ],
+      "priority": true
+    },
+    {
+      "type": "colony",
+      "id": "colony-0007",
+      "tick": 0,
+      "day": 0,
+      "population": 0,
+      "wealth": 0
+    },
+    {
+      "type": "power",
+      "id": "event-0008",
+      "tick": 60000,
+      "day": 1,
+      "power": "empire",
+      "kind": "Empire",
+      "letter": "neutral",
+      "text": "The Sun Throne woke."
+    },
+    {
+      "type": "bulletin",
+      "id": "bulletin-0009",
+      "tick": 60000,
+      "day": 1,
+      "outlet": "the Rim Dispatch",
+      "reporter": "pawn-900",
+      "reporter_name": "Ilse Varrow",
+      "headline": "The Sun Throne woke today.",
+      "narration": [
+        "The Sun Throne woke today.",
+        "Ashford did not."
+      ],
+      "source": "model"
+    },
+    {
+      "type": "field_report",
+      "id": "report-0010",
+      "tick": 60000,
+      "day": 1,
+      "reporter": "pawn-900",
+      "outlet": "the Rim Dispatch",
+      "outcome": "Hosted",
+      "offer_day": 1,
+      "start_day": 1,
+      "end_day": 1,
+      "moments": []
+    },
+    {
+      "type": "event",
+      "id": "event-0011",
+      "tick": 70000,
+      "day": 1,
+      "kind": "Death",
+      "letter": "death",
+      "text": "Oren was killed by The Sun Throne.",
+      "pawns": [
+        "pawn-2"
+      ],
+      "factions": [
+        "faction-7"
+      ],
+      "priority": true
+    },
+    {
+      "type": "event",
+      "id": "event-0012",
+      "tick": 80000,
+      "day": 1,
+      "kind": "Death",
+      "letter": "death",
+      "text": "Tamsin was killed by The Sun Throne.",
+      "pawns": [
+        "pawn-1"
+      ],
+      "factions": [
+        "faction-7"
+      ],
+      "priority": true
+    }
+  ],
+  "sealed": {
+    "sealed_version": 1,
+    "book": 1,
+    "tick": 90000,
+    "day": 1,
+    "date": "2nd of Aprimay, 5500",
+    "ending": {
+      "id": "fallen-empire",
+      "title": "Fallen to the Empire",
+      "dev": false,
+      "meaning": "The Sun Throne took Ashford."
+    },
+    "roster": [],
+    "memorial": [
+      "pawn-2",
+      "pawn-1"
+    ],
+    "epilogue": {
+      "text": "The Sun Throne took Ashford. No one was left to hold the gate.\n\nIt should be told of Tamsin and Oren.",
+      "source": "template"
+    },
+    "afterword_from_tick": 90000
+  },
+  "earlier_books": [],
+  "afterword": []
+}

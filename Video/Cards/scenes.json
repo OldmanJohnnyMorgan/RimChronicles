@@ -1,0 +1,271 @@
+{
+  "about": "The look of each ending card (video plan \u00a72): sky gradient, accent colour and the layers drawn, bottom to top, from layers/. One entry per card id in endings.json.",
+  "scenes": {
+    "imperial": {
+      "sky": [
+        "#05070c",
+        "#142033"
+      ],
+      "accent": "#e3b04b",
+      "layers": [
+        "stars",
+        "skyline-lit",
+        "banners-imperial"
+      ]
+    },
+    "imperial-war": {
+      "sky": [
+        "#05070c",
+        "#142033"
+      ],
+      "accent": "#e3b04b",
+      "layers": [
+        "stars",
+        "ruins-far",
+        "skyline-lit",
+        "banners-imperial"
+      ]
+    },
+    "choral": {
+      "sky": [
+        "#05070c",
+        "#142033"
+      ],
+      "accent": "#3fd0c9",
+      "layers": [
+        "stars",
+        "hum",
+        "skyline-lit",
+        "mechs"
+      ]
+    },
+    "choral-war": {
+      "sky": [
+        "#05070c",
+        "#142033"
+      ],
+      "accent": "#3fd0c9",
+      "layers": [
+        "stars",
+        "ruins-far",
+        "hum",
+        "skyline-lit",
+        "mechs"
+      ]
+    },
+    "independence": {
+      "sky": [
+        "#05070c",
+        "#142033"
+      ],
+      "accent": "#e3b04b",
+      "layers": [
+        "stars",
+        "skyline-lit",
+        "treaty"
+      ]
+    },
+    "independence-war": {
+      "sky": [
+        "#05070c",
+        "#142033"
+      ],
+      "accent": "#e3b04b",
+      "layers": [
+        "stars",
+        "ruins-far",
+        "skyline-lit",
+        "treaty"
+      ]
+    },
+    "independence-total": {
+      "sky": [
+        "#05070c",
+        "#142033"
+      ],
+      "accent": "#e3b04b",
+      "layers": [
+        "stars",
+        "ruins-far",
+        "ruins-far-2",
+        "skyline-lit"
+      ]
+    },
+    "resistance": {
+      "sky": [
+        "#05070c",
+        "#142033"
+      ],
+      "accent": "#e3b04b",
+      "layers": [
+        "stars",
+        "skyline-lit",
+        "banners-fallen"
+      ]
+    },
+    "silenced": {
+      "sky": [
+        "#05070c",
+        "#142033"
+      ],
+      "accent": "#e3b04b",
+      "layers": [
+        "stars",
+        "hills",
+        "skyline-lit"
+      ]
+    },
+    "ship-launch": {
+      "sky": [
+        "#04060b",
+        "#101a2c"
+      ],
+      "accent": "#6a95c4",
+      "layers": [
+        "stars",
+        "ship-trail",
+        "skyline-dark"
+      ]
+    },
+    "royal-ascent": {
+      "sky": [
+        "#04060b",
+        "#1c1430"
+      ],
+      "accent": "#e3b04b",
+      "layers": [
+        "stars",
+        "shuttle-trail",
+        "skyline-dark"
+      ]
+    },
+    "archonexus": {
+      "sky": [
+        "#0b0d12",
+        "#2a2e38"
+      ],
+      "accent": "#f2efe8",
+      "layers": [
+        "white-glow",
+        "skyline-dark"
+      ]
+    },
+    "void-embraced": {
+      "sky": [
+        "#000000",
+        "#0a0204"
+      ],
+      "accent": "#c8312b",
+      "layers": [
+        "void-sky",
+        "figure"
+      ]
+    },
+    "void-disrupted": {
+      "sky": [
+        "#0a0d14",
+        "#1a2233"
+      ],
+      "accent": "#e3b04b",
+      "layers": [
+        "dawn",
+        "monolith",
+        "skyline-dark"
+      ]
+    },
+    "cerebrex": {
+      "sky": [
+        "#04060b",
+        "#101a2c"
+      ],
+      "accent": "#3fd0c9",
+      "layers": [
+        "stars",
+        "core",
+        "skyline-lit"
+      ]
+    },
+    "fallen-empire": {
+      "sky": [
+        "#0a0606",
+        "#2a1414"
+      ],
+      "accent": "#c8312b",
+      "layers": [
+        "smoke",
+        "skyline-dark",
+        "gate-burning",
+        "banners-imperial"
+      ]
+    },
+    "fallen-choir": {
+      "sky": [
+        "#030608",
+        "#0c1a1e"
+      ],
+      "accent": "#3fd0c9",
+      "layers": [
+        "stars",
+        "hum",
+        "skyline-dark",
+        "mechs"
+      ]
+    },
+    "fallen-nemesis": {
+      "sky": [
+        "#0a0606",
+        "#2a1414"
+      ],
+      "accent": "#c8312b",
+      "layers": [
+        "skyline-dark",
+        "gate-open",
+        "figure"
+      ]
+    },
+    "fallen-raid": {
+      "sky": [
+        "#0a0606",
+        "#2a1414"
+      ],
+      "accent": "#c8312b",
+      "layers": [
+        "smoke",
+        "skyline-dark"
+      ]
+    },
+    "fallen-captured": {
+      "sky": [
+        "#07090d",
+        "#1b1f25"
+      ],
+      "accent": "#8f98a6",
+      "layers": [
+        "skyline-dark",
+        "footprints"
+      ]
+    },
+    "fallen-rim": {
+      "sky": [
+        "#0b0f14",
+        "#2a323c"
+      ],
+      "accent": "#c9d2dc",
+      "layers": [
+        "snow",
+        "skyline-dark"
+      ]
+    },
+    "story-so-far": {
+      "sky": [
+        "#0b1220",
+        "#1a2233"
+      ],
+      "accent": "#e3b04b",
+      "layers": [
+        "dusk",
+        "skyline-lit"
+      ]
+    }
+  }
+}

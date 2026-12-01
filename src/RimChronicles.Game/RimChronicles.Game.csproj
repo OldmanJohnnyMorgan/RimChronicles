@@ -52,6 +52,8 @@
       <PackageAbout Include="$(RepoRoot)About\**\*" />
       <PackageDefs Include="$(RepoRoot)Defs\**\*" />
       <PackagePrompts Include="$(RepoRoot)prompts\**\*" />
+      <PackageVideo Include="$(RepoRoot)Video\**\*" />
+      <PackageVideoSchemas Include="$(RepoRoot)docs\SPEC-video-feature\schemas\*.json" />
       <PackageAssemblies Include="$(OutDir)RimChronicles.Llm.dll;$(OutDir)RimChronicles.Core.dll;$(OutDir)RimChronicles.Game.dll" />
       <PackageRoot Include="$(RepoRoot)LICENSE;$(RepoRoot)README.md" />
     </ItemGroup>
@@ -59,6 +61,8 @@
     <Copy SourceFiles="@(PackageAbout)" DestinationFiles="@(PackageAbout->'$(PackageDir)About\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(PackageDefs)" DestinationFiles="@(PackageDefs->'$(PackageDir)Defs\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(PackagePrompts)" DestinationFiles="@(PackagePrompts->'$(PackageDir)prompts\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(PackageVideo)" DestinationFiles="@(PackageVideo->'$(PackageDir)Video\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(PackageVideoSchemas)" DestinationFolder="$(PackageDir)Video\schemas\" />
     <Copy SourceFiles="@(PackageAssemblies)" DestinationFolder="$(PackageDir)1.7\Assemblies\" />
     <Copy SourceFiles="@(PackageRoot)" DestinationFolder="$(PackageDir)" />
     <Message Importance="high" Text="Rim Chronicles packaged in $(PackageDir)" />

@@ -26,6 +26,7 @@ const string usage = """
       director-review       Blind review of a director model against the teacher (D9): a page to fill in, then --answers
       director-rule-labels  Label siege goals and crisis sites by the teacher rubric's rules (W13), replacing the local teacher's
       director-dataset      Build train/val/test JSONL for fine-tuning from labelled cases (D5)
+      video-gen             Write a synthetic video package per ending card (video V12), to render with video-pack
 
     <run> is a run id under --out, a path to a run folder, or "latest".
 
@@ -108,6 +109,11 @@ const string usage = """
       --labels a,b             Local labels whose reasons are kept where they agree (default local-gemma4-12b-crisis,-war)
       --test-seeds a,b         Refuse cases from these seeds (default 9001)
       --out <dir>              Output (default training/data/labels/rule-goal-site-v1)
+
+    video-gen options:
+      --seed <n>               Story seed (default 1)
+      --cards a,b              Only these ending cards (default all 22, the story so far included)
+      --out <dir>              Where to write them (default results/video/seed-<n>/<card>)
 
     director-dataset options:
       --labels a,b             Label folders with labels-final.jsonl (default training/data/labels/*)
@@ -403,6 +409,13 @@ try
                 (cli.List("test-seeds") ?? ["9001"]).Select(int.Parse).ToHashSet(),
                 cli.Get("out") is { } rlo ? Path.GetFullPath(rlo) : Path.Combine(data, "labels", "rule-goal-site-v1"),
                 Console.Out);
+        }
+
+        case "video-gen":
+        {
+            var seed = cli.Int("seed", 1);
+            return RimChronicles.Eval.Video.VideoGenCommand.Run(seed, cli.List("cards"),
+                cli.Get("out") is { } vo ? Path.GetFullPath(vo) : Path.Combine(root, "results", "video", $"seed-{seed}"), root, Console.Out);
         }
 
         case "director-dataset":

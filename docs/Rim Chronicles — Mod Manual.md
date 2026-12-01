@@ -692,7 +692,31 @@ Each job is a Defend Ally, Escort or Sabotage quest. Letter jobs have 5 days to 
 | **Resistance victory** | Only when the Empire runs alone (no Biotech, the Choir switched off, or the Choir still asleep): take the Imperial capital |
 | **The Choir silenced** | The Choir's mirror of Resistance: take the Cathedral while the Empire isn't awake. It's rare, because the Choir needs Royalty and the Empire wakes on day 20. |
 
-Every ending has its own victory screen and a model-written epilogue that names the colonists who mattered. The vanilla endings still count. A ship launch wakes the Empire, and the Royal Ascent wakes the Choir.
+Every ending has its own victory screen and a model-written epilogue that names the colonists who mattered.
+
+**If the colony falls** (no free colonist is left, and vanilla's game over letter comes), the story ends too. The mod
+works out what brought it down: the Empire, the Hollow Choir (including the last colonists being converted), the
+colony's nemesis, another faction's raid, the last colonists carried off, or the rim itself (hunger, cold, heat,
+disease, animals, a mental break, an accident). A letter follows with the colony's **eulogy**, written by the model
+(or the template) and naming the colonists who mattered. If you take vanilla's new wanderers, their story is the
+colony's second book.
+
+**The chronicle.** For the video feature, the mod keeps a log of the colony's story as it's played, in your save data
+folder under `RimChronicles/chronicle/<colony>/chronicle.jsonl`: founding and the colonists (with how they look),
+plot letters and answers, the director's decisions, the powers' news, bulletins, field reports, deaths, captures,
+departures, the colony's size each quadrum, and how each book ended. It's text only, a few KB a day, written in the
+background. If you load an earlier save, whatever happened after it moves to `abandoned/` and stays out of videos.
+When a book of the story ends, `sealed.json` beside it records the ending card, the memorial and the epilogue or eulogy.
+
+**Export for video** (the button at the top of the Chronicle tab) writes a video package to
+`RimChronicles/video/<colony>-day<N>/` in the save data folder, at any time: after an ending, or mid-game as "the story
+so far". Its `README.txt` gives three ways to use it: hand it to Claude or ChatGPT (`BRIEF.md` tells the AI what to
+do), render it yourself from the Rim Chronicles repository, or send it to Rim Chronicles News on YouTube (read
+`TERMS.txt` and fill in `submission.json`; or use **Send to RCN…** beside the export button, which shows the terms,
+takes your credit name and reply email, and zips the package ready to email). The package also has a ready shot list (`manifest.json`, built from the
+story's own words) and finished cards in `cards/`: the title, the ending card, the memorial, portraits of the people
+who mattered, the field reports and the credits, as SVG pictures any browser or video editor opens. The package holds
+the colony's story only, nothing about you. The vanilla endings still count. A ship launch wakes the Empire, and the Royal Ascent wakes the Choir.
 
 ## 7. Troops: types, kits and numbers
 
@@ -1031,6 +1055,7 @@ Turn on **Development mode**. Every action below is in the debug menu under the 
 | Liberations | Liberations: show, tell and offer now (today's conquests too) |
 | Storyteller raids | Faces: show candidates, next raid brings a face (then fire a raid with vanilla's incident tools) |
 | War in Heaven | War in Heaven: show, show allegiance, set side, start now, move the front, destroy a power, reach an ending, send a summons now, return the summoned colonist now, convert the selected colonist |
+| Video endings | Video: show endings, record an ending card (any of the 21; no effect on the game), make the colony fall (by each cause, through vanilla's real game over), write the eulogy again, write the chronicle now, export for video, clear endings. Endings reached from Dev Mode, or with god mode on, are marked (dev) |
 | Testing | Spawn test squad (6 veterans, 1 psycaster); Dev: fail next daily step, daily step failures |
 
 In the settings, **Record director cases** (Dev Mode only) saves every director decision as a training case.

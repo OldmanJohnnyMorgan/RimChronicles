@@ -45,6 +45,16 @@ public static class EmpireEndings
     /// epilogue, written by the model or the template, shown with the credits and kept as a letter and in the plot.</summary>
     public static void Epilogue(RimChroniclesGameComponent component, Plot plot, EpilogueCase c)
     {
+        Core.Video.GameEnd? sealedEnd = null;
+        try
+        {
+            sealedEnd = Video.EndingRecorder.Mod(component, c); // seals the story's book (video V2)
+        }
+        catch (Exception ex)
+        {
+            Engine.Guard.Report("video ending", ex);
+        }
+
         var template = EpilogueTask.Template(c, Colony);
         var colony = Colony;
         if (Settings.ProviderFactory.CreateProse(RimChroniclesMod.Settings) is not null)
@@ -54,7 +64,8 @@ public static class EmpireEndings
         }
 
         PlotNarrator.Run(component, "the epilogue", template, text => Show(plot, c.Ending, text),
-            (prompts, tier, fallback) => EpilogueTask.Build(prompts, c, colony, tier, ThinkingMode.Off, fallback).Definition);
+            (prompts, tier, fallback) => EpilogueTask.Build(prompts, c, colony, tier, ThinkingMode.Off, fallback).Definition,
+            keep: sealedEnd is null ? null : Video.EndingRecorder.Keeper(component, sealedEnd)); // kept for the video (V3, V5)
     }
 
     private static void Show(Plot plot, string ending, string text)
@@ -162,7 +173,11 @@ public static class EmpireEndings
         }
 
         Find.WindowStack.Add(new FloatMenu(new[] { EmpireEnding.Resistance, EmpireEnding.Imperial, EmpireEnding.Independence }
-            .Select(ending => new FloatMenuOption(ending, () => Finish(component, plot, ending, empire, GenDate.DaysPassed)))
+            .Select(ending => new FloatMenuOption(ending, () =>
+            {
+                using var dev = Video.EndingRecorder.Dev();
+                Finish(component, plot, ending, empire, GenDate.DaysPassed);
+            }))
             .ToList()));
     }
 }

@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rimchronicles/chronicle-entry/1",
+  "title": "One line of chronicle.jsonl",
+  "description": "The mod's append-only story log, one JSON object per line. The first line is the header. Ids are stable for the colony's life: pawn-<thingId>, faction-<loadId>, power ids 'empire' and 'choir'. Text is already written (no templates left to fill). Readers must accept unknown types and fields from later versions and skip them.",
+  "oneOf": [
+    { "$ref": "#/$defs/header" },
+    { "$ref": "#/$defs/event" },
+    { "$ref": "#/$defs/plot" },
+    { "$ref": "#/$defs/director" },
+    { "$ref": "#/$defs/power" },
+    { "$ref": "#/$defs/bulletin" },
+    { "$ref": "#/$defs/field_report" },
+    { "$ref": "#/$defs/appearance" },
+    { "$ref": "#/$defs/faction" },
+    { "$ref": "#/$defs/pawn" },
+    { "$ref": "#/$defs/colony" },
+    { "$ref": "#/$defs/world" },
+    { "$ref": "#/$defs/place" },
+    { "$ref": "#/$defs/book" }
+  ],
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": ["type", "id", "tick", "day"],
+      "properties": {
+        "type": { "type": "string" },
+        "id": { "type": "string", "minLength": 1 },
+        "tick": { "type": "integer", "minimum": 0, "description": "Game tick; on load, entries past the loaded tick move to abandoned/" },
+        "day": { "type": "integer", "minimum": 0 },
+        "date": { "type": "string" },
+        "book": { "type": "integer", "minimum": 1, "description": "Omitted means 1" },
+        "dev": { "type": "boolean", "description": "Made by a Dev Mode action or while god mode was on" }
+      }
+    },
+    "letter": { "enum": ["positive", "neutral", "negative", "threat", "death"], "description": "The letter colour the templates draw it in" },
+    "header": {
+      "type": "object",
+      "required": ["type", "chronicle_version", "colony_id", "colony", "started_tick", "mod_version"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "chronicle" },
+        "chronicle_version": { "const": 1 },
+        "colony_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "colony": { "type": "string" },
+        "started_tick": { "type": "integer", "minimum": 0, "description": "Above 0 when the mod joined a running save: the chronicle is partial" },
+        "mod_version": { "type": "string" },
+        "dlc": { "type": "array", "items": { "enum": ["Royalty", "Ideology", "Biotech", "Anomaly", "Odyssey"] } },
+        "storyteller": { "type": "string" }
+      }
+    },
+    "event": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["kind", "text"],
+      "properties": {
+        "type": { "const": "event" },
+        "kind": { "type": "string", "description": "Founding, Raid, Death, Birth, Marriage, Recruit, Departure, Tale, Quest, ... (open list)" },
+        "letter": { "$ref": "#/$defs/letter" },
+        "text": { "type": "string", "minLength": 1 },
+        "pawns": { "type": "array", "items": { "type": "string", "pattern": "^pawn-" } },
+        "factions": { "type": "array", "items": { "type": "string", "pattern": "^faction-" } },
+        "losses": { "type": "object", "description": "For battles", "properties": {
+          "colony_dead": { "type": "array", "items": { "type": "string", "pattern": "^pawn-" } },
+          "enemy_dead": { "type": "integer" }, "enemy_captured": { "type": "integer" } } },
+        "priority": { "type": "boolean", "description": "Kept in full by the export condenser (deaths, raids with losses, firsts)" }
+      }
+    },
+    "plot": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["plot", "kind", "text"],
+      "properties": {
+        "type": { "const": "plot" },
+        "plot": { "type": "string", "description": "Plot id, e.g. nemesis-03, choir-01, war" },
+        "kind": { "enum": ["Seeded", "Beat", "Answer", "Handoff", "Ending"], "description": "Answer: the colony's answer to a choice letter" },
+        "beat": { "type": "string" },
+        "letter": { "$ref": "#/$defs/letter" },
+        "text": { "type": "string", "minLength": 1 },
+        "protagonist": { "type": "string", "pattern": "^pawn-" },
+        "heir": { "type": "string", "pattern": "^pawn-", "description": "For a Handoff" },
+        "pawns": { "type": "array", "items": { "type": "string", "pattern": "^pawn-" } },
+        "factions": { "type": "array", "items": { "type": "string", "pattern": "^faction-" } }
+      }
+    },
+    "director": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["plot", "choice"],
+      "properties": {
+        "type": { "const": "director" },
+        "plot": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "choice": { "type": "string" },
+        "reason": { "type": "string" },
+        "model": { "type": "string", "description": "Model name, or 'template' when the fallback chose" },
+        "prompt": { "type": "string", "description": "Prompt id and version only, never the full prompt" }
+      }
+    },
+    "power": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["power", "kind", "text"],
+      "properties": {
+        "type": { "const": "power" },
+        "power": { "enum": ["empire", "choir", "war"] },
+        "kind": { "type": "string", "description": "Woke, Stirring, ActBegan, Expanded, TookTown, LostTown, StanceChanged, CrisisStage, CapitalFell, Destroyed, WarBegan, FrontMoved, JobWon, JobLost, ... (open list)" },
+        "letter": { "$ref": "#/$defs/letter" },
+        "text": { "type": "string", "minLength": 1 },
+        "tiles": { "type": "array", "items": { "type": "integer" }, "description": "World tiles, for the map" },
+        "front": { "type": "integer" },
+        "stance": { "type": "string" },
+        "factions": { "type": "array", "items": { "type": "string", "pattern": "^faction-" } }
+      }
+    },
+    "bulletin": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["outlet", "reporter_name", "headline", "narration"],
+      "properties": {
+        "type": { "const": "bulletin" },
+        "outlet": { "type": "string", "description": "The in-game outlet, e.g. 'the Rim Dispatch'" },
+        "reporter": { "type": "string", "pattern": "^pawn-", "description": "Missing when the reporter had no pawn yet" },
+        "reporter_name": { "type": "string" },
+        "persona": { "type": "string", "description": "The voice the bulletin was written in (e.g. after an editorial)" },
+        "dateline": { "type": "string" },
+        "location": { "type": "string" },
+        "headline": { "type": "string" },
+        "kicker": { "type": "string" },
+        "ticker": { "type": "array", "items": { "type": "string" } },
+        "narration": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "source": { "enum": ["model", "template"] }
+      }
+    },
+    "field_report": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["reporter", "outlet", "outcome", "start_day", "end_day"],
+      "properties": {
+        "type": { "const": "field_report" },
+        "reporter": { "type": "string", "pattern": "^pawn-" },
+        "outlet": { "type": "string" },
+        "outcome": { "enum": ["Hosted", "Failed", "Cancelled", "Refused"], "description": "HostingOutcome; Pending and Void are never written" },
+        "offer_day": { "type": "integer" },
+        "start_day": { "type": "integer" },
+        "end_day": { "type": "integer" },
+        "moments": { "type": "array", "items": { "type": "string" } },
+        "editorial": { "type": "string", "description": "The review or editorial text, if one was written" }
+      }
+    },
+    "appearance": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["pawn", "hair_style", "apparel"],
+      "description": "Written at founding for every colonist, when a pawn joins or first matters, and when their look changes. Colours are optional: in RimWorld 1.7 they are Unity Color values, which the mod's rules keep out of non-UI code until decided (plan §7); without them the templates use their default palettes.",
+      "properties": {
+        "type": { "const": "appearance" },
+        "pawn": { "type": "string", "pattern": "^pawn-" },
+        "skin": { "$ref": "#/$defs/colour" },
+        "hair": { "$ref": "#/$defs/colour" },
+        "hair_style": { "enum": ["bald", "crop", "short", "long", "bun"], "description": "The game's hair def mapped to the drawn styles" },
+        "beard": { "type": "boolean" },
+        "apparel": { "enum": ["tunic", "armor", "imperial", "robe", "duster", "apron", "suit"], "description": "The outer layer mapped to the drawn outfits" },
+        "apparel_colours": { "type": "array", "items": { "$ref": "#/$defs/colour" }, "minItems": 1, "maxItems": 2 },
+        "accent": { "$ref": "#/$defs/colour" },
+        "gear": { "enum": ["none", "mic", "rifle", "hammer", "staff", "bow"], "description": "The primary weapon mapped to the drawn gear" },
+        "body": { "enum": ["thin", "average", "hulk", "fat", "child"] }
+      }
+    },
+    "faction": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["faction", "name", "kind"],
+      "properties": {
+        "type": { "const": "faction" },
+        "faction": { "type": "string", "pattern": "^faction-" },
+        "name": { "type": "string" },
+        "kind": { "type": "string", "description": "Colony, Empire, Choir, Outlander, Tribal, Pirate, Mechanoid, ... " },
+        "power": { "enum": ["empire", "choir"] },
+        "colours": { "type": "array", "items": { "$ref": "#/$defs/colour" }, "minItems": 1, "maxItems": 2, "description": "Optional for now: Unity Color values in 1.7 (see appearance)" }
+      }
+    },
+    "pawn": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["pawn", "name"],
+      "description": "Who someone is. Written when a pawn first matters (founder, recruit, protagonist, nemesis, reporter) and again when their name or role changes.",
+      "properties": {
+        "type": { "const": "pawn" },
+        "pawn": { "type": "string", "pattern": "^pawn-" },
+        "name": { "type": "string" },
+        "full_name": { "type": "string" },
+        "pronoun": { "enum": ["he", "she", "they"] },
+        "age": { "type": "integer" },
+        "traits": { "type": "array", "items": { "type": "string" } },
+        "backstory": { "type": "string" },
+        "role": { "type": "string", "description": "Leader, Protagonist, Nemesis, Reporter, Colonist, ..." },
+        "faction": { "type": "string", "pattern": "^faction-" },
+        "founder": { "type": "boolean" },
+        "title": { "type": "string", "description": "Royal title, if any" }
+      }
+    },
+    "colony": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["population", "wealth"],
+      "description": "A sample every quadrum (15 days), for the colony_card chart.",
+      "properties": {
+        "type": { "const": "colony" },
+        "population": { "type": "integer" },
+        "wealth": { "type": "integer" },
+        "name": { "type": "string", "description": "Set when the colony is renamed" }
+      }
+    },
+    "world": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["biome", "hills", "coastal", "temperature"],
+      "description": "The colony's home tile, for the video's map (V12b). Written at the start and when it changes.",
+      "properties": {
+        "type": { "const": "world" },
+        "biome": { "type": "string", "description": "The biome's label" },
+        "hills": { "enum": ["Undefined", "Flat", "SmallHills", "LargeHills", "Mountainous", "Impassable"] },
+        "coastal": { "type": "boolean" },
+        "feature": { "type": "string", "description": "The named world feature the tile lies in, if any" },
+        "temperature": { "type": "integer", "description": "The tile's mean temperature, in °C" }
+      }
+    },
+    "place": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["place"],
+      "description": "A power's settlement (or one that was), placed from the colony. Written when first seen, when its owner or kind changes, and with gone: true when it's gone from the world.",
+      "properties": {
+        "type": { "const": "place" },
+        "place": { "type": "string", "pattern": "^place-" },
+        "name": { "type": "string" },
+        "faction": { "type": "string", "pattern": "^faction-", "description": "The owner" },
+        "kind": { "enum": ["capital", "town"] },
+        "heading": { "type": "integer", "minimum": 0, "maximum": 360, "description": "Degrees clockwise from north, from the colony" },
+        "distance": { "type": "integer", "minimum": 0, "description": "World tiles from the colony" },
+        "gone": { "const": true }
+      }
+    },
+    "book": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["kind"],
+      "description": "Story structure: a fall begins (gameEnding turned true), new wanderers start Book II, the credits seal, the mod was added part-way.",
+      "properties": {
+        "type": { "const": "book" },
+        "kind": { "enum": ["Sealed", "NewBook", "Afterword", "Joined"] },
+        "ending": { "type": "string", "description": "Card id, for Sealed" },
+        "text": { "type": "string" }
+      }
+    },
+    "colour": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+  }
+}

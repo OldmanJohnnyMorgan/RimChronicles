@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "snap-30-fallen-captured",
+  "day": 140,
+  "season": "Jugust",
+  "year": 5502,
+  "colony": {
+    "name": "Thornfield",
+    "wealth": 31000,
+    "population": 0,
+    "mood": "desperate"
+  },
+  "pawns": [
+    {
+      "id": "p1",
+      "name": "Marisol",
+      "age": 38,
+      "traits": ["Careful shooter"],
+      "backstory": "Bounty hunter",
+      "ideoRole": "Leader",
+      "status": "captured"
+    },
+    {
+      "id": "p2",
+      "name": "Dov",
+      "age": 45,
+      "traits": ["Green thumb"],
+      "backstory": "Botanist",
+      "status": "captured"
+    },
+    {
+      "id": "p3",
+      "name": "Pell",
+      "age": 27,
+      "traits": ["Nimble"],
+      "backstory": "Smuggler",
+      "status": "dead"
+    }
+  ],
+  "tales": [
+    {
+      "day": 133,
+      "type": "Died",
+      "actor": "The Iron Jackals",
+      "victim": "p3"
+    },
+    {
+      "day": 140,
+      "type": "Kidnapped",
+      "actor": "The Iron Jackals",
+      "victim": "p1"
+    }
+  ],
+  "factions": [
+    {
+      "name": "The Iron Jackals",
+      "kind": "Pirates",
+      "goodwill": -80,
+      "settlements": 5
+    },
+    {
+      "name": "Fernhill Union",
+      "kind": "Outlanders",
+      "goodwill": 30,
+      "settlements": 3
+    }
+  ],
+  "activePlots": [],
+  "recentEvents": [
+    "Pell died in an Iron Jackals raid on day 133",
+    "The Iron Jackals came back on day 140",
+    "Marisol and Dov were carried off"
+  ],
+  "publicEvents": [
+    "The Iron Jackals raided Thornfield twice in a week"
+  ],
+  "reportedEvents": [],
+  "allowedTransitions": ["Wait"],
+  "previousBulletins": [],
+  "reporter": {
+    "name": "Ilse Varrow",
+    "outlet": "the Rim Dispatch",
+    "persona": "dry, wry and slightly cynical"
+  },
+  "eulogy": {
+    "card": "fallen-captured",
+    "enemy": "The Iron Jackals",
+    "people": [
+      {
+        "name": "Marisol",
+        "pronoun": "she",
+        "deed": "led Thornfield and fought the first raid off"
+      },
+      {
+        "name": "Dov",
+        "pronoun": "he",
+        "deed": "grew the colony's medicine"
+      },
+      {
+        "name": "Pell",
+        "pronoun": "they",
+        "deed": "ran the trade with Fernhill Union",
+        "dead": true
+      }
+    ],
+    "events": [
+      "Marisol, Dov and Pell founded Thornfield.",
+      "Thornfield traded with Fernhill Union.",
+      "The Iron Jackals raided Thornfield on day 133, and Pell died.",
+      "The Iron Jackals came back on day 140."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "sealed_version": 1,
+  "book": 1,
+  "tick": 8101400,
+  "day": 135,
+  "date": "15th of Septober, 5500",
+  "ending": {
+    "id": "fallen-empire",
+    "title": "Fallen to the Empire",
+    "meaning": "The Shattered Empire took Ashford in its Final Assault. No one was left to hold the gate.",
+    "dev": false,
+    "last_pawns": ["pawn-102", "pawn-101"],
+    "fates": [
+      { "pawn": "pawn-102", "fate": "killed", "by": "faction-7", "cause": "shot" },
+      { "pawn": "pawn-101", "fate": "killed", "by": "faction-7", "cause": "shot" }
+    ],
+    "faction": "faction-7",
+    "powers_standing": ["empire"]
+  },
+  "roster": [],
+  "memorial": ["pawn-102", "pawn-101"],
+  "epilogue": { "text": "Ashford was two people and a wall...", "source": "template" }
+}

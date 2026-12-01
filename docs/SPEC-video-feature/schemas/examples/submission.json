@@ -1,0 +1,7 @@
+{
+  "submission_version": 1,
+  "credit": { "name": "Anonymous" },
+  "reply_to": "player@example.com",
+  "notes": "Oren's last stand at the gate, please.",
+  "consent": { "consent_version": 1, "agree_terms": true, "age_ok": true, "own_game": true }
+}

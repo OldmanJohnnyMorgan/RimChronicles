@@ -33,6 +33,8 @@ public sealed class RimChroniclesGameComponent : GameComponent
     private Core.War.WarInHeaven _war = new();
     private SummonsBook _summons = new();
     private Liberations _liberations = new();
+    private Core.Video.EndingBook _endings = new();
+    private Core.Video.ChronicleLog _chronicle = new();
     private List<Pawn> _tracked = [];
     private Pawn? _reporterPawn;
 
@@ -101,6 +103,12 @@ public sealed class RimChroniclesGameComponent : GameComponent
 
     /// <summary>Towns the powers conquered, told to the colony and offered back as liberation quests.</summary>
     public Liberations Liberations => _liberations;
+
+    /// <summary>How each book of the colony's story ended, and its recent losses (video plan V2).</summary>
+    public Core.Video.EndingBook Endings => _endings;
+
+    /// <summary>The chronicle's bookkeeping (video plan V4).</summary>
+    public Core.Video.ChronicleLog Chronicle => _chronicle;
 
     /// <summary>The War in Heaven (W10).</summary>
     public Core.War.WarInHeaven War => _war;
@@ -180,8 +188,24 @@ public sealed class RimChroniclesGameComponent : GameComponent
     public bool WritingBulletin { get; set; }
 
     // Update runs every frame, paused or not, so replies arrive while the game is paused too.
-    public override void GameComponentUpdate() =>
+    public override void GameComponentUpdate()
+    {
         _queue.Drain(ex => Log.Error($"[Rim Chronicles] Main-thread work failed: {ex}"));
+        Game.Video.ChronicleFiles.ReportFailures();
+    }
+
+    /// <summary>A loaded save: the chronicle drops what happened after it (video plan V4).</summary>
+    public override void LoadedGame()
+    {
+        try
+        {
+            Game.Video.ChronicleDriver.Loaded(this);
+        }
+        catch (Exception ex)
+        {
+            Guard.Report("Chronicle on load", ex);
+        }
+    }
 
     public override void ExposeData()
     {
@@ -198,6 +222,8 @@ public sealed class RimChroniclesGameComponent : GameComponent
         ScribeArchive.Instance.Deep(ref _war, Core.War.WarInHeaven.PlotId);
         ScribeArchive.Instance.Deep(ref _summons, "summons");
         ScribeArchive.Instance.Deep(ref _liberations, "liberations");
+        ScribeArchive.Instance.Deep(ref _endings, "videoEndings");
+        ScribeArchive.Instance.Deep(ref _chronicle, "chronicle");
         Scribe_Collections.Look(ref _tracked, "trackedPawns", LookMode.Reference);
         Scribe_References.Look(ref _reporterPawn, "reporterPawn");
         _news ??= new NewsLog();
@@ -214,6 +240,8 @@ public sealed class RimChroniclesGameComponent : GameComponent
         _war ??= new Core.War.WarInHeaven();
         _summons ??= new SummonsBook();
         _liberations ??= new Liberations();
+        _endings ??= new Core.Video.EndingBook();
+        _chronicle ??= new Core.Video.ChronicleLog();
         _tracked ??= [];
         _tracked.RemoveAll(p => p is null);
     }
@@ -254,6 +282,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
         yield return new("War in Heaven", () => Game.War.WarDriver.Daily(this));
         yield return new("liberations", () => Game.Powers.LiberationDriver.Daily(this));
         yield return new("news", () => Game.News.NewsDriver.Tick(this));
+        yield return new("chronicle", () => Game.Video.ChronicleDriver.Daily(this));
     }
 
     /// <summary>The daily steps that threw on the last day they ran. Not saved.</summary>

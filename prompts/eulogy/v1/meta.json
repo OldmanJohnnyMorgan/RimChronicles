@@ -1,0 +1,10 @@
+{
+  "task": "eulogy",
+  "version": "v1",
+  "maxOutputTokens": 380,
+  "tiers": {
+    "Minimum": {
+      "maxOutputTokens": 320
+    }
+  }
+}

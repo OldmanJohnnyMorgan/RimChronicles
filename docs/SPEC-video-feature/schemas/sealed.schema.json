@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rimchronicles/sealed/1",
+  "title": "sealed.json",
+  "description": "Written once, when an ending's credits show (R3), or when the colony falls. Book II after new wanderers writes sealed-book-2.json. Ids refer to the chronicle (pawn-*, faction-*, power ids).",
+  "type": "object",
+  "required": ["sealed_version", "book", "tick", "day", "date", "ending", "memorial", "epilogue"],
+  "additionalProperties": false,
+  "properties": {
+    "sealed_version": { "const": 1 },
+    "book": { "type": "integer", "minimum": 1, "description": "1, or 2+ after new wanderers took up a fallen colony" },
+    "tick": { "type": "integer", "minimum": 0 },
+    "day": { "type": "integer", "minimum": 0 },
+    "date": { "type": "string", "description": "The in-game date as RimWorld writes it, e.g. '12th of Jugust, 5517'" },
+    "ending": { "$ref": "#/$defs/ending" },
+    "roster": { "type": "array", "items": { "type": "string", "pattern": "^pawn-" }, "description": "Free colonists alive at the end (empty for a fall)" },
+    "memorial": { "type": "array", "items": { "type": "string", "pattern": "^pawn-" }, "description": "Every colonist who died, in order of death" },
+    "epilogue": {
+      "type": "object",
+      "required": ["text", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "source": { "enum": ["model", "template"], "description": "template when the model was off or failed its checks" },
+        "prompt": { "type": "string", "description": "Prompt id and version, e.g. 'epilogue/v3'" },
+        "model": { "type": "string" }
+      }
+    },
+    "afterword_from_tick": { "type": "integer", "description": "Entries after this tick are afterword (play went on after the credits)" }
+  },
+  "$defs": {
+    "ending": {
+      "type": "object",
+      "required": ["id", "title", "dev"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "enum": [
+          "imperial", "imperial-war", "choral", "choral-war", "independence", "independence-war", "independence-total",
+          "resistance", "silenced", "ship-launch", "royal-ascent", "archonexus", "void-embraced", "void-disrupted",
+          "cerebrex", "fallen-empire", "fallen-choir", "fallen-nemesis", "fallen-raid", "fallen-captured", "fallen-rim"
+        ] },
+        "title": { "type": "string" },
+        "meaning": { "type": "string", "description": "EpilogueTask.Meaning for mod endings; a one-line template for the rest" },
+        "dev": { "type": "boolean", "description": "Reached through a Dev Mode action (or god mode was on): the card shows '(dev)'" },
+        "mod_ending": { "type": "string", "description": "The mod's ending string (Imperial, Choral, Independence, IndependenceTotal, Resistance, Silenced)" },
+        "rival": { "type": "string", "description": "The power destroyed in the War in Heaven" },
+        "survivor": { "type": "string", "description": "The power that signed the treaty" },
+        "powers_standing": { "type": "array", "items": { "type": "string" }, "description": "Powers awake and not destroyed when the game ended" },
+        "pawn": { "type": "string", "pattern": "^pawn-", "description": "The colonist at the centre of a vanilla ending" },
+        "cerebrex": { "enum": ["scavenged", "destroyed"] },
+        "last_pawns": { "type": "array", "items": { "type": "string", "pattern": "^pawn-" }, "description": "The last free colonists, and what became of each, in the fates array" },
+        "fates": { "type": "array", "items": { "$ref": "#/$defs/fate" } },
+        "faction": { "type": "string", "pattern": "^faction-" },
+        "nemesis": { "type": "string", "pattern": "^pawn-" },
+        "converted": { "type": "boolean" },
+        "cause": { "enum": ["hunger", "cold", "heat", "disease", "animals", "mental", "accident", "unknown"] }
+      }
+    },
+    "fate": {
+      "type": "object",
+      "required": ["pawn", "fate"],
+      "additionalProperties": false,
+      "properties": {
+        "pawn": { "type": "string", "pattern": "^pawn-" },
+        "fate": { "enum": ["killed", "died", "captured", "kidnapped", "converted", "left"] },
+        "by": { "type": "string", "description": "faction-* or pawn-* id of the killer or captor, if any" },
+        "cause": { "type": "string", "description": "The death's cause in plain words ('shot', 'starved', 'froze')" }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "manifest_version": 1,
+  "title": "Ashford: Fallen to the Empire",
+  "chronicle": "chronicle-export.json",
+  "format": "16:9",
+  "fps": 30,
+  "brand": "dispatch",
+  "duration_range": [
+    60,
+    180
+  ],
+  "shots": [
+    {
+      "template": "title_card",
+      "duration": 5,
+      "slots": {
+        "title": "Ashford",
+        "subtitle": "1st of Aprimay, 5500 – 2nd of Aprimay, 5500"
+      }
+    },
+    {
+      "template": "colony_card",
+      "duration": 6.1,
+      "slots": {
+        "event": "event-0006",
+        "history": "colony",
+        "voice": "narrator",
+        "narration": [
+          "Tamsin and Oren founded Ashford."
+        ]
+      }
+    },
+    {
+      "template": "empire_map",
+      "duration": 6,
+      "slots": {
+        "events": [
+          "event-0008"
+        ],
+        "voice": "narrator",
+        "narration": [
+          "The Sun Throne woke."
+        ]
+      }
+    },
+    {
+      "template": "news_bulletin",
+      "duration": 8,
+      "slots": {
+        "bulletin": "bulletin-0009",
+        "variant": "short",
+        "voice": "news"
+      }
+    },
+    {
+      "template": "field_report",
+      "duration": 8,
+      "slots": {
+        "report": "report-0010",
+        "voice": "news"
+      }
+    },
+    {
+      "template": "pawn_tribute",
+      "duration": 7,
+      "slots": {
+        "pawn": "pawn-1",
+        "appearance": "look-0003",
+        "events": [
+          "event-0006",
+          "event-0012"
+        ],
+        "caption": "One of the founders of Ashford"
+      }
+    },
+    {
+      "template": "pawn_tribute",
+      "duration": 7,
+      "slots": {
+        "pawn": "pawn-2",
+        "appearance": "look-0005",
+        "events": [
+          "event-0006",
+          "event-0011"
+        ],
+        "caption": "One of the founders of Ashford"
+      }
+    },
+    {
+      "template": "event_timeline",
+      "duration": 10.9,
+      "slots": {
+        "events": [
+          "event-0011",
+          "event-0012"
+        ],
+        "voice": "narrator",
+        "narration": [
+          "Oren was killed by The Sun Throne.",
+          "Tamsin was killed by The Sun Throne."
+        ]
+      }
+    },
+    {
+      "template": "ending_card",
+      "duration": 15,
+      "slots": {
+        "card": "fallen-empire",
+        "epilogue": "sealed.epilogue",
+        "read_aloud": true,
+        "voice": "narrator"
+      }
+    },
+    {
+      "template": "memorial_roll",
+      "duration": 6.2,
+      "slots": {
+        "pawns": [
+          "pawn-2",
+          "pawn-1"
+        ]
+      }
+    },
+    {
+      "template": "last_bulletin",
+      "duration": 9,
+      "slots": {
+        "voice": "news",
+        "report": "report-0010"
+      }
+    },
+    {
+      "template": "credits",
+      "duration": 5,
+      "slots": {
+        "lines": [
+          "Made with Rim Chronicles"
+        ]
+      }
+    }
+  ]
+}

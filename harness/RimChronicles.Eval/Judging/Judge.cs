@@ -36,7 +36,7 @@ public static class Judge
     public static readonly IReadOnlySet<string> JudgedTasks = new HashSet<string>
     {
         WorldSummarizer.NewsBulletinTask, WorldSummarizer.HandoffTask, RimChronicles.Core.Plots.PlotLetterTask.TaskName,
-        RimChronicles.Core.Empire.EpilogueTask.TaskName,
+        RimChronicles.Core.Empire.EpilogueTask.TaskName, RimChronicles.Core.Video.EulogyTask.TaskName,
     };
 
     private static readonly JsonSerializerOptions Indented = new() { WriteIndented = true, NewLine = "\n" };

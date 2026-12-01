@@ -419,6 +419,87 @@
       ],
       "additionalProperties": false
     },
+    "eulogy": {
+      "type": "object",
+      "properties": {
+        "card": {
+          "type": "string",
+          "enum": [
+            "fallen-empire",
+            "fallen-choir",
+            "fallen-nemesis",
+            "fallen-raid",
+            "fallen-captured",
+            "fallen-rim"
+          ]
+        },
+        "enemy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nemesis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "converted": {
+          "type": "boolean"
+        },
+        "cause": {
+          "type": "string",
+          "enum": [
+            "hunger",
+            "cold",
+            "heat",
+            "disease",
+            "animals",
+            "mental",
+            "accident",
+            "unknown"
+          ]
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "pronoun": {
+                "type": "string"
+              },
+              "deed": {
+                "type": "string"
+              },
+              "dead": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "deed"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "card",
+        "people",
+        "events"
+      ],
+      "additionalProperties": false
+    },
     "director": {
       "type": "object",
       "properties": {
