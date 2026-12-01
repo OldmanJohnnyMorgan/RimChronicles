@@ -17,7 +17,7 @@ part ends with what to send Claude Code. Finished work moves to the record at th
 **Order:**
 
 1. **Part 1: the playtest round**: sieges, crises piling on, liberation quests, faces in raids, pacing, the reporter's
-   hosting quest.
+   hosting quest, scouting.
 2. **Part 2: the video feature**: endings, the chronicle, Export for video (V13), then the package in Claude (V10).
 3. **Part 3: Stage 0 run for eulogy v1**: a harness run, no API spend.
 5. **Later:** the release, and the topics on hold.
@@ -118,6 +118,23 @@ The fixes from the 2026-11-30 playtest, now in `main`. The rules and numbers are
       bulletins are cold.
 - [ ] 5. **Reporter: show field reports**: each visit, with dates, outcome and moments.
 - [ ] 6. No offers while the Silent Press plot runs. Save and reload with her on the map: no errors.
+
+### 1g. Scouting: only what escaped scouts saw
+
+A probing raid (Empire) or probing swarm (Choir) now reports only the doors its scouts saw, and only if they got away.
+
+- [ ] 1. A colony with a few doors on different sides. **Crisis: fire operation** → ProbingRaid. While it runs,
+      **Crisis: show scouting report**: the probe's scouts and how many doors each saw; "seen" marks only doors a scout
+      came within about 20 cells of with a clear view (not doors on the far side of the base).
+- [ ] 2. Let some of them leave. A letter "Scouts got away" says how many got away and how many doors they saw, and
+      jumps to those doors. **Show scouting report**: the Empire's report has those doors and today's day.
+      **Crisis: show siege scoring**: "door" marks the same doors.
+- [ ] 3. Another probe: kill or capture every raider. Letter "No scouts got away"; the Empire's report is unchanged
+      (still the day from step 2).
+- [ ] 4. Down a scout that saw a door, and let a comrade carry it off: it counts as got away.
+- [ ] 5. The same for the Choir (**Choir crisis: fire operation** → ProbingSwarm): letters say "the Hollow Choir", and
+      the Choir's report is separate from the Empire's.
+- [ ] 6. Save and reload mid-probe: the sightings survive (**show scouting report**), and the letter still comes.
 
 **Send Claude Code:** each step's number with pass or fail, what happened, any "Siege travel:" lines, and any red error
 in the log (copy the text).

@@ -427,7 +427,7 @@ A score of 1,500 is the reference, for example 8 fighters in fair gear with a fe
 
 | Operation | Unlocks at | Weight | Cooldown | Shape |
 | --- | --- | --- | --- | --- |
-| ProbingRaid | Probing | 3 | none | A small force tests the defences for about 6 game hours (15,000 ticks), then pulls back and records your entrances (up to 6) for later raids |
+| ProbingRaid | Probing | 3 | none | A small force tests the defences for about 6 game hours (15,000 ticks), then pulls back. Its scouts note the doors they see; only what the ones who get away saw is reported (see *Scouting* below) |
 | Breach | Reclamation | 2 | 10 days | Breachers use frag grenades on the walls and EMP on the turrets; the main force follows |
 | PsychicAssault | Reclamation | 2 | 10 days | Psykers attack behind a Praetorian escort |
 | Retrieval | Reclamation | 3 | 12 days | Only while you hold an Imperial captive or defector. A strike force drops in to free the captive, or to kill the defector. |
@@ -889,7 +889,7 @@ In RimWorld, a *lord* is the group brain that runs a raid. It moves through *toi
 
 | Operation | Starts in | Moves on |
 | --- | --- | --- |
-| ProbingRaid / ProbingSwarm | Probe | **25%** lost, or **15,000 ticks** (6 game hours), → retreat. On leaving, it records the colony's doors nearest its entry point (up to 6). |
+| ProbingRaid / ProbingSwarm | Probe | **25%** lost, or **15,000 ticks** (6 game hours), → retreat. Each scout on its feet notes the colony's doors within **20** cells with a clear line of sight, every 250 ticks. When the operation ends, the doors seen by scouts who got off the map alive (or were carried off) become the power's report, nearest its entry point first (up to 6). |
 | Decapitation / Burrowing | Hunt | Target down, **50%** lost, or **10,000 ticks** → retreat |
 | Breach, PsychicAssault, TunnelBreach, TheHum | Assault (Breach for Breach) | **40%** lost → regroup for **2,500 ticks**, then the reserve drops in by pod and the second assault begins. **60%** lost at any point after → retreat. |
 | Retrieval | Retrieve | Target freed or down, **50%** lost, or **10,000 ticks** (counts as repelled) → retreat |
@@ -899,6 +899,8 @@ In RimWorld, a *lord* is the group brain that runs a raid. It moves through *toi
 | FinalAssault / FinalChorus | Assault | Only *Abandoned*. It fights to the end. |
 
 **How results count.** A loss threshold counts as *repelled*, and *Abandoned* counts as *aborted*. Anything else counts as *succeeded*: a probe running out its timer, a hunt that downs its target, a retrieval that frees its captive. If the lord disappears without ending properly (everyone dead, downed or gone), it counts as repelled. Two repelled operations move the crisis from Probing to Reclamation; a probe that leaves on its timer doesn't count.
+
+**Scouting.** A probing raid or swarm only learns what its scouts see and bring home. Each scout notes the doors it can see (within 20 cells, with nothing blocking the view), and only the doors seen by scouts who got off the map alive go into the report; a downed scout carried off by a comrade counts. Kill or capture the whole probe and it learns nothing: the power keeps its older report, if it had one. A new report replaces the old one. A letter tells you how it went: *Scouts got away* (or *The Choir has your doors*) when the report is new, *Scouts saw nothing*, or *No scouts got away*. The report only steers where a siege camp is placed, facing the known doors; the director model never sees it. Moving or walling off reported doors spoils it.
 
 ### Duties
 
@@ -1047,7 +1049,7 @@ Turn on **Development mode**. Every action below is in the debug menu under the 
 | Minor arcs | Nemesis: force seed, show grudges; Lost Family: force seed; Silent Press: silence the reporter, advance |
 | Quests | Quest: Hunt, Rescue, Deliver, Escort, Defend ally, Sabotage, Choice letter (each as a test); test (oldest plot); show links |
 | Empire | Empire: show state, trigger awakening, end stirring now, expansion tick, set stance, promote a minor plot, reach an ending |
-| Imperial crisis | Crisis: show state, decide now, fire operation, fire siege with goal, ask director for a siege goal, ask director for a site, call orbital strike, strike state, show siege scoring |
+| Imperial crisis | Crisis: show state, decide now, fire operation, fire siege with goal, ask director for a siege goal, ask director for a site, call orbital strike, strike state, show siege scoring, show scouting report (both powers) |
 | Crisis units | Crisis: spawn unit, spawn psyker squad, spawn captive, spawn High Stellarch, Stellarch state, check units, check psycasts, psyker report, psyker debug on/off, grant intel |
 | Crisis maps | Crisis: generate site, batch sites, generate Citadel, batch Citadels, Citadel state, stamp piece, stamp piece as Imperial blueprints, turn pieces, check pieces |
 | Hollow Choir | Hollow Choir: show, create faction, trigger stirring, wake now, expand now, raid (1,500 points), grant rank favor, react to the Royal Ascent |
