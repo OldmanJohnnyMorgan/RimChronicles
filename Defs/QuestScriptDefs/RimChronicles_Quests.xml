@@ -67,6 +67,17 @@
     <defaultChallengeRating>2</defaultChallengeRating>
     <root Class="RimChronicles.Game.Quests.QuestNode_Root_ChroniclesSabotage" />
   </QuestScriptDef>
+  <!-- The reporter's visit as a hosting quest (2026-12-01): host the correspondent for 2 days. The offer lapses after
+       2 days (a refusal). Started by ReporterHosting, never by the storyteller. Base game. -->
+  <QuestScriptDef>
+    <defName>RimChronicles_ReporterHosting</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <isRootSpecial>true</isRootSpecial>
+    <autoAccept>false</autoAccept>
+    <expireDaysRange>2~2</expireDaysRange>
+    <defaultChallengeRating>1</defaultChallengeRating>
+    <root Class="RimChronicles.Game.News.QuestNode_Root_ChroniclesHosting" />
+  </QuestScriptDef>
   <!-- An Imperial site to destroy (crisis C9): offered by the Empire plot's SabotageImperial job. Needs Royalty. -->
   <QuestScriptDef MayRequire="Ludeon.RimWorld.Royalty">
     <defName>RimChronicles_ImperialSite</defName>

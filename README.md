@@ -17,8 +17,10 @@ from the Rim Dispatch to the War in Heaven.
 ## What it adds
 
 - **The Rim Dispatch.** A news reporter covers your corner of the rim every few days: raids, deaths, weddings,
-  faction politics, the plots below. The reporter is a real pawn who visits the colony. If they die, a successor
-  takes over, unless your colony was the one that killed them.
+  faction politics, the plots below. The reporter is a real pawn, and every few weeks her outlet asks you to host her
+  for two days: host her well for a glowing review, or expect a negative editorial (or a hostile one if you refuse),
+  and the next bulletins read accordingly. If she dies, a successor
+  takes over, unless your colony was the one that killed her.
 - **Minor plots from your colony's history.** They start from what has happened, and play out over weeks:
   - **Nemesis:** a raider who killed or maimed a colonist and got away comes back into the story, sometimes riding
     in one of the storyteller's own raids.

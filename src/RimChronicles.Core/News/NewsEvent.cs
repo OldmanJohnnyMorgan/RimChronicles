@@ -12,6 +12,9 @@ public static class NewsKind
     public const string FactionDefeated = "FactionDefeated";
     public const string LeaderDied = "LeaderDied";
     public const string ReporterDied = "ReporterDied";
+
+    /// <summary>The outlet's editorial on how the colony hosted (or refused) its reporter.</summary>
+    public const string ReporterEditorial = "ReporterEditorial";
 }
 
 /// <summary>One piece of public world news: something the reporter could plausibly hear about. The text is a plain

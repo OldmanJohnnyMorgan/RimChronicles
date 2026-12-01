@@ -46,10 +46,11 @@ public static class ReporterLife
             desk.ScheduleVisit(today, Rand.RangeInclusive(NewsDesk.MinVisitGapDays, NewsDesk.MaxVisitGapDays));
         }
 
+        ReporterHosting.Daily(component);
         if (desk.VisitDue(today))
         {
-            // Retry tomorrow if the colony isn't fit for visitors today.
-            desk.ScheduleVisit(today, TryVisit(component) ? Rand.RangeInclusive(NewsDesk.MinVisitGapDays, NewsDesk.MaxVisitGapDays) : 1);
+            // Since 2026-12-01 a visit is a hosting quest. Retry tomorrow if it can't be offered today.
+            desk.ScheduleVisit(today, ReporterHosting.TryOffer(component) ? Rand.RangeInclusive(NewsDesk.MinVisitGapDays, NewsDesk.MaxVisitGapDays) : 1);
         }
     }
 

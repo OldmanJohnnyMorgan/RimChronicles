@@ -181,7 +181,17 @@ If the model can't be reached at all, a one-time notice tells you, and the mod u
 
 ### The Rim Dispatch
 
-- A reporter is recruited from a non-hostile faction. They're a real pawn who visits the colony every 15–30 days.
+- A reporter is recruited from a non-hostile faction. She's a real pawn, always a woman: the field correspondent. In the Rim Chronicle News videos, Johnny Morgan anchors and she reports from the field.
+- **Hosting the reporter.** Every 15–30 days her outlet asks the colony to host her for **2 days**, as a quest. The offer stands for 2 days. There's none while Silent Press is running.
+
+| What the colony does | Editorial | Next bulletins | Goodwill with her faction |
+| --- | --- | --- | --- |
+| Hosts her: she leaves safely (raids during the stay are fine unless she goes down) | A glowing review | 2 in a warmed voice | +5 |
+| Accepts, then she's hurt by the colony, downed, arrested or carried off | Negative | 2 in a sour voice | −5 |
+| Sends her away early (the **Send away** button on her while she's there) | Negative | 2 in a cutting voice | −5 |
+| Refuses (lets the offer lapse) | Hostile | 3 in a hostile voice | −10 |
+
+  Killing her starts Silent Press instead, as before. The editorial reaches you as a letter and leads the next bulletin. Each visit is kept as a **field report** (dates, outcome, and moments such as a raid during the stay), for the bulletins and for the video reports.
 - A bulletin is written 2 days before it's due, then held until delivery. A delivered bulletin never changes.
 - Each bulletin covers news from the last 15 days. The 60 most recent items already reported are remembered, so old news isn't repeated as new.
 - Length scales with the news: 40–80 words on a quiet week (one new item or none), 50–100 with two new items, 70–130 with three or more.
@@ -1008,7 +1018,7 @@ Turn on **Development mode**. Every action below is in the debug menu under the 
 
 | Area | Actions |
 | --- | --- |
-| News | Force bulletin; Show news log; Show news desk; Reporter: visit now, kill (raiders), kill (by colony), replacement now; Dump world snapshot |
+| News | Force bulletin; Show news log; Show news desk; Reporter: offer hosting now, show field reports, kill (raiders), kill (by colony), replacement now; Dump world snapshot |
 | Plots | Show plots; Plot: advance beat, director log, check beat spacing, kill protagonist (by nemesis), kill protagonist (other) |
 | Minor arcs | Nemesis: force seed, show grudges; Lost Family: force seed; Silent Press: silence the reporter, advance |
 | Quests | Quest: Hunt, Rescue, Deliver, Escort, Defend ally, Sabotage, Choice letter (each as a test); test (oldest plot); show links |
