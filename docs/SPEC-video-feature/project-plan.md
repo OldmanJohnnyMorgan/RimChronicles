@@ -159,7 +159,7 @@ Each step ends with the unit tests passing. The in-game test comes once, at the 
 | **V1** (done 2026-12-01: `Core/Video/`) | `VideoEnding` catalogue and `FallCause` in Core, with tests for every ending in §2: each mod ending and War in Heaven variant, each vanilla ending, each fall cause. | Every card id is reachable from a test case |
 | **V2** (done 2026-12-01: `Game/Video/`, `Patches/VideoPatches.cs`; in-game check at V13) | Game hooks: patch `GameEnder.CheckOrUpdateGameOver` (the moment `gameEnding` turns true) and the vanilla credit callers; the mod's own endings already go through `EmpireEndings`. Dev Mode: "Reach an ending" gets every card id, falls included. Check every API against `reference/src`. | Each ending fires once in Dev Mode and logs its card id |
 | **V3** (built 2026-12-01: `eulogy/v1`, `Core/Video/EulogyTask.cs`, `Game/Video/Eulogy.cs`; Stage 0 run on the PC pending) | Fall epilogue: new prompt version, template fallback, `snap-28-fallen-empire`, `snap-29-fallen-rim` and `snap-30-fallen-captured`. Stage 0 run on the PC. | Passes the epilogue bars |
-| **V4** | Chronicle writer: append-only `chronicle.jsonl` entries (event, plot, director, power, bulletin, field report, appearance, faction), background writer, reloads move later entries to `abandoned/`, Book II after new wanderers. | Under 1 ms per tick on the Stage 4 save |
+| **V4** (built 2026-12-01: `Core/Video/Chronicle.cs`, `Game/Video/ChronicleDriver.cs`, `ChronicleFiles.cs`; no colours yet, §7 open 2) | Chronicle writer: append-only `chronicle.jsonl` entries (event, plot, director, power, bulletin, field report, appearance, faction), background writer, reloads move later entries to `abandoned/`, Book II after new wanderers. | Under 1 ms per tick on the Stage 4 save |
 | **V5** | Sealing and export: `sealed.json` when the credits show, at every ending including falls; later play goes to the afterword (R3); the Export for video button; `story-so-far` exports mid-game; a long colony condenses by quadrum. | Export from a test save matches the schema |
 | **V6** | Cards: SVG templates with embedded fonts; `CardWriter` fills title, ending (all 22), memorial, pawn, field report and credits cards. Golden-file tests. | Every card renders in a browser with no missing font or slot |
 | **V7** | Starter manifest: a default 90–150 s shot list from the chronicle (title, founding, protagonists, big events, bulletins, field reports, ending card, memorial, credits). For a fall: the ending card, memorial roll, last bulletin. | `validate` passes on every test export |
@@ -186,6 +186,12 @@ Each step ends with the unit tests passing. The in-game test comes once, at the 
 
 1. **The submissions address** and the zip size limit (most email providers cap attachments at about 25 MB, so the
    package must stay well under it).
+2. **Colours in the chronicle (rule 3).** Skin, hair, clothing and faction colours are Unity `Color` values in 1.7.
+   Rule 3 allows Unity stub types only in UI code and Dev Mode drawing, so V4 writes looks without colours (hair style,
+   beard, outfit, weapon, build) and the templates use their default palettes. Allowing the chronicle's look reader
+   to read a `Color` (its r, g, b, as a hex string; no Unity calls) would need a third exception in
+   `docs/ENGINE_NOTES.md`. Recommendation: allow it for that one reader, so videos show colonists in their own
+   colours.
 
 ## 8. Hosting terms (consent version 1, agreed 2026-12-01)
 

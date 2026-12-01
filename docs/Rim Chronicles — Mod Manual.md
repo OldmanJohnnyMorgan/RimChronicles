@@ -699,7 +699,13 @@ works out what brought it down: the Empire, the Hollow Choir (including the last
 colony's nemesis, another faction's raid, the last colonists carried off, or the rim itself (hunger, cold, heat,
 disease, animals, a mental break, an accident). A letter follows with the colony's **eulogy**, written by the model
 (or the template) and naming the colonists who mattered. If you take vanilla's new wanderers, their story is the
-colony's second book. The vanilla endings still count. A ship launch wakes the Empire, and the Royal Ascent wakes the Choir.
+colony's second book.
+
+**The chronicle.** For the video feature, the mod keeps a log of the colony's story as it's played, in your save data
+folder under `RimChronicles/chronicle/<colony>/chronicle.jsonl`: founding and the colonists (with how they look),
+plot letters and answers, the director's decisions, the powers' news, bulletins, field reports, deaths, captures,
+departures, the colony's size each quadrum, and how each book ended. It's text only, a few KB a day, written in the
+background. If you load an earlier save, whatever happened after it moves to `abandoned/` and stays out of videos. The vanilla endings still count. A ship launch wakes the Empire, and the Royal Ascent wakes the Choir.
 
 ## 7. Troops: types, kits and numbers
 
@@ -1038,7 +1044,7 @@ Turn on **Development mode**. Every action below is in the debug menu under the 
 | Liberations | Liberations: show, tell and offer now (today's conquests too) |
 | Storyteller raids | Faces: show candidates, next raid brings a face (then fire a raid with vanilla's incident tools) |
 | War in Heaven | War in Heaven: show, show allegiance, set side, start now, move the front, destroy a power, reach an ending, send a summons now, return the summoned colonist now, convert the selected colonist |
-| Video endings | Video: show endings, record an ending card (any of the 21; no effect on the game), make the colony fall (by each cause, through vanilla's real game over), write the eulogy again, clear endings. Endings reached from Dev Mode, or with god mode on, are marked (dev) |
+| Video endings | Video: show endings, record an ending card (any of the 21; no effect on the game), make the colony fall (by each cause, through vanilla's real game over), write the eulogy again, write the chronicle now, clear endings. Endings reached from Dev Mode, or with god mode on, are marked (dev) |
 | Testing | Spawn test squad (6 veterans, 1 psycaster); Dev: fail next daily step, daily step failures |
 
 In the settings, **Record director cases** (Dev Mode only) saves every director decision as a training case.

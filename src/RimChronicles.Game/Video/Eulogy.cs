@@ -51,7 +51,7 @@ public static class Eulogy
                 return;
             }
 
-            var fate = fates.TryGetValue(id, out var f) ? Fate(f) : null;
+            var fate = fates.TryGetValue(id, out var f) ? FatePhrase(f) : null;
             people.Add(new EpiloguePerson
             {
                 Name = pawn.LabelShort,
@@ -108,7 +108,8 @@ public static class Eulogy
         };
     }
 
-    private static string? Fate(FateRecord f)
+    /// <summary>How a loss ended, as a phrase after the pawn's name ("was killed by the Iron Jackals").</summary>
+    public static string? FatePhrase(FateRecord f)
     {
         var by = EndingRecorder.FindFaction(f.Faction)?.Name;
         return f.Fate switch

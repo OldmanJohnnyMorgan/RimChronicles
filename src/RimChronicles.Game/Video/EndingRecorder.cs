@@ -112,6 +112,8 @@ public static class EndingRecorder
     {
         if (component.Endings.NewBook())
         {
+            ChronicleDriver.Write(component, (log, tick, day) =>
+                [log.Book(tick, day, "NewBook", "", $"New wanderers took up {Faction.OfPlayer.Name}: book {component.Endings.Book} begins.")]);
             Log.Message($"[Rim Chronicles] New wanderers: the colony's story goes on as book {component.Endings.Book}.");
         }
     }
@@ -139,6 +141,8 @@ public static class EndingRecorder
         if (component.Endings.Record(end))
         {
             Log.Message($"[Rim Chronicles] Ending card: {end.Describe()}");
+            ChronicleDriver.Write(component, (log, tick, day) =>
+                [log.Book(tick, day, "Sealed", end.Card, $"Book {end.Book} of {Faction.OfPlayer.Name} ended: {end.CardTitle}.", end.Dev)]);
             if (end.Dev)
             {
                 Messages.Message($"Rim Chronicles: ending card {end.CardTitle} recorded.", MessageTypeDefOf.NeutralEvent, historical: false);
@@ -194,6 +198,7 @@ public static class EndingRecorder
             record.Fate = Fate.Killed;
             Blame(component, record, killer);
         }
+
         else if (dinfo?.Instigator?.Faction is { } faction && faction != Faction.OfPlayer)
         {
             record.Fate = Fate.Killed; // a turret, a mortar shell, a trap
@@ -215,7 +220,7 @@ public static class EndingRecorder
             record.Fate = Fate.Died; // killed by a colonist or a friend: no one to blame for the fall
         }
 
-        component.Endings.Fates.Add(record);
+        Lost(component, pawn, record);
     }
 
     public static void Kidnapped(RimChroniclesGameComponent component, Pawn pawn, Pawn? kidnapper, Faction? by)
@@ -231,7 +236,7 @@ public static class EndingRecorder
             record.Faction = FactionId(by);
         }
 
-        component.Endings.Fates.Add(record);
+        Lost(component, pawn, record);
     }
 
     public static void Left(RimChroniclesGameComponent component, Pawn pawn, Faction? to)
@@ -244,7 +249,24 @@ public static class EndingRecorder
             record.Faction = FactionId(to);
         }
 
+        Lost(component, pawn, record);
+    }
+
+    /// <summary>Keeps the loss for the fall, and writes it to the chronicle.</summary>
+    private static void Lost(RimChroniclesGameComponent component, Pawn pawn, FateRecord record)
+    {
         component.Endings.Fates.Add(record);
+        var phrase = Eulogy.FatePhrase(record) ?? "was lost";
+        var kind = record.Fate switch
+        {
+            Fate.Killed or Fate.Died => "Death",
+            Fate.Captured or Fate.Kidnapped => "Kidnapped",
+            Fate.Converted => "Converted",
+            _ => "Departure",
+        };
+        var factions = record.Faction.Length > 0 ? new[] { record.Faction } : null;
+        ChronicleDriver.Write(component, (log, tick, day) =>
+            [log.Event(tick, day, kind, kind == "Death" ? "death" : "negative", $"{pawn.LabelShort} {phrase}.", [record.Pawn], factions, priority: true, dev: record.Dev)]);
     }
 
     private static FateRecord Record(Pawn pawn, Fate fate) =>

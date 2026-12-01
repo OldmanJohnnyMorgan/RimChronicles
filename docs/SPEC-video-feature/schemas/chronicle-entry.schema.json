@@ -71,7 +71,7 @@
       "properties": {
         "type": { "const": "plot" },
         "plot": { "type": "string", "description": "Plot id, e.g. nemesis-03, choir-01, war" },
-        "kind": { "enum": ["Seeded", "Beat", "Handoff", "Ending"] },
+        "kind": { "enum": ["Seeded", "Beat", "Answer", "Handoff", "Ending"], "description": "Answer: the colony's answer to a choice letter" },
         "beat": { "type": "string" },
         "letter": { "$ref": "#/$defs/letter" },
         "text": { "type": "string", "minLength": 1 },
@@ -114,11 +114,12 @@
     "bulletin": {
       "allOf": [{ "$ref": "#/$defs/base" }],
       "type": "object",
-      "required": ["outlet", "reporter", "headline", "narration"],
+      "required": ["outlet", "reporter_name", "headline", "narration"],
       "properties": {
         "type": { "const": "bulletin" },
         "outlet": { "type": "string", "description": "The in-game outlet, e.g. 'the Rim Dispatch'" },
-        "reporter": { "type": "string", "pattern": "^pawn-" },
+        "reporter": { "type": "string", "pattern": "^pawn-", "description": "Missing when the reporter had no pawn yet" },
+        "reporter_name": { "type": "string" },
         "persona": { "type": "string", "description": "The voice the bulletin was written in (e.g. after an editorial)" },
         "dateline": { "type": "string" },
         "location": { "type": "string" },
@@ -148,8 +149,8 @@
     "appearance": {
       "allOf": [{ "$ref": "#/$defs/base" }],
       "type": "object",
-      "required": ["pawn", "skin", "hair", "hair_style", "apparel", "apparel_colours"],
-      "description": "Written at founding for every colonist, when a pawn becomes a protagonist, joins, or dies, and for the reporter.",
+      "required": ["pawn", "hair_style", "apparel"],
+      "description": "Written at founding for every colonist, when a pawn joins or first matters, and when their look changes. Colours are optional: in RimWorld 1.7 they are Unity Color values, which the mod's rules keep out of non-UI code until decided (plan §7); without them the templates use their default palettes.",
       "properties": {
         "type": { "const": "appearance" },
         "pawn": { "type": "string", "pattern": "^pawn-" },
@@ -167,14 +168,14 @@
     "faction": {
       "allOf": [{ "$ref": "#/$defs/base" }],
       "type": "object",
-      "required": ["faction", "name", "kind", "colours"],
+      "required": ["faction", "name", "kind"],
       "properties": {
         "type": { "const": "faction" },
         "faction": { "type": "string", "pattern": "^faction-" },
         "name": { "type": "string" },
         "kind": { "type": "string", "description": "Colony, Empire, Choir, Outlander, Tribal, Pirate, Mechanoid, ... " },
         "power": { "enum": ["empire", "choir"] },
-        "colours": { "type": "array", "items": { "$ref": "#/$defs/colour" }, "minItems": 1, "maxItems": 2 }
+        "colours": { "type": "array", "items": { "$ref": "#/$defs/colour" }, "minItems": 1, "maxItems": 2, "description": "Optional for now: Unity Color values in 1.7 (see appearance)" }
       }
     },
     "pawn": {
