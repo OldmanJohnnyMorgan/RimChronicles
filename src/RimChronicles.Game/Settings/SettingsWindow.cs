@@ -89,6 +89,9 @@ public static class SettingsWindow
         settings.NewsCadenceDays = Math.Clamp(days, RimChroniclesSettings.MinNewsCadenceDays, RimChroniclesSettings.MaxNewsCadenceDays);
 
         Heading(list, "Story");
+        list.CheckboxLabeled("Plot characters ride in the storyteller's raids", ref settings.StorytellerFaces,
+            "A nemesis, or a raider who escaped after killing or maiming a colonist, may turn up in a raid the storyteller sends "
+            + "from their faction, and the plot moves on. Only raids that attack right away, with 3 or more raiders.");
         list.CheckboxLabeled("Major plot: the Awakened Empire", ref settings.MajorPlot,
             "The Empire wakes and starts taking territory. Needs the Royalty DLC; without it, this does nothing.");
         if (settings.MajorPlot && !ModsConfig.RoyaltyActive)

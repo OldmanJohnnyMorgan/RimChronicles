@@ -368,7 +368,7 @@ public static class EmpireDriver
         parms.faction = empire;
         parms.forced = true;
         parms.points = Math.Max(parms.points * factor, empire.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat) * 1.05f);
-        return IncidentDefOf.RaidEnemy.Worker.TryExecute(parms);
+        return Plots.StorytellerFaces.Ours(() => IncidentDefOf.RaidEnemy.Worker.TryExecute(parms));
     }
 
     /// <summary>Called when the player defeats an Imperial settlement.</summary>

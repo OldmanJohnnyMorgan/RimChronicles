@@ -96,6 +96,12 @@ public static class NemesisTracker
             return null;
         }
 
+        return SeedFor(component, template, grudge, today);
+    }
+
+    /// <summary>Starts a Nemesis plot from <paramref name="grudge"/>, ignoring the plot limits (the caller checked them).</summary>
+    public static Plot SeedFor(RimChroniclesGameComponent component, PlotTemplate template, Grudge grudge, int today)
+    {
         var victim = component.TrackedOrFind(grudge.VictimId);
         var colonists = PawnsFinder.AllMaps_FreeColonists.Where(p => p != victim && !p.Dead).ToList();
         var heir = NemesisPlot.Protagonist(grudge, victim is null ? [] : HeirCandidates(victim, colonists), Faction.OfPlayer.Name);

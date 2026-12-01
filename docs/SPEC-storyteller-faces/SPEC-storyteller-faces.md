@@ -33,7 +33,7 @@ storyteller decides when a raid comes and what it looks like; the plot decides w
 | Face | Joins a storyteller raid when | What it does to the plot |
 | --- | --- | --- |
 | **Nemesis** | Its Nemesis plot is ready for a raid beat (§4), the nemesis is alive, off every map and free, and the raid's faction is the nemesis's faction (an Imperial officer counts as the Empire) | Fires the plot's `Raid` step (Hook → Complication) or `SecondRaid` step (in the Choice beat), with its letter, news and facts, as if the plot had chosen it |
-| **Returning raider** | An escaped grudge with no plot yet (the one `GrudgeLedger.Strongest` would seed), the raider alive, off every map and free, the raid's faction is the raider's, the Nemesis arc is on, and a new Nemesis plot may start today (`PlotBook.CannotStart` is null) | Seeds the Nemesis plot (as `NemesisTracker.TrySeed`), then fires its `Raid` step at once: the raid is the hook, and the plot moves straight to Complication |
+| **Returning raider** | An escaped grudge with no plot yet (any, strongest first, as `GrudgeLedger.Strongest` ranks them), the raider alive, off every map and free, the raid's faction is the raider's, the Nemesis arc is on, and a new Nemesis plot may start today (`PlotBook.CannotStart` is null) | Seeds the Nemesis plot (as `NemesisTracker.TrySeed`), then fires its `Raid` step at once: the raid is the hook, and the plot moves straight to Complication |
 
 At most **one face per raid**. A nemesis comes before a returning raider; among several, the oldest plot or the
 strongest grudge goes first.
