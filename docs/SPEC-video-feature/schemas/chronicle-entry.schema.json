@@ -15,6 +15,8 @@
     { "$ref": "#/$defs/faction" },
     { "$ref": "#/$defs/pawn" },
     { "$ref": "#/$defs/colony" },
+    { "$ref": "#/$defs/world" },
+    { "$ref": "#/$defs/place" },
     { "$ref": "#/$defs/book" }
   ],
   "$defs": {
@@ -208,6 +210,36 @@
         "population": { "type": "integer" },
         "wealth": { "type": "integer" },
         "name": { "type": "string", "description": "Set when the colony is renamed" }
+      }
+    },
+    "world": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["biome", "hills", "coastal", "temperature"],
+      "description": "The colony's home tile, for the video's map (V12b). Written at the start and when it changes.",
+      "properties": {
+        "type": { "const": "world" },
+        "biome": { "type": "string", "description": "The biome's label" },
+        "hills": { "enum": ["Undefined", "Flat", "SmallHills", "LargeHills", "Mountainous", "Impassable"] },
+        "coastal": { "type": "boolean" },
+        "feature": { "type": "string", "description": "The named world feature the tile lies in, if any" },
+        "temperature": { "type": "integer", "description": "The tile's mean temperature, in °C" }
+      }
+    },
+    "place": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "type": "object",
+      "required": ["place"],
+      "description": "A power's settlement (or one that was), placed from the colony. Written when first seen, when its owner or kind changes, and with gone: true when it's gone from the world.",
+      "properties": {
+        "type": { "const": "place" },
+        "place": { "type": "string", "pattern": "^place-" },
+        "name": { "type": "string" },
+        "faction": { "type": "string", "pattern": "^faction-", "description": "The owner" },
+        "kind": { "enum": ["capital", "town"] },
+        "heading": { "type": "integer", "minimum": 0, "maximum": 360, "description": "Degrees clockwise from north, from the colony" },
+        "distance": { "type": "integer", "minimum": 0, "description": "World tiles from the colony" },
+        "gone": { "const": true }
       }
     },
     "book": {

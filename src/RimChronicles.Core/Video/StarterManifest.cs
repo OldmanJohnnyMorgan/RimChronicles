@@ -47,8 +47,10 @@ public static class StarterManifest
             Shot("colony_card", Read(lines, 4), new JsonObject { ["event"] = Id(founding), ["history"] = "colony", ["voice"] = "narrator", ["narration"] = Lines(lines) }, 6, 14);
         }
 
-        // The powers waking.
-        var powers = Of("power").Take(3).ToList();
+        // The powers waking: the first event of each power, and the War in Heaven if it came (the map spreads each
+        // power from its own event and lights the front on the war's).
+        var powers = Of("power").GroupBy(e => (string?)e["power"] ?? "").Select(g => g.First())
+            .OrderBy(e => (int?)e["day"] ?? 0).Take(3).ToList();
         if (powers.Count > 0)
         {
             var lines = powers.Take(2).Select(Text).ToList();

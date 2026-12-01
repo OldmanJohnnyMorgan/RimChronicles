@@ -81,6 +81,31 @@
       "description": "Chronicle entries (chronicle-entry.schema.json) on the main timeline, oldest first, minus the header and book lines. A condensed export adds 'summary' entries: { type, id, day, quadrum, text }.",
       "items": { "type": "object", "required": ["type", "id", "day"] }
     },
+    "world": {
+      "type": "object",
+      "description": "The video's map (V12b): the home tile (the latest world entry; null if none) and every place, folded from its place entries. Missing in exports before V12b.",
+      "properties": {
+        "home": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["biome", "hills", "coastal"] }] },
+        "places": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "first_day", "owners"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^place-" },
+              "name": { "type": "string" },
+              "faction": { "type": "string", "description": "The latest owner" },
+              "kind": { "enum": ["capital", "town"] },
+              "heading": { "type": "integer" },
+              "distance": { "type": "integer" },
+              "first_day": { "type": "integer" },
+              "gone_day": { "type": "integer" },
+              "owners": { "type": "array", "description": "Every owner, oldest first", "items": { "type": "object", "required": ["faction", "day"] } }
+            }
+          }
+        }
+      }
+    },
     "sealed": {
       "description": "sealed.json as written, with ids left as they are. Null for story-so-far.",
       "oneOf": [{ "type": "null" }, { "type": "object", "required": ["ending", "epilogue", "memorial"] }]

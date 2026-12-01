@@ -150,6 +150,26 @@ public class ExportTests
         Assert.Equal(text, EndingText.Meaning(card, "Ashford", "Tamsin", ["The Sun Throne"]));
 
     [Fact]
+    public void Export_FoldsTheWorld_PlacesWithTheirOwners()
+    {
+        var log = new ChronicleLog();
+        var lines = new List<string>(log.Begin("ashford-1a2b", "Ashford", 0, 0, "1.0", [], ""));
+        var town = new ChroniclePlace("place-303", "Saint Orrin", "faction-7", "town", 40, 50);
+        var seat = new ChroniclePlace("place-301", "Aurelian Seat", "faction-7", "capital", 10, 80);
+        lines.AddRange(log.Daily(new ChronicleWorld { Day = 0, Colony = "Ashford", Home = new ChronicleHome("tundra", "Flat", false, "", 0), Places = [town, seat] }));
+        lines.AddRange(log.Daily(new ChronicleWorld { Tick = 60000 * 5, Day = 5, Colony = "Ashford", Places = [town with { Faction = "faction-9" }] }));
+        var world = ChronicleExport.Build(lines, Context(null, null))["world"]!;
+        Assert.Equal("tundra", (string?)world["home"]!["biome"]);
+        var places = world["places"]!.AsArray();
+        var orrin = places.Single(p => (string?)p!["id"] == "place-303")!;
+        Assert.Equal("faction-9", (string?)orrin["faction"]);
+        Assert.Equal([0, 5], orrin["owners"]!.AsArray().Select(o => (int)o!["day"]!));
+        Assert.Equal(40, (int)orrin["heading"]!);
+        Assert.Equal(5, (int)places.Single(p => (string?)p!["id"] == "place-301")!["gone_day"]!);
+        Assert.Empty(ChronicleExport.Build([], Context(null, null))["world"]!["places"]!.AsArray());
+    }
+
+    [Fact]
     public void Meanings_OpenWithACapital_WhenANameStartsWithThe()
     {
         Assert.StartsWith("The Red Knives carried off", EulogyTask.Meaning(new RimChronicles.Core.Snapshots.EulogyCase { Card = VideoEndings.FallenCaptured, Enemy = "the Red Knives" }, "Ashford"));

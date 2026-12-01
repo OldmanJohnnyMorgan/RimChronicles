@@ -199,10 +199,31 @@ public static class ChronicleExport
         var entries = new List<JsonObject>();
         var afterword = new List<JsonObject>();
         var deadDay = new Dictionary<string, int>();
+        JsonObject? home = null;
+        var places = new Dictionary<string, JsonObject>();
         foreach (var o in all)
         {
             var type = (string?)o["type"];
             var tick = (int?)o["tick"] ?? 0;
+            if (type == "world")
+            {
+                home = new JsonObject();
+                foreach (var key in new[] { "biome", "hills", "coastal", "feature", "temperature" })
+                {
+                    if (o[key] is { } v)
+                    {
+                        home[key] = v.DeepClone();
+                    }
+                }
+
+                continue;
+            }
+
+            if (type == "place")
+            {
+                Place(places, o);
+                continue;
+            }
             if (type == "faction")
             {
                 var f = new JsonObject { ["id"] = (string?)o["faction"], ["name"] = (string?)o["name"], ["kind"] = (string?)o["kind"] };
@@ -300,6 +321,7 @@ public static class ChronicleExport
             ["factions"] = new JsonArray(factions.Values.Select(f => (JsonNode)f).ToArray()),
             ["pawns"] = new JsonArray(pawns.Values.Select(p => (JsonNode)p).ToArray()),
             ["entries"] = new JsonArray(entries.Select(e => (JsonNode)e.DeepClone()).ToArray()),
+            ["world"] = new JsonObject { ["home"] = home, ["places"] = new JsonArray(places.Values.Select(p => (JsonNode)p).ToArray()) },
             ["sealed"] = c.Sealed?.DeepClone(),
             ["earlier_books"] = new JsonArray(c.EarlierBooks.Select(b => (JsonNode)b.DeepClone()).ToArray()),
             ["afterword"] = new JsonArray(afterword.Select(e => (JsonNode)e.DeepClone()).ToArray()),
@@ -309,6 +331,43 @@ public static class ChronicleExport
     private static JsonObject When((int Day, string Date) w) => new() { ["day"] = w.Day, ["date"] = w.Date };
 
     /// <summary>Keeps every entry but low-priority events, which become one summary entry per quadrum (15 days).</summary>
+    /// <summary>Folds a <c>place</c> entry into the map's places: the latest name, owner, kind and bearing, the day it
+    /// was first seen, every change of owner (<c>owners</c>, oldest first) and the day it was gone, if it was.</summary>
+    private static void Place(Dictionary<string, JsonObject> places, JsonObject o)
+    {
+        var id = (string?)o["place"] ?? "";
+        var day = (int?)o["day"] ?? 0;
+        if (!places.TryGetValue(id, out var p))
+        {
+            p = new JsonObject { ["id"] = id, ["first_day"] = day, ["owners"] = new JsonArray() };
+            places[id] = p;
+        }
+
+        if ((bool?)o["gone"] == true)
+        {
+            p["gone_day"] = day;
+            return;
+        }
+
+        p.Remove("gone_day");
+        foreach (var key in new[] { "name", "kind", "heading", "distance" })
+        {
+            if (o[key] is { } v)
+            {
+                p[key] = v.DeepClone();
+            }
+        }
+
+        var faction = (string?)o["faction"] ?? "";
+        var owners = p["owners"]!.AsArray();
+        if (owners.LastOrDefault()?["faction"]?.GetValue<string>() != faction)
+        {
+            owners.Add(new JsonObject { ["faction"] = faction, ["day"] = day });
+        }
+
+        p["faction"] = faction;
+    }
+
     private static List<JsonObject> Condense(List<JsonObject> entries)
     {
         var kept = new List<JsonObject>();

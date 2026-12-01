@@ -116,12 +116,37 @@ public static class VideoGenCommand
             || ending.Id.EndsWith("-war", StringComparison.Ordinal) || ending.Id == VideoEndings.IndependenceTotal;
         var war = ending.Id.EndsWith("-war", StringComparison.Ordinal) || ending.Id == VideoEndings.IndependenceTotal;
 
-        lines.AddRange(log.Daily(new ChronicleWorld { Tick = 0, Day = 0, Colony = colony, Population = cast.Count, Wealth = 9000, Colonists = cast, Factions = factions }));
+        // The map (V12b): the powers' capitals at seeded bearings, at least 90° apart, and their towns around them.
+        // The news names the same directions, so the text and the map agree.
+        var empireHeading = rng.Next(360);
+        var choirHeading = (empireHeading + 90 + rng.Next(181)) % 360;
+        var home = new ChronicleHome(Biomes[rng.Next(Biomes.Length)], Hills[rng.Next(Hills.Length)], rng.Next(2) == 0, rng.Next(2) == 0 ? "the Grey Teeth" : "", -5 + rng.Next(35));
+        var towns = new List<(ChroniclePlace Place, int Day, string? TakenBy, int TakenDay, int GoneDay)>();
+        void Town(string id, string name, string faction, string kind, int heading, int distance, int day, string? takenBy = null, int takenDay = -1, int goneDay = -1) =>
+            towns.Add((new ChroniclePlace(id, name, faction, kind, (heading + 360) % 360, distance), day, takenBy, takenDay, goneDay));
+        var capitalFalls = ending.Id is VideoEndings.Resistance or VideoEndings.ChoralWar or VideoEndings.IndependenceTotal ? lastDay - 2 : -1;
+        var cathedralFalls = ending.Id is VideoEndings.Silenced or VideoEndings.ImperialWar or VideoEndings.IndependenceWar or VideoEndings.IndependenceTotal ? lastDay - 4 : -1;
+        Town("place-301", "Aurelian Seat", "faction-7", "capital", empireHeading, 60 + rng.Next(40), 4, goneDay: capitalFalls);
+        Town("place-302", "Highwater", "faction-7", "town", empireHeading - 25, 35 + rng.Next(20), 4);
+        Town("place-303", "Saint Orrin", "faction-7", "town", empireHeading + 30, 45 + rng.Next(25), 4, withChoir ? "faction-9" : null, 60);
+        Town("place-304", "Lantern Bay", "faction-7", "town", empireHeading + 10, 80 + rng.Next(30), 30);
+        if (withChoir)
+        {
+            Town("place-401", "The Cathedral", "faction-9", "capital", choirHeading, 55 + rng.Next(40), 18, goneDay: cathedralFalls);
+            Town("place-402", "Hollowmere", "faction-9", "town", choirHeading + 20, 40 + rng.Next(20), 18);
+        }
+
+        List<ChroniclePlace> PlacesOn(int day) => towns
+            .Where(t => day >= t.Day && (t.GoneDay < 0 || day < t.GoneDay))
+            .Select(t => t.TakenBy is { } by && day >= t.TakenDay ? t.Place with { Faction = by } : t.Place)
+            .ToList();
+
+        lines.AddRange(log.Daily(new ChronicleWorld { Tick = 0, Day = 0, Colony = colony, Population = cast.Count, Wealth = 9000, Colonists = cast, Factions = factions, Home = home, Places = PlacesOn(0) }));
         for (var day = 1; day <= lastDay; day++)
         {
             var news = new List<NewsEvent>();
             void N(string kind, string text) => news.Add(new NewsEvent(day, kind, text));
-            if (day == 4) N("Empire", "The Sun Throne woke in the north and sent its envoys across the rim");
+            if (day == 4) N("Empire", $"The Sun Throne woke in the {Compass(empireHeading)} and sent its envoys across the rim");
             if (day == 9) N("Raid", $"{pirate} raided {colony} and were driven off");
             if (day == 12)
             {
@@ -129,7 +154,7 @@ public static class VideoGenCommand
                 lines.AddRange(log.Pawn(day * Ticks, day, nemesis, "nemesis"));
             }
 
-            if (day == 18 && withChoir) N("HollowChoir", "The Hollow Choir began to sing in the hills, and the mechanoids answered");
+            if (day == 18 && withChoir) N("HollowChoir", $"The Hollow Choir began to sing in the hills to the {Compass(choirHeading)}, and the mechanoids answered");
             if (day == 22) N("Trade", $"A caravan of the Ashen Tribe traded furs and medicine at {colony}");
             if (day == 26)
             {
@@ -154,7 +179,7 @@ public static class VideoGenCommand
                 plotStory.Add(new StoryEntry { Day = day, Label = "", Text = $"{cast[0].Name} chose to hunt {nemesis.Name} down rather than wait.", Answer = true });
             }
 
-            if (day == 60 && withChoir) N("HollowChoir", ending.Id is VideoEndings.Silenced ? $"{colony} broke the Choir's relay in the hills" : "The Hollow Choir took a town on the coast");
+            if (day == 60 && withChoir) N("HollowChoir", ending.Id is VideoEndings.Silenced ? $"{colony} broke the Choir's relay in the hills" : "The Hollow Choir took Saint Orrin from the Sun Throne");
             if (day == lastDay - 6 && group == EndingGroup.Victory) N(ending.Id.StartsWith("choral", StringComparison.Ordinal) ? "HollowChoir" : "Empire", "The last campaign began");
             if (day == lastDay - 3 && group == EndingGroup.Fall) N("Raid", "Smoke on the horizon: an army was coming");
 
@@ -182,7 +207,7 @@ public static class VideoGenCommand
             lines.AddRange(log.Daily(new ChronicleWorld
             {
                 Tick = day * Ticks, Day = day, Colony = colony, Population = cast.Count - dead.Count, Wealth = 9000 + day * 400,
-                Colonists = cast.Where(p => !dead.Contains(p.Id)).ToList(), Factions = factions, News = news, Bulletins = bulletins,
+                Colonists = cast.Where(p => !dead.Contains(p.Id)).ToList(), Factions = factions, Home = home, Places = PlacesOn(day), News = news, Bulletins = bulletins,
                 FieldReports = reports, Decisions = decisions,
                 Plots = [new ChroniclePlot("nemesis-1", NemesisPlot.TemplateId, cast[0].Id, plotStory)],
                 ReporterPawn = "pawn-950", ReporterName = "Ilse Varrow", Outlet = Outlet, Persona = "field correspondent",
@@ -318,6 +343,13 @@ public static class VideoGenCommand
     private static string FactionName(string id, string colony) => Factions.FirstOrDefault(f => f.Id == id) is { Id.Length: > 0 } f
         ? f.Id == "faction-0" ? colony : f.Name
         : "raiders";
+
+    private static readonly string[] Biomes = ["temperate forest", "boreal forest", "tundra", "arid shrubland", "desert", "tropical rainforest"];
+    private static readonly string[] Hills = ["Flat", "SmallHills", "LargeHills", "Mountainous"];
+
+    /// <summary>A heading as a compass word, the way the news names it ("north", "south-east").</summary>
+    public static string Compass(int heading) =>
+        new[] { "north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west" }[(int)Math.Round(((heading % 360) + 360) % 360 / 45.0) % 8];
 
     private static readonly string[] Quadrums = ["Aprimay", "Jugust", "Septober", "Decembary"];
 

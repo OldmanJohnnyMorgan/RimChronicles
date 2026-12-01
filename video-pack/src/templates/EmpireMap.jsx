@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import { PLACES, WorldMap } from '../components/WorldMap.jsx';
+import { WorldMap } from '../components/WorldMap.jsx';
 import { Window } from '../components/Ui.jsx';
 import { C, LETTER, SANS, clamp, ease } from '../theme.js';
 import { eventRevealTimes } from '../reveal.js';
 import { dateOf } from '../timing.js';
+import { CENTRE, layout } from '../worldmap.js';
 
-// empire_map: the powers on a drawn hex map. stage "woke": each power spreads from its capital as its event lands.
-// stage "war": both hold their lands, raids converge on Varrowgate, and the front lines burn once the war begins.
+// empire_map: the colony's own map (src/worldmap.js), with the powers at their real bearings. A power whose event is in
+// the shot spreads from its capital as that event lands; one already in the story by then is shown spread. Towns change
+// hands as the events reveal. A War in Heaven event lights the front between them and sends both against the colony.
 
 const Arrow = ({ from, to, p, colour }) => {
   if (p <= 0) return null;
@@ -23,31 +25,40 @@ const Arrow = ({ from, to, p, colour }) => {
 export const EmpireMap = ({ shot, data, t }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const reveals = eventRevealTimes(shot, data);
-  const events = reveals.map((r) => ({ ...data.byId[r.id], at: r.at }));
-  const war = shot.slots.stage === 'war';
-  const at = (id) => events.find((e) => e.id === id)?.at ?? 0;
-  let empire, choir, warP = 0, raids = 0;
-  if (!war) {
-    empire = interpolate(t, [at('event-0003'), at('event-0003') + 3], [0.05, 0.75], { ...clamp, easing: ease });
-    choir = interpolate(t, [at('event-0004'), at('event-0004') + 3], [0.05, 0.75], { ...clamp, easing: ease });
-  } else {
-    empire = interpolate(t, [0, shot.duration], [0.8, 1.0]);
-    choir = interpolate(t, [0, shot.duration], [0.8, 1.0]);
-    raids = interpolate(t, [0.6, 3.5], [0, 1], { ...clamp, easing: ease });
-    warP = interpolate(t, [at('event-0010'), at('event-0010') + 1.5], [0, 1], clamp);
-  }
-  const zoom = interpolate(f, [0, shot.duration * fps], [1.0, 1.07]);
+  const lay = useMemo(() => layout(data), [data]);
+  const events = eventRevealTimes(shot, data).map((r) => ({ ...data.byId[r.id], at: r.at }));
   const cur = events.filter((e) => t >= e.at).pop();
+  const day = cur?.day ?? events[0]?.day ?? data.header.ended?.day ?? 0;
+  const entries = data.chronicle.entries;
+  const before = (power) => entries.some((e) => e.type === 'power' && e.power === power && e.day < (events[0]?.day ?? day));
+
+  const spread = {};
+  for (const power of lay.powers) {
+    const mine = events.find((e) => e.power === power);
+    spread[power] = mine && !before(power)
+      ? interpolate(t, [mine.at, mine.at + 3], [0.05, 1], { ...clamp, easing: ease })
+      : before(power) || (mine && t >= mine.at) ? 1 : 0;
+  }
+
+  const warEvent = events.find((e) => e.power === 'war');
+  const war = warEvent ? interpolate(t, [warEvent.at, warEvent.at + 1.5], [0, 1], clamp)
+    : entries.some((e) => e.type === 'power' && e.power === 'war' && e.day <= day) ? 1 : 0;
+  const raids = warEvent ? interpolate(t, [warEvent.at + 0.6, warEvent.at + 3.5], [0, 1], { ...clamp, easing: ease }) : 0;
+  const capitals = lay.places.filter((p) => p.kind === 'capital' && lay.powerAt(p, day));
+
+  const zoom = interpolate(f, [0, shot.duration * fps], [1.0, 1.07]);
   const curA = cur ? interpolate(t, [cur.at, cur.at + 0.5], [0, 1], clamp) : 0;
   return (
     <AbsoluteFill style={{ background: '#0b1118' }}>
-      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: '55% 50%' }}>
-        <WorldMap empire={empire} choir={choir} war={warP} free={war ? 1 : 0} />
-        {war && (
+      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `${(CENTRE.x / 19.2).toFixed(1)}% ${(CENTRE.y / 10.8).toFixed(1)}%` }}>
+        <WorldMap lay={lay} day={day} spread={spread} war={war} colony={data.header.colony} home={data.chronicle.world?.home} />
+        {raids > 0 && (
           <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0 }}>
-            <Arrow from={PLACES.citadel} to={{ x: PLACES.varrowgate.x - 70, y: PLACES.varrowgate.y }} p={raids} colour={C.purple} />
-            <Arrow from={PLACES.cathedral} to={{ x: PLACES.varrowgate.x + 30, y: PLACES.varrowgate.y - 75 }} p={raids} colour={C.teal} />
+            {capitals.map((p) => {
+              const a = Math.atan2(p.y - CENTRE.y, p.x - CENTRE.x);
+              return <Arrow key={p.id} from={p} to={{ x: CENTRE.x + Math.cos(a) * 70, y: CENTRE.y + Math.sin(a) * 70 }} p={raids}
+                colour={lay.powerAt(p, day) === 'choir' ? C.teal : C.purple} />;
+            })}
           </svg>
         )}
       </AbsoluteFill>

@@ -66,4 +66,24 @@ public class VideoGenTests
 
         Assert.False((bool)JsonNode.Parse(files["submission.json"])!["consent"]!["agree_terms"]!);
     }
+
+    [Theory]
+    [MemberData(nameof(Cards))]
+    public void TheNews_NamesTheDirection_TheMapPutsTheCapitalIn(string card)
+    {
+        var export = VideoGenCommand.Export(VideoEndings.Get(card), new Random(3));
+        var woke = export["entries"]!.AsArray().First(e => (string?)e!["type"] == "power" && (string?)e!["power"] == "empire")!;
+        var capital = export["world"]!["places"]!.AsArray().First(p => (string?)p!["id"] == "place-301")!;
+        Assert.Contains($"in the {VideoGenCommand.Compass((int)capital["heading"]!)} ", (string)woke["text"]!);
+        Assert.NotNull(export["world"]!["home"]);
+    }
+
+    [Theory]
+    [InlineData(0, "north")]
+    [InlineData(22, "north")]
+    [InlineData(23, "north-east")]
+    [InlineData(270, "west")]
+    [InlineData(338, "north")]
+    [InlineData(-45, "north-west")]
+    public void Compass(int heading, string word) => Assert.Equal(word, VideoGenCommand.Compass(heading));
 }

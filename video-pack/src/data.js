@@ -27,6 +27,8 @@ export const normalize = (input) => {
   h.ended ??= c.sealed ? { day: c.sealed.day, date: c.sealed.date || '' } : h.exported || h.founded;
   c.factions ??= [];
   c.entries ??= [];
+  c.world ??= { home: null, places: [] };
+  c.world.places ??= [];
   for (const p of c.pawns ?? []) {
     p.traits ??= [];
     p.backstory ??= '';
@@ -76,6 +78,7 @@ export const makeData = (raw) => {
     names: () => [
       ...chronicle.pawns.map((p) => p.name),
       ...chronicle.factions.flatMap((f) => [f.name, f.name.replace(/^The /, ''), f.self_name].filter(Boolean)),
+      ...chronicle.world.places.map((p) => p.name).filter(Boolean),
       chronicle.header.colony,
       chronicle.header.reporter.name,
     ],

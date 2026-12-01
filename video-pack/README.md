@@ -51,6 +51,10 @@ stays with the channel.
 Self-made videos use the game's own outlet (the Rim Dispatch) and its correspondent. The Rim Chronicles News desk and
 its anchor are for videos the channel hosts (`check` refuses `"brand": "rcn"`).
 
+The map (`empire_map`) is drawn for each colony when the video renders (`src/worldmap.js`): the colony in the middle,
+the powers' capitals and towns at the bearings the chronicle logged, terrain seeded by the colony and coloured by its
+home biome. `npm test` checks the layout.
+
 The ending card's scene comes from the mod's `Video/Cards/scenes.json` and `layers/`, the same as the package's SVG
 cards. Fonts (Anton, Fira Sans, Anonymous Pro) are bundled through Fontsource; the music is synthesized in Node
 (`scripts/lofi.mjs`), so there are no samples to license.

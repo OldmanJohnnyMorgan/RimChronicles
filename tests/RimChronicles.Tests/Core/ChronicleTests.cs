@@ -244,4 +244,30 @@ public class ChronicleTests
 
         Assert.Superset(new HashSet<string> { "chronicle", "faction", "pawn", "appearance", "plot", "director", "power", "event", "bulletin", "field_report", "colony", "book" }, seen);
     }
+
+    [Fact]
+    public void World_TheHomeOnce_AndPlacesWhenNewChangedOrGone()
+    {
+        var log = Begun();
+        var home = new ChronicleHome("tundra", "LargeHills", true, "the Grey Teeth", -4);
+        var seat = new ChroniclePlace("place-301", "Aurelian Seat", "faction-7", "capital", 10, 80);
+        var orrin = new ChroniclePlace("place-303", "Saint Orrin", "faction-7", "town", 40, 50);
+        var day0 = Parse(log.Daily(World(0) with { Home = home, Places = [seat, orrin] }));
+        Assert.Single(day0, l => l.GetProperty("type").GetString() == "world");
+        Assert.Equal(2, day0.Count(l => l.GetProperty("type").GetString() == "place"));
+        var w = day0.Single(l => l.GetProperty("type").GetString() == "world");
+        Assert.Equal("LargeHills", w.GetProperty("hills").GetString());
+        Assert.True(w.GetProperty("coastal").GetBoolean());
+
+        // Nothing new: nothing written. Places left unread (null): nothing is gone.
+        Assert.DoesNotContain(Parse(log.Daily(World(1) with { Home = home, Places = [seat, orrin] })), l => l.GetProperty("type").GetString() is "world" or "place");
+        Assert.DoesNotContain(Parse(log.Daily(World(2))), l => l.GetProperty("type").GetString() is "world" or "place");
+
+        // Saint Orrin changes hands; the Seat is gone.
+        var day3 = Parse(log.Daily(World(3) with { Places = [orrin with { Faction = "faction-9" }] })).Where(l => l.GetProperty("type").GetString() == "place").ToList();
+        Assert.Equal(2, day3.Count);
+        Assert.Equal("faction-9", day3[0].GetProperty("faction").GetString());
+        Assert.Equal("place-301", day3[1].GetProperty("place").GetString());
+        Assert.True(day3[1].GetProperty("gone").GetBoolean());
+    }
 }

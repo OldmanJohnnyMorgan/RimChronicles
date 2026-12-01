@@ -32,6 +32,15 @@ public sealed record ChroniclePawn
 
 public sealed record ChronicleFaction(string Id, string Name, string Kind, string? Power, IReadOnlyList<string> Colours);
 
+/// <summary>The colony's home tile, as plain values from the world grid (the video's map, plan V12b): biome and hills
+/// by label, whether it's on the coast, the named feature it lies in (a mountain range, a sea) and its mean temperature.</summary>
+public sealed record ChronicleHome(string Biome, string Hills, bool Coastal, string Feature, int Temperature);
+
+/// <summary>A settlement on the video's map, placed from the colony: <paramref name="Heading"/> in degrees clockwise
+/// from north, <paramref name="Distance"/> in world tiles. <paramref name="Kind"/> is <c>capital</c> or <c>town</c>;
+/// <paramref name="Faction"/> the owner's <c>faction-*</c> id.</summary>
+public sealed record ChroniclePlace(string Id, string Name, string Faction, string Kind, int Heading, int Distance);
+
 public sealed record ChroniclePlot(string Id, string Template, string? Protagonist, IReadOnlyList<StoryEntry> Story);
 
 /// <summary>What the game knows today, read on the main thread for <see cref="ChronicleLog.Daily"/>. Plain data.</summary>
@@ -50,6 +59,12 @@ public sealed record ChronicleWorld
     public IReadOnlyList<ChroniclePawn> Others { get; init; } = [];
 
     public IReadOnlyList<ChronicleFaction> Factions { get; init; } = [];
+
+    /// <summary>The colony's home tile; null when there's no home map.</summary>
+    public ChronicleHome? Home { get; init; }
+
+    /// <summary>The powers' settlements; null when they weren't read (a place missing from a list is gone).</summary>
+    public IReadOnlyList<ChroniclePlace>? Places { get; init; }
     public IReadOnlyList<ChroniclePlot> Plots { get; init; } = [];
     public IReadOnlyList<NewsEvent> News { get; init; } = [];
     public IReadOnlyList<Bulletin> Bulletins { get; init; } = [];
@@ -96,6 +111,10 @@ public sealed class ChronicleLog : IArchivable
     public List<string> KnownPawns = [];
     public List<string> KnownLooks = [];
     public List<string> KnownFactions = [];
+
+    /// <summary>The home tile last written (its hash), and each place as "id|faction|kind".</summary>
+    public string KnownHome = "";
+    public List<string> KnownPlaces = [];
     public int LastSampleDay = -1;
 
     public bool Started => StartedTick >= 0;
@@ -258,6 +277,45 @@ public sealed class ChronicleLog : IArchivable
             }
 
             lines.Add(Line(o));
+        }
+
+        if (w.Home is { } home && Hash(home.ToString()) is var homeKey && homeKey != KnownHome)
+        {
+            KnownHome = homeKey;
+            var o = Base("world", "world", w.Tick, w.Day, false);
+            o["biome"] = home.Biome;
+            o["hills"] = home.Hills;
+            o["coastal"] = home.Coastal;
+            Optional(o, "feature", home.Feature);
+            o["temperature"] = home.Temperature;
+            lines.Add(Line(o));
+        }
+
+        if (w.Places is { } places)
+        {
+            var now = places.Select(p => $"{p.Id}|{p.Faction}|{p.Kind}").ToList();
+            foreach (var p in places.Where(p => !KnownPlaces.Contains($"{p.Id}|{p.Faction}|{p.Kind}")))
+            {
+                var o = Base("place", "place", w.Tick, w.Day, false);
+                o["place"] = p.Id;
+                o["name"] = p.Name;
+                o["faction"] = p.Faction;
+                o["kind"] = p.Kind;
+                o["heading"] = p.Heading;
+                o["distance"] = p.Distance;
+                lines.Add(Line(o));
+            }
+
+            var ids = places.Select(p => p.Id).ToHashSet();
+            foreach (var gone in KnownPlaces.Select(k => k[..k.IndexOf('|')]).Distinct().Where(id => !ids.Contains(id)))
+            {
+                var o = Base("place", "place", w.Tick, w.Day, false);
+                o["place"] = gone;
+                o["gone"] = true;
+                lines.Add(Line(o));
+            }
+
+            KnownPlaces = now;
         }
 
         var founding = SyncedDay < 0 && w.Day == 0;
@@ -494,8 +552,12 @@ public sealed class ChronicleLog : IArchivable
         archive.Strings(ref KnownPawns, "knownPawns");
         archive.Strings(ref KnownLooks, "knownLooks");
         archive.Strings(ref KnownFactions, "knownFactions");
+        archive.Value(ref KnownHome, "knownHome", "");
+        archive.Strings(ref KnownPlaces, "knownPlaces");
         archive.Value(ref LastSampleDay, "lastSampleDay", -1);
         ColonyId ??= "";
+        KnownHome ??= "";
+        KnownPlaces ??= [];
         if (NextId < 1)
         {
             NextId = 1;

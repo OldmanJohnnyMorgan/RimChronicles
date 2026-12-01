@@ -49,7 +49,7 @@
         "event": { "type": "string" }, "history": { "type": "string", "description": "'colony' to chart every colony sample" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
     "t_empire_map": { "properties": { "template": { "const": "empire_map" }, "duration": { "minimum": 6, "maximum": 14 },
       "slots": { "type": "object", "required": ["events"], "additionalProperties": false, "properties": {
-        "events": { "$ref": "#/$defs/ids" }, "stage": { "type": "string" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+        "events": { "$ref": "#/$defs/ids" }, "stage": { "type": "string", "description": "Ignored since V12b: the map follows the shot's own events" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
     "t_event_timeline": { "properties": { "template": { "const": "event_timeline" }, "duration": { "minimum": 6, "maximum": 16 },
       "slots": { "type": "object", "required": ["events"], "additionalProperties": false, "properties": {
         "events": { "$ref": "#/$defs/ids" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },

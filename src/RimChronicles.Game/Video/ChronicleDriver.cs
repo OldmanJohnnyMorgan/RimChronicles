@@ -5,7 +5,9 @@ using RimChronicles.Core.Powers;
 using RimChronicles.Core.Video;
 using RimChronicles.Game.Plots;
 using RimChronicles.Game.Powers;
+using RimChronicles.Game.Empire;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace RimChronicles.Game.Video;
@@ -137,6 +139,8 @@ public static class ChronicleDriver
             Colonists = colonists,
             Others = others,
             Factions = factions,
+            Home = HomeOf(),
+            Places = PlacesOf(component.Chronicle),
             Plots = plots,
             News = component.News.Events.ToList(),
             Bulletins = desk.Delivered.ToList(),
@@ -147,6 +151,57 @@ public static class ChronicleDriver
             Outlet = desk.Reporter.Outlet,
             Persona = desk.Reporter.Persona,
         };
+    }
+
+    /// <summary>The colony's first home map on the planet's surface (not an orbital one), whose tile the map centres on.</summary>
+    private static Map? SurfaceHome() =>
+        Find.Maps?.Where(m => m.IsPlayerHome && m.Tile.Valid && m.Tile.Layer.IsRootSurface).OrderBy(m => m.uniqueID).FirstOrDefault();
+
+    /// <summary>The home tile as plain values. No Unity types: the tile's fields and defs only.</summary>
+    private static ChronicleHome? HomeOf()
+    {
+        if (SurfaceHome() is not { } map)
+        {
+            return null;
+        }
+
+        var tile = Find.WorldGrid[map.Tile];
+        return new ChronicleHome(tile.PrimaryBiome?.label ?? "", tile.hilliness.ToString(), tile.IsCoastal, tile.feature?.name ?? "",
+            (int)Math.Round(tile.temperature));
+    }
+
+    /// <summary>The powers' settlements, and any the chronicle placed before that has since changed hands, each by
+    /// heading and distance from the home tile. <c>WorldGrid.GetHeadingFromTo</c> and <c>ApproxDistanceInTiles</c> take
+    /// two tiles and return a float, so no Unity type reaches the mod (rule 3). A capital stays the capital while the
+    /// colony has a map on it (<see cref="EmpireBeats.Capital"/> skips settlements with maps).</summary>
+    private static List<ChroniclePlace>? PlacesOf(ChronicleLog log)
+    {
+        if (SurfaceHome() is not { } map)
+        {
+            return null;
+        }
+
+        var from = map.Tile;
+        var grid = Find.WorldGrid;
+        var powers = Power.All.Select(PowerFactions.Of).OfType<Faction>().ToList();
+        var capitals = powers.Select(EmpireBeats.Capital).OfType<Settlement>().ToHashSet();
+        var known = log.KnownPlaces.Select(k => k[..k.IndexOf('|')]).ToHashSet();
+        var places = new List<ChroniclePlace>();
+        foreach (var s in Find.WorldObjects.Settlements)
+        {
+            var id = $"place-{s.ID}";
+            if (s.Faction is not { } owner || !(powers.Contains(owner) || known.Contains(id)) || !s.Tile.Valid || s.Tile.Layer != from.Layer)
+            {
+                continue;
+            }
+
+            var faction = EndingRecorder.FactionId(owner);
+            var capital = powers.Contains(owner) && (capitals.Contains(s) || s.HasMap && log.KnownPlaces.Contains($"{id}|{faction}|capital"));
+            places.Add(new ChroniclePlace(id, s.Name ?? s.LabelCap, faction, capital ? "capital" : "town",
+                (int)Math.Round(grid.GetHeadingFromTo(from, s.Tile)), (int)Math.Round(grid.ApproxDistanceInTiles(from, s.Tile))));
+        }
+
+        return places;
     }
 
     public static ChroniclePawn PawnOf(Pawn pawn, string role) => new()
