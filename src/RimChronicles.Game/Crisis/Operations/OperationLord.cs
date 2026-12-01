@@ -150,7 +150,7 @@ public sealed class LordJob_RcOperation : LordJob
                 PhaseKind.Regroup => new LordToil_DefendPoint(staging, 8f, 6f),
                 PhaseKind.Retreat => new LordToil_RcRetreat(),
                 PhaseKind.Breach => new LordToil_AssaultColonyBreaching(),
-                PhaseKind.Travel => new LordToil_Travel(siege?.spot ?? cluster?.spot ?? staging),
+                PhaseKind.Travel => new LordToil_RcTravel(siege?.spot ?? cluster?.spot ?? staging),
                 PhaseKind.Siege => cluster is not null ? new Choir.LordToil_RcClusterSiege() : new LordToil_RcSiege(),
                 PhaseKind.Retrieve => new LordToil_RcRetrieve(),
                 _ => new LordToil_RcAssault(),
@@ -172,6 +172,11 @@ public sealed class LordJob_RcOperation : LordJob
                 var transition = new Transition(toils[phase.Name], to);
                 transition.AddTrigger(TriggerFor(link));
                 transition.AddPreAction(new TransitionAction_Custom(() => OnLink(phase, link)));
+                if (Profile.Find(link.To)?.Kind != PhaseKind.Retreat)
+                {
+                    transition.AddPostAction(new TransitionAction_Custom(StopLeaving));
+                }
+
                 graph.AddTransition(transition);
             }
         }
@@ -190,6 +195,20 @@ public sealed class LordJob_RcOperation : LordJob
             || (cluster is not null && cluster.AfterMechanitors(lord) == AfterBuilders.Assault), 250),
         _ => new Trigger_TickCondition(() => !dev && Abandoned(), 250),
     };
+
+    /// <summary>A new phase that isn't the retreat: anyone still walking off the map (a job left over from before)
+    /// stops and takes up the new phase's duty.</summary>
+    private void StopLeaving()
+    {
+        foreach (var pawn in lord.ownedPawns.ToList())
+        {
+            if (pawn.Spawned && pawn.CurJob is { exitMapOnArrival: true } && pawn.CurJobDef != JobDefOf.Kidnap
+                && pawn.CurJobDef != JobDefOf.CarryDownedPawnToExit)
+            {
+                pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            }
+        }
+    }
 
     /// <summary>The crisis is off or over, or the colony made peace with the power.</summary>
     private bool Abandoned() => IsChoir ? Choir.ChoirCrisisDriver.Abandoned() : EmpireAbandoned();

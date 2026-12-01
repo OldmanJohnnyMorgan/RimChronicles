@@ -3,9 +3,12 @@
 RimWorld 1.7 mod adding a story mode narrated by a local LLM.
 
 - Design spec: `docs/Rim Chronicles — Design Spec.md`
+- Player manual: `docs/Rim Chronicles — Mod Manual.md` (keep it in step with the code when rules or numbers change)
 - Technical spec: https://claude.ai/artifact/AMTEFZMpdn9ELPEJd5biXB
 - Crisis combat and locations (complete: merged into `main` and C14 passed, 2026-11-24): `docs/SPEC-crisis-combat-and-locations/` (spec, tech spec, project plan)
 - The War in Heaven (the Hollow Choir; complete: merged into `main` (#181) after the PC tests passed, 2026-11-28): `docs/SPEC-war-in-heaven/` (spec, tech spec, project plan)
+- Faces in the storyteller's raids (draft spec, 2026-12-01): `docs/SPEC-storyteller-faces/`
+- Video feature (draft plan, 2026-12-01): `docs/SPEC-video-feature/project-plan.md` (video package, ending cards for every ending incl. the colony's fall, RCN submissions)
 
 ## Commands
 
@@ -27,7 +30,10 @@ dotnet run --project harness/RimChronicles.Eval -- director-gen --seed 1 --arc c
 dotnet run --project harness/RimChronicles.Eval -- director-gen --seed 1 --arc war   # War in Heaven W12: the Choir, its crisis and the War in Heaven (seed-1-war)
 dotnet run --project harness/RimChronicles.Eval -- director-report --models gemma4-e2b --count 50   # D8: score models on the frozen director test set
 dotnet run --project harness/RimChronicles.Eval -- director-review --models <id>   # D9: blind review page; then --answers <file> to score it
+dotnet run --project harness/RimChronicles.Eval -- video-gen       # video V12: a synthetic package per ending card in results/video/seed-1/
 ```
+
+Video pack (video feature V8): `cd video-pack && npm install && npm run make -- <package folder>` renders a package from the mod's Export for video; `npm run check`, `stills`, `cards`; see `video-pack/README.md`.
 
 Release: `docs/release.md` (package with `dotnet build src/RimChronicles.Game -c Release -t:PackageRelease`; directors go to the Ollama registry under `TierPresets.RegistryNamespace`).
 
@@ -53,6 +59,8 @@ The decompiled 1.7 source is in `/workspaces/reference/src/` (Assembly-CSharp, R
 | `tests/` | Unit tests for Llm, Core and harness | No |
 | `prompts/` | Versioned prompt templates | No |
 | `training/` | Director-model fine-tuning (Python, WSL2 on the PC; never shipped) | No |
+| `Video/` | The video package's README, AI brief, hosting terms and card templates (shipped with the mod) | No |
+| `video-pack/` | The video pack: Remotion project that renders a package (Node; never shipped) | No |
 | `About/`, `1.7/Assemblies/` | Mod metadata; built DLLs (git-ignored) | Loaded by the game |
 
 Package versions are central in `Directory.Packages.props`. Llm, Core and Game must not reference any NuGet package (`LayeringTests` enforces this for Llm and Core).

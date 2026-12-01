@@ -21,6 +21,9 @@ public sealed class RimChroniclesSettings : ModSettings
     /// <summary>The Awakened Empire major plot (Stage 5); it also needs Royalty.</summary>
     public bool MajorPlot = true;
 
+    /// <summary>Plot characters may ride in the storyteller's own raids (docs/SPEC-storyteller-faces).</summary>
+    public bool StorytellerFaces = true;
+
     /// <summary>How fast the whole story moves: plot starts, beat gaps, stirring, expansion and the War in Heaven's odds
     /// (<see cref="Core.Plots.StoryIntensity"/>).</summary>
     public float StoryIntensity = Core.Plots.StoryIntensity.Default;
@@ -34,8 +37,16 @@ public sealed class RimChroniclesSettings : ModSettings
     /// <summary>The War in Heaven (W10): the Empire and the Hollow Choir fight it out once both are awake.</summary>
     public bool WarInHeaven = true;
 
-    public const int MinWarCertainDay = 200;
-    public const int MaxWarCertainDay = 1500;
+    public const int MinWarCertainDay = 120;
+    public const int MaxWarCertainDay = 600;
+
+    /// <summary>The certain day's default before the pacing pass of 2026-12-01; a config still on it moves to the new one.</summary>
+    private const int OldWarCertainDay = 600;
+
+    /// <summary>Which pacing defaults this config has seen: 0 before 2026-12-01, 1 since.</summary>
+    private int _pacingVersion = PacingVersion;
+
+    private const int PacingVersion = 1;
 
     /// <summary>The game day it starts for certain (spec D3: 600).</summary>
     public int WarCertainDay = Core.War.WarInHeaven.CertainDay;
@@ -155,6 +166,7 @@ public sealed class RimChroniclesSettings : ModSettings
         Scribe_Values.Look(ref ApiKey, "apiKey", "");
         Scribe_Values.Look(ref NewsCadenceDays, "newsCadenceDays", DefaultNewsCadenceDays);
         Scribe_Values.Look(ref MajorPlot, "majorPlot", true);
+        Scribe_Values.Look(ref StorytellerFaces, "storytellerFaces", true);
         Scribe_Values.Look(ref StoryIntensity, "storyIntensity", Core.Plots.StoryIntensity.Default);
         Scribe_Values.Look(ref Crisis, "crisis", true);
         Scribe_Values.Look(ref HollowChoir, "hollowChoir", true);
@@ -176,6 +188,18 @@ public sealed class RimChroniclesSettings : ModSettings
         Scribe_Values.Look(ref DirectorApiKey, "directorApiKey", "");
         Scribe_Values.Look(ref DirectorTier, "directorTier", ModelTier.Minimum);
         Scribe_Values.Look(ref RecordDirectorCases, "recordDirectorCases", false);
+        Scribe_Values.Look(ref _pacingVersion, "pacingVersion", 0);
+        if (Scribe.mode == LoadSaveMode.LoadingVars && _pacingVersion < PacingVersion)
+        {
+            if (WarCertainDay == OldWarCertainDay)
+            {
+                WarCertainDay = Core.War.WarInHeaven.CertainDay; // the old default: take the new one
+            }
+
+            _pacingVersion = PacingVersion;
+        }
+
+        WarCertainDay = Math.Clamp(WarCertainDay, MinWarCertainDay, MaxWarCertainDay);
 
         Endpoint = string.IsNullOrWhiteSpace(Endpoint) ? TierPresets.DefaultEndpoint : Endpoint.Trim();
         Model = string.IsNullOrWhiteSpace(Model) ? TierPresets.ModelFor(ModelTier.Recommended)! : Model.Trim();

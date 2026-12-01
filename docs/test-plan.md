@@ -332,6 +332,36 @@ The director presets are now named as on the Ollama registry (`oldmanjohnnymorga
 - **Stage 0 run for epilogue v3** (rule 8, zero API spend): on the PC, `dotnet run --project harness/RimChronicles.Eval -- run --tasks epilogue --models gemma4-e2b,gemma4-e4b,gemma4-12b` (no `claude-ref`, which calls the paid API);
   send Claude Code the run folder's `raw/` to review.
 - **W14**: the balance pass and a full proof run per side; then `war-in-heaven` merges into `main`.
+- **Stage 0 run for eulogy v1** (video V3, rule 8, zero API spend): on the PC,
+  `dotnet run --project harness/RimChronicles.Eval -- run --tasks eulogy --models gemma4-e2b,gemma4-e4b,gemma4-12b`
+  (three fall snapshots: snap-28 to snap-30). Send Claude Code the run folder's `raw/` to review.
+- **Video endings (V2, built; test at V13 with the rest of the video feature)**, in a throwaway save with Dev Mode on:
+  1. **Video: record an ending card** → each card in turn, with **Video: clear endings** between: the log shows
+     `[Rim Chronicles] Ending card: <id> (dev)` once, and **Video: show endings** lists it.
+  2. **Video: make the colony fall** → each cause (reload between): the game over letter comes, then the log line shows
+     the matching `fallen-*` card. Pick **create new wanderers**: the log says the story goes on as book 2.
+  3. **Empire: reach an ending** and **War in Heaven: reach an ending**: the victory card is recorded, marked (dev).
+  4. After each fall, a letter with the eulogy follows the game over letter (V3); **Video: show endings** keeps its
+     text. **Video: write the eulogy again** sends it again.
+  5. **Video: write the chronicle now** (V4): the message gives the file's path and line count. Open it: one JSON
+     object per line, the header first, then founding, colonists and looks, and every later loss and ending. Save,
+     play a day, load the save: the lines after the save move to `abandoned/<time>.jsonl`. In a long game, check
+     there is no hitch at midnight when the daily sync runs.
+  6. **Export for video** (V5), from the Chronicle tab's button: the message gives the folder. It holds
+     `chronicle-export.json`, `README.txt`, `BRIEF.md`, `TERMS.txt`, `submission.json`, `manifest.schema.json`,
+     `manifest.json` (V7) and `cards/` (V6), with the colony's name filled in. Open the cards in a browser: the title,
+     the ending card with its scene, the memorial, portraits and the credits, in the RCN fonts. After a fall, `sealed.json` sits beside the chronicle with the eulogy in it.
+  7. **Send to RCN…** (V11): the terms show; "Export and zip" stays grey until all three ticks and a reply email are
+     in. Then a zip appears beside the package folder, with `submission.json` filled in. On the codespace,
+     `npm run check-submission -- <unzipped folder>` in `video-pack/` passes.
+  8. **The colony's map** (V12b): in a game with the Empire awake (and the Choir, if it can), **Video: write the
+     chronicle now**. The chronicle has one `world` line (the home biome, hills, coast) and a `place` line for each
+     power settlement, with `heading` and `distance`. Check one by eye: open the world map, and a settlement the line
+     puts at heading ~90 lies east of the colony. Take a town or let a power take one, then sync again: a new `place`
+     line gives the new owner. Export, then `npm run stills` in `video-pack/`: the map shot puts the colony in the
+     middle under its own name, and each capital on the side the world map shows it.
+  9. A real fall, no Dev Mode: lose a colony to raiders. The card is `fallen-raid` (or `fallen-nemesis`/`fallen-empire`
+     if they did it), not marked (dev).
 - **Release** (`docs/release.md`): a `Preview.png`, publish the directors to the Ollama registry, and the Workshop upload.
 - **Stage 5 proof run** (`docs/stage5-runbook.md`, M7) has no results file. Run it if it hasn't been.
 

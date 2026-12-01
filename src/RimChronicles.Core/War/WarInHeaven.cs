@@ -29,16 +29,19 @@ public sealed class WarInHeaven : IArchivable
     public const string NewsKind = "WarInHeaven";
     public const string TemplateId = "WarInHeaven";
 
-    /// <summary>Game day 600: the War in Heaven starts for certain (spec D3).</summary>
-    public const int CertainDay = 600;
+    /// <summary>The game day the War in Heaven starts for certain (a setting; 600 until the pacing pass of 2026-12-01).</summary>
+    public const int CertainDay = 180;
+
+    /// <summary>It also starts for certain this many days after either power's Act 3 (the reckoning) begins.</summary>
+    public const int DaysAfterReckoning = 30;
 
     /// <summary>Days of war before the odds start rising.</summary>
-    public const int QuietWarDays = 15;
+    public const int QuietWarDays = 10;
 
     /// <summary>The daily chance after <see cref="QuietWarDays"/> + <see cref="RiseDays"/> days of war.</summary>
     public const double FullOdds = 0.05;
 
-    public const int RiseDays = 150;
+    public const int RiseDays = 60;
 
     /// <summary>The daily chance never goes above this.</summary>
     public const double MaxOdds = 0.1;
@@ -63,7 +66,7 @@ public sealed class WarInHeaven : IArchivable
     public WarState State = WarState.NotYet;
     public int StartDay = -1;
 
-    /// <summary>Why it started, for the log and letters ("day 600", "the war went on").</summary>
+    /// <summary>Why it started, for the log and letters ("day 180", "30 days after the reckoning", "the war went on").</summary>
     public string Cause = "";
 
     /// <summary>The colony's side's standing in the war: + for each job won for it (or against a power the colony
@@ -97,10 +100,15 @@ public sealed class WarInHeaven : IArchivable
     private static bool Awake(PowerSaga saga) =>
         saga.State is PowerState.Awakened or PowerState.Ascendant or PowerState.Broken && saga.Ending.Length == 0;
 
-    /// <summary>Whether it starts today: for certain from <see cref="CertainDay"/>, else when <paramref name="roll"/>
-    /// (in [0, 1)) falls under the odds.</summary>
-    public static bool StartsToday(int today, int warDays, double roll, double steepness = 1, int certainDay = CertainDay) =>
-        today >= certainDay || roll < Odds(warDays, steepness);
+    /// <summary>Whether it starts today: for certain from <paramref name="certainDay"/> or <see cref="DaysAfterReckoning"/>
+    /// days after <paramref name="act3Day"/> (the first day either power's Act 3 began; -1 if neither has), else when
+    /// <paramref name="roll"/> (in [0, 1)) falls under the odds.</summary>
+    public static bool StartsToday(int today, int warDays, double roll, double steepness = 1, int certainDay = CertainDay, int act3Day = -1) =>
+        CertainToday(today, certainDay, act3Day) || roll < Odds(warDays, steepness);
+
+    /// <summary>True from the certain day, or <see cref="DaysAfterReckoning"/> days after the first Act 3.</summary>
+    public static bool CertainToday(int today, int certainDay = CertainDay, int act3Day = -1) =>
+        today >= certainDay || (act3Day >= 0 && today >= act3Day + DaysAfterReckoning);
 
     public void Start(int today, string cause)
     {

@@ -155,7 +155,7 @@ public static class CrisisDriver
         }
 
         CrisisArc.OperationStarted(component.Plots, plot, operation, stage, budget, component.Crisis, today,
-            PlotGaps.Roll(template));
+            PlotGaps.Roll(template), Rand.Value);
         return true;
     }
 

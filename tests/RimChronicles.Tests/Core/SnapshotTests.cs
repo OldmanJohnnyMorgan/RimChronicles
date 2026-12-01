@@ -83,7 +83,7 @@ public partial class SnapshotTests
     [Fact]
     public void SnapshotSet_HasTheCoverageTheSpecRequires()
     {
-        var all = All().Where(s => !IsRealExport(s) && !IsCrisis(s) && !IsWar(s) && !IsEnding(s)).ToList();
+        var all = All().Where(s => !IsRealExport(s) && !IsCrisis(s) && !IsWar(s) && !IsEnding(s) && !IsFall(s)).ToList();
         string Phase(WorldSnapshot s) => s.Id.Split('-')[2];
 
         Assert.Equal(20, all.Count);
@@ -109,6 +109,19 @@ public partial class SnapshotTests
 
     /// <summary>The War in Heaven's endings for the epilogue (W11) are named snap-NN-ending-*.</summary>
     private static bool IsEnding(WorldSnapshot s) => s.Id.Split('-')[2] == "ending";
+
+    /// <summary>The colony's falls for the eulogy (video V3) are named snap-NN-fallen-*.</summary>
+    private static bool IsFall(WorldSnapshot s) => s.Id.Split('-')[2] == "fallen";
+
+    [Fact]
+    public void TheFallSnapshots_HaveAEulogy_WhoseCardMatchesTheirName()
+    {
+        var falls = All().Where(IsFall).ToList();
+        Assert.Equal(3, falls.Count);
+        Assert.All(falls, s => Assert.Equal($"fallen-{s.Id.Split('-')[3]}", s.Eulogy!.Card));
+        Assert.All(falls, s => Assert.Equal(0, s.Colony.Population));
+        Assert.All(All().Where(s => !IsFall(s)), s => Assert.Null(s.Eulogy));
+    }
 
     [Fact]
     public void TheEndingSnapshots_CoverTheNewEndings()

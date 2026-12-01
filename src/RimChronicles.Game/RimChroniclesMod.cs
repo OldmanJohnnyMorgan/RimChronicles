@@ -15,10 +15,19 @@ public sealed class RimChroniclesMod : Mod
     /// <summary>The mod's prompts folder, or null before the mod is constructed.</summary>
     public static string? PromptsRoot { get; private set; }
 
+    /// <summary>The mod's Video folder (the package's README, brief and card templates), or null before the mod is
+    /// constructed.</summary>
+    public static string? VideoRoot { get; private set; }
+
+    /// <summary>The mod's folder.</summary>
+    public static string? RootDir { get; private set; }
+
     public RimChroniclesMod(ModContentPack content) : base(content)
     {
         Settings = GetSettings<RimChroniclesSettings>();
         PromptsRoot = Path.Combine(content.RootDir, "prompts");
+        VideoRoot = Path.Combine(content.RootDir, "Video");
+        RootDir = content.RootDir;
         PatchEach(new Harmony(HarmonyId));
         Plots.NemesisBeats.Register();
         Plots.SilentPressBeats.Register();

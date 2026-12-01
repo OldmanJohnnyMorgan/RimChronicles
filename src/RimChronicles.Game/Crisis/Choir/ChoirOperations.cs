@@ -67,7 +67,7 @@ public static class ChoirOperations
         }
     }
 
-    /// <summary>A light swarm walks in, tests the defenses for about two hours, and pulls back to report the doors.</summary>
+    /// <summary>A light swarm walks in, tests the defenses for about six hours, and pulls back to report the doors.</summary>
     public static bool ProbingSwarm(Map map, CrisisStage stage, float budget, bool dev)
     {
         if (Choir is not { } choir || !RCellFinder.TryFindRandomPawnEntryCell(out var entry, map, CellFinder.EdgeRoadChance_Hostile))

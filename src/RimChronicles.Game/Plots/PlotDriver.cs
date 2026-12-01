@@ -1,4 +1,5 @@
 using RimChronicles.Core.Engine;
+using RimChronicles.Core.Crisis;
 using RimChronicles.Core.Plots;
 using RimChronicles.Core.Snapshots;
 using RimChronicles.Game.Engine;
@@ -47,17 +48,34 @@ public static class PlotDriver
     {
         var book = component.Plots;
         var today = GenDate.DaysPassed;
-        var due = book.DueToday(today, ColonyPacingGate.Instance, out var blocked);
+        var due = book.DueToday(today, ColonyPacingGate.Instance, out var blocked, CrisisArc.IsCrisis, ColonyPacingGate.Crisis);
         if (blocked is not null && Prefs.DevMode && book.Active.Any(p => today >= p.NextBeatDay))
         {
             Log.Message($"[Rim Chronicles] Plot beats wait: {blocked}.");
         }
 
+        // One story decision a day, and one crisis decision besides: a crisis keeps its own pacing. Only one crisis
+        // decides at a time, so the other sees its operation under way before it chooses (and may join it).
+        var storyDone = false;
+        var crisisDone = book.Active.Any(p => CrisisArc.IsCrisis(p) && component.Deciding.Contains(p.Id));
         foreach (var plot in due.Where(p => !component.Deciding.Contains(p.Id)))
         {
+            var crisis = CrisisArc.IsCrisis(plot);
+            if (crisis ? crisisDone : storyDone)
+            {
+                continue;
+            }
+
             if (Decide(component, plot, today))
             {
-                break; // one decision a day
+                if (crisis)
+                {
+                    crisisDone = true;
+                }
+                else
+                {
+                    storyDone = true;
+                }
             }
         }
     }

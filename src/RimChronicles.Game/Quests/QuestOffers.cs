@@ -84,6 +84,20 @@ public static class QuestOffers
             slate.Set(QuestNode_Root_ChroniclesSite.RewardVar, QuestTemplates.RewardSilver(slate.Get("points", 300f)));
         });
 
+    /// <summary>A liberation (playtest 2026-11-30): a garrison site of <paramref name="archetype"/> (a Reclaimed Holding
+    /// or a Choir-held town) beside <paramref name="town"/>, which <paramref name="holder"/> conquered; destroying its
+    /// objective hands the town back to <paramref name="former"/>. It belongs to no plot: <see cref="Powers.LiberationDriver"/>
+    /// follows it.</summary>
+    public static Quest? Liberation(Crisis.Sites.SiteArchetypeDef archetype, Faction holder, Settlement town, Faction former, string name, string description) =>
+        QuestStarter.OfferUnlinked("liberation", "RimChronicles_ImperialSite", name, description, slate =>
+        {
+            slate.Set(Crisis.Sites.QuestNode_Root_ChroniclesImperialSite.ArchetypeVar, archetype);
+            slate.Set(Crisis.Sites.QuestNode_Root_ChroniclesImperialSite.FactionVar, holder);
+            slate.Set(Crisis.Sites.QuestNode_Root_ChroniclesImperialSite.HoldingVar, town);
+            slate.Set(Crisis.Sites.QuestNode_Root_ChroniclesImperialSite.FormerVar, former);
+            slate.Set(QuestNode_Root_ChroniclesSite.RewardVar, QuestTemplates.RewardSilver(slate.Get("points", 300f)));
+        });
+
     /// <summary>The Empire's capital as a Sabotage quest with no objective: only destroying the settlement succeeds,
     /// within <see cref="Core.Powers.PowerArc.CapitalDays"/> days.</summary>
     public static Quest? Capital(RimChroniclesGameComponent component, Plot plot, Settlement capital, string name, string description) =>

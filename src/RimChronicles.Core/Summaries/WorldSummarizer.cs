@@ -187,13 +187,14 @@ public static partial class WorldSummarizer
 
         return Build(new()
         {
-            ["arc"] = c.Template switch
+            ["arc"] = Powers.RumourLetters.Handles(c) ? Powers.RumourLetters.Arc(c.Template) : c.Template switch
             {
                 Plots.Nemesis.NemesisPlot.TemplateId => "Nemesis: a raider who killed or maimed one of the colonists escaped, and the colony has not forgotten.",
                 Plots.LostFamily.LostFamilyArc.TemplateId => "Lost Family: a colonist has a living relative in another faction, far from the colony.",
                 _ => c.Template,
             },
-            ["purpose"] = c.Template == Plots.LostFamily.LostFamilyArc.TemplateId
+            ["purpose"] = Powers.RumourLetters.Handles(c) ? Powers.RumourLetters.Purpose
+                : c.Template == Plots.LostFamily.LostFamilyArc.TemplateId
                 ? Plots.LostFamily.LostFamilyLetters.Purpose(c.Step)
                 : Plots.Nemesis.NemesisLetters.Purpose(c.Step),
             ["facts"] = facts.ToString().TrimEnd(),
@@ -232,6 +233,25 @@ public static partial class WorldSummarizer
         });
     }
 
+    /// <summary>The eulogy's input (video plan V3): the colony, what took it, the colonists who mattered and the story's
+    /// events. As the epilogue's, with the fall's meaning in place of the ending's.</summary>
+    public static TaskPromptInput ForEulogy(EulogyCase c, string colony)
+    {
+        var people = new StringBuilder();
+        foreach (var p in c.People)
+        {
+            people.Append(CultureInfo.InvariantCulture, $"- {p.Name} ({p.Pronoun}): {p.Deed}{(p.Dead ? ", and died" : "")}\n");
+        }
+
+        return Build(new()
+        {
+            ["colony"] = colony,
+            ["fall"] = Video.EulogyTask.Meaning(c, colony),
+            ["people"] = people.Length == 0 ? "- (none named)" : people.ToString().TrimEnd(),
+            ["events"] = c.Events.Count == 0 ? "- (none recorded)" : string.Join("\n", c.Events.Select(e => $"- {e}")),
+        });
+    }
+
     private static string FactLabel(string key, string template) => key switch
     {
         "relation" when template == Plots.LostFamily.LostFamilyArc.TemplateId => "Relative's relation to the protagonist",
@@ -250,6 +270,8 @@ public static partial class WorldSummarizer
         "kinFaction" => "Relative's faction",
         "kinPronoun" => "Relative's pronoun",
         "captor" => "Captors",
+        Powers.RumourLetters.FactionFact => "The power stirring",
+        Powers.RumourLetters.RumourFact => "The rumour",
         _ => key,
     };
 

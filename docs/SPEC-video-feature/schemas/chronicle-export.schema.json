@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rimchronicles/chronicle-export/1",
+  "title": "chronicle-export.json",
+  "description": "The one story file in a video package: the chronicle's main timeline condensed for an AI or the video pack. Abandoned entries are left out. Entries keep their ids; pawns and factions map ids to names, so text can be checked against them. Afterword entries (play after the credits) are kept apart.",
+  "type": "object",
+  "required": ["export_version", "chronicle_version", "header", "factions", "pawns", "entries"],
+  "properties": {
+    "export_version": { "const": 1 },
+    "chronicle_version": { "type": "integer", "minimum": 1 },
+    "header": {
+      "type": "object",
+      "required": ["colony", "colony_id", "founded", "card", "brand", "reporter", "partial"],
+      "properties": {
+        "colony": { "type": "string" },
+        "colony_id": { "type": "string" },
+        "founded": { "$ref": "#/$defs/when" },
+        "ended": { "$ref": "#/$defs/when", "description": "Missing for story-so-far" },
+        "exported": { "$ref": "#/$defs/when" },
+        "card": { "type": "string", "description": "The ending card id (endings.json), or 'story-so-far'" },
+        "card_title": { "type": "string" },
+        "dev": { "type": "boolean", "description": "The ending was reached through Dev Mode: the card shows '(dev)'" },
+        "brand": { "const": "dispatch", "description": "Packages always export as Rim Dispatch (R1). RCN changes this to 'rcn' for hosted videos." },
+        "reporter": {
+          "type": "object",
+          "required": ["name", "outlet"],
+          "properties": {
+            "pawn": { "type": "string", "pattern": "^pawn-" },
+            "name": { "type": "string" },
+            "pronoun": { "type": "string" },
+            "outlet": { "type": "string" },
+            "title": { "type": "string" }
+          }
+        },
+        "partial": { "type": "boolean", "description": "The mod joined part-way, or the chronicle was missing for a stretch" },
+        "books": { "type": "integer", "minimum": 1 },
+        "roster_final": { "type": "integer" },
+        "condensed": { "type": "boolean", "description": "Low-priority entries were summarised by quadrum to fit" },
+        "mod_version": { "type": "string" },
+        "dlc": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "factions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^faction-" },
+          "name": { "type": "string" },
+          "kind": { "type": "string" },
+          "power": { "enum": ["empire", "choir"] },
+          "colours": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "pawns": {
+      "type": "array",
+      "description": "Everyone the entries name, with their latest pawn entry merged in.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pawn-" },
+          "name": { "type": "string" },
+          "full_name": { "type": "string" },
+          "pronoun": { "type": "string" },
+          "age": { "type": "integer" },
+          "traits": { "type": "array", "items": { "type": "string" } },
+          "backstory": { "type": "string" },
+          "role": { "type": "string" },
+          "title": { "type": "string" },
+          "founder": { "type": "boolean" },
+          "dead": { "type": "boolean" },
+          "died_day": { "type": "integer" }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "description": "Chronicle entries (chronicle-entry.schema.json) on the main timeline, oldest first, minus the header and book lines. A condensed export adds 'summary' entries: { type, id, day, quadrum, text }.",
+      "items": { "type": "object", "required": ["type", "id", "day"] }
+    },
+    "world": {
+      "type": "object",
+      "description": "The video's map (V12b): the home tile (the latest world entry; null if none) and every place, folded from its place entries. Missing in exports before V12b.",
+      "properties": {
+        "home": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["biome", "hills", "coastal"] }] },
+        "places": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "first_day", "owners"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^place-" },
+              "name": { "type": "string" },
+              "faction": { "type": "string", "description": "The latest owner" },
+              "kind": { "enum": ["capital", "town"] },
+              "heading": { "type": "integer" },
+              "distance": { "type": "integer" },
+              "first_day": { "type": "integer" },
+              "gone_day": { "type": "integer" },
+              "owners": { "type": "array", "description": "Every owner, oldest first", "items": { "type": "object", "required": ["faction", "day"] } }
+            }
+          }
+        }
+      }
+    },
+    "sealed": {
+      "description": "sealed.json as written, with ids left as they are. Null for story-so-far.",
+      "oneOf": [{ "type": "null" }, { "type": "object", "required": ["ending", "epilogue", "memorial"] }]
+    },
+    "earlier_books": {
+      "type": "array",
+      "description": "sealed.json of each earlier book (a fall before new wanderers), oldest first",
+      "items": { "type": "object" }
+    },
+    "afterword": {
+      "type": "array",
+      "description": "Entries after the credits (R3). The starter manifest leaves them out.",
+      "items": { "type": "object", "required": ["type", "id", "day"] }
+    }
+  },
+  "$defs": {
+    "when": {
+      "type": "object",
+      "required": ["day", "date"],
+      "properties": { "day": { "type": "integer" }, "date": { "type": "string" } }
+    }
+  }
+}

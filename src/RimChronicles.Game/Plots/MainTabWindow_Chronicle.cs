@@ -35,6 +35,20 @@ public sealed class MainTabWindow_Chronicle : MainTabWindow
         Text.Font = GameFont.Medium;
         Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "The colony's chronicle");
         Text.Font = GameFont.Small;
+        var export = new Rect(inRect.xMax - 170f, inRect.y, 170f, 32f);
+        TooltipHandler.TipRegion(export, "Writes this colony's story as a video package: give it to Claude or ChatGPT, render it yourself, or send it to Rim Chronicles News. The folder's README says how.");
+        if (Widgets.ButtonText(export, "Export for video"))
+        {
+            Video.VideoExport.Run(component);
+        }
+
+        var send = new Rect(export.x - 180f, inRect.y, 170f, 32f);
+        TooltipHandler.TipRegion(send, "Send this colony's story to Rim Chronicles News on YouTube: read the terms, then the package is exported and zipped, ready to email.");
+        if (Widgets.ButtonText(send, "Send to RCN…"))
+        {
+            Find.WindowStack.Add(new Video.Dialog_SendToRcn(component));
+        }
+
         var body = new Rect(inRect.x, inRect.y + 40f, inRect.width, inRect.height - 40f);
 
         // Running stories first, oldest first; then finished ones, the latest ending first.

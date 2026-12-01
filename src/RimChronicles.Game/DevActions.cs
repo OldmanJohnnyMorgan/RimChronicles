@@ -67,10 +67,10 @@ public static class DevActions
             + $"Next bulletin: {pending}\nOld news remembered: {d.Reported.Count}\n\nLast bulletins:\n{last}");
     }
 
-    [DebugAction(Category, "Reporter: visit now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    [DebugAction(Category, "Reporter: offer hosting now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
     public static void ReporterVisitNow()
     {
-        if (RimChroniclesGameComponent.Current is { } component && !News.ReporterLife.TryVisit(component))
+        if (RimChroniclesGameComponent.Current is { } component && !News.ReporterHosting.TryOffer(component))
         {
             var r = component.Desk.Reporter;
             var why = r.Status switch
@@ -79,9 +79,10 @@ public static class DevActions
                 Core.News.ReporterStatus.Silenced => "the colony silenced the reporter, so no one will come",
                 _ when component.ReporterPawn is null => "there's no reporter yet",
                 _ when component.ReporterPawn.Spawned => "the reporter is already on a map",
-                _ => "their faction is hostile, or the colony is under attack",
+                _ when component.Desk.HostingQuestId >= 0 => "a hosting quest is already offered or under way",
+                _ => "their faction is hostile, or Silent Press is running",
             };
-            Messages.Message($"Rim Chronicles: can't visit now: {why}.", RimWorld.MessageTypeDefOf.RejectInput, historical: false);
+            Messages.Message($"Rim Chronicles: can't offer a hosting now: {why}.", RimWorld.MessageTypeDefOf.RejectInput, historical: false);
         }
     }
 

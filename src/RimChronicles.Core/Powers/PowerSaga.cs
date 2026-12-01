@@ -10,7 +10,7 @@ public enum PowerState
     /// <summary>Few settlements, no expansion, normal Royalty quests.</summary>
     Dormant,
 
-    /// <summary>Rumours, envoys and demands on nearby factions, for 10–20 days.</summary>
+    /// <summary>Rumours, envoys and demands on nearby factions, for 6–10 days (10–20 before 2026-12-01).</summary>
     Stirring,
 
     /// <summary>Expanding by force.</summary>
@@ -76,15 +76,15 @@ public sealed class PowerSaga : IArchivable
     public const int LateEarliestDay = 30;
 
     /// <summary>The second power's deadline.</summary>
-    public const int LateDeadlineDay = 120;
+    public const int LateDeadlineDay = 75;
 
     /// <summary>Colony wealth that draws the Empire's eye.</summary>
     public const float WealthThreshold = 80_000f;
 
-    public const int MinStirringDays = 10;
-    public const int MaxStirringDays = 20;
-    public const int MinRumourGapDays = 5;
-    public const int MaxRumourGapDays = 8;
+    public const int MinStirringDays = 6;
+    public const int MaxStirringDays = 10;
+    public const int MinRumourGapDays = 2;
+    public const int MaxRumourGapDays = 3;
 
     public PowerState State = PowerState.Dormant;
 
@@ -95,6 +95,12 @@ public sealed class PowerSaga : IArchivable
     public int NextStateDay = -1;
 
     public int NextRumourDay = -1;
+
+    /// <summary>The day Act 3 (the reckoning) began, or -1. Saves from before it read <see cref="StateDay"/> instead.</summary>
+    public int ReckonDay = -1;
+
+    /// <summary>The day Act 3 began, or -1 before it.</summary>
+    public int Act3Day => ReckonDay >= 0 ? ReckonDay : State is PowerState.Ascendant or PowerState.Broken ? StateDay : -1;
 
     /// <summary>What woke it (an <see cref="AwakeningTrigger"/> id), and who or what, for letters and the log.</summary>
     public string Trigger = "";
@@ -209,7 +215,7 @@ public sealed class PowerSaga : IArchivable
         State = PowerState.Stirring;
         StateDay = today;
         NextStateDay = today + Math.Clamp(stirringDays, 1, StoryIntensity.Scale(MaxStirringDays, StoryIntensity.Min));
-        NextRumourDay = today + MinRumourGapDays;
+        NextRumourDay = today; // the first rumour reaches the colony the day the stirring starts
         Trigger = trigger;
         TriggerDetail = detail;
         Note(today, $"stirring: {Power.Text.TriggerWhy(trigger, detail, colony)}");
@@ -261,6 +267,7 @@ public sealed class PowerSaga : IArchivable
     {
         State = ascendant ? PowerState.Ascendant : PowerState.Broken;
         StateDay = today;
+        ReckonDay = today;
         NextExpansionDay = ascendant ? NextExpansionDay : -1;
         Note(today, ascendant ? "ascendant: final demands" : "broken: collapsing after its losses");
     }
@@ -288,6 +295,7 @@ public sealed class PowerSaga : IArchivable
     {
         archive.Value(ref State, "state", PowerState.Dormant);
         archive.Value(ref StateDay, "stateDay");
+        archive.Value(ref ReckonDay, "reckonDay", -1);
         archive.Value(ref NextStateDay, "nextStateDay", -1);
         archive.Value(ref NextRumourDay, "nextRumourDay", -1);
         archive.Value(ref Trigger, "trigger", "");

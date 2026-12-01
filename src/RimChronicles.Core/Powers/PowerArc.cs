@@ -110,7 +110,7 @@ public static class PowerArc
     /// <summary>Act 2 ends when this many expansions have happened, or the colony has finished this many jobs.</summary>
     public const int ExpansionsForReckoning = 5;
 
-    public const int JobsForReckoning = 3;
+    public const int JobsForReckoning = 4;
 
     /// <summary>Days the Act 1 envoy waits for an answer before the colony counts as neutral.</summary>
     public const int EnvoyTimeoutDays = 5;
@@ -119,6 +119,10 @@ public static class PowerArc
     public const int CapitalDays = 60;
 
     private static readonly HashSet<string> LetterJobs = [PowerStep.Tribute, PowerStep.Governorship, PowerStep.FinalDemand, PowerStep.Treaty];
+
+    /// <summary>Records a job won or lost on the plot: a job the plot offered, or one from outside it (a liberation).</summary>
+    public static void CountJob(Plot plot, bool success) =>
+        plot.SetFact(success ? Wins : Losses, (Count(plot, success ? Wins : Losses) + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
 
     public static int Count(Plot plot, string key) => int.TryParse(plot.Fact(key), out var n) ? n : 0;
 
@@ -297,7 +301,7 @@ public static class PowerArc
         {
             var success = JobQuestFact(plot) is { } fact && plot.Fact(fact) == QuestOutcome.Success;
             result = new JobResult(job, target, success, null, success && job == PowerStep.StormCapital ? power.DefeatEnding : null);
-            plot.SetFact(success ? Wins : Losses, (Count(plot, success ? Wins : Losses) + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            CountJob(plot, success);
         }
 
         if (result.NewStance is { } stance)

@@ -43,6 +43,51 @@ public sealed class NewsDesk : IArchivable
     /// <summary>News texts earlier bulletins covered, oldest first.</summary>
     public List<string> Reported = [];
 
+    /// <summary>Past and current hosting visits, oldest first (at most <see cref="Hosting.MaxReportsKept"/>).</summary>
+    public List<FieldReport> FieldReports = [];
+
+    /// <summary>The game's id of the hosting quest offered or under way, or -1.</summary>
+    public int HostingQuestId = -1;
+
+    /// <summary>The visit offered or under way, if any.</summary>
+    public FieldReport? CurrentReport => HostingQuestId >= 0 ? FieldReports.LastOrDefault(r => r.Outcome == HostingOutcome.Pending) : null;
+
+    /// <summary>A hosting quest was offered.</summary>
+    public FieldReport Offered(int today, int questId, string colony)
+    {
+        var report = new FieldReport { OfferDay = today, Reporter = Reporter.Name, Outlet = Reporter.Outlet, Colony = colony };
+        FieldReports.Add(report);
+        if (FieldReports.Count > Hosting.MaxReportsKept)
+        {
+            FieldReports.RemoveRange(0, FieldReports.Count - Hosting.MaxReportsKept);
+        }
+
+        HostingQuestId = questId;
+        return report;
+    }
+
+    /// <summary>The visit ended: records the outcome and, for an editorial, sets the next bulletins' voice. Returns the
+    /// report, or null if no visit was running.</summary>
+    public FieldReport? HostingEnded(HostingOutcome outcome, int today, string colony, string pronoun)
+    {
+        if (CurrentReport is not { } report)
+        {
+            HostingQuestId = -1;
+            return null;
+        }
+
+        report.Outcome = outcome;
+        report.EndDay = today;
+        HostingQuestId = -1;
+        if (Hosting.ToneBulletins(outcome) is var n and > 0)
+        {
+            Reporter.ColdBulletinsLeft = n;
+            Reporter.ColdPersona = Hosting.Persona(outcome, Reporter.Persona, colony, pronoun);
+        }
+
+        return report;
+    }
+
     /// <summary>Decides today's action. <paramref name="writing"/> is true while a bulletin is being written (not saved:
     /// after a reload the write simply starts again).</summary>
     public DeskAction Plan(int today, int cadenceDays, bool writing)
@@ -233,6 +278,8 @@ public sealed class NewsDesk : IArchivable
         archive.DeepList(ref pending, "pending");
         archive.DeepList(ref Delivered, "delivered");
         archive.Strings(ref Reported, "reported");
+        archive.DeepList(ref FieldReports, "fieldReports");
+        archive.Value(ref HostingQuestId, "hostingQuestId", -1);
         if (archive.Mode == ArchiveMode.Loading)
         {
             Pending = pending.FirstOrDefault(b => !string.IsNullOrWhiteSpace(b.Text));
@@ -241,5 +288,7 @@ public sealed class NewsDesk : IArchivable
         Reporter ??= new ReporterState();
         Delivered ??= [];
         Reported ??= [];
+        FieldReports ??= [];
+        FieldReports.RemoveAll(r => r is null);
     }
 }

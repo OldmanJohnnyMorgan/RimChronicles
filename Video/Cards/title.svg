@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs><style>{{style}}</style>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07090d"/><stop offset="1" stop-color="#121822"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1920" height="10" fill="{{accent}}"/>
+  <text x="960" y="380" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-size="30" letter-spacing="12" fill="#8f98a6">{{kicker}}</text>
+  <text x="960" y="540" text-anchor="middle" font-family="Anton, sans-serif" font-size="170" letter-spacing="8" fill="#f2efe8">{{title}}</text>
+  <rect x="760" y="590" width="400" height="6" fill="{{accent}}"/>
+  <text x="960" y="670" text-anchor="middle" font-family="'Fira Sans', sans-serif" font-size="44" fill="#f2efe8">{{subtitle}}</text>
+  <text x="960" y="1010" text-anchor="middle" font-family="'Anonymous Pro', monospace" font-size="24" fill="#8f98a6">{{footer}}</text>
+</svg>

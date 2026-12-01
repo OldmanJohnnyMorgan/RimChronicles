@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rimchronicles/submission/1",
+  "title": "submission.json",
+  "description": "Path C only. The mod writes it blank with the export; the player fills it in (or the Zip for RCN dialog does) and emails the zip to the RCN submissions address. RCN won't use a package whose consent fields aren't all true.",
+  "type": "object",
+  "required": ["submission_version", "credit", "reply_to", "consent"],
+  "additionalProperties": false,
+  "properties": {
+    "submission_version": { "const": 1 },
+    "terms": { "type": "string", "description": "The hosting terms the consent refers to, as written in TERMS.txt (plan §8)" },
+    "credit": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "How the video credits the player; 'Anonymous' is fine" },
+        "channel": { "type": "string", "description": "Optional: the player's YouTube, Twitch or other handle, linked in the description" }
+      }
+    },
+    "reply_to": { "type": "string", "format": "email", "description": "Where RCN replies. Used only for this submission." },
+    "notes": { "type": "string", "description": "Anything the player wants RCN to know: favourite moments, the tone they'd like" },
+    "consent": {
+      "type": "object",
+      "required": ["consent_version", "agree_terms", "age_ok", "own_game"],
+      "additionalProperties": false,
+      "properties": {
+        "consent_version": { "const": 1, "description": "Which wording the player agreed to (project-plan.md §8)" },
+        "agree_terms": { "type": "boolean", "description": "The hosting terms in plan §8" },
+        "age_ok": { "type": "boolean", "description": "13 or older, and old enough to agree where they live (or a parent agreed)" },
+        "own_game": { "type": "boolean", "description": "The package is from their own game and they haven't added anything that isn't theirs to share" }
+      }
+    }
+  }
+}

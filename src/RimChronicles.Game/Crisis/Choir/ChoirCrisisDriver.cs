@@ -65,11 +65,12 @@ public static class ChoirCrisisDriver
             : [];
 
     /// <summary>
-    /// True while the other power's crisis has an operation running, or started one within half the pacing gap: the
-    /// two crises take turns, so an independent colony fighting both never faces two operations at once (tech spec §10).
+    /// True while the other power's crisis has an operation under way that this one must wait out: a colony fighting
+    /// both faces them in turn, the next free to strike once the last is over, except that one operation in four lets
+    /// the other power join in (<see cref="CrisisArc.OtherBusy"/>).
     /// </summary>
     public static bool OtherPowerBusy(RimChroniclesGameComponent component, Power power, int today) =>
-        CrisisArc.OtherBusy(power == Power.Choir ? component.Crisis : component.ChoirCrisis, today, RimChroniclesMod.Settings.CrisisGapDays);
+        CrisisArc.OtherBusy(power == Power.Choir ? component.Crisis : component.ChoirCrisis);
 
     public static void Daily(RimChroniclesGameComponent component)
     {
@@ -182,7 +183,7 @@ public static class ChoirCrisisDriver
         }
 
         CrisisArc.OperationStarted(component.Plots, plot, operation, stage, budget, component.ChoirCrisis, today,
-            PlotGaps.Roll(template));
+            PlotGaps.Roll(template), Rand.Value);
         return true;
     }
 
@@ -236,7 +237,7 @@ public static class ChoirCrisisDriver
             $"Colony strength: {strength}. Factor {ThreatBudget.StrengthFactor(strength):0.00}.",
             $"Budget today: {Budget(component, stage, strength):0}.",
             $"Operations allowed today: {(allowed.Count == 0 ? $"none ({blocked})" : string.Join(", ", allowed.Select(o => built.Contains(o.Step) ? o.Id : $"{o.Id} (not built yet, or knocked out)")))}.",
-            $"Taking turns with the Empire's crisis: {(OtherPowerBusy(component, Choir, today) ? "yes, the Empire's operation is running or was too recent" : "no")}.",
+            $"Waiting on the Empire's crisis: {(OtherPowerBusy(component, Choir, today) ? "yes, the Empire's operation is under way" : component.Crisis.Running is not null ? "no, the Empire's operation is under way but the Choir may join it" : "no")}.",
             $"Plot: {(Plot(component) is { } plot ? $"{plot.Id}, {plot.Beat}, next beat day {plot.NextBeatDay}" : "not started")}.",
             $"Decided by: {(DirectorDecides ? "the director model" : "weighted pick (the director model wasn't trained on the War in Heaven, or no model is set up)")}.",
             $"Held Choir captives: {string.Join(", ", ChoirOperations.Held().Select(p => p.LabelShort).DefaultIfEmpty("none"))}.",

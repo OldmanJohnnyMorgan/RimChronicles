@@ -2,6 +2,7 @@
 empire:
   state: Awakened
   stateDay: 120
+  reckonDay: -1
   nextStateDay: -1
   nextRumourDay: -1
   trigger: "Wealth"
@@ -29,6 +30,7 @@ crisis:
       stage: Probing
       outcome: "repelled"
       budget: 800
+      joinRoll: 1
   announcedStage: Probing
   announcedDay: 128
   holds: []

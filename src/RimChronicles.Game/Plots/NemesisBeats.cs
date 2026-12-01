@@ -185,7 +185,7 @@ public static class NemesisBeats
         }
     }
 
-    private static string SightingPlace(Pawn nemesis) =>
+    internal static string SightingPlace(Pawn nemesis) =>
         Find.WorldObjects.Settlements.Where(s => s.Faction == nemesis.Faction).Select(s => s.Label).RandomElementWithFallback()
         ?? "the wastes";
 
@@ -204,7 +204,7 @@ public static class NemesisBeats
         // The storyteller only picks factions that can field a group at these points; we force the faction, so
         // lift the points to its minimum (as vanilla's AdjustedRaidPoints does), or no raid strategy fits.
         parms.points = System.Math.Max(parms.points, faction.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat) * 1.05f);
-        if (!IncidentDefOf.RaidEnemy.Worker.TryExecute(parms))
+        if (!StorytellerFaces.Ours(() => IncidentDefOf.RaidEnemy.Worker.TryExecute(parms)))
         {
             return false;
         }
@@ -224,6 +224,30 @@ public static class NemesisBeats
         GenSpawn.Spawn(nemesis, cell, map);
         lord?.AddPawn(nemesis);
         return true;
+    }
+
+    /// <summary>
+    /// The nemesis rode in a raid someone else started (a storyteller raid, docs/SPEC-storyteller-faces): the plot takes
+    /// it as its <paramref name="step"/> (<see cref="NemesisStep.Raid"/> or <see cref="NemesisStep.SecondRaid"/>), with
+    /// the same letter, facts and beat as a raid it fires itself.
+    /// </summary>
+    public static void RaidJoined(RimChroniclesGameComponent component, Plot plot, NemesisStep step, int today)
+    {
+        if (PlotTemplateDef.Find(plot.Template) is not { } template)
+        {
+            return;
+        }
+
+        var facts = NemesisLetters.Facts.From(plot, Colony);
+        Narrate(component, plot, step == NemesisStep.Raid ? "Raid" : "SecondRaid",
+            step == NemesisStep.Raid ? NemesisLetters.Raid(facts) : NemesisLetters.SecondRaid(facts), LetterDefOf.ThreatBig);
+        if (step == NemesisStep.SecondRaid)
+        {
+            plot.SetFact(NemesisArc.SecondRaidDone, "yes");
+        }
+
+        plot.SetFact(PlotBook.WaitedOnBeat, "");
+        component.Plots.Advance(plot, NemesisArc.BeatAfter(step), today, PlotGaps.Roll(template), $"{step} (rode with a storyteller raid)");
     }
 
     /// <summary>Sends a beat's letter: written by the model when one is set up, else the template. The label is fixed.</summary>

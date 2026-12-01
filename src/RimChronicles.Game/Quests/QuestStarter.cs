@@ -14,6 +14,22 @@ public static class QuestStarter
     public static Quest? Offer(RimChroniclesGameComponent component, Plot plot, string template, string scriptDefName,
         string name, string description, Action<Slate>? parameters = null)
     {
+        if (Generate(plot.Id, scriptDefName, name, description, parameters) is not { } quest)
+        {
+            return null;
+        }
+
+        component.Plots.LinkQuest(plot, quest.id, template, GenDate.DaysPassed);
+        return quest;
+    }
+
+    /// <summary>Offers a quest that belongs to no plot (a liberation): its outcome isn't fed back to any plot, so the
+    /// caller follows it by the returned quest's id. <paramref name="owner"/> names it in the log.</summary>
+    public static Quest? OfferUnlinked(string owner, string scriptDefName, string name, string description, Action<Slate>? parameters = null) =>
+        Generate(owner, scriptDefName, name, description, parameters);
+
+    private static Quest? Generate(string owner, string scriptDefName, string name, string description, Action<Slate>? parameters)
+    {
         if (DefDatabase<QuestScriptDef>.GetNamedSilentFail(scriptDefName) is not { } script)
         {
             Log.Error($"[Rim Chronicles] No quest script {scriptDefName}.");
@@ -23,7 +39,7 @@ public static class QuestStarter
         var slate = new Slate();
         slate.Set(QuestNode_Root_Chronicles.NameVar, name);
         slate.Set(QuestNode_Root_Chronicles.DescriptionVar, description);
-        slate.Set(QuestNode_Root_Chronicles.PlotIdVar, plot.Id);
+        slate.Set(QuestNode_Root_Chronicles.PlotIdVar, owner);
         if (Find.AnyPlayerHomeMap is { } map)
         {
             slate.Set("map", map);
@@ -38,12 +54,11 @@ public static class QuestStarter
         }
         catch (Exception ex)
         {
-            Log.Error($"[Rim Chronicles] Generating quest {scriptDefName} for {plot.Id} failed: {ex}");
+            Log.Error($"[Rim Chronicles] Generating quest {scriptDefName} for {owner} failed: {ex}");
             return null;
         }
 
         QuestUtility.SendLetterQuestAvailable(quest);
-        component.Plots.LinkQuest(plot, quest.id, template, GenDate.DaysPassed);
         return quest;
     }
 

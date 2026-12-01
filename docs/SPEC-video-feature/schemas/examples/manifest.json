@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "title": "Ashford: Fallen to the Empire",
+  "chronicle": "chronicle-export.json",
+  "format": "16:9",
+  "fps": 30,
+  "brand": "dispatch",
+  "duration_range": [60, 180],
+  "shots": [
+    { "template": "title_card", "duration": 5, "slots": { "title": "Ashford", "subtitle": "Days 0–135", "voice": "narrator", "narration": ["Two people founded Ashford."] } },
+    { "template": "news_bulletin", "duration": 8, "slots": { "bulletin": "bulletin-0017", "variant": "short", "voice": "news" } },
+    { "template": "field_report", "duration": 8, "slots": { "report": "report-01", "voice": "news" } },
+    { "template": "ending_card", "duration": 20, "slots": { "card": "fallen-empire", "read_aloud": true, "voice": "narrator" } },
+    { "template": "memorial_roll", "duration": 7, "slots": { "pawns": ["pawn-102", "pawn-101"] } },
+    { "template": "last_bulletin", "duration": 9, "slots": { "report": "report-01", "voice": "news", "narration": ["We have lost contact with Ashford."] } },
+    { "template": "credits", "duration": 5, "slots": { "lines": ["Made with Rim Chronicles"] } }
+  ]
+}

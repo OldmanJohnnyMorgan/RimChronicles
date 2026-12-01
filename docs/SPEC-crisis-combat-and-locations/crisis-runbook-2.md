@@ -56,7 +56,7 @@ dotnet build RimChronicles.slnx
 | # | Do | Pass when |
 | --- | --- | --- |
 | 1 | **Crisis: fire operation** → ProbingRaid → stage 1. | **Imperial probe** letter; Praetorians walk in and attack. |
-| 2 | Let it fight two in-game hours, or kill a quarter of it. | It leaves; **Crisis: show state** shows ProbingRaid succeeded (time) or repelled (losses), and the doors it found are kept. |
+| 2 | Let it fight six in-game hours, or kill a quarter of it. | It leaves; **Crisis: show state** shows ProbingRaid succeeded (time) or repelled (losses), and the doors it found are kept. |
 | 3 | Down a probe soldier far from your colonists during the retreat. | Another soldier carries them off the map. Down one next to your colonists: it's left behind. |
 | 4 | **Crisis: fire operation** → Decapitation → stage 3, with the leader outdoors. | **Imperial drop pods** letter naming them; pods land on open ground 3–12 cells away; the squad goes for them. |
 | 5 | Put the leader indoors under a roof (a mountain roof if there is one), then fire it. | Pods land outside, never inside or under a roof. |

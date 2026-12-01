@@ -37,7 +37,7 @@ public static class ReporterKeeper
         try
         {
             pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction,
-                forceGenerateNewPawn: true, canGeneratePawnRelations: false, allowPregnant: false,
+                forceGenerateNewPawn: true, canGeneratePawnRelations: false, allowPregnant: false, fixedGender: Gender.Female, // the field correspondent; Johnny Morgan anchors the video
                 developmentalStages: DevelopmentalStage.Adult, biologicalAgeRange: new FloatRange(MinAge, 65f)));
         }
         catch (Exception ex)

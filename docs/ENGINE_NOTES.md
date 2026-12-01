@@ -342,6 +342,13 @@ checked at War in Heaven checkpoint 1.
   `kind.label`). Archived letters can carry a whole paragraph as their label (the scenario intro).
 - `WorldGrid.LongLatOf` returns a Unity `Vector2`. The snapshot reader uses `GenLocalDate` instead, to keep Unity types
   out of new code.
+- Where things lie on the planet without Unity types (video map, V12b): `WorldGrid.GetHeadingFromTo(PlanetTile,
+  PlanetTile)` returns a `float`, degrees clockwise from north (`PlanetLayer.GetHeadingFromTo`; the `Vector3` stays
+  inside the game), `ApproxDistanceInTiles(PlanetTile, PlanetTile)` a `float`, and `GetDirection8WayFromTo` a
+  `Direction8Way`. Both tiles must be on the same `PlanetLayer` (Odyssey adds an orbit layer): the heading is computed
+  on the first tile's layer with the second's tile id. A tile's look is in plain fields: `Tile.PrimaryBiome`,
+  `hilliness`, `temperature`, `feature?.name`, `IsCoastal`. `EmpireBeats.Capital` skips settlements with a map, so the
+  chronicle keeps a capital's kind while the colony has a map on it.
 
 ## Adapter layer
 
