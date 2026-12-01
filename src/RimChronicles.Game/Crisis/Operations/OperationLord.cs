@@ -68,7 +68,8 @@ public sealed class LordJob_RcOperation : LordJob, ILordAvoidTraps
 
     private const int ScoutTicks = 250;
 
-    /// <summary>Whether the assault breaches the walls (an Imperial operation whose scouts found a kill box): 1 yes,
+    /// <summary>Whether the assault breaches the walls (an Imperial operation, other than the psychic assault, whose
+    /// scouts found a kill box): 1 yes,
     /// 0 no, -1 not decided yet (decided once, when the graph is first built). Older saves load as 0.</summary>
     public int breachWalls = -1;
 
@@ -178,7 +179,10 @@ public sealed class LordJob_RcOperation : LordJob, ILordAvoidTraps
         var profile = Profile;
         if (breachWalls < 0)
         {
-            breachWalls = !IsChoir && profile.Phases.Any(p => p.Kind == PhaseKind.Assault) && StateFor(power) is { KillBox: true } ? 1 : 0;
+            // The psychic assault keeps its walk behind the Praetorians (it still knows the scouted traps): breaching
+            // would make every Reclamation attack a breach raid.
+            breachWalls = !IsChoir && operation != CrisisOperations.PsychicAssault && profile.Phases.Any(p => p.Kind == PhaseKind.Assault)
+                && StateFor(power) is { KillBox: true } ? 1 : 0;
         }
 
         var toils = new Dictionary<string, LordToil>();

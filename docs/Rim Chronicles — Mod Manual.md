@@ -910,7 +910,7 @@ The report holds:
 
 With a kill box on the report:
 
-- **Imperial assaults breach.** Every Imperial operation with an assault phase (standard raids, a siege's final assault, the final assault) uses vanilla's breaching assault instead, aimed at the colony's centre along the straight line from where the troops stand: they cut through the walls rather than walk the corridor. This is decided when the operation starts.
+- **Imperial assaults breach.** A siege's final assault, the final assault and the Breach operation's second wave use vanilla's breaching assault instead, aimed at the colony's centre along the straight line from where the troops stand: they cut through the walls rather than walk the corridor. This is decided when the operation starts. The psychic assault doesn't breach: it keeps its walk behind the Praetorians, around the traps it knows. Which operation comes is unchanged: a kill box changes how an assault is fought, not how often sieges come.
 - **Siege mortars** put 60% of their shots on the kill box: half on **the wall to break** (the first colony wall on the straight line from the camp to the colony's centre), half on the known traps. Mortars scatter up to 9 cells, so this wears the area down rather than picks off single traps.
 - **Orbital strikes and cluster drops** add the wall to break (score 4 × value, a precise shell; ×2 with `Goal:BreakWalls`) and the known traps (1.5 × value, worth more where traps bunch up; a salvo) to their targets. They still need a Herald, Cantor or uplink that can see the target.
 - **The Choir doesn't breach**: its commander AI keeps its mechanitors back. Its cluster drops land near the traps and the wall instead.

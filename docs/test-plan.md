@@ -147,8 +147,9 @@ turrets at the end. Dev Mode on.
       siege camp stands. Player.log has the "Scouting" line with the route length against the straight line.
 - [ ] 2. A second probe: its raiders walk past the traps they know without setting them off (they step round where
       the corridor is wide enough). A trap you moved or added since still catches them.
-- [ ] 3. **Crisis: fire operation** → a standard raid: its assault breaches (breachers and grenades on the walls),
-      cutting toward the colony's centre on the straight line instead of taking the corridor.
+- [ ] 3. **Crisis: fire operation** → Breach: its second wave (after the regroup) also breaches toward the colony's
+      centre on the straight line. **Crisis: fire operation** → PsychicAssault: it does *not* breach; it walks in
+      behind its Praetorians, around the traps it knows.
 - [ ] 4. **Crisis: fire siege with goal** (any goal): while the camp stands, most mortar shells land on the
       corridor's traps and around the wall to break, not across the colony. When it assaults, it breaches.
 - [ ] 5. With a Herald up and seeing the area: orbital strikes hit the wall to break first, then trap clusters.
