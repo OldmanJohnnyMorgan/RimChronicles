@@ -10,7 +10,7 @@ part ends with what to send Claude Code. Finished work moves to the record at th
 | Director model (D0–D11) | Done 2026-11-24 |
 | Imperial crisis (C0–C14) | Done 2026-11-24, in `main` (#93) |
 | War in Heaven (W0–W14) | Done 2026-11-28: all PC tests passed, in `main` (#181) |
-| War in Heaven directors (W13) | E4B `e4b-war-v2` and E2B `e2b-war-v3` passed and are the presets (#158, #186). E2B is on the Ollama registry; its size needs checking (Part 3) |
+| War in Heaven directors (W13) | E4B `e4b-war-v2` and E2B `e2b-war-v3` passed and are the presets (#158, #186). Both on the Ollama registry; loaded sizes checked 2026-12-01 (record) |
 | Playtest round (#193–#199, reporter hosting) | In `main` since 2026-12-01 (#200). **Not yet tested on the PC: Part 1** |
 | Video feature (V0–V9, V11, V12, V12b) | In `main` since 2026-12-01 (#201, through #200). **In game (V13) and the chat path (V10): Part 2** |
 
@@ -19,8 +19,7 @@ part ends with what to send Claude Code. Finished work moves to the record at th
 1. **Part 1: the playtest round**: sieges, crises piling on, liberation quests, faces in raids, pacing, the reporter's
    hosting quest.
 2. **Part 2: the video feature**: endings, the chronicle, Export for video (V13), then the package in Claude (V10).
-3. **Part 3: E2B director size**: a few PowerShell commands.
-4. **Part 4: Stage 0 run for eulogy v1**: a harness run, no API spend.
+3. **Part 3: Stage 0 run for eulogy v1**: a harness run, no API spend.
 5. **Later:** the release, and the topics on hold.
 
 PowerShell for `dotnet`, `ollama` and `git`; WSL2 bash for Python. The repo is at
@@ -182,41 +181,7 @@ Claude Code writes what each path really does into `Video/README.txt`.
 
 ---
 
-## Part 3: E2B director size
-
-The published `oldmanjohnnymorgan/rimchron-director-e2b` is 3.4 GB on the registry, but the model card and the settings
-label say "2 GB VRAM". These commands show what it really takes once loaded. In PowerShell, with nothing else running
-on the GPU (close RimWorld):
-
-```powershell
-ollama list
-ollama show oldmanjohnnymorgan/rimchron-director-e2b
-ollama run --keepalive 5m oldmanjohnnymorgan/rimchron-director-e2b "Say hi."
-ollama ps
-nvidia-smi --query-gpu=memory.used,memory.total --format=csv
-ollama stop oldmanjohnnymorgan/rimchron-director-e2b
-```
-
-Then the same for E4B, to compare (its label says Recommended):
-
-```powershell
-ollama show oldmanjohnnymorgan/rimchron-director-e4b
-ollama run --keepalive 5m oldmanjohnnymorgan/rimchron-director-e4b "Say hi."
-ollama ps
-nvidia-smi --query-gpu=memory.used,memory.total --format=csv
-ollama stop oldmanjohnnymorgan/rimchron-director-e4b
-```
-
-If a registry name isn't pulled locally, use the local name (`rimchron-director-e2b`, `rimchron-director-e4b`) from
-`ollama list`.
-
-**Send Claude Code:** the whole output. The lines that matter are `ollama show`'s parameters and quantization,
-`ollama ps`'s SIZE and PROCESSOR (it should say 100% GPU), and the VRAM used. Claude Code then fixes the model card,
-the settings label and `TierPresets` to match.
-
----
-
-## Part 4: Stage 0 run for eulogy v1
+## Part 3: Stage 0 run for eulogy v1
 
 The fall eulogy (video V3) is a new prompt, so rule 8 needs a harness run. No API spend (no `--judge`, no
 `claude-ref`).
@@ -290,3 +255,15 @@ passed on the PC (reported 2026-11-28). Merged into `main` as #181. The full che
 
 #193–#199 and the reporter's hosting quest, combined in #200, with the video feature (#201) merged into it. In `main`
 at 93dbf51; 1,223 tests pass. PC tests: Parts 1 and 2 above.
+
+### Director sizes on the PC: checked 2026-12-01
+
+The registry downloads are bigger than the VRAM the models take once loaded.
+Loaded with `ollama run`, at 8,192 context, 100% GPU:
+
+| Model | Download (`ollama list`) | Loaded (`ollama ps`) | Label |
+| --- | --- | --- | --- |
+| `oldmanjohnnymorgan/rimchron-director-e2b` | 3.4 GB | 1.7 GB | "about 2 GB of VRAM": right |
+| `oldmanjohnnymorgan/rimchron-director-e4b` (7.5B, Q4_K_M) | 5.3 GB | 3.3 GB | "about 4 GB of VRAM": right, with room to spare |
+
+No change to the model card, the settings labels or `TierPresets`.
