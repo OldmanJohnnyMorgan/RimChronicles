@@ -77,6 +77,12 @@ cause from the last colonists' fates:
 | `fallen-captured` | Taken | No one dead at the end: the last colonists are prisoners or kidnapped | Empty colony, footprints leading away |
 | `fallen-rim` | The Rim Took Them | Hunger, cold, heat, disease, animals, mental breaks, accidents, or unknown | Snow over dark buildings, no lights |
 
+**How the cause is chosen** (`ColonyFall.Classify`, V1). The game passes the free colonists lost in the colony's last
+days and the power whose final operation was on the colony, if any. The first rule that fits wins: a final operation
+picks its power; anyone converted is the Choir; a power that killed or took any of them is that power (the one that took
+the most); the nemesis; all taken and none dead is captured; a faction that killed any of them is a raid; otherwise the
+rim, with the last death's cause.
+
 Every fall video ends the same way: the memorial roll (everyone who died, in order), then the last bulletin from the
 news desk: "We have lost contact with <colony>." In a self-made video the Rim Dispatch correspondent reads it; in a
 hosted one Johnny Morgan reads it at the RCN desk. If the correspondent ever hosted a field report there, her last
@@ -149,8 +155,8 @@ Each step ends with the unit tests passing. The in-game test comes once, at the 
 
 | Step | What | Done when |
 | --- | --- | --- |
-| **V0** (schemas done 2026-12-01 in `schemas/`; hosting terms and address open) | Decide the open questions (§7). Fix the schemas: chronicle entries, `sealed.json` (with `ending.id`, slots and fall cause), package layout, `manifest.schema.json` v1 taken from the demo's `manifest.json`. | Schemas committed under `docs/SPEC-video-feature/` |
-| **V1** | `VideoEnding` catalogue and `FallCause` in Core, with tests for every ending in §2: each mod ending and War in Heaven variant, each vanilla ending, each fall cause. | Every card id is reachable from a test case |
+| **V0** (done 2026-12-01: `schemas/`; only the submissions address is open) | Decide the open questions (§7). Fix the schemas: chronicle entries, `sealed.json` (with `ending.id`, slots and fall cause), package layout, `manifest.schema.json` v1 taken from the demo's `manifest.json`. | Schemas committed under `docs/SPEC-video-feature/` |
+| **V1** (done 2026-12-01: `Core/Video/`) | `VideoEnding` catalogue and `FallCause` in Core, with tests for every ending in §2: each mod ending and War in Heaven variant, each vanilla ending, each fall cause. | Every card id is reachable from a test case |
 | **V2** | Game hooks: patch `GameEnder.CheckOrUpdateGameOver` (the moment `gameEnding` turns true) and the vanilla credit callers; the mod's own endings already go through `EmpireEndings`. Dev Mode: "Reach an ending" gets every card id, falls included. Check every API against `reference/src`. | Each ending fires once in Dev Mode and logs its card id |
 | **V3** | Fall epilogue: new prompt version, template fallback, `snap-28-fallen-empire`, `snap-29-fallen-rim` and `snap-30-fallen-captured`. Stage 0 run on the PC. | Passes the epilogue bars |
 | **V4** | Chronicle writer: append-only `chronicle.jsonl` entries (event, plot, director, power, bulletin, field report, appearance, faction), background writer, reloads move later entries to `abandoned/`, Book II after new wanderers. | Under 1 ms per tick on the Stage 4 save |
@@ -174,18 +180,18 @@ Each step ends with the unit tests passing. The in-game test comes once, at the 
 | R2 | How submissions reach John | Email, for now. A dedicated submissions address goes in `README.txt`, never John's personal address (the repo is public) |
 | R3 | When to seal, for endings that let play go on | Seal when the credits show; later play goes to an afterword (§2.3) |
 | R4 | Dev Mode endings | Flag them: entries carry `dev`, and the ending card reads "(dev)" (rev. 7 open question 1) |
+| R5 | Hosting terms | §8 as written: monetised with no pay, a 14-day takedown, packages deleted once used |
 
 ### Open
 
-1. **Hosting terms:** the draft is in §8. John to confirm the choices marked there.
-2. **The submissions address** and the zip size limit (most email providers cap attachments at about 25 MB, so the
+1. **The submissions address** and the zip size limit (most email providers cap attachments at about 25 MB, so the
    package must stay well under it).
 
-## 8. Hosting terms (draft, consent version 1)
+## 8. Hosting terms (consent version 1, agreed 2026-12-01)
 
 What a player agrees to when they tick the box in **Zip for RCN** (`submission.json` → `consent.agree_terms`). Plain
-words, short enough to read in the dialog. This is a draft for John to settle; it isn't legal advice, and it's worth a
-second look from someone who knows YouTube's terms before the first hosted video goes up.
+words, short enough to read in the dialog. It isn't legal advice: it's worth a second look from someone who knows
+YouTube's terms before the first hosted video goes up.
 
 > **Sending your story to Rim Chronicles News**
 >
@@ -206,6 +212,6 @@ second look from someone who knows YouTube's terms before the first hosted video
 > You confirm that the package comes from your own game, and that you're 13 or older and old enough to agree to this
 > where you live, or a parent or guardian agreed for you.
 
-The last sentence is the `own_game` and `age_ok` boxes. Choices for John to confirm: monetised with no pay (3), a
+The last sentence is the `own_game` and `age_ok` boxes. John agreed the choices (R5): monetised with no pay (3), a
 14-day takedown (6), and deleting packages once used (7). Changing the wording later bumps `consent_version`, and RCN
 only uses packages whose version it recognises.
