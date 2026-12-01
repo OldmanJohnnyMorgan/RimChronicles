@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rimchronicles/manifest/1",
+  "title": "manifest.json: the shot list",
+  "description": "The contract between whoever plans the video (the mod's starter, an AI, a player) and the video pack's templates. Taken from demos/epilogue-video/manifest.json, plus brand, card and the new templates. Durations are in seconds; validate also checks that every narration line fits its shot and every id exists in the export.",
+  "type": "object",
+  "required": ["manifest_version", "title", "chronicle", "format", "brand", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": { "const": 1 },
+    "title": { "type": "string" },
+    "chronicle": { "type": "string", "description": "Path to chronicle-export.json, relative to the manifest" },
+    "format": { "enum": ["16:9", "9:16"] },
+    "fps": { "const": 30 },
+    "brand": { "enum": ["dispatch", "rcn"], "description": "dispatch for self-made videos; rcn only for videos RCN hosts (R1)" },
+    "duration_range": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "Default [60, 180]" },
+    "include_afterword": { "type": "boolean" },
+    "shots": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/shot" } }
+  },
+  "$defs": {
+    "narration": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "voice": { "enum": ["narrator", "news"] },
+    "ids": { "type": "array", "items": { "type": "string" } },
+    "shot": {
+      "type": "object",
+      "required": ["template", "duration", "slots"],
+      "additionalProperties": false,
+      "properties": {
+        "template": { "type": "string" },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "slots": { "type": "object" }
+      },
+      "oneOf": [
+        { "$ref": "#/$defs/t_news_bulletin" }, { "$ref": "#/$defs/t_title_card" }, { "$ref": "#/$defs/t_colony_card" },
+        { "$ref": "#/$defs/t_empire_map" }, { "$ref": "#/$defs/t_event_timeline" }, { "$ref": "#/$defs/t_battle_report" },
+        { "$ref": "#/$defs/t_letter_card" }, { "$ref": "#/$defs/t_pawn_tribute" }, { "$ref": "#/$defs/t_plot_handoff" },
+        { "$ref": "#/$defs/t_field_report" }, { "$ref": "#/$defs/t_quote_card" }, { "$ref": "#/$defs/t_ending_card" },
+        { "$ref": "#/$defs/t_memorial_roll" }, { "$ref": "#/$defs/t_last_bulletin" }, { "$ref": "#/$defs/t_credits" }
+      ]
+    },
+    "t_news_bulletin": { "properties": { "template": { "const": "news_bulletin" }, "duration": { "minimum": 6, "maximum": 18 },
+      "slots": { "type": "object", "required": ["bulletin"], "additionalProperties": false, "properties": {
+        "bulletin": { "type": "string" }, "variant": { "enum": ["full", "short"] }, "voice": { "const": "news" } } } } },
+    "t_title_card": { "properties": { "template": { "const": "title_card" }, "duration": { "minimum": 4, "maximum": 8 },
+      "slots": { "type": "object", "required": ["title"], "additionalProperties": false, "properties": {
+        "title": { "type": "string" }, "subtitle": { "type": "string" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_colony_card": { "properties": { "template": { "const": "colony_card" }, "duration": { "minimum": 6, "maximum": 14 },
+      "slots": { "type": "object", "additionalProperties": false, "properties": {
+        "event": { "type": "string" }, "history": { "type": "string", "description": "'colony' to chart every colony sample" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_empire_map": { "properties": { "template": { "const": "empire_map" }, "duration": { "minimum": 6, "maximum": 14 },
+      "slots": { "type": "object", "required": ["events"], "additionalProperties": false, "properties": {
+        "events": { "$ref": "#/$defs/ids" }, "stage": { "type": "string" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_event_timeline": { "properties": { "template": { "const": "event_timeline" }, "duration": { "minimum": 6, "maximum": 16 },
+      "slots": { "type": "object", "required": ["events"], "additionalProperties": false, "properties": {
+        "events": { "$ref": "#/$defs/ids" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_battle_report": { "properties": { "template": { "const": "battle_report" }, "duration": { "minimum": 7, "maximum": 14 },
+      "slots": { "type": "object", "required": ["events"], "additionalProperties": false, "properties": {
+        "events": { "$ref": "#/$defs/ids" }, "title": { "type": "string" }, "reveal_at": { "type": "array", "items": { "type": "number" }, "description": "Seconds into the shot at which each event appears" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_letter_card": { "properties": { "template": { "const": "letter_card" }, "duration": { "minimum": 6, "maximum": 12 },
+      "slots": { "type": "object", "required": ["event"], "additionalProperties": false, "properties": {
+        "event": { "type": "string" }, "pawn": { "type": "string" }, "choice": { "enum": ["Accept", "Refuse"], "description": "The button the colony pressed, as the game labels it" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_pawn_tribute": { "properties": { "template": { "const": "pawn_tribute" }, "duration": { "minimum": 5, "maximum": 10 },
+      "slots": { "type": "object", "required": ["pawn"], "additionalProperties": false, "properties": {
+        "pawn": { "type": "string" }, "appearance": { "type": "string" }, "events": { "$ref": "#/$defs/ids" }, "caption": { "type": "string" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_plot_handoff": { "properties": { "template": { "const": "plot_handoff" }, "duration": { "minimum": 5, "maximum": 10 },
+      "slots": { "type": "object", "required": ["event"], "additionalProperties": false, "properties": {
+        "event": { "type": "string", "description": "A plot entry of kind Handoff" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_field_report": { "properties": { "template": { "const": "field_report" }, "duration": { "minimum": 6, "maximum": 16 },
+      "slots": { "type": "object", "required": ["report"], "additionalProperties": false, "properties": {
+        "report": { "type": "string", "description": "A field_report entry" }, "voice": { "const": "news" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_quote_card": { "properties": { "template": { "const": "quote_card" }, "duration": { "minimum": 4, "maximum": 10 },
+      "slots": { "type": "object", "required": ["quote", "source"], "additionalProperties": false, "properties": {
+        "quote": { "type": "string", "description": "Must appear word for word in the export" }, "source": { "type": "string", "description": "The entry id it comes from" }, "voice": { "$ref": "#/$defs/voice" } } } } },
+    "t_ending_card": { "properties": { "template": { "const": "ending_card" }, "duration": { "minimum": 15, "maximum": 45 },
+      "slots": { "type": "object", "required": ["card"], "additionalProperties": false, "properties": {
+        "card": { "type": "string", "description": "Must equal header.card in the export" }, "epilogue": { "type": "string", "description": "Path in the export, default 'sealed.epilogue'" },
+        "read_aloud": { "type": "boolean" }, "voice": { "$ref": "#/$defs/voice" } } } } },
+    "t_memorial_roll": { "properties": { "template": { "const": "memorial_roll" }, "duration": { "minimum": 5, "maximum": 12 },
+      "slots": { "type": "object", "required": ["pawns"], "additionalProperties": false, "properties": {
+        "pawns": { "$ref": "#/$defs/ids" }, "voice": { "$ref": "#/$defs/voice" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_last_bulletin": { "description": "Falls only: the news desk loses contact with the colony",
+      "properties": { "template": { "const": "last_bulletin" }, "duration": { "minimum": 6, "maximum": 14 },
+      "slots": { "type": "object", "additionalProperties": false, "properties": {
+        "report": { "type": "string", "description": "The last field_report to quote, if any" }, "voice": { "const": "news" }, "narration": { "$ref": "#/$defs/narration" } } } } },
+    "t_credits": { "properties": { "template": { "const": "credits" }, "duration": { "minimum": 3, "maximum": 8 },
+      "slots": { "type": "object", "additionalProperties": false, "properties": {
+        "lines": { "type": "array", "items": { "type": "string" } } } } } }
+  }
+}

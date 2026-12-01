@@ -149,7 +149,7 @@ Each step ends with the unit tests passing. The in-game test comes once, at the 
 
 | Step | What | Done when |
 | --- | --- | --- |
-| **V0** | Decide the open questions (§7). Fix the schemas: chronicle entries, `sealed.json` (with `ending.id`, slots and fall cause), package layout, `manifest.schema.json` v1 taken from the demo's `manifest.json`. | Schemas committed under `docs/SPEC-video-feature/` |
+| **V0** (schemas done 2026-12-01 in `schemas/`; hosting terms and address open) | Decide the open questions (§7). Fix the schemas: chronicle entries, `sealed.json` (with `ending.id`, slots and fall cause), package layout, `manifest.schema.json` v1 taken from the demo's `manifest.json`. | Schemas committed under `docs/SPEC-video-feature/` |
 | **V1** | `VideoEnding` catalogue and `FallCause` in Core, with tests for every ending in §2: each mod ending and War in Heaven variant, each vanilla ending, each fall cause. | Every card id is reachable from a test case |
 | **V2** | Game hooks: patch `GameEnder.CheckOrUpdateGameOver` (the moment `gameEnding` turns true) and the vanilla credit callers; the mod's own endings already go through `EmpireEndings`. Dev Mode: "Reach an ending" gets every card id, falls included. Check every API against `reference/src`. | Each ending fires once in Dev Mode and logs its card id |
 | **V3** | Fall epilogue: new prompt version, template fallback, `snap-28-fallen-empire`, `snap-29-fallen-rim` and `snap-30-fallen-captured`. Stage 0 run on the PC. | Passes the epilogue bars |
@@ -173,12 +173,39 @@ Each step ends with the unit tests passing. The in-game test comes once, at the 
 | R1 | Branding for videos players render themselves | Rim Dispatch and the correspondent for self-made videos, with an end card pointing to the RCN channel; RCN and Johnny Morgan only for hosted videos (§1) |
 | R2 | How submissions reach John | Email, for now. A dedicated submissions address goes in `README.txt`, never John's personal address (the repo is public) |
 | R3 | When to seal, for endings that let play go on | Seal when the credits show; later play goes to an afterword (§2.3) |
+| R4 | Dev Mode endings | Flag them: entries carry `dev`, and the ending card reads "(dev)" (rev. 7 open question 1) |
 
 ### Open
 
-1. **Hosting consent:** what the player agrees to (the video on the channel, monetised or not, their credit name), in
-   one sentence for `submission.json`.
-2. **Dev Mode endings:** flag them in the chronicle and the video (rev. 7 open question 1)? Recommendation: flag them,
-   so test videos say "(dev)" on the ending card.
-3. **The submissions address** and the zip size limit email allows (most providers cap attachments at about 25 MB, so
-   the package must stay well under it).
+1. **Hosting terms:** the draft is in §8. John to confirm the choices marked there.
+2. **The submissions address** and the zip size limit (most email providers cap attachments at about 25 MB, so the
+   package must stay well under it).
+
+## 8. Hosting terms (draft, consent version 1)
+
+What a player agrees to when they tick the box in **Zip for RCN** (`submission.json` → `consent.agree_terms`). Plain
+words, short enough to read in the dialog. This is a draft for John to settle; it isn't legal advice, and it's worth a
+second look from someone who knows YouTube's terms before the first hosted video goes up.
+
+> **Sending your story to Rim Chronicles News**
+>
+> By sending this package to RCN, you agree that:
+>
+> 1. RCN may make a video from it and post it on the Rim Chronicles News YouTube channel, and may post clips of it
+>    (Shorts, trailers) on RCN's other channels.
+> 2. RCN may edit and shorten the story, voice it, and add its own commentary, as long as the facts stay those of your
+>    game. RCN may also decide not to use it.
+> 3. The videos may earn money from ads. You won't be paid for them.
+> 4. RCN credits you by the name you give (or "Anonymous") and links your channel if you give one.
+> 5. Your game stays yours. You can still make your own videos from it, and your permission to RCN isn't exclusive.
+> 6. You can ask by email for a video to be taken down at any time, and RCN will take it down within 14 days. Copies
+>    other people made can't be recalled.
+> 7. RCN uses your email only to reply about this submission, and deletes your package once the video is up or turned
+>    down.
+>
+> You confirm that the package comes from your own game, and that you're 13 or older and old enough to agree to this
+> where you live, or a parent or guardian agreed for you.
+
+The last sentence is the `own_game` and `age_ok` boxes. Choices for John to confirm: monetised with no pay (3), a
+14-day takedown (6), and deleting packages once used (7). Changing the wording later bumps `consent_version`, and RCN
+only uses packages whose version it recognises.
