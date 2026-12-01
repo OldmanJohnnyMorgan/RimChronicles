@@ -4,11 +4,15 @@ A story mode for **RimWorld 1.7**. Your colony gets plots with acts, stakes and 
 happened to it, and narrated by a language model running on your own PC. With the model switched off, everything
 still plays, with written templates instead.
 
-Your storyteller (Randy, Cassandra, Phoebe) keeps running underneath. Rim Chronicles adds a layer of story on top.
+Your storyteller (Randy, Cassandra, Phoebe) keeps running underneath. Rim Chronicles adds a layer of story on top,
+and can put the story's faces into the storyteller's own raids.
 
-> **Status: early preview, not yet released.** The news, the minor plots, the Awakened Empire and the Imperial crisis
-> have passed their in-game tests. The Hollow Choir and the War in Heaven are built and waiting for theirs. Expect
-> rough edges, and back up your saves. A Steam Workshop release is planned.
+**New here? Read the [Mod Manual](docs/Rim%20Chronicles%20—%20Mod%20Manual.md).** It explains every plot, setting, rule and number in the mod,
+from the Rim Dispatch to the War in Heaven.
+
+> **Status: early preview, not yet released.** The news, the minor plots, the Awakened Empire, the Imperial crisis,
+> the Hollow Choir and the War in Heaven have passed their in-game tests, and a round of playtest fixes is under way.
+> Expect rough edges, and back up your saves. A Steam Workshop release is planned.
 
 ## What it adds
 
@@ -16,7 +20,8 @@ Your storyteller (Randy, Cassandra, Phoebe) keeps running underneath. Rim Chroni
   faction politics, the plots below. The reporter is a real pawn who visits the colony. If they die, a successor
   takes over, unless your colony was the one that killed them.
 - **Minor plots from your colony's history.** They start from what has happened, and play out over weeks:
-  - **Nemesis:** a raider who killed or maimed a colonist and got away comes back into the story.
+  - **Nemesis:** a raider who killed or maimed a colonist and got away comes back into the story, sometimes riding
+    in one of the storyteller's own raids.
   - **Lost Family:** a colonist's relative in another faction writes letters, is taken captive, and may be rescued.
   - **Silent Press:** killing the reporter has consequences, with clues and then an envoy demanding reparations.
 - **A plot director.** Once a day it decides whether a plot moves on or waits, choosing only from the options the
@@ -28,6 +33,9 @@ Your storyteller (Randy, Cassandra, Phoebe) keeps running underneath. Rim Chroni
   story, and a game-long arc builds to one of three endings: storm the Imperial capital, accept a governorship, or
   force a treaty of independence. Each ending has an epilogue that names the colonists who mattered. With Biotech,
   the Empire's story leads on to the Hollow Choir and the War in Heaven below.
+  Its stirring reaches you as rumour letters, and the day after a power takes or razes a town, your ally (or a
+  friendly faction) writes to tell you. Towns your side lost nearby are offered back as **liberation quests**, and
+  they count for your side.
 - **The Imperial crisis** (needs Royalty). Oppose the Empire and it comes for you, in four escalating stages, with
   troops that fight like a skilled player:
   - **Operations:** probing raids that map your doors, breaches led by grenadiers, psychic assaults, drop-pod strikes
@@ -57,12 +65,14 @@ Your storyteller (Randy, Cassandra, Phoebe) keeps running underneath. Rim Chroni
     shut down where they stand, for you to dismantle. Refuse, and you're independent.
   - **Rank from service:** jobs done for the Choir raise a colonist's standing, and a high rank opens the First
     Voice's offer, as Imperial titles do for the Empire.
+  - **Fighting both:** an independent colony faces the two crises in turn, and sometimes both at once, in a three-way
+    fight where their troops shoot each other as well as you.
   - **Its own crisis:** oppose the Choir and it comes for you the way the Empire does, with mechanitors commanding
     from the back: cluster drops, burrowing strikes and the Hum, cluster sieges, sites to raid (cluster outposts,
     Resonators, Signal spires), and its capital, **the Cathedral**, whose shield falls when its resonators do. The
     First Voice waits inside.
 - **The War in Heaven.** Once both powers are awake and you're at war with one, they may turn on each other in full,
-  and by game day 600 they certainly will. They take each other's settlements, every result makes the news, and some
+  and by game day 180, or 30 days after a power's reckoning, they certainly will. They take each other's settlements, every result makes the news, and some
   of their forces go to the front instead of to you. The director hands out war jobs: defend, strike, escort,
   sabotage. It ends with your side's victory:
   - **Imperial victory** or **Choral victory**: the power you serve wins, with your help.
@@ -125,9 +135,10 @@ The mod is meant to tolerate being added to a running save or removed from one, 
 - **Story intensity:** how often minor plots start, and how fast the Empire expands.
 - **Story arcs:** turn Nemesis, Lost Family or Silent Press off. Plots already running still finish.
 - **The Hollow Choir** on or off (off automatically without Biotech), and **the War in Heaven** on or off: the game
-  day it starts for certain (600 by default), how steeply its odds rise before then, and how much of the crises'
+  day it starts for certain (180 by default), how steeply its odds rise before then, and how much of the crises'
   forces still come for the colony while it's on.
 - **Major plot:** the Awakened Empire on or off (off automatically without Royalty).
+- **Plot characters ride in the storyteller's raids:** on by default; off leaves the storyteller's raids alone.
 - **Imperial crisis:** on or off; its difficulty (0.5–2×, on top of the storyteller's threat scale); the least number
   of days between Imperial operations; how long orbital strikes are telegraphed (6–10 seconds); the Citadel's map size
   (225–350, 275 by default); and, for slower PCs, spawning the Citadel's inner defenders only as you reach them.
@@ -141,8 +152,9 @@ operation at any stage it allows, call an orbital strike, spawn units, captives 
 stamp pieces, generate a site or the Citadel (timed), and draw the siege planner's scores. For the Choir and the War
 in Heaven, it can stir or wake the Choir, set the colony's side, send the shuttle or convert a colonist, grant Choir
 rank, spawn Choir units and raids, fire any Choir operation, generate the Cathedral, start the war, move the front,
-destroy a power and reach any ending. A Dev Mode setting records
-the director's decisions as training cases.
+destroy a power and reach any ending. It can also list and offer liberation quests, and show which plot characters
+are ready to ride in the next storyteller raid. A Dev Mode setting records
+the director's decisions as training cases. The [Mod Manual](docs/Rim%20Chronicles%20—%20Mod%20Manual.md) lists every action.
 
 ## Privacy
 
@@ -173,9 +185,10 @@ never committed or redistributed.
 | `prompts/` | Versioned prompt templates |
 | `harness/` | The model evaluation harness (`rimchron-eval`) and its test snapshots |
 | `training/` | Fine-tuning a small director model (Python, development only; never shipped) |
-| `docs/` | The design spec, runbooks and stage results; the crisis and the War in Heaven each have their own spec, plan and runbooks in `docs/SPEC-crisis-combat-and-locations/` and `docs/SPEC-war-in-heaven/` |
+| `docs/` | The [Mod Manual](docs/Rim%20Chronicles%20—%20Mod%20Manual.md), the design spec, runbooks and stage results; the crisis and the War in Heaven each have their own spec, plan and runbooks in `docs/SPEC-crisis-combat-and-locations/` and `docs/SPEC-war-in-heaven/` |
 
-Start with the [design spec](docs/Rim%20Chronicles%20—%20Design%20Spec.md), then the
+Players should start with the [Mod Manual](docs/Rim%20Chronicles%20—%20Mod%20Manual.md). Developers should start with the
+[design spec](docs/Rim%20Chronicles%20—%20Design%20Spec.md), then the
 [crisis spec](docs/SPEC-crisis-combat-and-locations/SPEC-crisis-combat-and-locations.md) and the
 [War in Heaven spec](docs/SPEC-war-in-heaven/SPEC-war-in-heaven.md). [`CLAUDE.md`](CLAUDE.md) has the coding
 rules and the harness commands, and [`docs/ENGINE_NOTES.md`](docs/ENGINE_NOTES.md) records what RimWorld 1.7 changed.

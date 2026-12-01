@@ -1,12 +1,12 @@
 # Rim Chronicles — Mod Manual
 
-Nov 27, 2026 · @Johnny
+Nov 27, 2026 · @Johnny · updated Dec 1, 2026
 
 ## 1. Overview
 
 Rim Chronicles adds a story mode to RimWorld 1.7. Your colony gets plots with acts, stakes and endings, built from what actually happened to it, and a language model running on your own PC narrates them. If the model is switched off, everything still plays, using written templates instead.
 
-Your storyteller (Randy, Cassandra, Phoebe) keeps running underneath. Rim Chronicles doesn't replace it. It adds a layer of story on top.
+Your storyteller (Randy, Cassandra, Phoebe) keeps running underneath. Rim Chronicles doesn't replace it. It adds a layer of story on top, and can put the story's faces into the storyteller's own raids.
 
 ### What the mod adds
 
@@ -102,9 +102,10 @@ Any other model whose name starts with `rimchron-director` is treated as knowing
 | Citadel lazy rings | Off | On / Off | Spawns the inner defenders only when your colonists reach their ring |
 | The Hollow Choir | On | On / Off | Off automatically without Biotech |
 | The War in Heaven | On | On / Off | The powers' war against each other |
-| War certain day | 600 | 200–1500 | The game day the war starts for certain |
-| War odds steepness | 1.0 | 0–3.0 (0: only on the certain day) | At 1.0 the daily odds reach 5% after 165 days of the colony's war |
+| War certain day | 180 | 120–600 | The game day the war starts for certain (it also starts for certain 30 days after either power's Act 3) |
+| War odds steepness | 1.0 | 0–3.0 (0: only on the certain day) | At 1.0 the daily odds reach 5% after 70 days of the colony's war |
 | War front factor | 0.8 | 0.5–1.0 | While the war is on, the share of each crisis's budget still sent at you; the rest goes to the front |
+| Plot characters ride in the storyteller's raids | On | On / Off | A nemesis, or an escaped raider with a grudge, may turn up in the storyteller's own raids (see Nemesis) |
 | Record director cases | Off | Dev Mode only | Saves every director decision as a training case |
 
 **How story intensity works.** Every wait is divided by the intensity and rounded, with a minimum of 1 day. So 2.0 halves the waits and 0.5 doubles them. The settings page labels the value: below 0.75 is *quiet*, 0.75–0.9 *calm*, around 1 *normal*, above 1.15 *lively* and above 1.5 *busy*.
@@ -149,7 +150,7 @@ Only one due story plot fires per day: the oldest due one.
 | Rule | Value |
 | --- | --- |
 | Active minor plots | At most 3 (Silent Press doesn't count) |
-| New plot gap | 1 per 15 days, divided by story intensity |
+| New plot gap | 1 per 10 days, divided by story intensity |
 | Beat spacing | At least 2 days between any two beats |
 | Waiting | A plot may choose *Wait* at most once per beat |
 | Quest checks | A plot with a quest or an unanswered letter is checked daily, so the result lands the next day |
@@ -209,14 +210,14 @@ There are three minor plots, which come from your colony's history, and one majo
 
 | Plot | Gap between beats | Counts toward the 3-plot cap | Needs |
 | --- | --- | --- | --- |
-| Nemesis | 5–15 days | Yes | Base game |
-| Lost Family | 4–10 days | Yes | Base game |
-| Silent Press | 4–8 days | No | Base game |
-| Awakened Empire | 6–12 days | No | Royalty |
+| Nemesis | 3–8 days | Yes | Base game |
+| Lost Family | 3–6 days | Yes | Base game |
+| Silent Press | 3–5 days | No | Base game |
+| Awakened Empire | 4–8 days | No | Royalty |
 | Imperial crisis | 3–6 days (plus the crisis gap) | No | Royalty |
-| Hollow Choir | 6–12 days | No | Royalty + Biotech |
+| Hollow Choir | 4–8 days | No | Royalty + Biotech |
 | Choir crisis | 3–6 days (plus the crisis gap) | No | Royalty + Biotech |
-| War in Heaven | 6–12 days | No | Royalty + Biotech |
+| War in Heaven | 4–8 days | No | Royalty + Biotech |
 
 Every gap is divided by story intensity.
 
@@ -238,6 +239,13 @@ Every gap is divided by story intensity.
 - **Post a bounty.** It costs 1% of colony wealth, rounded to 50 silver, between 200 and 1,500. Hunters catch the nemesis 3–8 days later, and the plot ends.
 - **Hunt.** A Hunt quest sends you to the nemesis's camp. The plot waits 20 days (the 15-day site plus 5). If the hunt fails or you ignore it, the nemesis returns.
 - **Wait.** The nemesis comes back with a second raid, and they're guaranteed to be in it. If they survive that too, they vanish for good and the plot ends unresolved.
+
+**Riding with the storyteller's raids.** Your storyteller keeps sending its own raids, and a nemesis can ride in one. If a raid from the nemesis's faction comes while the plot is ready for its raid beat, there's a **50%** chance the nemesis is in it. An Imperial officer counts as the Empire. The plot takes that raid as its "leads the raid" or "returns" beat. The raid letter gets a line naming them, and the plot's own narrated letter follows.
+
+- **When the plot is ready:** the raid must be its next step, and at least the template's minimum gap (3 days) must have passed since its last beat. During the choice, the bounty letter must have been answered or have timed out. A raid never joins during a hunt.
+- **An escaped raider** who killed or maimed a colonist, and has no plot yet, can turn up the same way (**35%**). That raid starts their Nemesis plot, with the raid as its hook. The 3-plot cap and the 10-day gap still apply.
+- **Which raids:** only raids that attack right away (not sieges, and not raids that stage first), with 3 or more raiders. Never the mod's own raids or quest raids.
+- **Limits:** at most one face per raid and one a day. A setting turns it off.
 
 **Endings:** killed by the colony, killed by bounty hunters, killed otherwise, captured, vanished, or the feud faded. Killing the nemesis gives the protagonist a lasting good memory, and it makes the news. If the nemesis kills the protagonist, the hunt becomes revenge, carried by the heir.
 
@@ -278,7 +286,7 @@ The Empire is the game-long major plot. Its acts map onto beats: Act 1 is the Ho
 **States.** Dormant → Stirring → Awakened → Ascendant or Broken.
 
 - **Dormant** until **day 20**. That's the fixed opening hook. The awakening triggers only explain why it wakes.
-- **Stirring** lasts **10–20 days**, with a rumour every 5–8 days about demands on nearby factions.
+- **Stirring** lasts **6–10 days**. The first rumour comes the day it starts, then one every **2–3 days**, about demands on nearby factions. Each rumour reaches you as a short letter, narrated by the model (or from a template), and in the next bulletin.
 - **Awakened:** the first attack comes **7 days** after it wakes, then one every **15–30 days**.
 - **Ascendant** (the reckoning score is above 0) or **Broken** (0 or below). A Broken power stops expanding.
 
@@ -314,7 +322,7 @@ Each quest is a garrison site beside the town (a Reclaimed Holding, or a Choir-h
 
 An accepted liberation counts for your side. A win counts +1 and a failure (or running out of time) counts −1:
 
-- **Before the War in Heaven:** it counts as a job for the power plots. Sided with a power, it's a job for your ally's plot. Independent, it's a job against the plot of the power that held the town, which counts against that power's reckoning. Finished jobs count toward the 3 that end Act 2.
+- **Before the War in Heaven:** it counts as a job for the power plots. Sided with a power, it's a job for your ally's plot. Independent, it's a job against the plot of the power that held the town, which counts against that power's reckoning. Finished jobs count toward the 4 that end Act 2.
 - **During the war:** it moves the front.
 
 Ignoring an offer counts for nothing.
@@ -329,7 +337,7 @@ Ignoring an offer counts for nothing.
 | Oppose | Defend an ally by breaking an Imperial siege (3); sabotage an Imperial settlement (2) |
 | Neutral | Tribute demand (2): pay, refuse (now you're opposed) or swear fealty (now you're allied) |
 
-Act 2 ends after **5 expansions** or **3 finished jobs**. The reckoning score is the Empire's conquests, minus its defeats, plus your wins if you're allied, or minus them if you're opposed.
+Act 2 ends after **5 expansions** or **4 finished jobs** (won or lost). The reckoning score is the Empire's conquests, minus its defeats, plus your wins if you're allied, or minus them if you're opposed.
 
 **Act 3 — the reckoning.** Every letter job here has a 5-day deadline.
 
@@ -512,7 +520,7 @@ Storming the capital means one large map (275×275 by default, 225–350 in sett
 
 ## 6. The Hollow Choir and the War in Heaven (Royalty + Biotech)
 
-The Awakened Empire leads up to a bigger war. Its original enemy, the Hollow Choir, wakes too. Once the colony has been at war long enough, or by day 600 at the latest, the two powers turn on each other in full. Your side decides who you fight and how the game ends.
+The Awakened Empire leads up to a bigger war. Its original enemy, the Hollow Choir, wakes too. Once the colony has been at war long enough, or by day 180 at the latest, the two powers turn on each other in full. Your side decides who you fight and how the game ends.
 
 ### The Hollow Choir
 
@@ -521,14 +529,14 @@ The Awakened Empire leads up to a bigger war. Its original enemy, the Hollow Cho
 - Its mechs hum in one voice. Colonists hear the hum before raids and while the Choir is stirring.
 - The vanilla mechanoid hive is untouched and stays as wild mechs.
 
-Its states mirror the Empire's: Dormant → Stirring (10–20 days) → Awakened → Ascendant or Broken. It expands by the same territory rules.
+Its states mirror the Empire's: Dormant → Stirring (6–10 days, with rumour letters every 2–3 days) → Awakened → Ascendant or Broken. It expands by the same territory rules.
 
 ### Waking
 
 | Power | Earliest | Deadline | Signs (weight) | Wakes at once on |
 | --- | --- | --- | --- | --- |
 | Empire | Day 20 (the opening hook) | Day 20 | Site destroyed (4), title refused (3), Imperial colonist (2), wealth ≥ 80,000 (1) | Ship reactor started; the Choir attacking |
-| Hollow Choir | Day 30 | Day 120 | Site destroyed (4), mechanitor colonist (2), wealth ≥ 80,000 (1) | Royal Ascent accepted; the Empire attacking |
+| Hollow Choir | Day 30 | Day 75 | Site destroyed (4), mechanitor colonist (2), wealth ≥ 80,000 (1) | Royal Ascent accepted; the Empire attacking |
 
 **The other power follows.** When one power wakes and starts attacking, the other wakes too, straight into Awakened with no second stirring.
 
@@ -640,10 +648,10 @@ Oppose the Choir and it comes for you exactly the way the Empire does: the same 
 **When it starts.** Both powers must be awake, neither's story finished, and the colony at war with at least one of them. Each day there's a chance it starts:
 
 ```latex
-\text{daily odds} = \min\left(10\%,\ 5\% \times \frac{\text{war days} - 15}{150} \times \text{steepness} \times \text{intensity}\right)
+\text{daily odds} = \min\left(10\%,\ 5\% \times \frac{\text{war days} - 10}{60} \times \text{steepness} \times \text{intensity}\right)
 ```
 
-The odds are 0 for the first 15 days of the colony's war. They reach 5% a day at 165 days, and are capped at 10%. On **game day 600** (adjustable from 200 to 1,500) it starts for certain.
+The odds are 0 for the first 10 days of the colony's war. They reach 5% a day at 70 days, and are capped at 10%. It starts for certain on **game day 180** (adjustable from 120 to 600), or **30 days after either power's Act 3** begins, whichever comes first. In a typical game that puts it around day 85–110, as the reckoning lands.
 
 **What changes when it starts:**
 
@@ -1011,6 +1019,7 @@ Turn on **Development mode**. Every action below is in the debug menu under the 
 | Hollow Choir | Hollow Choir: show, create faction, trigger stirring, wake now, expand now, raid (1,500 points), grant rank favor, react to the Royal Ascent |
 | Choir crisis | Choir crisis: show state, decide now, fire operation, fire cluster siege with goal, show cluster siege scoring, call cluster drop, drop a resonator, spawn unit, First Voice state, generate Cathedral |
 | Liberations | Liberations: show, tell and offer now (today's conquests too) |
+| Storyteller raids | Faces: show candidates, next raid brings a face (then fire a raid with vanilla's incident tools) |
 | War in Heaven | War in Heaven: show, show allegiance, set side, start now, move the front, destroy a power, reach an ending, send a summons now, return the summoned colonist now, convert the selected colonist |
 | Testing | Spawn test squad (6 veterans, 1 psycaster); Dev: fail next daily step, daily step failures |
 
