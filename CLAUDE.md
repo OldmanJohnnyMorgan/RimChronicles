@@ -7,8 +7,8 @@ RimWorld 1.7 mod adding a story mode narrated by a local LLM.
 - Technical spec: https://claude.ai/artifact/AMTEFZMpdn9ELPEJd5biXB
 - Crisis combat and locations (complete: merged into `main` and C14 passed, 2026-11-24): `docs/SPEC-crisis-combat-and-locations/` (spec, tech spec, project plan)
 - The War in Heaven (the Hollow Choir; complete: merged into `main` (#181) after the PC tests passed, 2026-11-28): `docs/SPEC-war-in-heaven/` (spec, tech spec, project plan)
-- Faces in the storyteller's raids (draft spec, 2026-12-01): `docs/SPEC-storyteller-faces/`
-- Video feature (draft plan, 2026-12-01): `docs/SPEC-video-feature/project-plan.md` (video package, ending cards for every ending incl. the colony's fall, RCN submissions)
+- Faces in the storyteller's raids (built, in `main` through #200, 2026-12-01; PC test in `docs/test-plan.md`): `docs/SPEC-storyteller-faces/`
+- Video feature (V0–V9, V11, V12 in `main` through #200, 2026-12-01; V10 and V13 in `docs/test-plan.md`): `docs/SPEC-video-feature/project-plan.md` (video package, ending cards for every ending incl. the colony's fall, RCN submissions)
 
 ## Commands
 
@@ -43,7 +43,7 @@ Run output goes to `results/<runId>/` (`results.csv`, `summary.csv`, `run.json`,
 
 Summarizer golden files live in `tests/RimChronicles.Tests/Golden/`. After an intended change to prompt text, run `UPDATE_GOLDEN=1 dotnet test`, then review the diff before committing.
 
-To build the real mod, copy `Directory.Build.props.user.example` to `Directory.Build.props.user` and set the RimWorld and Harmony paths. In the codespace they point at `/workspaces/reference/dlls`, so the Game project builds here too. Stage 1–4 in-game tests: `docs/stage1-runbook.md` to `docs/stage4-runbook.md`; what 1.7 changed: `docs/ENGINE_NOTES.md`.
+To build the real mod, copy `Directory.Build.props.user.example` to `Directory.Build.props.user` and set the RimWorld and Harmony paths. In the codespace they point at `/workspaces/reference/dlls`, so the Game project builds here too. Everything left to test on the PC: `docs/test-plan.md`. Stage 1–4 in-game tests: `docs/stage1-runbook.md` to `docs/stage4-runbook.md`; what 1.7 changed: `docs/ENGINE_NOTES.md`.
 
 The decompiled 1.7 source is in `/workspaces/reference/src/` (Assembly-CSharp, RimWorld, Waylith, UnityStubs, 0Harmony). The repo is public: never commit game DLLs or decompiled code.
 
