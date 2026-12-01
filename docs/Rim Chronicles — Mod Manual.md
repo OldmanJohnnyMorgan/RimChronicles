@@ -302,6 +302,23 @@ The Empire is the game-long major plot. Its acts map onto beats: Act 1 is the Ho
 - **Result:** repelled with a 15% chance plus 5% per settlement the owner holds (up to 6, so at most 45%), razed with a further 20% chance, and otherwise conquered.
 - During the War in Heaven, the rival power's settlements weigh **3×**.
 
+**Conquest news and liberation quests.** The day after a power takes or razes a town, you get a letter about it. It comes from your ally if you've sided with a power, or from a friendly or neutral faction if you're independent or undeclared (the town's former owner, if it isn't hostile to you). The reporter still covers it in the next bulletin too.
+
+The same day, some conquered towns are offered back as **liberation quests**:
+
+- **Sided with a power:** the towns your ally lost to the rival power.
+- **Independent:** the towns either power took from a faction that isn't hostile to you.
+- **Undeclared:** none; you only get the letters.
+
+Each quest is a garrison site beside the town (a Reclaimed Holding, or a Choir-held town). Destroy its comms console and the town goes back to the faction it was taken from, with +15 goodwill. Only towns within **30 tiles** of the colony are offered, and at most **2** liberation quests are open at once; the rest wait their turn and lapse if the town changes hands first. An offer you don't accept expires after 4 days.
+
+An accepted liberation counts for your side. A win counts +1 and a failure (or running out of time) counts −1:
+
+- **Before the War in Heaven:** it counts as a job for the power plots. Sided with a power, it's a job for your ally's plot. Independent, it's a job against the plot of the power that held the town, which counts against that power's reckoning. Finished jobs count toward the 3 that end Act 2.
+- **During the war:** it moves the front.
+
+Ignoring an offer counts for nothing.
+
 **Act 1 — the envoy.** An envoy asks your stance: **ally**, **oppose** or **neutral**. If you don't answer within 5 days, you're neutral.
 
 **Act 2 — expansion.** Your stance sets the jobs on offer:
@@ -337,6 +354,7 @@ The model never writes quest logic or chooses its numbers.
 | Escort | Empire / Choir (ally) | 20 days |
 | Defend ally | Empire / Choir (oppose), war jobs | A siege map |
 | Sabotage | Empire / Choir jobs, capital assaults | 20 days to destroy the objective (60 days to storm a capital) |
+| Liberation | Conquered towns near the colony (see Territory expansion) | 4 days to accept, then 15 days to break the garrison |
 | Choice letter | Every arc | Usually 5 days |
 
 **Reward:** 60% of the storyteller's threat points, rounded to 10 silver, between 150 and 1,500. A quest's success, failure or expiry feeds back to its plot the next day. Ignoring a quest is allowed, and the plot goes on without you.
@@ -992,6 +1010,7 @@ Turn on **Development mode**. Every action below is in the debug menu under the 
 | Crisis maps | Crisis: generate site, batch sites, generate Citadel, batch Citadels, Citadel state, stamp piece, stamp piece as Imperial blueprints, turn pieces, check pieces |
 | Hollow Choir | Hollow Choir: show, create faction, trigger stirring, wake now, expand now, raid (1,500 points), grant rank favor, react to the Royal Ascent |
 | Choir crisis | Choir crisis: show state, decide now, fire operation, fire cluster siege with goal, show cluster siege scoring, call cluster drop, drop a resonator, spawn unit, First Voice state, generate Cathedral |
+| Liberations | Liberations: show, tell and offer now (today's conquests too) |
 | War in Heaven | War in Heaven: show, show allegiance, set side, start now, move the front, destroy a power, reach an ending, send a summons now, return the summoned colonist now, convert the selected colonist |
 | Testing | Spawn test squad (6 veterans, 1 psycaster); Dev: fail next daily step, daily step failures |
 

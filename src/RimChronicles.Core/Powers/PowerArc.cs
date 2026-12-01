@@ -120,6 +120,10 @@ public static class PowerArc
 
     private static readonly HashSet<string> LetterJobs = [PowerStep.Tribute, PowerStep.Governorship, PowerStep.FinalDemand, PowerStep.Treaty];
 
+    /// <summary>Records a job won or lost on the plot: a job the plot offered, or one from outside it (a liberation).</summary>
+    public static void CountJob(Plot plot, bool success) =>
+        plot.SetFact(success ? Wins : Losses, (Count(plot, success ? Wins : Losses) + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
+
     public static int Count(Plot plot, string key) => int.TryParse(plot.Fact(key), out var n) ? n : 0;
 
     public static string StanceOf(Plot plot) => plot.Fact(Stance) is { Length: > 0 } s ? s : PowerStance.Neutral;
@@ -297,7 +301,7 @@ public static class PowerArc
         {
             var success = JobQuestFact(plot) is { } fact && plot.Fact(fact) == QuestOutcome.Success;
             result = new JobResult(job, target, success, null, success && job == PowerStep.StormCapital ? power.DefeatEnding : null);
-            plot.SetFact(success ? Wins : Losses, (Count(plot, success ? Wins : Losses) + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            CountJob(plot, success);
         }
 
         if (result.NewStance is { } stance)

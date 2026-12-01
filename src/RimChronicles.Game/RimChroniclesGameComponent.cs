@@ -32,6 +32,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
     private Core.Choir.ChoirRanks _choirRanks = new();
     private Core.War.WarInHeaven _war = new();
     private SummonsBook _summons = new();
+    private Liberations _liberations = new();
     private List<Pawn> _tracked = [];
     private Pawn? _reporterPawn;
 
@@ -97,6 +98,9 @@ public sealed class RimChroniclesGameComponent : GameComponent
 
     /// <summary>The summons (War in Heaven W6).</summary>
     public SummonsBook Summons => _summons;
+
+    /// <summary>Towns the powers conquered, told to the colony and offered back as liberation quests.</summary>
+    public Liberations Liberations => _liberations;
 
     /// <summary>The War in Heaven (W10).</summary>
     public Core.War.WarInHeaven War => _war;
@@ -193,6 +197,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
         ScribeArchive.Instance.Deep(ref _choirRanks, "choirRanks");
         ScribeArchive.Instance.Deep(ref _war, Core.War.WarInHeaven.PlotId);
         ScribeArchive.Instance.Deep(ref _summons, "summons");
+        ScribeArchive.Instance.Deep(ref _liberations, "liberations");
         Scribe_Collections.Look(ref _tracked, "trackedPawns", LookMode.Reference);
         Scribe_References.Look(ref _reporterPawn, "reporterPawn");
         _news ??= new NewsLog();
@@ -208,6 +213,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
         _choirRanks ??= new Core.Choir.ChoirRanks();
         _war ??= new Core.War.WarInHeaven();
         _summons ??= new SummonsBook();
+        _liberations ??= new Liberations();
         _tracked ??= [];
         _tracked.RemoveAll(p => p is null);
     }
@@ -246,6 +252,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
         yield return new("Imperial crisis", () => Game.Crisis.CrisisDriver.Daily(this));
         yield return new("Choir crisis", () => Game.Crisis.Choir.ChoirCrisisDriver.Daily(this));
         yield return new("War in Heaven", () => Game.War.WarDriver.Daily(this));
+        yield return new("liberations", () => Game.Powers.LiberationDriver.Daily(this));
         yield return new("news", () => Game.News.NewsDriver.Tick(this));
     }
 
