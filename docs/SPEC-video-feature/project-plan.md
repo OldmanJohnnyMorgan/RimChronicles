@@ -1,0 +1,171 @@
+# Rim Chronicles — Video Feature: Project Plan
+
+**For:** Claude Code · **Owner:** John · **Date:** 2026-12-01 · **Status:** Draft plan, nothing built yet.
+**Builds on:** `docs/SPEC-video-companion-app/SPEC-epilogue-video-companion.md` (rev. 7: Claude is the companion) and the
+two demos, `demos/epilogue-video/` and `demos/rcn-intro/`. Where they disagree, this plan wins for the shipped feature.
+
+## 1. What ships
+
+The mod writes a **video package**: one folder per colony with everything needed to make a video of its story. The
+package holds data, cards and instructions. It holds no voices and no voice model.
+
+The player has three ways to use it:
+
+| Path | Who does the work | What they need |
+| --- | --- | --- |
+| **A. Hand it to an AI** | Claude or ChatGPT reads `BRIEF.md` and the export, then writes the script and shot list. With Claude Code it can render too. | A Claude or ChatGPT plan |
+| **B. Render it yourself** | Fork the repo, run `npm run make -- <package>` in `video/`. A starter shot list is in the package, so this works with no AI at all. | Node 22, the repo |
+| **C. Submit to RCN** | The player zips the package with `submission.json` and sends it to John. John voices and renders it for the Rim Chronicles News YouTube channel. | Nothing beyond the mod |
+
+Only path C gets John's voice, which stays in his private setup (`training/voice/`, `public/voice/` git-ignored). Paths A
+and B are captions over the music bed. A player can add their own TTS through `lines.json` (§6, V8), but the package and
+repo never ship a voice.
+
+## 2. Endings: one card for each
+
+Every way a game can end gets its own ending card: title, subtitle, look, music cue and closing line. Losing gets cards
+too, so a colony that dies still gets its video. The card id goes in `sealed.json` as `ending.id`.
+
+### 2.1 Victories (the mod's endings)
+
+| Card id | Title | When | Look |
+| --- | --- | --- | --- |
+| `imperial` | Imperial Victory | Governorship accepted, no War in Heaven | Night skyline, Imperial gold banners over the gate |
+| `imperial-war` | Imperial Victory | On the Empire's side, the Choir destroyed | As above, plus Cathedral ruins on the horizon |
+| `choral` | Choral Victory | The First Voice's offer accepted, no war | Mechs on the walls, a slow cyan hum pulse |
+| `choral-war` | Choral Victory | On the Choir's side, the Empire destroyed | As above, plus Citadel ruins |
+| `independence` | Independence | Treaty forced on a Broken Empire (Empire alone) | Framed treaty, lit common room |
+| `independence-war` | Independence | One capital destroyed, the survivor's treaty signed (slot: which survivor) | Treaty, one ruin on the horizon |
+| `independence-total` | Total Independence | Treaty refused, both powers destroyed | Two ruined capitals, the colony's walls alone |
+| `resistance` | Resistance Victory | Imperial capital taken, the Empire alone | Banners coming down |
+| `silenced` | The Choir Silenced | Cathedral taken, the Empire asleep | Quiet hills, no hum |
+
+The title, meaning and closing lines come from `EpilogueTask.Headline`, `Meaning` and `Template`, so the card and
+the in-game victory screen always say the same thing.
+
+### 2.2 Vanilla endings
+
+The mod's story may still be running when one of these ends the game. The card says so ("The Empire still stood when
+they left"), using the power states at the time.
+
+| Card id | Title | Source (1.7) | Needs |
+| --- | --- | --- | --- |
+| `ship-launch` | They Left the Rim | `ShipCountdown` → `GameVictoryUtility.ShowCredits` | — |
+| `royal-ascent` | The Royal Ascent | `QuestPart_EndGame` | Royalty |
+| `archonexus` | The Archonexus | `ArchonexusCountdown` | Ideology |
+| `void-embraced` | Embraced the Void | `VoidAwakeningUtility` | Anomaly |
+| `void-disrupted` | The Link Broken | `VoidAwakeningUtility` | Anomaly |
+| `cerebrex` | The Cerebrex Core | `CompCerebrexCore` (scavenged or destroyed: a slot) | Odyssey |
+
+### 2.3 The colony falls (losing)
+
+Vanilla ends the game when no free colonist is left (`GameEnder.CheckOrUpdateGameOver` sets `gameEnding`, and the
+"everyone dead" letter follows 400 ticks later). The mod records the fall when `gameEnding` turns true and sorts the
+cause from the last colonists' fates:
+
+| Card id | Title | Cause | Look |
+| --- | --- | --- | --- |
+| `fallen-empire` | Fallen to the Empire | Last colonist killed or taken by Imperial forces (often the Final Assault) | Burning gate, Imperial banners raised over it |
+| `fallen-choir` | Taken by the Choir | Killed by Choir mechs, or the last colonist converted (the Final Chorus) | Dark colony, every light replaced by the hum |
+| `fallen-nemesis` | The Nemesis Won | Last colonist killed by the colony's nemesis (slot: the nemesis's name) | Lone figure at the gate |
+| `fallen-raid` | Overrun | Any other faction's raid (slot: faction name and colours) | Smoke, the faction's colours |
+| `fallen-captured` | Taken | No one dead at the end: the last colonists are prisoners or kidnapped | Empty colony, footprints leading away |
+| `fallen-rim` | The Rim Took Them | Hunger, cold, heat, disease, animals, mental breaks, accidents, or unknown | Snow over dark buildings, no lights |
+
+Every fall video ends the same way: the memorial roll (everyone who died, in order), then Johnny Morgan at the RCN desk
+reading the last bulletin: "Rim Chronicle News has lost contact with <colony>." If the Rim Dispatch correspondent ever
+hosted a field report there, her last report is quoted.
+
+If the player then takes vanilla's offer of new wanderers, the chronicle carries on as **Book II**. The fall card
+becomes a chapter break, and the next ending seals both books.
+
+### 2.4 Not an ending
+
+| Card id | Title | When |
+| --- | --- | --- |
+| `story-so-far` | The Story So Far | An export from a game that hasn't ended: a "previously on" or mid-run recap |
+
+**Total: 21 ending cards plus `story-so-far`.** Each needs a template fallback line, a test export and a rendered still
+(V12).
+
+## 3. The package
+
+Written by **Export for video** to `Saves/RimChronicles/video/<colony>-<day>/` (the chronicle itself lives in
+`Saves/RimChronicles/chronicle/<colony-id>/`, as rev. 7 §3.1):
+
+```
+<colony>-<day>/
+  README.txt              # for the player: the three paths in plain words, with links
+  BRIEF.md                # for the AI: the job, the rules, the templates, the schema (§5)
+  chronicle-export.json   # the story: header, factions, pawns, appearance, events, bulletins,
+                          #   field reports, director decisions, sealed ending and epilogue
+  manifest.json           # a starter shot list the mod writes; renders as is (path B)
+  manifest.schema.json    # the shot-list contract
+  cards/                  # finished SVG cards, fonts embedded: title, ending, memorial,
+                          #   one per protagonist, one per field report, credits
+  submission.json         # path C only: credit name, channel handle, consent to host (filled in by the player)
+```
+
+The cards are plain SVG, so they work in any video editor, and an AI without Node can still use them (ChatGPT can turn
+them into a slideshow with ffmpeg, for example). The fonts are OFL (Anton, Fira Sans, Anonymous Pro), so they can be
+embedded.
+
+## 4. What the mod adds (C#)
+
+- **Core:** `VideoEnding` (the card catalogue in §2, ids and slots), `FallCause` (sorting a fall from the last
+  colonists' fates), the chronicle entry model and JSON writer, the export condenser, `CardWriter` (fills SVG card
+  templates) and `StarterManifest` (a default shot list from the chronicle). All plain C# with unit tests.
+- **Game:** the chronicle logger (built on the main thread, written by a background writer), Harmony hooks for the game
+  over and the vanilla endings, the reload and abandoned-branch handling, the Export for video button in the Rim
+  Chronicles tab, and Dev Mode actions to reach each ending and to export.
+- **Prompts:** a new epilogue variant for a fall, a eulogy rather than a victory, under `prompts/epilogue/` with its
+  Stage 0 snapshots. The existing template epilogue covers the victories; a new template fallback covers falls.
+- **Card templates** ship as files in the mod folder (`Video/Cards/*.svg`, with `{{slot}}` fields), not as C# strings.
+
+## 5. What the repo adds (video pack)
+
+- `video/`: one Remotion project, merged from the two demos. It reads a package folder and renders its manifest.
+  Templates: the 11 epilogue templates, the RCN intro and report cards, `quote_card`, and `ending_card` with a look for
+  each card id in §2.
+- `video/scripts/`: `validate` (rev. 7 §7 checks, plus that the ending card matches `sealed.json`), `audio` (the
+  shared lofi bed and stings), `make` (validate, audio, render) and `stills` (one PNG per shot, for review).
+- `skills/rim-chronicles-video/`: the Claude Code skill (workflow, rules, how to iterate). `BRIEF.md` in the package is
+  the same rules written for any chat AI.
+- Never in the repo or package: John's voice clips, voice takes or any voice model.
+
+## 6. Build steps
+
+Each step ends with the unit tests passing. The in-game test comes once, at the end (V13).
+
+| Step | What | Done when |
+| --- | --- | --- |
+| **V0** | Decide the open questions (§7). Fix the schemas: chronicle entries, `sealed.json` (with `ending.id`, slots and fall cause), package layout, `manifest.schema.json` v1 taken from the demo's `manifest.json`. | Schemas committed under `docs/SPEC-video-feature/` |
+| **V1** | `VideoEnding` catalogue and `FallCause` in Core, with tests for every ending in §2: each mod ending and War in Heaven variant, each vanilla ending, each fall cause. | Every card id is reachable from a test case |
+| **V2** | Game hooks: patch `GameEnder.CheckOrUpdateGameOver` (the moment `gameEnding` turns true) and the vanilla credit callers; the mod's own endings already go through `EmpireEndings`. Dev Mode: "Reach an ending" gets every card id, falls included. Check every API against `reference/src`. | Each ending fires once in Dev Mode and logs its card id |
+| **V3** | Fall epilogue: new prompt version, template fallback, `snap-28-fallen-empire`, `snap-29-fallen-rim` and `snap-30-fallen-captured`. Stage 0 run on the PC. | Passes the epilogue bars |
+| **V4** | Chronicle writer: append-only `chronicle.jsonl` entries (event, plot, director, power, bulletin, field report, appearance, faction), background writer, reloads move later entries to `abandoned/`, Book II after new wanderers. | Under 1 ms per tick on the Stage 4 save |
+| **V5** | Sealing and export: `sealed.json` at every ending, including falls; the Export for video button; `story-so-far` exports mid-game; a long colony condenses by quadrum. | Export from a test save matches the schema |
+| **V6** | Cards: SVG templates with embedded fonts; `CardWriter` fills title, ending (all 22), memorial, pawn, field report and credits cards. Golden-file tests. | Every card renders in a browser with no missing font or slot |
+| **V7** | Starter manifest: a default 90–150 s shot list from the chronicle (title, founding, protagonists, big events, bulletins, field reports, ending card, memorial, credits). For a fall: the ending card, memorial roll, last bulletin. | `validate` passes on every test export |
+| **V8** | `video/` pack: merge the demos, read a package folder, `ending_card` looks for all card ids, the fall sequence, `npm run make` and `npm run stills`. `lines.json` accepts any TTS the player brings. | One-command render from a package, captions only |
+| **V9** | `BRIEF.md` and `README.txt` written by the mod; `skills/rim-chronicles-video/` for Claude Code. | Claude Code makes a video from a package following the skill alone |
+| **V10** | Test the chat paths: upload a package to claude.ai and to ChatGPT, see how far each gets (script only, cards to slideshow, full render), and write down what works in `README.txt`. | Each path documented as it really behaves |
+| **V11** | Submission: `submission.json` (credit name, handle, consent, contact), and **Zip for RCN** next to the export button. John's private side: a script that takes a submission and runs the voice tool and render. | One test submission goes end to end on the PC |
+| **V12** | Test set: a synthetic export per card id (from snapgen and the harness), stills of every ending card, one full render per group (victory, vanilla, fall, story so far). | John reviews the stills and the four renders |
+| **V13** | In-game test on the PC: play to a victory and to a fall, export both, render both. Manual chapter, release zip with the skill, Workshop text. | Runbook passed; manual updated |
+
+## 7. Open questions
+
+1. **Branding for videos players render themselves.** Johnny Morgan and RCN are the channel's brand. Should
+   self-rendered videos (paths A and B) carry the RCN desk and Johnny as the anchor, or use the in-game Rim Dispatch
+   look with the correspondent, keeping RCN and Johnny for hosted videos? Recommendation: Rim Dispatch for self-made,
+   with an end card pointing to the channel; RCN for hosted.
+2. **How submissions reach John:** email, a form, Discord, or a GitHub issue with the zip attached? It decides what
+   `README.txt` says, and whether `submission.json` needs a contact field.
+3. **Hosting consent:** what the player agrees to (the video on the channel, monetised or not, their credit name), in
+   one sentence for `submission.json`.
+4. **Vanilla endings that don't exit the game** (Odyssey's Cerebrex, and the mod's own endings, which also let play
+   continue): seal at the credits and put later play in an afterword, or seal only when the player exports? 
+   Recommendation: seal at the credits and add an afterword.
+5. **Dev Mode endings:** flag them in the chronicle and the video (rev. 7 open question 1)? Recommendation: flag them,
+   so test videos say "(dev)" on the ending card.

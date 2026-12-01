@@ -8,6 +8,7 @@ RimWorld 1.7 mod adding a story mode narrated by a local LLM.
 - Crisis combat and locations (complete: merged into `main` and C14 passed, 2026-11-24): `docs/SPEC-crisis-combat-and-locations/` (spec, tech spec, project plan)
 - The War in Heaven (the Hollow Choir; complete: merged into `main` (#181) after the PC tests passed, 2026-11-28): `docs/SPEC-war-in-heaven/` (spec, tech spec, project plan)
 - Faces in the storyteller's raids (draft spec, 2026-12-01): `docs/SPEC-storyteller-faces/`
+- Video feature (draft plan, 2026-12-01): `docs/SPEC-video-feature/project-plan.md` (video package, ending cards for every ending incl. the colony's fall, RCN submissions)
 
 ## Commands
 
