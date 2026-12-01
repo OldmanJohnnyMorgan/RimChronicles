@@ -185,9 +185,12 @@ Each step ends with the unit tests passing. The in-game test comes once, at the 
 
 ### Open
 
-1. **The submissions address** and the zip size limit (most email providers cap attachments at about 25 MB, so the
-   package must stay well under it).
-2. **Colours in the chronicle (rule 3).** Skin, hair, clothing and faction colours are Unity `Color` values in 1.7.
+1. **How submissions reach John** (on hold, 2026-12-01). The rest of the feature stays as built; the method of
+   sending (address, size limit, or something other than email) is its own problem, revisited after the playtest
+   round's tests. Until then `README.txt` describes email with a 20 MB zip.
+2. **Colours in the chronicle (rule 3).** Decided 2026-12-01: rule 3 stays as it is (no third exception), so the
+   chronicle keeps no colours. The text below is kept as the record.
+   Skin, hair, clothing and faction colours are Unity `Color` values in 1.7.
    Rule 3 allows Unity stub types only in UI code and Dev Mode drawing, so V4 writes looks without colours (hair style,
    beard, outfit, weapon, build) and the templates use their default palettes. Allowing the chronicle's look reader
    to read a `Color` (its r, g, b, as a hex string; no Unity calls) would need a third exception in
