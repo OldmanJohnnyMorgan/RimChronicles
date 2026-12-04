@@ -1,0 +1,288 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "War Correspondent",
+    "outfit": "commissar"
+  },
+  "dateline": "Special Report · Episode 2",
+  "location": "Fortress of Defiance · Rat Knight",
+  "source": {
+    "title": "RimWorld Warhammer 40k As A Guardsman",
+    "channel": "Rat Knight",
+    "url": "https://www.youtube.com/watch?v=DT2cOneDYuw",
+    "transcript": "Whisper turbo"
+  },
+  "ticker": [
+    "Fortress of Defiance guardsmen clear the Ork encampment",
+    "Felix falls in Ork drop-pod raid; buried by the rice field",
+    "Ork fungus burned in a great fleshy bonfire",
+    "First Chimera rolls out: heavy bolter turret, hull flamer",
+    "Lieutenant's fuel run ends with a crushed lung",
+    "Russell loses her left hand in the encampment assault"
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "title": "The guardsmen strike back",
+        "bullets": [
+          "Flamers researched; tanks next",
+          "Orders: take out the Ork encampment"
+        ]
+      },
+      "lines": [
+        "Greetings, citizens of the Imperium. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight: Rat Knight's guardsmen return, now led by the lieutenant, and they are done waiting for the Orks."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE SIEGE",
+        "title": "A warboss at the gates",
+        "bullets": [
+          "13 Orks, four squigs and a warboss",
+          "His zap cannon: 68 damage a round",
+          "Earthshaker cannons, looted from the Imperium",
+          "Jonas's mortar sets off the Ork shells",
+          "The doors fall; so does the warboss"
+        ]
+      },
+      "lines": [
+        "Thirteen Orks laid siege with looted Earthshaker cannons, led by a warboss carrying a zap cannon.",
+        "Jonas's mortar set off their shells. The Orks charged, broke down the doors, and their warboss fell."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "SANITATION",
+        "title": "The great fleshy bonfire",
+        "bullets": [
+          "Ork corpses left lying in the razor wire",
+          "Ork fungus sprouts inside the walls",
+          "Every corpse burned, up by the lava",
+          "Then a little issue: starvation"
+        ]
+      },
+      "lines": [
+        "The Ork corpses were left lying too long, and Ork fungus began to sprout inside the walls.",
+        "The answer was a great big fleshy bonfire. Then a little starvation, fixed with nutrient paste."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "TRAGEDY",
+        "title": "Felix falls",
+        "bullets": [
+          "Orks burst from pods in the entranceway",
+          "Vaughn torches the ones that flee",
+          "Ingrid and Vaughn badly wounded",
+          "Felix buried near the rice field"
+        ]
+      },
+      "lines": [
+        "Then the Orks dropped right on top of the stronghold, bursting from pods in the entranceway.",
+        "Felix bled out. Ingrid, the closest thing he had to a friend, buried him near a rice field."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "CARE PACKAGES",
+        "title": "The Imperium provides",
+        "columns": [
+          "Ork attack",
+          "The Imperium sent"
+        ],
+        "table": [
+          [
+            "The siege",
+            "Vehicle parts"
+          ],
+          [
+            "Drop-pod raid",
+            "A rocket launcher"
+          ],
+          [
+            "The big wave",
+            "A crate of prosthetics"
+          ]
+        ]
+      },
+      "lines": [
+        "For each attack, the Imperium sent a gift: vehicle parts, a rocket launcher, and a crate of prosthetics.",
+        "A venom talon, a power claw, a knee spike. None of them the parts anyone was actually missing."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE CHIMERA",
+        "title": "Not quite a tank",
+        "bullets": [
+          "Built by Ingrid, around the clock",
+          "A transport, not a tank",
+          "Heavy bolter turret, flamer on the hull",
+          "The stronghold named: Fortress of Defiance"
+        ]
+      },
+      "lines": [
+        "After the biggest wave yet, Ingrid built the first Chimera. Not quite a tank, but it has a heavy bolter.",
+        "Before they rolled out, the lieutenant named the stronghold the Fortress of Defiance."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE ASSAULT",
+        "title": "Into the Ork encampment",
+        "bullets": [
+          "A thunderstorm, and Earthshaker fire",
+          "The Ork boss: run over, then set alight",
+          "Three Ork vehicles destroyed",
+          "The Chimera leaks its fuel away",
+          "Russell loses her left hand"
+        ]
+      },
+      "lines": [
+        "They attacked the encampment in a thunderstorm. The Chimera ran over the Ork boss, then set him alight.",
+        "Then its fuel tank was hit, and the Chimera ran dry. Russell lost her left hand."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE FUEL RUN",
+        "quote": {
+          "text": "If I die, I die with the Emperor's light and divine will upon my shoulders.",
+          "by": "The Lieutenant"
+        }
+      },
+      "lines": [
+        "The only fuel lay within range of the Ork trenches. Jonas volunteered. The lieutenant went himself.",
+        "He came back with the fuel, and a slightly crushed lung."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "STATUS",
+        "title": "The Xenos threat eradicated",
+        "stats": [
+          [
+            "1",
+            "Chimera"
+          ],
+          [
+            "1",
+            "guardsman lost"
+          ],
+          [
+            "3",
+            "Ork vehicles"
+          ],
+          [
+            "0",
+            "Orks left"
+          ]
+        ]
+      },
+      "lines": [
+        "The Chimera forced its way through the gates, and the encampment was cleared. The Orks are dead.",
+        "Watch the whole campaign on Rat Knight's YouTube channel.",
+        "I'm Johnny Morgan, for Rim Chronicle News. Stay vigilant, citizens. The Emperor protects."
+      ]
+    }
+  ],
+  "cast": {
+    "Corvin": {
+      "skin": "#f4e6dc",
+      "hair": "#d2601e",
+      "hair_style": "short",
+      "beard": "#d2601e",
+      "headgear": "peaked-cap",
+      "headgear_colour": "#6f7277",
+      "apparel": "greatcoat",
+      "apparel_colour": "#7c7f85",
+      "accent": "#c0392b"
+    }
+  },
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "BREAKING NEWS",
+          "title": "The Ork camp has fallen",
+          "bullets": [
+            "Rat Knight · Warhammer 40k · Episode 2",
+            "The first Chimera rolls out"
+          ]
+        },
+        "lines": [
+          "Breaking news: Rat Knight's guardsmen have taken the Ork encampment."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "SANITATION",
+          "title": "The great fleshy bonfire",
+          "bullets": [
+            "Ork fungus sprouts inside the walls",
+            "Every corpse burned, up by the lava"
+          ]
+        },
+        "lines": [
+          "Ork fungus sprouted from the corpses. The cure: a great big fleshy bonfire."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "TRAGEDY",
+          "title": "Felix falls",
+          "bullets": [
+            "Orks burst from drop pods",
+            "Felix buried near the rice field"
+          ]
+        },
+        "lines": [
+          "Then the Orks dropped right on top of the stronghold, and Felix bled out."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "THE CHIMERA",
+          "title": "Not quite a tank",
+          "bullets": [
+            "Heavy bolter turret, flamer on the hull",
+            "The Ork boss: run over, then set alight"
+          ]
+        },
+        "lines": [
+          "Ingrid built a Chimera, and it ran the Ork boss over."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "THE FUEL RUN",
+          "quote": {
+            "text": "If I die, I die with the Emperor's light and divine will upon my shoulders.",
+            "by": "The Lieutenant"
+          }
+        },
+        "lines": [
+          "When it ran dry, the lieutenant fetched the fuel himself, under Ork fire."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "FULL REPORT",
+          "title": "Watch the full broadcast",
+          "bullets": [
+            "The warboss at the gates",
+            "The Imperium's care packages",
+            "The fuel run"
+          ]
+        },
+        "lines": [
+          "The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."
+        ]
+      }
+    ]
+  }
+}

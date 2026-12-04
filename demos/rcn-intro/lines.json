@@ -1,5 +1,5 @@
 {
-  "title": "RCN reports: report-kotton-boob-ship.json, report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-ratknight-guardsman.json",
+  "title": "RCN reports: report-kotton-boob-ship.json, report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-ratknight-ep2.json, report-ratknight-guardsman.json",
   "lines": [
     {
       "id": "news-6aee80c3",
@@ -663,6 +663,144 @@
       "text": "Greetings, citizens of the Imperium. I'm Johnny Morgan, and this is Rim Chronicle News."
     },
     {
+      "id": "news-b719939a",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Tonight: Rat Knight's guardsmen return, now led by the lieutenant, and they are done waiting for the Orks."
+    },
+    {
+      "id": "news-cddbfa66",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Thirteen Orks laid siege with looted Earthshaker cannons, led by a warboss carrying a zap cannon."
+    },
+    {
+      "id": "news-d11fa820",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Jonas's mortar set off their shells. The Orks charged, broke down the doors, and their warboss fell."
+    },
+    {
+      "id": "news-413bab83",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The Ork corpses were left lying too long, and Ork fungus began to sprout inside the walls."
+    },
+    {
+      "id": "news-a7224ebf",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The answer was a great big fleshy bonfire. Then a little starvation, fixed with nutrient paste."
+    },
+    {
+      "id": "news-556d8122",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then the Orks dropped right on top of the stronghold, bursting from pods in the entranceway."
+    },
+    {
+      "id": "news-fb1c2bd7",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Felix bled out. Ingrid, the closest thing he had to a friend, buried him near a rice field."
+    },
+    {
+      "id": "news-2e9febfb",
+      "voice": "news",
+      "speaker": "male",
+      "text": "For each attack, the Imperium sent a gift: vehicle parts, a rocket launcher, and a crate of prosthetics."
+    },
+    {
+      "id": "news-7021e13d",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A venom talon, a power claw, a knee spike. None of them the parts anyone was actually missing."
+    },
+    {
+      "id": "news-baf65802",
+      "voice": "news",
+      "speaker": "male",
+      "text": "After the biggest wave yet, Ingrid built the first Chimera. Not quite a tank, but it has a heavy bolter."
+    },
+    {
+      "id": "news-dbe8424e",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Before they rolled out, the lieutenant named the stronghold the Fortress of Defiance."
+    },
+    {
+      "id": "news-1a303794",
+      "voice": "news",
+      "speaker": "male",
+      "text": "They attacked the encampment in a thunderstorm. The Chimera ran over the Ork boss, then set him alight."
+    },
+    {
+      "id": "news-d55581b1",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then its fuel tank was hit, and the Chimera ran dry. Russell lost her left hand."
+    },
+    {
+      "id": "news-a906a21d",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The only fuel lay within range of the Ork trenches. Jonas volunteered. The lieutenant went himself."
+    },
+    {
+      "id": "news-38523ed3",
+      "voice": "news",
+      "speaker": "male",
+      "text": "He came back with the fuel, and a slightly crushed lung."
+    },
+    {
+      "id": "news-ee231551",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The Chimera forced its way through the gates, and the encampment was cleared. The Orks are dead."
+    },
+    {
+      "id": "news-df4a855c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Watch the whole campaign on Rat Knight's YouTube channel."
+    },
+    {
+      "id": "news-f4b526e3",
+      "voice": "news",
+      "speaker": "male",
+      "text": "I'm Johnny Morgan, for Rim Chronicle News. Stay vigilant, citizens. The Emperor protects."
+    },
+    {
+      "id": "news-71e6feb0",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: Rat Knight's guardsmen have taken the Ork encampment."
+    },
+    {
+      "id": "news-2d7292c4",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Ork fungus sprouted from the corpses. The cure: a great big fleshy bonfire."
+    },
+    {
+      "id": "news-822d4ddf",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then the Orks dropped right on top of the stronghold, and Felix bled out."
+    },
+    {
+      "id": "news-e9d1137e",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Ingrid built a Chimera, and it ran the Ork boss over."
+    },
+    {
+      "id": "news-f978e53f",
+      "voice": "news",
+      "speaker": "male",
+      "text": "When it ran dry, the lieutenant fetched the fuel himself, under Ork fire."
+    },
+    {
       "id": "news-a43735cb",
       "voice": "news",
       "speaker": "male",
@@ -761,16 +899,28 @@
       "text": "Next: the counter-offensive on the Ork camp, and crops before winter. The commissar has gone to find a tree."
     },
     {
-      "id": "news-df4a855c",
+      "id": "news-d684fb66",
       "voice": "news",
       "speaker": "male",
-      "text": "Watch the whole campaign on Rat Knight's YouTube channel."
+      "text": "Breaking news: Commissar Corvin is holding a Rim valley against the greenskin horde."
     },
     {
-      "id": "news-f4b526e3",
+      "id": "news-6b088fa4",
       "voice": "news",
       "speaker": "male",
-      "text": "I'm Johnny Morgan, for Rim Chronicle News. Stay vigilant, citizens. The Emperor protects."
+      "text": "One guardsman was suspected of cowardice. He made too little noise at the latrine."
+    },
+    {
+      "id": "news-6b8c93b7",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Corvin led the first attack himself. Both legs and an arm paid the price."
+    },
+    {
+      "id": "news-251df98d",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The new recruit, Russell: a femur shattered by an exploding Ork, then the plague."
     }
   ]
 }
