@@ -347,5 +347,143 @@
         "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
       ]
     }
-  ]
+  ],
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "BREAKING NEWS",
+          "title": "Flying Milkers down",
+          "bullets": [
+            "Kotton's new gravship · Cassandra 500%",
+            "Lost in a single stream"
+          ]
+        },
+        "lines": [
+          "Breaking news: Kotton's new gravship, the Flying Milkers, is down after a single stream."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "SHIPYARD",
+          "quote": {
+            "text": "Yeah, one titty's better than no titties.",
+            "by": "Kotton"
+          }
+        },
+        "lines": [
+          "Two breasts were planned. There were grav panels for one."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "COURT REPORT",
+          "title": "The trial of Mother",
+          "bullets": [
+            "Mother, 11, smashes a ship engine",
+            "The court finds her innocent",
+            "Pamela beats her anyway"
+          ]
+        },
+        "lines": [
+          "An eleven-year-old smashed an engine. The court found her innocent."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "LAST STAND",
+          "title": "The termite"
+        },
+        "pawns": [
+          {
+            "name": "Selma Hyak",
+            "dead": true
+          },
+          {
+            "name": "Sydney Sweeney",
+            "dead": true
+          },
+          {
+            "name": "Charlie Sheen",
+            "dead": true
+          },
+          {
+            "name": "Pamela Anderson",
+            "dead": true
+          },
+          {
+            "name": "Miley Cyrus",
+            "dead": true
+          },
+          {
+            "name": "Olivia Wilde",
+            "dead": true
+          },
+          {
+            "name": "Tiger Woods",
+            "dead": true
+          }
+        ],
+        "lines": [
+          "Then came a termite and three lancers. Only the baby was left."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "TALE OF THE TAPE",
+          "title": "Two ships, one ending",
+          "compare": {
+            "columns": [
+              "DickNBalls 3.0",
+              "Flying Milkers"
+            ],
+            "rows": [
+              [
+                "Storyteller",
+                "Randy 500%",
+                "Cassandra 500%"
+              ],
+              [
+                "Lasted",
+                "4 streams",
+                "1 stream"
+              ],
+              [
+                "Biggest crew",
+                "14 colonists",
+                "8 and a baby"
+              ],
+              [
+                "Finished by",
+                "Diabolus, lancers",
+                "Termite, lancers"
+              ],
+              [
+                "Last one left",
+                "Halle Berry",
+                "The baby"
+              ]
+            ]
+          }
+        },
+        "lines": [
+          "Randy took four streams to sink the DickNBalls 3.0. Cassandra needed one."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "FULL REPORT",
+          "title": "Watch the full broadcast",
+          "bullets": [
+            "The trial of Mother",
+            "The last stand",
+            "Tale of the Tape"
+          ]
+        },
+        "lines": [
+          "The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."
+        ]
+      }
+    ]
+  }
 }

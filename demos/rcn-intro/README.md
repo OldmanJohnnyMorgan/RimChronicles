@@ -75,6 +75,15 @@ every option) and put portraits on any story with `pawns`: `[{ "name": "House", 
 priest" }]`. The dead are drawn greyed with crossed-out eyes and a †. Portraits sit under the card's text, so a card
 with them needs a one-line title and few bullets; `npm run check` fails a card where they'd hit the subtitles.
 
+## The vertical short
+
+A report may add a `short`: a ~30 s breaking-news trailer at 1080×1920 for TikTok and YouTube Shorts. It is
+`{ "segments": [...] }`, the same card-and-lines stories as the report (usually 5–6 stories, one line each, ending on
+a pointer to the full report), and shares the report's cast, `pronounce` and ticker. Its composition is
+`short-<name>` (`src/RcnShort.jsx`): a BREAKING NEWS slam, the cards scaled with bigger type, Johnny bottom right and
+the ticker lifted clear of the apps' buttons. Its lines go into `lines.json` with the rest; a line used word for word
+in both shares one take. `npm run check` checks it too and wants it under 60 s.
+
 ## Check
 
 ```bash
@@ -114,6 +123,7 @@ run `npm run lines` and `say` again: only the affected lines get new takes.
 ```bash
 npm install
 npm run report -- <name>    # checks the report and lines.json, makes its bed, renders out/<name>.mp4
+npm run report -- <name> --short   # the vertical short: out/<name>-short.mp4
 npm run render:intro        # the 16 s intro
 ```
 

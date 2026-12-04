@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildTimeline, spoken } from '../src/report-timeline.mjs';
+import { SHORT, buildTimeline, spoken } from '../src/report-timeline.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -45,8 +45,7 @@ else r.ticker.forEach((t, i) => { if (!str(t)) fail(`ticker item ${i + 1} is emp
 
 // ── segments ──
 if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 12) fail('segments: 3–12 stories');
-(r.segments || []).forEach((seg, i) => {
-  const at = `segment ${i + 1}`;
+const checkSegment = (seg, at) => {
   const c = seg.card || {};
   if (!str(c.kicker)) fail(`${at}: card.kicker is missing`);
   else {
@@ -118,7 +117,24 @@ if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 1
     if (l.length > LIMITS.line) fail(`${at}: line ${j + 1} is ${l.length} characters; the subtitle fits about ${LIMITS.line}. Split it.`);
     else if (l.length > LIMITS.lineWarn) warn(`${at}: line ${j + 1} is long (${l.length} characters, ${words(l)} words)`);
   });
-});
+};
+(r.segments || []).forEach((seg, i) => checkSegment(seg, `segment ${i + 1}`));
+
+// ── the vertical short (optional): a ~30 s breaking-news trailer, its own cards and lines ──
+if (r.short != null) {
+  const ss = r.short.segments;
+  if (!Array.isArray(ss) || ss.length < 2 || ss.length > 7) fail('short.segments: 2–7 stories');
+  else ss.forEach((seg, i) => {
+    checkSegment(seg, `short ${i + 1}`);
+    (seg.pawns || []).forEach((p) => { if (!(r.cast || {})[p?.name]) fail(`short ${i + 1}: "${p?.name}" isn't in the cast`); });
+    if ((seg.pawns || []).length > 7) fail(`short ${i + 1}: ${seg.pawns.length} portraits; a card fits 7`);
+  });
+  if (Array.isArray(ss)) {
+    const st = buildTimeline(r, null, SHORT).total;
+    if (st > 60) fail(`the short is about ${Math.round(st)} s; Shorts and TikTok want under 60 (aim for about 30)`);
+    else if (st < 20 || st > 40) warn(`the short is about ${Math.round(st)} s at the estimated pace (aim for 25–35)`);
+  }
+}
 
 // ── colonists ──
 // cast: { name: look }, drawn by src/Colonist.jsx; a segment's pawns: [{ name, dead?, note? }] appear on its card.
@@ -164,15 +180,18 @@ const titleLines = (t) => {
 
 // ── what the voice reads ──
 const allLines = (r.segments || []).flatMap((s) => s.lines || []).filter(str);
-const said = allLines.map((l) => spoken(l, r));
+const shortSegs = Array.isArray(r.short?.segments) ? r.short.segments : [];
+const shortLines = shortSegs.flatMap((s) => s.lines || []).filter(str);
+const voicedLines = [...allLines, ...shortLines];
+const said = voicedLines.map((l) => spoken(l, r));
 for (const [k, v] of Object.entries(r.pronounce || {})) {
   if (!str(v)) fail(`pronounce "${k}" has no spoken form`);
-  if (!allLines.some((l) => l.includes(k))) warn(`pronounce "${k}" isn't in any line`);
+  if (!voicedLines.some((l) => l.includes(k))) warn(`pronounce "${k}" isn't in any line`);
 }
 said.forEach((l, i) => {
   const risky = l.match(/\d+\.\d+|\d+%|[~&@#/]|\b[A-Z]{2,}\b(?<!\bRCN\b)/g);
-  if (risky) warn(`the voice may misread ${[...new Set(risky)].map((x) => `"${x}"`).join(', ')} in "${allLines[i].slice(0, 60)}…": add a pronounce entry`);
-  if (/\bthe rim\b/.test(l)) warn(`"the rim" is spelled "the Rim" in RCN reports: "${allLines[i].slice(0, 60)}…"`);
+  if (risky) warn(`the voice may misread ${[...new Set(risky)].map((x) => `"${x}"`).join(', ')} in "${voicedLines[i].slice(0, 60)}…": add a pronounce entry`);
+  if (/\bthe rim\b/.test(l)) warn(`"the rim" is spelled "the Rim" in RCN reports: "${voicedLines[i].slice(0, 60)}…"`);
 });
 if (allLines.length && !/I'm .+ and this is Rim Chronicle News|this is Rim Chronicle News/i.test(allLines[0])) warn('the first line usually opens the broadcast ("Good evening. I\'m …, and this is Rim Chronicle News.")');
 if (allLines.length && !/For Rim Chronicle News/i.test(allLines[allLines.length - 1])) warn('the last line usually signs off ("For Rim Chronicle News, I\'m …")');
@@ -183,16 +202,17 @@ if (transcriptPath) {
   else {
     const t = readFileSync(transcriptPath, 'utf8').toLowerCase();
     const tWords = new Set(t.match(/[a-z][a-z'’-]+/g) || []);
-    const shown = [...allLines, ...(r.ticker || []), ...(r.segments || []).flatMap((s) => [s.card?.title, ...(s.card?.bullets || []),
+    const shown = [...voicedLines, ...(r.ticker || []), ...[...(r.segments || []), ...shortSegs].flatMap((s) => [s.card?.title, ...(s.card?.bullets || []),
       ...(s.card?.orders || []).map((o) => o?.text), ...(s.card?.table || []).flat(), ...(s.card?.compare?.rows || []).flat()]).filter(str)];
     // A quote is the creator's own words: each piece between "…" should appear in the transcript as said.
     const norm = (x) => x.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
     const tNorm = norm(t);
-    (r.segments || []).forEach((s, i) => {
+    [...(r.segments || []), ...shortSegs].forEach((s, i) => {
       const q = s.card?.quote?.text;
       if (!str(q)) return;
       const missing = q.split(/…|\.\.\./).map(norm).filter((piece) => piece && !tNorm.includes(piece));
-      if (missing.length) warn(`segment ${i + 1}: the quote isn't word for word in the transcript ("${missing[0].slice(0, 50)}…"); quote the creator exactly`);
+      const at = i < (r.segments || []).length ? `segment ${i + 1}` : `short ${i + 1 - (r.segments || []).length}`;
+      if (missing.length) warn(`${at}: the quote isn't word for word in the transcript ("${missing[0].slice(0, 50)}…"); quote the creator exactly`);
     });
     const COMMON = new Set(['Good', 'Tonight', 'The', 'A', 'An', 'And', 'But', 'For', 'Their', 'Sources', 'Six', 'Every', 'Rim', 'Chronicle', 'News',
       'RimWorld', 'RCN', 'Stay', 'In', 'On', 'At', 'It', 'He', 'She', 'They', 'We', 'I', 'This', 'That', 'End', 'Day', 'One', 'Two', 'Three', 'Newcomer',
@@ -233,5 +253,6 @@ if (total < 45 || total > 240) warn(`about ${Math.round(total)} s long at the es
 for (const w of warns) console.log(`WARN  ${w}`);
 for (const f of fails) console.log(`FAIL  ${f}`);
 console.log(fails.length ? `\n${fails.length} problem(s) in src/report-${name}.json: fix them before voicing.`
-  : `OK  src/report-${name}.json: ${(r.segments || []).length} stories, ${allLines.length} lines, about ${Math.round(total)} s before voicing${warns.length ? `; ${warns.length} warning(s) to look at` : ''}.`);
+  : `OK  src/report-${name}.json: ${(r.segments || []).length} stories, ${allLines.length} lines, about ${Math.round(total)} s before voicing${
+    shortSegs.length ? `; short: ${shortSegs.length} stories, ${shortLines.length} lines, about ${Math.round(buildTimeline(r, null, SHORT).total)} s` : ''}${warns.length ? `; ${warns.length} warning(s) to look at` : ''}.`);
 process.exit(fails.length ? 1 : 0);

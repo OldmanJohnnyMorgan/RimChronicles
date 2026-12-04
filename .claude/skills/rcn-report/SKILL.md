@@ -78,6 +78,11 @@ Shape (copy the example's keys):
     column names at most 16. For a new colony or ship against the last one, usually the last story. Facts about
     the earlier run come from its own report (`src/report-*.json`), not memory.
 
+A vertical short (optional; when the user asks for a TikTok, a Short or a trailer): `"short": { "segments": [...] }`,
+5–6 stories with one line each, about 30 s, as breaking news. It opens "Breaking news: …" and ends on a pointer to
+the full report ("The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."). Cards may repeat the
+report's. Same facts rule. Render it with `npm run report -- <name> --short` (composition `short-<name>`).
+
 Colonists (optional, drawn by `src/Colonist.jsx`):
 
 - `cast`: what each colonist looks like, keyed by name: `skin`, `hair`, `hair_style` (short, crop, long, bun,
