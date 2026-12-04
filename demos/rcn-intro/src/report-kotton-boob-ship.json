@@ -17,7 +17,8 @@
     "Boobism": "boob-ism",
     "GG": "G G",
     "3.0": "three point oh",
-    "Halle": "Hally"
+    "Halle": "Hally",
+    "Selma Hyak": "Selma Hayek"
   },
   "cast": {
     "Pamela Anderson": {
@@ -30,10 +31,10 @@
     "Sydney Sweeney": {
       "skin": "#e6e2dc",
       "headgear": "cowboy",
-      "headgear_colour": "#9a5a2b",
-      "apparel": "tunic",
-      "apparel_colour": "#bfe3ea",
-      "body": "fat",
+      "headgear_colour": "#a89276",
+      "apparel": "duster",
+      "apparel_colour": "#c8722e",
+      "shirt": "#bfe3ea",
       "gear": "rifle"
     },
     "Charlie Sheen": {
@@ -42,28 +43,51 @@
       "headgear_colour": "#9a5a2b",
       "beard": "#3a2a20",
       "apparel": "duster",
-      "apparel_colour": "#c87a3a",
-      "shirt": "#f2efe8",
+      "apparel_colour": "#c8722e",
       "gear": "rifle"
     },
     "Miley Cyrus": {
       "skin": "#f3e3b5",
-      "hair": "#5a3a24",
-      "hair_style": "long",
-      "apparel": "coat",
-      "apparel_colour": "#2a2a2e",
-      "shirt": "#f2efe8",
-      "body": "thin",
+      "headgear": "cowboy",
+      "headgear_colour": "#a89276",
+      "apparel": "duster",
+      "apparel_colour": "#c8722e",
+      "shirt": "#dfe9ec",
       "gear": "rifle"
     },
     "Olivia Wilde": {
       "skin": "#f3e3b5",
-      "hair_style": "bald",
-      "headgear": "combat-helmet",
-      "headgear_colour": "#5f6166",
+      "headgear": "cowboy",
+      "headgear_colour": "#9a5a2b",
       "apparel": "duster",
       "apparel_colour": "#b8a6cc",
       "gear": "smg"
+    },
+    "Tiger Woods": {
+      "skin": "#a5582a",
+      "headgear": "cowboy",
+      "headgear_colour": "#9a5a2b",
+      "beard": "#e8e8e8",
+      "apparel": "coat",
+      "apparel_colour": "#e9e9e6",
+      "gear": "smg"
+    },
+    "Selma Hyak": {
+      "skin": "#a5582a",
+      "headgear": "cowboy",
+      "headgear_colour": "#a89276",
+      "apparel": "duster",
+      "apparel_colour": "#c8722e",
+      "gear": "rifle"
+    },
+    "Andrew Tate": {
+      "skin": "#a5582a",
+      "hair_style": "bald",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#8a5a34",
+      "body": "fat"
     }
   },
   "ticker": [
@@ -72,7 +96,7 @@
     "Eleven-year-old smashes a ship engine; court finds her innocent",
     "Colony's new faith is Boobism; faction named the Titty Committee",
     "Doctor Olivia Wilde happier after getting a peg leg",
-    "Termite kills Salma Hayek with a single shot"
+    "Termite kills Selma Hyak with a single shot"
   ],
   "segments": [
     {
@@ -155,16 +179,35 @@
         "kicker": "NEW BLOOD",
         "title": "The crew grows, slowly",
         "bullets": [
-          "Miley Cyrus: too smart, often furious",
-          "Her tantrum wrecks a stack of 50 components",
-          "Felicia, captured, renamed Salma Hayek",
-          "Olivia Wilde, doctor, happier on a peg leg",
-          "Andrew Tate cleans, armed with a piece of wood"
+          "Miley's tantrum wrecks 50 components",
+          "Olivia Wilde, doctor, happier on a peg leg"
         ]
       },
       "lines": [
         "Labor was short. Miley Cyrus joined, and one tantrum of hers destroyed a stack of fifty components.",
-        "Felicia was captured and renamed Salma Hayek. The doctor, Olivia Wilde, was happier after getting a peg leg."
+        "Felicia was captured and renamed Selma Hyak. The doctor, Olivia Wilde, was happier after getting a peg leg."
+      ],
+      "pawns": [
+        {
+          "name": "Miley Cyrus",
+          "note": "too smart"
+        },
+        {
+          "name": "Olivia Wilde",
+          "note": "doctor"
+        },
+        {
+          "name": "Selma Hyak",
+          "note": "miner"
+        },
+        {
+          "name": "Tiger Woods",
+          "note": "researcher"
+        },
+        {
+          "name": "Andrew Tate",
+          "note": "cleaner"
+        }
       ]
     },
     {
@@ -214,10 +257,14 @@
       },
       "lines": [
         "Then a mech breach raid: a termite, three lancers and a pikeman, against a crew with no armor.",
-        "Salma Hayek and Sydney Sweeney were killed, then Charlie Sheen. Kotton's verdict: this is GG.",
+        "Selma Hyak and Sydney Sweeney were killed, then Charlie Sheen. Kotton's verdict: this is GG.",
         "Pamela Anderson's brother arrived mid-fight and fed the baby insect jelly. In the end, only the baby was left."
       ],
       "pawns": [
+        {
+          "name": "Selma Hyak",
+          "dead": true
+        },
         {
           "name": "Sydney Sweeney",
           "dead": true
@@ -236,6 +283,10 @@
         },
         {
           "name": "Olivia Wilde",
+          "dead": true
+        },
+        {
+          "name": "Tiger Woods",
           "dead": true
         }
       ]
