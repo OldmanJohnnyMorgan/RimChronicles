@@ -104,7 +104,8 @@ In PowerShell:
 start C:\RimworldMods\RimChronicles\RimChronicles\demos\epilogue-video\public\voice\review.html
 ```
 
-The page plays every take of every line; the highlighted one is in use. To use another take, copy the `pick` command
+The page plays every take of every line, newest generation first (each line shows when its takes were made); the
+highlighted one is in use. To use another take, copy the `pick` command
 shown beside it:
 
 ```bash

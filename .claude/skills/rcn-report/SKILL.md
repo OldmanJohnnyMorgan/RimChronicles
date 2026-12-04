@@ -13,10 +13,22 @@ report is one JSON file; the Remotion template in `demos/rcn-intro/` does the re
 
 The argument is a transcript path, a video id or a YouTube link. Transcripts come from `training/transcript/` on the
 user's PC (YouTube blocks the codespace, so don't try to download it here). If the file isn't in the codespace yet,
-give the user this PowerShell command, filled in, and wait:
+give the user both steps below, filled in, and wait. First, in WSL2 on the PC (one-time setup is in
+`training/transcript/README.md`; Twitch VOD links work too):
+
+```bash
+deactivate 2>/dev/null
+cd /mnt/c/RimworldMods/RimChronicles/RimChronicles/training/transcript
+export UV_PROJECT_ENVIRONMENT=$HOME/.venvs/rimchron-transcript
+uv run python -m rimchron_transcript "<link>" --out /mnt/c/RimworldMods/rc-transcripts --whisper
+```
+
+(If YouTube asks for a sign-in, add `--cookies /mnt/c/RimworldMods/rc-transcripts/cookies.txt`.) Then in
+PowerShell, copy it over. Keep `-e`: without it, Windows `scp` gets the quoted remote path and fails with
+"realpath … No such file".
 
 ```powershell
-gh codespace cp -r -c <codespace-name> C:\RimworldMods\rc-transcripts\<video-id> "remote:/workspaces/RimChronicles/demos/rcn-intro/transcripts/"
+gh codespace cp -e -r -c <codespace-name> C:\RimworldMods\rc-transcripts\<video-id> "remote:/workspaces/RimChronicles/demos/rcn-intro/transcripts/"
 ```
 
 (`echo $CODESPACE_NAME` gives the name.) `demos/rcn-intro/transcripts/` is git-ignored: transcripts are the
@@ -61,6 +73,15 @@ Shape (copy the example's keys):
     characters. For a challenge, a mission or a run's goals; ticks show what's done so far.
   - `table`: a scoreboard, 2–5 `["left", "right"]` rows (at most 16 and 40 characters), with optional
     `columns: ["Ork wave", "The Imperium sent"]`. For waves and rewards, raids and losses, before and after.
+  - `compare`: two runs head to head, `{ "columns": ["DickNBalls 3.0", "Boob Ship"], "rows": [["Storyteller",
+    "Randy 500%", "Cassandra 500%"]] }`: 2–5 rows of label (at most 16 characters) and two cells (at most 18 each),
+    column names at most 16. For a new colony or ship against the last one, usually the last story. Facts about
+    the earlier run come from its own report (`src/report-*.json`), not memory.
+
+A vertical short (optional; when the user asks for a TikTok, a Short or a trailer): `"short": { "segments": [...] }`,
+5–6 stories with one line each, about 30 s, as breaking news. It opens "Breaking news: …" and ends on a pointer to
+the full report ("The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."). Cards may repeat the
+report's. Same facts rule. Render it with `npm run report -- <name> --short` (composition `short-<name>`).
 
 Colonists (optional, drawn by `src/Colonist.jsx`):
 

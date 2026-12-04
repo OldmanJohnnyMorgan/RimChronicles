@@ -137,17 +137,18 @@ export const Chrome = ({ d }) => {
 };
 
 // ── Bottom ticker ────────────────────────────────────────────────
-export const Ticker = ({ d }) => {
+// `bottom` lifts it off the frame's edge (the vertical short keeps it clear of the phone apps' buttons).
+export const Ticker = ({ d, bottom = 0 }) => {
   const f = useCurrentFrame();
   const rise = interpolate(f, [0, 18], [80, 0], { ...clamp, easing: ease });
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, width } = useVideoConfig();
   const text = d.ticker.join('   ◆   ');
   // enough copies to keep the wire full for the whole composition
-  const copies = Math.ceil((durationInFrames * 5.5 + 1920) / (text.length * 14)) + 1;
-  const x = 1920 - f * 5.5;
+  const copies = Math.ceil((durationInFrames * 5.5 + width) / (text.length * 14)) + 1;
+  const x = width - f * 5.5;
   return (
     <div style={{
-      position: 'absolute', left: 0, right: 0, bottom: 0, height: 72,
+      position: 'absolute', left: 0, right: 0, bottom, height: 72, opacity: bottom ? interpolate(f, [0, 12], [0, 1], clamp) : 1,
       transform: `translateY(${rise}px)`, display: 'flex', background: 'rgba(7,9,13,0.92)',
       borderTop: `3px solid ${C.red}`,
     }}>

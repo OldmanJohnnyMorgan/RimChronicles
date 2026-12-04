@@ -198,5 +198,94 @@
         "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
       ]
     }
-  ]
+  ],
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "BREAKING NEWS",
+          "title": "Snakes on a spaceship",
+          "bullets": [
+            "DickNBalls 3.0 · Day three · Randy 500%",
+            "76 manhunting snakes"
+          ]
+        },
+        "lines": [
+          "Breaking news: seventy-six manhunting snakes, and the DickNBalls crew is hiding in the ship."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "ARMED UP",
+          "title": "Assault rifles for all",
+          "bullets": [
+            "Halle Berry crafts masterwork gear",
+            "An assault rifle for every colonist",
+            "Cotton harvest becomes flak armor"
+          ]
+        },
+        "lines": [
+          "Rhonda's niece, Halle Berry, made every colonist an assault rifle."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "MECH RAID",
+          "title": "47 scythers attack",
+          "bullets": [
+            "An animal pulser sets wildlife on them",
+            "Mr Slave on EMP grenades",
+            "The walls fall; the line holds"
+          ]
+        },
+        "lines": [
+          "Then forty-seven scythers. An animal pulser sent the wildlife at them first."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "FAMILY NEWS",
+          "title": "A wedding and a breakup",
+          "bullets": [
+            "Mr Slave marries Lucy Liu",
+            "A healthy baby, born during malaria",
+            "Paul Walker and Dr. Quinn: engaged, then not"
+          ]
+        },
+        "lines": [
+          "Paul Walker and Dr. Quinn got engaged, then broke up a day later."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "TRAGEDY",
+          "title": "The leader falls"
+        },
+        "pawns": [
+          {
+            "name": "Rhonda",
+            "dead": true,
+            "note": "leader · tank"
+          }
+        ],
+        "lines": [
+          "Then a big mech raid killed Rhonda, the colony's leader and only tank."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "FULL REPORT",
+          "title": "Watch the full broadcast",
+          "bullets": [
+            "21 insect hives",
+            "The glow forest bunker",
+            "A wedding and a baby"
+          ]
+        },
+        "lines": [
+          "The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."
+        ]
+      }
+    ]
+  }
 }

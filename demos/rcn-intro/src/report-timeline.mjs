@@ -37,36 +37,44 @@ const reportLineId = (text, report) => lineId('news', spoken(text, report));
 /** The reporter's voice: `reporter.voice`, else male unless the reporter's pronoun is "she". */
 export const reporterSpeaker = (report) => report.reporter?.voice || (report.reporter?.pronoun === 'she' ? 'female' : 'male');
 
-/** Every report line, with its id and speaker, for the voice tool. Report lines are all read by the reporter. */
+/** Every report line (the report's, then its short's), with its id and speaker, for the voice tool. The reporter reads them all. */
 export const reportLines = (report) =>
-  report.segments.flatMap((seg) => seg.lines).map((text) => {
+  [...report.segments, ...(report.short?.segments || [])].flatMap((seg) => seg.lines).map((text) => {
     const speak = spoken(text, report);
     return { id: lineId('news', speak), voice: 'news', speaker: reporterSpeaker(report), text, ...(speak !== text ? { speak } : {}) };
   });
 
-/** Turns the report JSON into absolute timings (seconds). `voice`: public/voice/voice.json or null. */
-export const buildTimeline = (report, voice = null) => {
-  let t = INTRO_SEC;
-  const segments = report.segments.map((seg) => {
+// The vertical short (report.short, 1080×1920): a quicker breaking-news slam and tighter pauses, to land near 30 s.
+export const SHORT = { intro: 1.8, linePad: 0.35, segPad: 0.3, outro: 1.2 };
+
+/**
+ * Turns the report JSON into absolute timings (seconds). `voice`: public/voice/voice.json or null.
+ * `pace`: SHORT for the vertical short (whose segments are report.short.segments); the full report otherwise.
+ */
+export const buildTimeline = (report, voice = null, pace = null) => {
+  const INTRO = pace?.intro ?? INTRO_SEC, LPAD = pace?.linePad ?? LINE_PAD, SPAD = pace?.segPad ?? SEG_PAD, OUT = pace?.outro ?? OUTRO_SEC;
+  const segs = pace ? report.short.segments : report.segments;
+  let t = INTRO;
+  const segments = segs.map((seg) => {
     const start = t;
     const lines = seg.lines.map((text) => {
       const id = reportLineId(text, report);
       const audio = voice?.lines?.[id];
       if (audio?.seconds != null) {
         const line = { id, text, start: t, end: t + audio.seconds + AUDIO_TAIL, audio: audio.file };
-        t += audio.seconds + LINE_PAD;
+        t += audio.seconds + LPAD;
         return line;
       }
       const words = text.split(/\s+/).length;
-      const dur = Math.max(2.2, words / WORDS_PER_SEC) + LINE_PAD;
-      const line = { id, text, start: t, end: t + dur - LINE_PAD * 0.5, audio: null };
+      const dur = Math.max(2.2, words / WORDS_PER_SEC) + LPAD;
+      const line = { id, text, start: t, end: t + dur - LPAD * 0.5, audio: null };
       t += dur;
       return line;
     });
-    t += SEG_PAD;
+    t += SPAD;
     return { ...seg, start, end: t, lines };
   });
-  return { segments, total: t + OUTRO_SEC };
+  return { segments, total: t + OUT };
 };
 
-export const reportDuration = (report, voice = null) => Math.ceil(buildTimeline(report, voice).total * FPS);
+export const reportDuration = (report, voice = null, pace = null) => Math.ceil(buildTimeline(report, voice, pace).total * FPS);
