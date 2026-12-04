@@ -1,0 +1,222 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "Rim Correspondent"
+  },
+  "dateline": "Special Report · A New Colony",
+  "location": "The Boob Ship · Cassandra 500%",
+  "source": {
+    "title": "RimWorld - Boob Ship - 500% / Cassandra",
+    "channel": "KottonVods",
+    "url": "https://www.youtube.com/watch?v=u6x6oVYATn4",
+    "transcript": "Whisper turbo"
+  },
+  "pronounce": {
+    "Boobism": "boob-ism",
+    "GG": "G G",
+    "3.0": "three point oh",
+    "Halle": "Hally"
+  },
+  "ticker": [
+    "Boob Ship lost in a single stream; only a baby survives",
+    "Cassandra 500%: two sieges, two breach raids, one mech breach",
+    "Eleven-year-old smashes a ship engine; court finds her innocent",
+    "Colony's new faith is Boobism; faction named the Titty Committee",
+    "Doctor Olivia Wilde happier after getting a peg leg",
+    "Termite kills Selma Hayek with a single shot"
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "title": "A new ship takes off",
+        "bullets": [
+          "The DickNBalls 3.0 is gone; Kotton starts over",
+          "Storyteller: Cassandra at 500%",
+          "A crew of three: Pamela, Sydney and Charlie",
+          "Faith: Boobism · Faction: the Titty Committee"
+        ]
+      },
+      "lines": [
+        "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight: Kotton's new gravship, flown with Cassandra at five hundred percent.",
+        "A crew of three, a new faith called Boobism, and a ship to match: the Boob Ship."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "SHIPYARD",
+        "quote": {
+          "text": "Yeah, one titty's better than no titties.",
+          "by": "Kotton"
+        }
+      },
+      "lines": [
+        "The design: two breasts, eighteen by eighteen. In squares, Kotton found, everything looks like balls.",
+        "There were only enough grav panels to build one. So the ship launched with one."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "FAMILY",
+        "title": "Charlie Sheen settles down",
+        "bullets": [
+          "Charlie Sheen is Sydney Sweeney's son",
+          "He pairs up with Pamela Anderson at once",
+          "Pamela pregnant; Kotton nearly says no",
+          "A healthy baby, with a room of its own"
+        ]
+      },
+      "lines": [
+        "Charlie Sheen turned out to be Sydney Sweeney's son. He courted Pamela Anderson almost at once.",
+        "Pamela was soon pregnant. Kotton nearly ended it, then decided the baby could grow into a god pawn."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "COURT REPORT",
+        "title": "The trial of Mother",
+        "bullets": [
+          "Mother, 11, wanders in and joins",
+          "She smashes one of the ship's engines",
+          "The trial finds her innocent",
+          "Pamela beats her anyway; she loses all four limbs",
+          "Nobody remembers to feed her"
+        ]
+      },
+      "lines": [
+        "An eleven-year-old wanderer named Mother joined the crew, then smashed one of the ship's engines.",
+        "A trial found her innocent. Pamela beat her anyway, and later, nobody remembered to feed her. She died."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "NEW BLOOD",
+        "title": "The crew grows, slowly",
+        "bullets": [
+          "Miley Cyrus: too smart, often furious",
+          "Her tantrum wrecks a stack of 50 components",
+          "Felicia, captured, renamed Selma Hayek",
+          "Olivia Wilde, doctor, happier on a peg leg",
+          "Andrew Tate cleans, armed with a piece of wood"
+        ]
+      },
+      "lines": [
+        "Labor was short. Miley Cyrus joined, and one tantrum of hers destroyed a stack of fifty components.",
+        "Felicia was captured and renamed Selma Hayek. The doctor, Olivia Wilde, was happier after getting a peg leg."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "ON THE RUN",
+        "title": "Raid, take off, repeat",
+        "columns": [
+          "Raid",
+          "The crew"
+        ],
+        "table": [
+          [
+            "Siege",
+            "Took off under fire"
+          ],
+          [
+            "Second siege",
+            "Took off again"
+          ],
+          [
+            "Lancer breach",
+            "Took off for an island"
+          ],
+          [
+            "16 cavemen",
+            "Took off again"
+          ],
+          [
+            "Mech breach",
+            "Stayed and fought"
+          ]
+        ]
+      },
+      "lines": [
+        "Cassandra kept up the pressure: two sieges, a lancer breach and sixteen cavemen. Each time, the ship took off.",
+        "In between: three rabid rhinos, malaria for nearly everyone, and twenty-four manhunting foxes."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "LAST STAND",
+        "title": "The termite",
+        "bullets": [
+          "Mech breach: a termite, three lancers, a pikeman",
+          "No armor, and no EMP grenades yet",
+          "Selma Hayek shot in the head by the termite",
+          "Sydney Sweeney and Charlie Sheen killed",
+          "Only the baby is left"
+        ]
+      },
+      "lines": [
+        "Then a mech breach raid: a termite, three lancers and a pikeman, against a crew with no armor.",
+        "Selma Hayek and Sydney Sweeney were killed, then Charlie Sheen. Kotton's verdict: this is GG.",
+        "Pamela Anderson's brother arrived mid-fight and fed the baby insect jelly. In the end, only the baby was left."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "TALE OF THE TAPE",
+        "title": "Two ships, one ending",
+        "compare": {
+          "columns": [
+            "DickNBalls 3.0",
+            "Boob Ship"
+          ],
+          "rows": [
+            [
+              "Storyteller",
+              "Randy 500%",
+              "Cassandra 500%"
+            ],
+            [
+              "Lasted",
+              "4 streams",
+              "1 stream"
+            ],
+            [
+              "Biggest crew",
+              "14 colonists",
+              "8 and a baby"
+            ],
+            [
+              "Finished by",
+              "Diabolus, lancers",
+              "Termite, lancers"
+            ],
+            [
+              "Last one left",
+              "Halle Berry",
+              "The baby"
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "How does it compare? Randy took four streams to sink the DickNBalls 3.0. Cassandra sank the Boob Ship in one.",
+        "Both fell to mechanoid lancers. The DickNBalls left Halle Berry standing last. The Boob Ship left a baby."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE VISION",
+        "quote": {
+          "text": "Damn it! You can see the vision, though!",
+          "by": "Kotton"
+        }
+      },
+      "lines": [
+        "Kotton's real goal is a colony living in space. He says a new one starts tomorrow, or at the weekend.",
+        "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+      ]
+    }
+  ]
+}

@@ -56,7 +56,7 @@ The reporter name "Desmond Vale" is a placeholder. Swap it for the mod's actual 
 # RCN reports
 
 A report is one file, `src/report-<name>.json`: the anchor (Johnny Morgan), dateline, ticker, and a run of stories,
-each a card (kicker, title, and bullets, stats, a quote, orders or a table) and the lines he reads. Every report file becomes a composition called
+each a card (kicker, title, and bullets, stats, a quote, orders, a table or a comparison) and the lines he reads. Every report file becomes a composition called
 `report-<name>`; the first is `report-kotton-day1`. Report timing lives in `src/report-timeline.mjs`, which the
 scripts share. Fonts ship with the project (Fontsource, `src/fonts.js`).
 
@@ -85,7 +85,8 @@ npm run check -- <name> --transcript transcripts/<id>/transcript.md   # also: na
 Card limits come from the template: titles about 54 characters (two lines), at most 5 bullets of about 52, exactly 4
 stats, lines up to about 130 characters (two subtitle lines). The other card bodies: a `quote` (`{ text, by }`, at most
 150 characters, word for word from the transcript), `orders` (a checklist of up to 5 `{ text, done }`) and a `table`
-(2–5 `[left, right]` rows, optional `columns`). `reporter.outfit` dresses Johnny: `suit` (default) or `commissar`. The name check lists capitalised names that aren't in
+(2–5 `[left, right]` rows, optional `columns`), or a `compare` card for two runs side by side
+(`{ columns: [first, second], rows: [[label, first, second], …] }`, 2–5 rows; labels up to 16 characters, cells up to 18). `reporter.outfit` dresses Johnny: `suit` (default) or `commissar`. The name check lists capitalised names that aren't in
 the transcript, with the transcript's nearest word ("Stewart (transcript: "stew")"), because captions mangle names.
 
 ## Voice

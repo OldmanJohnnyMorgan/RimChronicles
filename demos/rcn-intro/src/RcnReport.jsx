@@ -127,6 +127,44 @@ const TableBlock = ({ rows, columns }) => {
   );
 };
 
+// A head-to-head: two runs (or colonies, or ships) side by side, row by row. Each row's right-hand value lands a beat
+// after the left one, so the second run reads as the answer to the first.
+const CompareBlock = ({ compare }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const [a, b] = compare.columns;
+  const head = interpolate(f, [6, 18], [0, 1], clamp);
+  const cell = { width: 380, flexShrink: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
+  return (
+    <div style={{ marginTop: 26, width: 1060 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', padding: '0 18px 8px', opacity: head }}>
+        <div style={{ width: 300, flexShrink: 0 }} />
+        <div style={{ ...cell, fontFamily: DISPLAY, fontSize: 40, color: C.mute }}>{a.toUpperCase()}</div>
+        <div style={{ ...cell, fontFamily: DISPLAY, fontSize: 40, color: C.red }}>{b.toUpperCase()}</div>
+      </div>
+      <div style={{ borderTop: `4px solid ${C.red}` }}>
+        {compare.rows.map(([label, left, right], i) => {
+          const li = interpolate(f, [14 + i * 10, 24 + i * 10], [0, 1], clamp);
+          const ri = spring({ frame: f - 22 - i * 10, fps, config: { damping: 13 } });
+          return (
+            <div key={i} style={{
+              display: 'flex', alignItems: 'baseline', padding: '8px 18px', opacity: li,
+              background: i % 2 ? 'rgba(7,9,13,0.35)' : 'rgba(7,9,13,0.65)',
+            }}>
+              <div style={{ width: 300, flexShrink: 0, fontFamily: SANS, fontWeight: 700, fontSize: 30, color: C.gold }}>{label}</div>
+              <div style={{ ...cell, fontFamily: SANS, fontWeight: 500, fontSize: 34, color: C.mute }}>{left}</div>
+              <div style={{
+                ...cell, fontFamily: SANS, fontWeight: 700, fontSize: 34, color: C.ink,
+                opacity: ri, transform: `translateX(${(1 - ri) * 30}px)`,
+              }}>{right}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 const StoryCard = ({ seg, durFrames, cast }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -150,6 +188,7 @@ const StoryCard = ({ seg, durFrames, cast }) => {
       {card.quote && <QuoteBlock quote={card.quote} />}
       {card.orders && <OrdersBlock orders={card.orders} />}
       {card.table && <TableBlock rows={card.table} columns={card.columns} />}
+      {card.compare && <CompareBlock compare={card.compare} />}
 
       {card.bullets && card.bullets.length > 0 && (
         <div style={{ marginTop: 26, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -186,7 +225,7 @@ const StoryCard = ({ seg, durFrames, cast }) => {
       )}
 
       {seg.pawns && seg.pawns.length > 0 && (
-        <Portraits pawns={seg.pawns} cast={cast || {}} from={16 + (card.bullets?.length || card.orders?.length || card.table?.length || 0) * 8} />
+        <Portraits pawns={seg.pawns} cast={cast || {}} from={16 + (card.bullets?.length || card.orders?.length || card.table?.length || card.compare?.rows?.length || 0) * 8} />
       )}
     </div>
   );

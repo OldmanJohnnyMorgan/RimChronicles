@@ -1,11 +1,129 @@
 {
-  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-ratknight-guardsman.json",
+  "title": "RCN reports: report-kotton-boob-ship.json, report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-ratknight-guardsman.json",
   "lines": [
     {
       "id": "news-6aee80c3",
       "voice": "news",
       "speaker": "male",
       "text": "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News."
+    },
+    {
+      "id": "news-8361bbfa",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Tonight: Kotton's new gravship, flown with Cassandra at five hundred percent."
+    },
+    {
+      "id": "news-08ac60e4",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A crew of three, a new faith called Boobism, and a ship to match: the Boob Ship.",
+      "speak": "A crew of three, a new faith called boob-ism, and a ship to match: the Boob Ship."
+    },
+    {
+      "id": "news-4afd46f0",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The design: two breasts, eighteen by eighteen. In squares, Kotton found, everything looks like balls."
+    },
+    {
+      "id": "news-798de616",
+      "voice": "news",
+      "speaker": "male",
+      "text": "There were only enough grav panels to build one. So the ship launched with one."
+    },
+    {
+      "id": "news-3a9d12ca",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Charlie Sheen turned out to be Sydney Sweeney's son. He courted Pamela Anderson almost at once."
+    },
+    {
+      "id": "news-e56192cd",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Pamela was soon pregnant. Kotton nearly ended it, then decided the baby could grow into a god pawn."
+    },
+    {
+      "id": "news-5aeaad94",
+      "voice": "news",
+      "speaker": "male",
+      "text": "An eleven-year-old wanderer named Mother joined the crew, then smashed one of the ship's engines."
+    },
+    {
+      "id": "news-ea534cba",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A trial found her innocent. Pamela beat her anyway, and later, nobody remembered to feed her. She died."
+    },
+    {
+      "id": "news-0a02e420",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Labor was short. Miley Cyrus joined, and one tantrum of hers destroyed a stack of fifty components."
+    },
+    {
+      "id": "news-44fad5eb",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Felicia was captured and renamed Selma Hayek. The doctor, Olivia Wilde, was happier after getting a peg leg."
+    },
+    {
+      "id": "news-d0772959",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Cassandra kept up the pressure: two sieges, a lancer breach and sixteen cavemen. Each time, the ship took off."
+    },
+    {
+      "id": "news-bc4a3a93",
+      "voice": "news",
+      "speaker": "male",
+      "text": "In between: three rabid rhinos, malaria for nearly everyone, and twenty-four manhunting foxes."
+    },
+    {
+      "id": "news-1efd630f",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then a mech breach raid: a termite, three lancers and a pikeman, against a crew with no armor."
+    },
+    {
+      "id": "news-a759edf5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Selma Hayek and Sydney Sweeney were killed, then Charlie Sheen. Kotton's verdict: this is GG.",
+      "speak": "Selma Hayek and Sydney Sweeney were killed, then Charlie Sheen. Kotton's verdict: this is G G."
+    },
+    {
+      "id": "news-c118ffd7",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Pamela Anderson's brother arrived mid-fight and fed the baby insect jelly. In the end, only the baby was left."
+    },
+    {
+      "id": "news-5b51f566",
+      "voice": "news",
+      "speaker": "male",
+      "text": "How does it compare? Randy took four streams to sink the DickNBalls 3.0. Cassandra sank the Boob Ship in one.",
+      "speak": "How does it compare? Randy took four streams to sink the DickNBalls three point oh. Cassandra sank the Boob Ship in one."
+    },
+    {
+      "id": "news-e5a74ac9",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Both fell to mechanoid lancers. The DickNBalls left Halle Berry standing last. The Boob Ship left a baby.",
+      "speak": "Both fell to mechanoid lancers. The DickNBalls left Hally Berry standing last. The Boob Ship left a baby."
+    },
+    {
+      "id": "news-4c297563",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Kotton's real goal is a colony living in space. He says a new one starts tomorrow, or at the weekend."
+    },
+    {
+      "id": "news-853fda2c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
     },
     {
       "id": "news-853d41ac",
@@ -91,12 +209,6 @@
       "voice": "news",
       "speaker": "male",
       "text": "Six colonists, five landings, and a mech army due in fourteen days."
-    },
-    {
-      "id": "news-853fda2c",
-      "voice": "news",
-      "speaker": "male",
-      "text": "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
     },
     {
       "id": "news-f80b3eb5",

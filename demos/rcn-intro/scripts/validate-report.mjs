@@ -30,7 +30,8 @@ const words = (s) => s.trim().split(/\s+/).length;
 // Limits come from the template: Anton 92 px titles across 1060 px fit about 27 characters a line, two lines at most;
 // Fira 36 px bullets about 55 a line; subtitles two lines of about 62 characters.
 const LIMITS = { kicker: 24, title: 54, bullet: 52, bullets: 5, statNum: 5, statLabel: 22, line: 130, lineWarn: 110, ticker: 80, head: 44,
-  quote: 150, quoteBy: 40, order: 46, orders: 5, tableLeft: 16, tableRight: 40, tableRows: 5, column: 20 };
+  quote: 150, quoteBy: 40, order: 46, orders: 5, tableLeft: 16, tableRight: 40, tableRows: 5, column: 20,
+  compareLabel: 16, compareCell: 18, compareRows: 5, compareColumn: 16 };
 if (!str(r.speakerLabel)) fail('speakerLabel is missing (the subtitle label, e.g. MORGAN)');
 else if (r.speakerLabel !== r.speakerLabel.toUpperCase()) warn('speakerLabel is usually upper case (MORGAN)');
 if (!str(r.reporter?.name) || !str(r.reporter?.title)) fail('reporter needs a name and a title');
@@ -54,8 +55,8 @@ if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 1
   }
   if (!str(c.title)) { if (!c.quote) fail(`${at}: card.title is missing (only a quote card may leave it out)`); }
   else if (c.title.length > LIMITS.title) fail(`${at}: title is ${c.title.length} characters; two lines fit about ${LIMITS.title}`);
-  const bodies = ['bullets', 'stats', 'quote', 'orders', 'table'].filter((k) => c[k] != null && !(Array.isArray(c[k]) && c[k].length === 0));
-  if (bodies.length > 1) fail(`${at}: a card shows one of bullets, stats, quote, orders or table, not ${bodies.join(' and ')}`);
+  const bodies = ['bullets', 'stats', 'quote', 'orders', 'table', 'compare'].filter((k) => c[k] != null && !(Array.isArray(c[k]) && c[k].length === 0));
+  if (bodies.length > 1) fail(`${at}: a card shows one of bullets, stats, quote, orders, table or compare, not ${bodies.join(' and ')}`);
   if (c.quote != null) {
     if (!str(c.quote?.text)) fail(`${at}: quote needs { "text": "…", "by": "who said it" }`);
     else if (c.quote.text.length > LIMITS.quote) fail(`${at}: quote is ${c.quote.text.length} characters (max ${LIMITS.quote}); trim it with …`);
@@ -81,6 +82,19 @@ if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 1
     if (c.columns != null && (!Array.isArray(c.columns) || c.columns.length !== 2 || !c.columns.every((h) => str(h) && h.length <= LIMITS.column)))
       fail(`${at}: columns must be two headings of at most ${LIMITS.column} characters`);
   } else if (c.columns != null) warn(`${at}: columns are only shown on a table card`);
+  if (c.compare != null) {
+    const cmp = c.compare;
+    if (!Array.isArray(cmp?.columns) || cmp.columns.length !== 2 || !cmp.columns.every((h) => str(h) && h.length <= LIMITS.compareColumn))
+      fail(`${at}: compare.columns must be the two things compared, each at most ${LIMITS.compareColumn} characters`);
+    if (!Array.isArray(cmp?.rows) || cmp.rows.length < 2 || cmp.rows.length > LIMITS.compareRows) fail(`${at}: compare needs 2–${LIMITS.compareRows} rows`);
+    else cmp.rows.forEach((row, j) => {
+      if (!Array.isArray(row) || row.length !== 3 || !row.every(str)) fail(`${at}: compare row ${j + 1} must be ["label", "first", "second"]`);
+      else {
+        if (row[0].length > LIMITS.compareLabel) fail(`${at}: compare row ${j + 1} label is ${row[0].length} characters (max ${LIMITS.compareLabel})`);
+        [1, 2].forEach((k) => { if (row[k].length > LIMITS.compareCell) fail(`${at}: compare row ${j + 1} cell "${row[k]}" is ${row[k].length} characters (max ${LIMITS.compareCell})`); });
+      }
+    });
+  }
   if (c.bullets) {
     if (!Array.isArray(c.bullets)) fail(`${at}: bullets must be a list`);
     else {
@@ -143,6 +157,7 @@ const titleLines = (t) => {
     + (quoteLines ? 26 + 59 * quoteLines + (c.quote.by ? 52 : 0) : 0)
     + (c.orders?.length ? 26 + 54 * c.orders.length - 14 : 0)
     + (c.table?.length ? 30 + (c.columns ? 40 : 0) + 54 * c.table.length : 0)
+    + (c.compare?.rows?.length ? 26 + 56 + 4 + 54 * c.compare.rows.length : 0)
     + (seg.pawns.length ? (seg.pawns.some((p) => p.note) ? 230 : 210) : 0);
   if (bottom > 855) fail(`${at}: the portraits would run into the subtitles (card ends near ${bottom} px, limit 855). Shorten the title to one line or drop bullets.`);
 });
@@ -169,7 +184,7 @@ if (transcriptPath) {
     const t = readFileSync(transcriptPath, 'utf8').toLowerCase();
     const tWords = new Set(t.match(/[a-z][a-z'’-]+/g) || []);
     const shown = [...allLines, ...(r.ticker || []), ...(r.segments || []).flatMap((s) => [s.card?.title, ...(s.card?.bullets || []),
-      ...(s.card?.orders || []).map((o) => o?.text), ...(s.card?.table || []).flat()]).filter(str)];
+      ...(s.card?.orders || []).map((o) => o?.text), ...(s.card?.table || []).flat(), ...(s.card?.compare?.rows || []).flat()]).filter(str)];
     // A quote is the creator's own words: each piece between "…" should appear in the transcript as said.
     const norm = (x) => x.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
     const tNorm = norm(t);
