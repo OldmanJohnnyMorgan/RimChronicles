@@ -6,7 +6,7 @@
     "title": "Rim Correspondent"
   },
   "dateline": "Special Report · A New Colony",
-  "location": "The Boob Ship · Cassandra 500%",
+  "location": "The Flying Milkers · Cassandra 500%",
   "source": {
     "title": "RimWorld - Boob Ship - 500% / Cassandra",
     "channel": "KottonVods",
@@ -19,13 +19,60 @@
     "3.0": "three point oh",
     "Halle": "Hally"
   },
+  "cast": {
+    "Pamela Anderson": {
+      "skin": "#f3e3b5",
+      "headgear": "cowboy",
+      "headgear_colour": "#9a5a2b",
+      "apparel": "armor",
+      "apparel_colour": "#8d8f93"
+    },
+    "Sydney Sweeney": {
+      "skin": "#e6e2dc",
+      "headgear": "cowboy",
+      "headgear_colour": "#9a5a2b",
+      "apparel": "tunic",
+      "apparel_colour": "#bfe3ea",
+      "body": "fat",
+      "gear": "rifle"
+    },
+    "Charlie Sheen": {
+      "skin": "#f3e3b5",
+      "headgear": "cowboy",
+      "headgear_colour": "#9a5a2b",
+      "beard": "#3a2a20",
+      "apparel": "duster",
+      "apparel_colour": "#c87a3a",
+      "shirt": "#f2efe8",
+      "gear": "rifle"
+    },
+    "Miley Cyrus": {
+      "skin": "#f3e3b5",
+      "hair": "#5a3a24",
+      "hair_style": "long",
+      "apparel": "coat",
+      "apparel_colour": "#2a2a2e",
+      "shirt": "#f2efe8",
+      "body": "thin",
+      "gear": "rifle"
+    },
+    "Olivia Wilde": {
+      "skin": "#f3e3b5",
+      "hair_style": "bald",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#5f6166",
+      "apparel": "duster",
+      "apparel_colour": "#b8a6cc",
+      "gear": "smg"
+    }
+  },
   "ticker": [
-    "Boob Ship lost in a single stream; only a baby survives",
+    "Flying Milkers lost in a single stream; only a baby survives",
     "Cassandra 500%: two sieges, two breach raids, one mech breach",
     "Eleven-year-old smashes a ship engine; court finds her innocent",
     "Colony's new faith is Boobism; faction named the Titty Committee",
     "Doctor Olivia Wilde happier after getting a peg leg",
-    "Termite kills Selma Hayek with a single shot"
+    "Termite kills Salma Hayek with a single shot"
   ],
   "segments": [
     {
@@ -33,16 +80,28 @@
         "kicker": "TONIGHT ON RCN",
         "title": "A new ship takes off",
         "bullets": [
-          "The DickNBalls 3.0 is gone; Kotton starts over",
           "Storyteller: Cassandra at 500%",
-          "A crew of three: Pamela, Sydney and Charlie",
           "Faith: Boobism · Faction: the Titty Committee"
         ]
       },
       "lines": [
         "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
         "Tonight: Kotton's new gravship, flown with Cassandra at five hundred percent.",
-        "A crew of three, a new faith called Boobism, and a ship to match: the Boob Ship."
+        "A crew of three, a new faith called Boobism, and a ship named the Flying Milkers."
+      ],
+      "pawns": [
+        {
+          "name": "Pamela Anderson",
+          "note": "tank · leader"
+        },
+        {
+          "name": "Sydney Sweeney",
+          "note": "priest · cook"
+        },
+        {
+          "name": "Charlie Sheen",
+          "note": "crafter"
+        }
       ]
     },
     {
@@ -98,14 +157,14 @@
         "bullets": [
           "Miley Cyrus: too smart, often furious",
           "Her tantrum wrecks a stack of 50 components",
-          "Felicia, captured, renamed Selma Hayek",
+          "Felicia, captured, renamed Salma Hayek",
           "Olivia Wilde, doctor, happier on a peg leg",
           "Andrew Tate cleans, armed with a piece of wood"
         ]
       },
       "lines": [
         "Labor was short. Miley Cyrus joined, and one tantrum of hers destroyed a stack of fifty components.",
-        "Felicia was captured and renamed Selma Hayek. The doctor, Olivia Wilde, was happier after getting a peg leg."
+        "Felicia was captured and renamed Salma Hayek. The doctor, Olivia Wilde, was happier after getting a peg leg."
       ]
     },
     {
@@ -149,17 +208,36 @@
         "kicker": "LAST STAND",
         "title": "The termite",
         "bullets": [
-          "Mech breach: a termite, three lancers, a pikeman",
-          "No armor, and no EMP grenades yet",
-          "Selma Hayek shot in the head by the termite",
-          "Sydney Sweeney and Charlie Sheen killed",
-          "Only the baby is left"
+          "A termite, three lancers and a pikeman",
+          "No armor, and no EMP grenades yet"
         ]
       },
       "lines": [
         "Then a mech breach raid: a termite, three lancers and a pikeman, against a crew with no armor.",
-        "Selma Hayek and Sydney Sweeney were killed, then Charlie Sheen. Kotton's verdict: this is GG.",
+        "Salma Hayek and Sydney Sweeney were killed, then Charlie Sheen. Kotton's verdict: this is GG.",
         "Pamela Anderson's brother arrived mid-fight and fed the baby insect jelly. In the end, only the baby was left."
+      ],
+      "pawns": [
+        {
+          "name": "Sydney Sweeney",
+          "dead": true
+        },
+        {
+          "name": "Charlie Sheen",
+          "dead": true
+        },
+        {
+          "name": "Pamela Anderson",
+          "dead": true
+        },
+        {
+          "name": "Miley Cyrus",
+          "dead": true
+        },
+        {
+          "name": "Olivia Wilde",
+          "dead": true
+        }
       ]
     },
     {
@@ -169,7 +247,7 @@
         "compare": {
           "columns": [
             "DickNBalls 3.0",
-            "Boob Ship"
+            "Flying Milkers"
           ],
           "rows": [
             [
@@ -201,8 +279,8 @@
         }
       },
       "lines": [
-        "How does it compare? Randy took four streams to sink the DickNBalls 3.0. Cassandra sank the Boob Ship in one.",
-        "Both fell to mechanoid lancers. The DickNBalls left Halle Berry standing last. The Boob Ship left a baby."
+        "Randy took four streams to sink the DickNBalls 3.0. Cassandra sank the Flying Milkers in one.",
+        "Both fell to mechanoid lancers. The DickNBalls left Halle Berry standing last. The Flying Milkers left a baby."
       ]
     },
     {
