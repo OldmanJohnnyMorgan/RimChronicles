@@ -249,6 +249,19 @@
       "text": "Six colonists, five landings, and a mech army due in fourteen days."
     },
     {
+      "id": "news-54d360b6",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: three colonists have fled a mechhive aboard Kotton's gravship, the DickNBalls 3.0.",
+      "speak": "Breaking news: three colonists have fled a mechhive aboard Kotton's gravship, the DickNBalls three point oh."
+    },
+    {
+      "id": "news-12aa2e38",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Mechhive scans and mortar sieges forced five landings in one day. House crashed every one."
+    },
+    {
       "id": "news-f80b3eb5",
       "voice": "news",
       "speaker": "male",
@@ -345,6 +358,30 @@
       "voice": "news",
       "speaker": "male",
       "text": "Six landings, three funerals, and nine colonists still flying the DickNBalls."
+    },
+    {
+      "id": "news-b30d6aef",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: a mech raid has killed three of the DickNBalls crew."
+    },
+    {
+      "id": "news-2077a3db",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Newcomer Mitsuya was accused of witchcraft. The trial agreed, and she was executed."
+    },
+    {
+      "id": "news-e16eaceb",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The widened hull was too big to lift off. House, Greta and Nick Cage were killed."
+    },
+    {
+      "id": "news-8fd0f899",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The new priest, Paul Walker, has one piece of counsel: forget about it, cuz."
     },
     {
       "id": "news-5ed0cb29",
@@ -449,6 +486,31 @@
       "voice": "news",
       "speaker": "male",
       "text": "Fourteen colonists, one baby, and a search for a new leader."
+    },
+    {
+      "id": "news-707dbffa",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: seventy-six manhunting snakes, and the DickNBalls crew is hiding in the ship."
+    },
+    {
+      "id": "news-71b745d5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Rhonda's niece, Halle Berry, made every colonist an assault rifle.",
+      "speak": "Rhonda's niece, Hally Berry, made every colonist an assault rifle."
+    },
+    {
+      "id": "news-352aecc4",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then forty-seven scythers. An animal pulser sent the wildlife at them first."
+    },
+    {
+      "id": "news-112a9355",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then a big mech raid killed Rhonda, the colony's leader and only tank."
     },
     {
       "id": "news-14e66d69",
@@ -566,6 +628,33 @@
       "voice": "news",
       "speaker": "male",
       "text": "For Rim Chronicle News, I'm Johnny Morgan, signing off. Stay safe out there on the Rim."
+    },
+    {
+      "id": "news-847082e8",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: the DickNBalls 3.0 has been lost with all hands.",
+      "speak": "Breaking news: the DickNBalls three point oh has been lost with all hands."
+    },
+    {
+      "id": "news-6bfbcb89",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Randy sent a seventy-three-man siege, then seventy rabid wargs."
+    },
+    {
+      "id": "news-3cf58c63",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then two shielded Diabolus and ten lancers. Mr Slave was vaporized.",
+      "speak": "Then two shielded die-ab-oh-luss and ten lancers. Mister Slave was vaporized."
+    },
+    {
+      "id": "news-ef1c6156",
+      "voice": "news",
+      "speaker": "male",
+      "text": "One by one they fell. Halle Berry, the crafter, was the last one standing.",
+      "speak": "One by one they fell. Hally Berry, the crafter, was the last one standing."
     },
     {
       "id": "news-64101843",

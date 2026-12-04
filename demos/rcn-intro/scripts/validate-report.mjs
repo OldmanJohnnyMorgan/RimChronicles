@@ -128,6 +128,13 @@ if (r.short != null) {
     checkSegment(seg, `short ${i + 1}`);
     (seg.pawns || []).forEach((p) => { if (!(r.cast || {})[p?.name]) fail(`short ${i + 1}: "${p?.name}" isn't in the cast`); });
     if ((seg.pawns || []).length > 7) fail(`short ${i + 1}: ${seg.pawns.length} portraits; a card fits 7`);
+    // The short's big type: titles of about 22 characters a line, bullets wrap past about 46. Above Johnny's head
+    // there's room for about five rows (a title line or a bullet); portraits take one and a half.
+    const c = seg.card || {};
+    const tl = (c.title || '').split(/\s+/).reduce((acc, w) => { const [n, cur] = acc; return cur && cur + 1 + w.length > 22 ? [n + 1, w.length] : [n, cur + (cur ? 1 : 0) + w.length]; }, [c.title ? 1 : 0, 0])[0];
+    const rows = tl + (c.bullets || []).reduce((n, b) => n + (b.length > 46 ? 2 : 1), 0) + (seg.pawns?.length ? 1.5 : 0)
+      + (c.compare?.rows?.length || 0) * 0.7 + (c.table?.length || 0) * 0.8 + (c.orders?.length || 0) * 0.9 + (c.stats ? 2 : 0);
+    if (rows > 5.5) fail(`short ${i + 1}: the card runs into Johnny's head in the short (${tl} title line(s) and ${(c.bullets || []).length} bullet(s)): shorten the title to one line or drop bullets`);
   });
   if (Array.isArray(ss)) {
     const st = buildTimeline(r, null, SHORT).total;

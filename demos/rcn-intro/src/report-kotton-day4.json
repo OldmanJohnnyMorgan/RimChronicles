@@ -344,5 +344,127 @@
         "For Rim Chronicle News, I'm Johnny Morgan, signing off. Stay safe out there on the Rim."
       ]
     }
-  ]
+  ],
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "BREAKING NEWS",
+          "title": "The DickNBalls is lost",
+          "bullets": [
+            "DickNBalls 3.0 · Day four · Randy 500%",
+            "Lost with all hands"
+          ]
+        },
+        "lines": [
+          "Breaking news: the DickNBalls 3.0 has been lost with all hands."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "SHIPYARD",
+          "title": "The ship gets its head",
+          "bullets": [
+            "The head goes on at last",
+            "The balls grow to 17 by 17, for storage",
+            "A grav extender goes right in the gooch"
+          ]
+        },
+        "lines": [
+          "The balls were enlarged to seventeen by seventeen. For the storage, he says."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "ON THE RUN",
+          "title": "A siege and a warg pack",
+          "bullets": [
+            "A 73-strong siege: the ship takes off",
+            "70 rabid wargs: everyone stays inside",
+            "Dusters and gold win a pig alliance"
+          ]
+        },
+        "lines": [
+          "Randy sent a seventy-three-man siege, then seventy rabid wargs."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "LAST STAND",
+          "title": "Two Diabolus, ten lancers",
+          "bullets": [
+            "The ship can't fly again for 2.2 days",
+            "Military aid can't draw the fire"
+          ]
+        },
+        "pawns": [
+          {
+            "name": "Mr Slave",
+            "dead": true,
+            "note": "vaporized"
+          }
+        ],
+        "lines": [
+          "Then two shielded Diabolus and ten lancers. Mr Slave was vaporized."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "THE FALL",
+          "title": "The DickNBalls falls",
+          "bullets": [
+            "J-Lo's brother Zandy arrives; the mechs find him"
+          ]
+        },
+        "pawns": [
+          {
+            "name": "Jodie Foster",
+            "dead": true
+          },
+          {
+            "name": "Lizzo",
+            "dead": true
+          },
+          {
+            "name": "Britany Spears",
+            "dead": true
+          },
+          {
+            "name": "Lucy Lu",
+            "dead": true
+          },
+          {
+            "name": "Rebecca Black",
+            "dead": true
+          },
+          {
+            "name": "Paul Walker",
+            "dead": true
+          },
+          {
+            "name": "Halle Berry",
+            "dead": true,
+            "note": "the last one"
+          }
+        ],
+        "lines": [
+          "One by one they fell. Halle Berry, the crafter, was the last one standing."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "FULL REPORT",
+          "title": "Watch the full broadcast",
+          "bullets": [
+            "The drop-pod raid",
+            "J-Lo breaks Osama's bed",
+            "The last stand"
+          ]
+        },
+        "lines": [
+          "The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."
+        ]
+      }
+    ]
+  }
 }
