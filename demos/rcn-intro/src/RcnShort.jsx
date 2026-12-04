@@ -81,7 +81,9 @@ const ShortChrome = ({ d }) => {
   );
 };
 
-// ── Johnny, bottom right, standing on the ticker ────────────────
+// ── Johnny, centred and big, filling the middle; the subtitles sit over his chest ──
+const REPORTER_SIZE = 640;      // Pawn width; it is 1.23× as tall
+const REPORTER_BOTTOM = TICKER_BOTTOM;  // face and mic clear the subtitles; his body runs down behind them
 const Reporter = ({ lines, startSec, outfit }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -89,13 +91,13 @@ const Reporter = ({ lines, startSec, outfit }) => {
   const s = spring({ frame: f, fps, config: { damping: 15, stiffness: 90 } });
   const talking = lines.some((l) => t >= l.start && t < l.end - 0.15);
   return (
-    <div style={{ position: 'absolute', right: 20, bottom: TICKER_BOTTOM + 60, transform: `translateX(${(1 - s) * 500}px)` }}>
+    <div style={{ position: 'absolute', left: '50%', bottom: REPORTER_BOTTOM, transform: `translate(-50%, ${(1 - s) * 600}px)` }}>
       <div style={{
         position: 'absolute', left: -100, right: -100, top: 40, bottom: -10,
         background: 'radial-gradient(ellipse at 50% 55%, rgba(227,176,75,0.22) 0%, rgba(200,49,43,0.10) 40%, transparent 70%)',
       }} />
       <Pawn
-        talking={talking} size={450}
+        talking={talking} size={REPORTER_SIZE}
         skin="#f3caa8" hair="#e8c766" hairShade="#b8913a" beard="#c49a3e" glasses
         jacket="#2b2f38" jacketShade="#1f232b" tie="#c8312b" outfit={outfit}
       />
