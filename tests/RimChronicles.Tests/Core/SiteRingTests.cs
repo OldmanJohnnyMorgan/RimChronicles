@@ -104,4 +104,28 @@ public class SiteRingTests(ITestOutputHelper output)
         Assert.Equal(800, SiteLoot.Count(silver, SiteLoot.Scale(9000), 0.999));
         Assert.Equal(1, SiteLoot.Count(new LootItem("Gun_ChargeRifle", 1, 1, true), SiteLoot.Scale(9000), 0.5)); // a gun isn't scaled
     }
+
+    /// <summary>Playtest 2026-12-05: "can we put walk ways between the buildings?"</summary>
+    [Theory]
+    [MemberData(nameof(Sites))]
+    public void Walkways_JoinEveryRoomDoor_AndTheKeepGate_ToAGate_OverOpenGround(string power, string name)
+    {
+        var a = SiteXml.Get(name, power);
+        for (long id = 1; id <= 10; id++)
+        {
+            var plan = SiteRings.Plan(a, PieceXml.For(power), (a.MinBudget + a.MaxBudget) / 2, id, out _);
+            var walk = SiteRings.Walkways(plan).ToHashSet();
+            var grid = plan.Combined();
+            Assert.All(walk, c => Assert.Equal(CellKind.Empty, grid[c]));
+
+            // From the compound's gates, over walkway cells (and through doors and gates), every room door is reached.
+            var gates = plan.Outer.Plan.Gates.Select(plan.Outer.ToMap).Concat(plan.Keep.Plan.Gates.Select(plan.Keep.ToMap)).ToHashSet();
+            var reached = grid.Flood(plan.Outer.Plan.Gates.Select(plan.Outer.ToMap), c => walk.Contains(c) || gates.Contains(c));
+            var doors = plan.Rings.SelectMany(r => r.Plan.Pieces.Where(p => p.Has("Room")).SelectMany(p => p.Cells().Select(r.ToMap)))
+                .Where(c => grid[c] == CellKind.Door).ToList();
+            Assert.NotEmpty(doors);
+            Assert.All(doors, d => Assert.True(CellGrid.Neighbours.Any(n => grid.InBounds(new Cell(d.X + n.X, d.Z + n.Z)) && reached[d.X + n.X, d.Z + n.Z]),
+                $"seed {id}: the door at {d} has no walkway"));
+        }
+    }
 }

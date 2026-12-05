@@ -79,6 +79,7 @@ public static class SiteStamper
         var objectives = Stamp(map, plan.Keep.Plan, keepOrigin, archetype.objectiveThing, archetype.label, empire, roads: false, palette);
         SiteFurnishing.Floors(map, plan.Outer.Plan, origin, archetype.power, yard: false);
         SiteFurnishing.Floors(map, plan.Keep.Plan, keepOrigin, archetype.power, yard: true);
+        SiteFurnishing.Walkways(map, plan, origin);
         var loot = SiteFurnishing.Loot(map, plan.Outer.Plan, origin, archetype.power, plan.Outer.Plan.Budget)
             + SiteFurnishing.Loot(map, plan.Keep.Plan, keepOrigin, archetype.power, plan.Outer.Plan.Budget + plan.Keep.Plan.Budget);
         if (objectives.Count == 0 && archetype.objectiveThing is { } goalDef)
@@ -384,13 +385,12 @@ public sealed class MapComponent_RcSite(Map map) : MapComponent(map)
     /// <summary>Each ring's garrison (null where a ring got none).</summary>
     private List<Lord?> _lords = [];
 
-    /// <summary>Whether colonists have been inside each ring.</summary>
-    private List<bool> _reached = [];
-
     /// <summary>The compound's shield buildings: while one stands, the keep's objective takes a tenth of the damage.</summary>
     private List<Thing> _shields = [];
 
     private bool _shieldUp;
+
+    private bool _alarmed;
 
     /// <summary>Sites whose shield is up, so the damage patch can skip every other map at once.</summary>
     public static HashSet<MapComponent_RcSite> Shielded { get; } = [];
@@ -404,9 +404,10 @@ public sealed class MapComponent_RcSite(Map map) : MapComponent(map)
         _owner = owner;
         _rings = rings;
         _lords = lords;
-        _reached = rings.Select(_ => false).ToList();
         _shields = shields;
         SetShield(shields.Count > 0);
+        _alarmed = false;
+        Watching.Add(this);
     }
 
     private void SetShield(bool up)
@@ -422,15 +423,19 @@ public sealed class MapComponent_RcSite(Map map) : MapComponent(map)
         }
     }
 
-    public override void MapRemoved() => Shielded.Remove(this);
+    public override void MapRemoved()
+    {
+        Shielded.Remove(this);
+        Watching.Remove(this);
+    }
 
     /// <summary>An objective in the keep, shielded while the compound's shield piece stands.</summary>
     public bool Shields(Thing thing) => _shieldUp && !_done && _objectives.Contains(thing);
 
     private bool Choir => _archetype?.power == Core.Powers.Power.Choir.Id;
 
-    /// <summary>Every check: the shield falls with its last building, and colonists inside the compound bring the
-    /// keep's garrison out to meet them, as the Citadel's courtyard does.</summary>
+    /// <summary>Every check: the shield falls with its last building, and a colonist inside the compound raises the
+    /// alarm.</summary>
     private void CheckRings()
     {
         if (_shieldUp && _shields.All(t => t is null || t.Destroyed))
@@ -447,22 +452,51 @@ public sealed class MapComponent_RcSite(Map map) : MapComponent(map)
             return;
         }
 
-        var deepest = map.mapPawns.FreeColonistsSpawned.Where(p => !p.Downed)
-            .Select(p => Enumerable.Range(0, _rings.Count).LastOrDefault(i => _rings[i].Contains(p.Position), -1)).DefaultIfEmpty(-1).Max();
-        for (var ring = 0; ring <= deepest && ring < _reached.Count; ring++)
+        if (!_alarmed && map.mapPawns.FreeColonistsSpawned.Any(p => !p.Downed && _rings[0].Contains(p.Position)))
         {
-            if (_reached[ring])
-            {
-                continue;
-            }
-
-            _reached[ring] = true;
-            if (ring + 1 < _lords.Count && _lords[ring + 1] is { } keep && keep.ownedPawns.Count > 0 && map.lordManager.lords.Contains(keep))
-            {
-                keep.ReceiveMemo(LordJob_RcGarrison.ReinforceMemo);
-                Messages.Message("You're inside the compound: the keep's garrison is coming out to meet you.", MessageTypeDefOf.ThreatBig);
-            }
+            Alarm("You're inside the compound");
         }
+    }
+
+    /// <summary>
+    /// The garrisons come out to fight, both rings, once (playtest 2026-12-05: "destroying a wall doesn't trigger them
+    /// to attack until you walk in"): when a colonist is inside the compound, or the colony damages the site's buildings
+    /// or its garrison (<see cref="Patches.CitadelKeepShieldPatch"/> calls <see cref="Notify_Attacked"/>).
+    /// </summary>
+    public void Alarm(string why)
+    {
+        if (_alarmed || _done)
+        {
+            return;
+        }
+
+        _alarmed = true;
+        Watching.Remove(this);
+        var lords = _lords.Where(l => l is { } lord && lord.ownedPawns.Count > 0 && map.lordManager.lords.Contains(lord)).ToList();
+        foreach (var lord in lords)
+        {
+            lord!.ReceiveMemo(LordJob_RcGarrison.ReinforceMemo);
+        }
+
+        if (lords.Count > 0)
+        {
+            Messages.Message($"{why}: the {(_archetype?.label ?? "site")}'s garrison is coming out to fight.", MessageTypeDefOf.ThreatBig);
+        }
+    }
+
+    /// <summary>Sites whose garrison hasn't been alarmed yet, so the damage patch can skip every other map at once.</summary>
+    public static HashSet<MapComponent_RcSite> Watching { get; } = [];
+
+    /// <summary>Something on this map took damage from <paramref name="instigator"/>: the colony attacking the site's
+    /// buildings or its garrison raises the alarm.</summary>
+    public void Notify_Attacked(Thing victim, Thing? instigator)
+    {
+        if (_alarmed || _owner is null || instigator?.Faction is not { IsPlayer: true } || victim.Faction != _owner)
+        {
+            return;
+        }
+
+        Alarm(victim is Pawn ? $"{instigator.LabelShort} attacked the garrison" : $"{instigator.LabelShort} is breaking into the site");
     }
 
     /// <summary>How many objectives the site had: a destroyed one doesn't come back from a save, so the list alone
@@ -596,23 +630,21 @@ public sealed class MapComponent_RcSite(Map map) : MapComponent(map)
         Scribe_References.Look(ref _owner, "rcSiteOwner");
         Scribe_Collections.Look(ref _rings, "rcSiteRings", LookMode.Value);
         Scribe_Collections.Look(ref _lords, "rcSiteLords", LookMode.Reference);
-        Scribe_Collections.Look(ref _reached, "rcSiteReached", LookMode.Value);
         Scribe_Collections.Look(ref _shields, "rcSiteShields", LookMode.Reference);
         Scribe_Values.Look(ref _shieldUp, "rcSiteShieldUp");
+        Scribe_Values.Look(ref _alarmed, "rcSiteAlarmed");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             _objectives ??= [];
             _objectives.RemoveAll(t => t is null);
             _rings ??= [];
             _lords ??= [];
-            _reached ??= [];
             _shields ??= [];
-            while (_reached.Count < _rings.Count)
-            {
-                _reached.Add(false);
-            }
-
             SetShield(_shieldUp && !_done);
+            if (!_alarmed && !_done && _rings.Count > 0)
+            {
+                Watching.Add(this);
+            }
             _mechs ??= [];
             _commanders ??= [];
             if (_mechs.Count != _commanders.Count)

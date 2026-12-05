@@ -47,6 +47,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
         Game.Crisis.Psykers.PsykerLog.Reset();
         Game.Crisis.Sites.MapComponent_RcCitadel.Shielded.Clear();
         Game.Crisis.Sites.MapComponent_RcSite.Shielded.Clear();
+        Game.Crisis.Sites.MapComponent_RcSite.Watching.Clear();
         Game.Crisis.Operations.TrapKnowledge.Clear();
     }
 

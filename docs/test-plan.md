@@ -229,8 +229,8 @@ console, so the quest couldn't be won. Every site is now a compound with a keep 
       buildings; fixed.)
 - [ ] 2. **Crisis: generate site** → Choir cluster outpost (the site's own seed): two rings of walls, the comms
       console in the keep, and a log line "… 1 objective(s)". No shield on an outpost.
-- [ ] 3. Walk a colonist through a compound gate: a message "the keep's garrison is coming out to meet you", and
-      the keep's garrison leaves the keep and attacks.
+- [ ] 3. Walk a colonist through a compound gate: a message "You're inside the compound: the …'s garrison is coming
+      out to fight", and both garrisons leave their rings and attack.
 - [ ] 4. **Crisis: generate site** → Resonator (or Psychic Relay): a shield resonator (relay) stands in the compound.
       Shoot the resonator in the keep: it barely takes damage. Destroy the shield piece's buildings: a message says
       the objective is no longer shielded, and it now takes full damage. Destroying it sends the usual letter.
@@ -245,6 +245,12 @@ console, so the quest couldn't be won. Every site is now a compound with a keep 
       components, plasteel and survival packs on its shelves.
 - [ ] 8. The same for a Choir site: sterile tile and metal floors; the storeroom holds steel, plasteel, components,
       chemfuel, medicine and subcores; the kitchen meals and potatoes.
+- [ ] 9. (Third 2026-12-05 run: "walk ways between the buildings"; "destroying a wall doesn't trigger them to attack
+      until you walk in".) Paved paths run from each compound gate to every room door and to the keep's gate, and on to
+      the keep's rooms.
+- [ ] 10. From outside the compound, shoot or mine one of its walls: a message "… is breaking into the site: the …'s
+      garrison is coming out to fight", and both garrisons leave their rings and attack. On a fresh site, shooting one
+      of the garrison from outside does the same.
 
 **Send Claude Code:** pass or fail for each, the Player.log, and screenshots of a site from above.
 

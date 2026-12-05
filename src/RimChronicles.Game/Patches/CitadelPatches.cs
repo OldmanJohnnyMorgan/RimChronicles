@@ -49,6 +49,13 @@ public static class CitadelKeepShieldPatch
             {
                 dinfo.SetAmount(dinfo.Amount * CitadelMaps.KeepShieldFactor); // a site's keep (playtest 2026-12-05)
             }
+
+            // A site's garrison wakes when the colony attacks its walls or its people (playtest 2026-12-05).
+            if (MapComponent_RcSite.Watching.Count > 0 && __instance.Spawned && MapComponent_RcSite.For(__instance.Map) is { } watched
+                && MapComponent_RcSite.Watching.Contains(watched))
+            {
+                watched.Notify_Attacked(__instance, dinfo.Instigator);
+            }
         }
         catch (Exception ex)
         {

@@ -149,6 +149,113 @@ public static class SiteRings
         };
     }
 
+    /// <summary>
+    /// Walkways (playtest 2026-12-05: "can we put walk ways between the buildings?"): paths over open ground from the
+    /// compound's gates to every piece's door and to the keep's gate, then inside the keep from its gate to its rooms,
+    /// each joining the nearest path already laid, widened to three where the ground is free. Cells on the compound's
+    /// grid; never on a wall, a building or inside a piece.
+    /// </summary>
+    public static IReadOnlyList<Cell> Walkways(RingedSitePlan plan)
+    {
+        var grid = plan.Combined();
+        var taken = new HashSet<Cell>();
+        var doors = new List<Cell>();
+        foreach (var ring in plan.Rings)
+        {
+            foreach (var piece in ring.Plan.Pieces)
+            {
+                foreach (var c in piece.Cells())
+                {
+                    var at = ring.ToMap(c);
+                    taken.Add(at);
+                    if (grid.InBounds(at) && grid[at] == CellKind.Door && piece.Has("Room"))
+                    {
+                        doors.Add(at);
+                    }
+                }
+            }
+        }
+
+        bool Open(Cell c) => grid.InBounds(c) && grid[c] == CellKind.Empty && !taken.Contains(c);
+        var path = new HashSet<Cell>(plan.Outer.Plan.Gates.Select(plan.Outer.ToMap));
+        var targets = plan.Keep.Plan.Gates.Select(plan.Keep.ToMap).Concat(doors).Distinct().ToList();
+        while (targets.Count > 0)
+        {
+            // The target nearest the paths so far, joined by the shortest way over open ground.
+            var best = (Target: (Cell?)null, Route: (List<Cell>?)null);
+            foreach (var target in targets)
+            {
+                if (Route(grid, target, path, Open) is { } route && (best.Route is null || route.Count < best.Route.Count))
+                {
+                    best = (target, route);
+                }
+            }
+
+            if (best.Target is not { } reached)
+            {
+                break; // the rest can't be reached over open ground (the validators would have said)
+            }
+
+            targets.Remove(reached);
+            path.UnionWith(best.Route!);
+        }
+
+        var wide = new HashSet<Cell>(path.Where(Open));
+        foreach (var c in path.ToList())
+        {
+            foreach (var d in CellGrid.Neighbours)
+            {
+                var n = new Cell(c.X + d.X, c.Z + d.Z);
+                if (Open(n))
+                {
+                    wide.Add(n);
+                }
+            }
+        }
+
+        return wide.OrderBy(c => c.X).ThenBy(c => c.Z).ToList();
+    }
+
+    /// <summary>The shortest way from <paramref name="from"/> to a cell of <paramref name="network"/> over open cells
+    /// (the ends may be doors or gates), or null.</summary>
+    private static List<Cell>? Route(CellGrid grid, Cell from, HashSet<Cell> network, Func<Cell, bool> open)
+    {
+        var back = new Dictionary<Cell, Cell> { [from] = from };
+        var queue = new Queue<Cell>([from]);
+        while (queue.Count > 0)
+        {
+            var c = queue.Dequeue();
+            foreach (var d in CellGrid.Neighbours)
+            {
+                var n = new Cell(c.X + d.X, c.Z + d.Z);
+                if (back.ContainsKey(n) || !grid.InBounds(n))
+                {
+                    continue;
+                }
+
+                if (network.Contains(n))
+                {
+                    var route = new List<Cell> { n };
+                    for (var at = c; at != from; at = back[at])
+                    {
+                        route.Add(at);
+                    }
+
+                    route.Add(from);
+                    return route;
+                }
+
+                if (open(n))
+                {
+                    back[n] = c;
+                    queue.Enqueue(n);
+                }
+            }
+        }
+
+        return null;
+    }
+
     /// <summary>Each ring's validators, then over both: the keep sits in the compound's hole, the objective room is
     /// reachable from the map edge through both rings' gates, and a shielded site has its shield piece, reachable too
     /// (fairness rule 8).</summary>

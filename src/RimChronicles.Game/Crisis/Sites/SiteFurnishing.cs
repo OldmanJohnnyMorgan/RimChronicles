@@ -46,6 +46,20 @@ public static class SiteFurnishing
         }
     }
 
+    /// <summary>Paves Core's walkways (<see cref="SiteRings.Walkways"/>): from the gates to every door.</summary>
+    public static void Walkways(Map map, RingedSitePlan plan, IntVec3 origin)
+    {
+        if (Terrain(plan.Archetype.Power == Core.Powers.Power.Choir.Id ? "Concrete" : "PavedTile") is not { } path)
+        {
+            return;
+        }
+
+        foreach (var cell in SiteRings.Walkways(plan).Select(c => SiteStamper.At(origin, c)).Where(c => c.InBounds(map)))
+        {
+            map.terrainGrid.SetTerrain(cell, path);
+        }
+    }
+
     /// <summary>Puts each loot room's things on its shelves (or its floor), scaled to <paramref name="budget"/>.</summary>
     public static int Loot(Map map, SitePlan plan, IntVec3 origin, string power, float budget)
     {
