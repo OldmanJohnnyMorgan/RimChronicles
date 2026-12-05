@@ -150,6 +150,16 @@ public static class LiberationDriver
             case { Plot: { } power } when AllegianceDriver.PlotOf(component, power) is { } plot:
                 PowerArc.CountJob(plot, success);
                 plot.Note(today, what);
+                // Said aloud (playtest 2026-12-05: the result used to land silently in the plot's tally).
+                var holderName = PowerFactions.Of(holder)?.Name ?? "its holder";
+                var against = power == holder;
+                Messages.Message(success
+                        ? $"Freeing {entry.Settlement} counts as a job won {(against ? $"against {holderName}" : $"for {PowerFactions.Of(power)?.Name ?? "the colony's ally"}")}."
+                        : $"The failed liberation of {entry.Settlement} counts as a job lost {(against ? $"against {holderName}" : $"for {PowerFactions.Of(power)?.Name ?? "the colony's ally"}")}.",
+                    success ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NegativeEvent);
+                component.News.Add(new Core.News.NewsEvent(today, holder.NewsKind, success
+                    ? $"{entry.Settlement} was freed from {holderName} by the colony, and goes back to {entry.Former}."
+                    : $"The colony's attempt to free {entry.Settlement} from {holderName} failed.", holderName));
                 break;
         }
     }

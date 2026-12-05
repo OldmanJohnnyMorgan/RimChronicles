@@ -335,7 +335,7 @@ An accepted liberation counts for your side. A win counts +1 and a failure (or r
 - **Before the War in Heaven:** it counts as a job for the power plots. Sided with a power, it's a job for your ally's plot. Independent, it's a job against the plot of the power that held the town, which counts against that power's reckoning. Finished jobs count toward the 4 that end Act 2.
 - **During the war:** it moves the front.
 
-Ignoring an offer counts for nothing.
+Ignoring an offer counts for nothing. Either way, a message says where it counted, and the result goes into the news.
 
 **Act 1 — the envoy.** An envoy asks your stance: **ally**, **oppose** or **neutral**. If you don't answer within 5 days, you're neutral.
 

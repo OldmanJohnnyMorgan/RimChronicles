@@ -81,6 +81,8 @@ The fixes from the 2026-11-30 playtest, now in `main`. The rules and numbers are
       (**Liberations: tell and offer now** does it at once; **Liberations: show** lists the queue.)
 - [ ] 3. Accept the quest and destroy the console: the town goes back to the Empire, and the Empire plot's wins go up
       by 1 (during the War in Heaven, the front moves instead).
+      The next day a message "Freeing <town> counts as a job won for <Empire>" appears, and the news has the
+      liberation.
 - [ ] 4. Let a second offer time out without accepting it: nothing counts. At most 2 quests are open at once.
 - [ ] 5. Repeat as **Independent** with a minor faction's town that a power took: the letter comes from a friendly or
       neutral faction, and the quest is offered.
