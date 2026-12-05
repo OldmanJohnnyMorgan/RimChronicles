@@ -251,6 +251,10 @@ console, so the quest couldn't be won. Every site is now a compound with a keep 
 - [ ] 10. From outside the compound, shoot or mine one of its walls: a message "… is breaking into the site: the …'s
       garrison is coming out to fight", and both garrisons leave their rings and attack. On a fresh site, shooting one
       of the garrison from outside does the same.
+- [ ] 11. ("turrets on the outside of the base, on all 4 corners, a mix of sandbags and turrets".) Every site has a
+      sandbagged nest off each compound corner, the sandbags on the outward sides; the log line ends "4/4 corner
+      nests". Imperial: two mini turrets and a battery (charged; the turrets are powered and fire). Choir: an auto
+      charge blaster. Hitting a nest raises the alarm.
 
 **Send Claude Code:** pass or fail for each, the Player.log, and screenshots of a site from above.
 

@@ -128,4 +128,33 @@ public class SiteRingTests(ITestOutputHelper output)
                 $"seed {id}: the door at {d} has no walkway"));
         }
     }
+
+    /// <summary>Playtest 2026-12-05: "turrets on the outside of the base, on all 4 corners, a mix of sandbags and turrets".</summary>
+    [Theory]
+    [MemberData(nameof(Sites))]
+    public void CornerNests_SitOutsideEachCorner_WithTheirSandbagsFacingOut(string power, string name)
+    {
+        var a = SiteXml.Get(name, power);
+        var plan = SiteRings.Plan(a, PieceXml.For(power), a.MinBudget, 4, out _);
+        var r = plan.Outer.Plan.Ring;
+        var nests = SiteRings.CornerNests(plan);
+        Assert.Equal(4, nests.Count);
+        Assert.Equal(4, nests.Select(n => n.Rotation).Distinct().Count());
+        foreach (var (min, rotation) in nests)
+        {
+            var box = new Rect(min.X, min.Z, SiteRings.CornerNestSize, SiteRings.CornerNestSize);
+            var outsideX = box.X + box.W <= r.X - 1 || box.X >= r.X + r.W + 1;
+            var outsideZ = box.Z + box.H <= r.Z - 1 || box.Z >= r.Z + r.H + 1;
+            Assert.True(outsideX && outsideZ, $"{name}: the nest at {min} isn't off a corner");
+
+            // The piece's sandbags are drawn north and east; turned, they face away from the compound.
+            var faces = new[] { PieceRotation.Turn(Side.North, rotation), PieceRotation.Turn(Side.East, rotation) };
+            var east = box.X > r.X;
+            var north = box.Z > r.Z;
+            Assert.Contains(east ? Side.East : Side.West, faces);
+            Assert.Contains(north ? Side.North : Side.South, faces);
+        }
+
+        Assert.Contains(PieceXml.For(power), p => p.Meta.Tags.Contains("CornerNest"));
+    }
 }

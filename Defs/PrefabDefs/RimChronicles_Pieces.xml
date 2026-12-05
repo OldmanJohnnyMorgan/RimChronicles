@@ -112,6 +112,41 @@
     </modExtensions>
   </PrefabDef>
 
+  <!-- Playtest 2026-12-05 ("turrets on the outside of the base, on all 4 corners, a mix of sandbags and turrets"):
+       a nest outside a compound corner, drawn for the north-east one (sandbags facing north and east, open to the
+       base); the site turns it for the others. Two mini turrets on a charged battery: no conduit reaches outside the
+       walls, and a turret joins the battery's net by itself. -->
+  <PrefabDef>
+    <defName>RimChronicles_Piece_CornerNest</defName>
+    <size>(5,5)</size>
+    <things>
+      <Sandbags>
+        <rects>
+          <li>(0,4,4,4)</li>
+          <li>(4,0,4,3)</li>
+        </rects>
+      </Sandbags>
+      <Turret_MiniTurret>
+        <positions>
+          <li>(2, 0, 3)</li>
+          <li>(3, 0, 2)</li>
+        </positions>
+      </Turret_MiniTurret>
+      <Battery>
+        <position>(1, 0, 1)</position>
+      </Battery>
+    </things>
+    <modExtensions>
+      <li Class="RimChronicles.Game.Crisis.Pieces.PieceExtension">
+        <power>empire</power>
+        <tags><li>CornerNest</li></tags>
+        <doorSides><li>South</li><li>West</li></doorSides>
+        <needsPower>true</needsPower>
+        <defenseValue>4</defenseValue>
+      </li>
+    </modExtensions>
+  </PrefabDef>
+
   <!-- A walled room with three beds and a torch, one door to the south. -->
   <PrefabDef>
     <defName>RimChronicles_Piece_Barracks</defName>

@@ -256,6 +256,31 @@ public static class SiteRings
         return null;
     }
 
+    /// <summary>A corner nest's side (playtest 2026-12-05: "turrets on the outside of the base, on all 4 corners").</summary>
+    public const int CornerNestSize = 5;
+
+    /// <summary>Open ground between a corner nest and the compound's wall.</summary>
+    public const int CornerNestGap = 2;
+
+    /// <summary>
+    /// The four corner nests, outside the compound's wall, diagonal from its corners: each nest's south-west cell on the
+    /// compound's grid (outside it, so it can be negative) and its turn. The piece is drawn for the north-east corner
+    /// (sandbags north and east), so turning it a quarter clockwise serves the south-east, and so on round.
+    /// </summary>
+    public static IReadOnlyList<(Cell Min, Side Rotation)> CornerNests(RingedSitePlan plan)
+    {
+        var r = plan.Outer.Plan.Ring;
+        int west = r.X - CornerNestGap - CornerNestSize, south = r.Z - CornerNestGap - CornerNestSize;
+        int east = r.X + r.W + CornerNestGap, north = r.Z + r.H + CornerNestGap;
+        return
+        [
+            (new Cell(east, north), Side.North),
+            (new Cell(east, south), Side.East),
+            (new Cell(west, south), Side.South),
+            (new Cell(west, north), Side.West),
+        ];
+    }
+
     /// <summary>Each ring's validators, then over both: the keep sits in the compound's hole, the objective room is
     /// reachable from the map edge through both rings' gates, and a shielded site has its shield piece, reachable too
     /// (fairness rule 8).</summary>

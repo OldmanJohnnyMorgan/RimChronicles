@@ -75,6 +75,7 @@ public static class SiteStamper
         var palette = StuffPalette.ForPower(archetype.power);
         var outerSpawned = new List<Thing>();
         Stamp(map, plan.Outer.Plan, origin, null, archetype.label, empire, roads: true, palette, outerSpawned);
+        var nests = CornerNests(map, plan, origin, archetype, empire, palette);
         var keepOrigin = At(origin, plan.Keep.At);
         var objectives = Stamp(map, plan.Keep.Plan, keepOrigin, archetype.objectiveThing, archetype.label, empire, roads: false, palette);
         SiteFurnishing.Floors(map, plan.Outer.Plan, origin, archetype.power, yard: false);
@@ -121,8 +122,53 @@ public static class SiteStamper
             Log.Message($"[Rim Chronicles] {archetype.label} generated: seed {seed}, attempt {attempts}{(plan.Fallback ? " (fixed layout)" : "")}, "
                 + $"compound {plan.Outer.Plan.Pieces.Count} pieces and keep {plan.Keep.Plan.Pieces.Count}, {plan.Gates} gates, "
                 + $"garrisons {plan.Outer.Plan.DefenderPoints:0}/{plan.Keep.Plan.DefenderPoints:0}, {(plan.Shielded ? $"{shields.Count} shield buildings" : "no shield")}, "
-                + $"{objectives.Count} objective(s), {loot} stacks of loot.");
+                + $"{objectives.Count} objective(s), {loot} stacks of loot, {nests}/4 corner nests.");
         }
+    }
+
+    /// <summary>A sandbagged turret nest off each corner of the compound (playtest 2026-12-05), on the power's corner
+    /// piece. The Empire's run on a charged battery in the nest. Returns how many were stamped.</summary>
+    private static int CornerNests(Map map, RingedSitePlan plan, IntVec3 origin, SiteArchetypeDef archetype, Faction empire, StuffPalette palette)
+    {
+        var piece = PieceLibrary.All.FirstOrDefault(p => p.Source.Meta.Tags.Contains("CornerNest") && p.Source.Meta.Power == archetype.power);
+        if (piece.Prefab is null)
+        {
+            return 0; // no corner piece for this power (the Choir's needs Biotech and Royalty)
+        }
+
+        var stamped = 0;
+        foreach (var (min, rotation) in SiteRings.CornerNests(plan))
+        {
+            var at = At(origin, min);
+            var rot = new Rot4((int)rotation);
+            var rect = PieceStamper.Footprint(piece.Prefab, at, rot);
+            if (!rect.InBounds(map))
+            {
+                continue; // the compound sits against the map's edge
+            }
+
+            MapGenerator.GetOrGenerateVar<List<CellRect>>("UsedRects").Add(rect);
+            foreach (var cell in rect)
+            {
+                Clear(map, cell, clearPlants: true);
+            }
+
+            var spawned = new List<Thing>();
+            if (!PieceStamper.Instant(piece.Prefab, map, at, rot, empire, palette, spawned))
+            {
+                Log.Warning($"[Rim Chronicles] {archetype.label}: a corner nest didn't fit at {at}.");
+                continue;
+            }
+
+            foreach (var battery in spawned.Select(t => t.TryGetComp<CompPowerBattery>()).Where(b => b is not null))
+            {
+                battery!.SetStoredEnergyPct(1f);
+            }
+
+            stamped++;
+        }
+
+        return stamped;
     }
 
     private static bool InShield(RingedSitePlan plan, IntVec3 origin, IntVec3 cell) =>
