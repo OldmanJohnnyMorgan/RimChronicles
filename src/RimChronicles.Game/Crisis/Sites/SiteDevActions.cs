@@ -108,7 +108,7 @@ public static class SiteDevActions
 
             foreach (var p in found)
             {
-                var key = p.Split(" at ")[0];
+                var key = System.Text.RegularExpressions.Regex.Replace(p, @"\(-?\d+, ?-?\d+\)", "(x, z)"); // keep the reason, drop the cell
                 problems[key] = problems.GetValueOrDefault(key) + 1;
             }
 
