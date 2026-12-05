@@ -474,7 +474,7 @@ The siege planner samples spots around the colony. It scores them on staying out
 
 ### Captives, interrogation and intel
 
-Imperial troops you capture can be interrogated. **Interrogate** is a prisoner-mode checkbox that sits alongside recruit, convert and the rest, and it's Warden work.
+Imperial troops and Choir mechanitors you capture can be interrogated. **Interrogate for intel** is a prisoner mode like recruit or convert (choose one), and it's Warden work: a warden visits whenever the prisoner is due a visit, as for converting. Each session the warden lands **1–3 blows** with their fists (**2–4** blunt damage each, to the body and limbs, never the brain, eyes, ears or nose). Wardens won't question a prisoner below **60%** health ("too badly hurt to question"), so keep them fed and let the bruises heal. Mechanitors count as the Imperial rank whose secrets theirs mirror: a chorister as a Soldier, a cantor as a Herald, a choirmaster as a Psyker, the First Voice as an Officer. Every Choir mechanitor has something to tell.
 
 | Rank (unit) | Resistance | Will | Intel items | Interrogation difficulty |
 | --- | --- | --- | --- | --- |
@@ -494,10 +494,20 @@ Imperial troops you capture can be interrogated. **Interrogate** is a prisoner-m
 | Relay location | Psyker | Permanent | Reveals a Psychic Relay site; the next psychic assault comes with half the adepts |
 | Citadel plans | Officer | Permanent | Reveals the keep's side entrance |
 
+The Choir's captives give the Choir's intel, one for one:
+
+| Choir intel | Told by | Lasts | Effect |
+| --- | --- | --- | --- |
+| Choir garrison | Chorister, cantor, choirmaster | 15 days | Reveals the defender count of a known Choir site |
+| The Choir's next operation | Chorister, cantor | 15 days (+5 days of slack) | Names the Choir's next operation and its earliest day |
+| Signal codes | Cantor | 20 days | The next cluster drop the Choir calls fails (at most 2 stored) |
+| Resonator location | Choirmaster | Permanent | Reveals a Resonator site; the next Hum drops one resonator fewer (at Reclamation, none: no hum, just the assault) |
+| Cathedral plans | First Voice | Permanent | Reveals the side entrance into the Cathedral's heart |
+
 - **Imperial dispatches** found in a site's records room give one intel item when a colonist reads them.
-- **Defectors:** a captive recruited after interrogation becomes a defector. They can star in a minor plot, and they unlock Retrieval for the Empire.
-- **Releasing a captive** gives +5 goodwill and makes the next operation 15% cheaper.
-- Executing, harvesting or enslaving Imperial captives is written into the world summary, and the director may answer it harshly.
+- **Defectors:** a captive recruited after interrogation becomes a defector. They can star in a minor plot, and they unlock Retrieval for their power.
+- **Releasing a captive** gives +5 goodwill with their power and makes its next operation 15% cheaper.
+- Executing, harvesting or enslaving captives is written into the world summary, and the director may answer it harshly.
 
 ### Imperial sites
 
@@ -880,7 +890,7 @@ In RimWorld, a *lord* is the group brain that runs a raid. It moves through *toi
 | --- | --- |
 | LossesOver *x* | That share of the force is dead, downed or fled |
 | TimeUp *n* | *n* ticks have passed in the phase |
-| TargetDown | The hunted pawn is dead, downed, off the map, or back on the power's side (a freed captive). Checked every 60 ticks. |
+| TargetDown | The hunted pawn is dead, downed, off the map, or back on the power's side (a freed captive). A captive the colony still holds on the map isn't done, even downed or carried by a warden: the retrieval keeps coming until it frees them. Checked every 60 ticks. |
 | Arrived | The force reached the camp spot |
 | BuildersLost | Under half the camp's builders (or mechanitors) are still up, but the force has lost less than 50% |
 | Abandoned | The crisis ended or peace was made. Checked every 250 ticks. |
@@ -892,7 +902,7 @@ In RimWorld, a *lord* is the group brain that runs a raid. It moves through *toi
 | ProbingRaid / ProbingSwarm | Probe | **25%** lost, or **15,000 ticks** (6 game hours), → retreat. Each scout on its feet notes the colony's doors within **20** cells with a clear line of sight, every 250 ticks. When the operation ends, the doors seen by scouts who got off the map alive (or were carried off) become the power's report, nearest its entry point first (up to 6). |
 | Decapitation / Burrowing | Hunt | Target down, **50%** lost, or **10,000 ticks** → retreat |
 | Breach, PsychicAssault, TunnelBreach, TheHum | Assault (Breach for Breach) | **40%** lost → regroup for **2,500 ticks**, then the reserve drops in by pod and the second assault begins. **60%** lost at any point after → retreat. |
-| Retrieval | Retrieve | Target freed or down, **50%** lost, or **10,000 ticks** (counts as repelled) → retreat |
+| Retrieval | Retrieve | Target freed (or, for a defector, down), **50%** lost, or **10,000 ticks** (counts as repelled) → retreat |
 | Siege / ClusterSiege | Travel | **40%** lost → retreat. Arrived, or **5,000 ticks** → siege. |
 |  (siege phase) | Siege | **50%** lost → retreat. Builders lost while strong, or **120,000 ticks** (2 days) → assault. |
 |  (after the siege) | Assault | **65%** lost → retreat |

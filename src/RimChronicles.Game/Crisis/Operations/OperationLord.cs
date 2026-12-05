@@ -234,13 +234,27 @@ public sealed class LordJob_RcOperation : LordJob, ILordAvoidTraps
     {
         PhaseTrigger.LossesOver => new Trigger_FractionPawnsLost(link.Value),
         PhaseTrigger.TimeUp => new Trigger_TicksPassed((int)link.Value),
-        PhaseTrigger.TargetDown => new Trigger_TickCondition(() => target is null || target.Dead || target.Downed || !target.Spawned || target.Map != Map
-            || (lord.faction is { } own && target.Faction == own), 60), // a freed captive is the Empire's again
+        PhaseTrigger.TargetDown => new Trigger_TickCondition(TargetDone, 60),
         PhaseTrigger.Arrived => new Trigger_Memo("TravelArrived"),
         PhaseTrigger.BuildersLost => new Trigger_TickCondition(() => (siege is not null && siege.AfterBuilders(lord) == AfterBuilders.Assault)
             || (cluster is not null && cluster.AfterMechanitors(lord) == AfterBuilders.Assault), 250),
         _ => new Trigger_TickCondition(() => !dev && Abandoned(), 250),
     };
+
+    /// <summary>
+    /// The target is dealt with: dead, gone, or freed (a captive back in the power's faction). A captive the colony still
+    /// holds on this map isn't: a prisoner downed by pain shock, or carried by a warden, used to end a retrieval the
+    /// moment it began (playtest 2026-12-05), and the squad left without breaking in. For a hunt or a defector, down is done.
+    /// </summary>
+    private bool TargetDone()
+    {
+        if (target is null || target.Dead || (lord.faction is { } own && target.Faction == own))
+        {
+            return true;
+        }
+
+        return target.IsPrisonerOfColony ? target.MapHeld != Map : target.Downed || !target.Spawned || target.Map != Map;
+    }
 
     /// <summary>A new phase that isn't the retreat: anyone still walking off the map (a job left over from before)
     /// stops and takes up the new phase's duty.</summary>

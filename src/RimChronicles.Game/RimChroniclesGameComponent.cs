@@ -206,6 +206,15 @@ public sealed class RimChroniclesGameComponent : GameComponent
         {
             Guard.Report("Chronicle on load", ex);
         }
+
+        try
+        {
+            Game.Crisis.Captives.CaptiveOps.MigrateInterrogateMode();
+        }
+        catch (Exception ex)
+        {
+            Guard.Report("Interrogate mode on load", ex);
+        }
     }
 
     public override void ExposeData()

@@ -37,6 +37,10 @@ public enum IntelEffect
 public sealed record IntelSpec(string Id, IReadOnlyList<CaptiveRank> Ranks, IntelEffect Effect, int ExpiryDays = 0, double Weight = 1)
 {
     public string Label { get; init; } = Id;
+
+    /// <summary>Whose secret it is (a <see cref="Powers.Power"/> id): only that power's captives can give it up, and it
+    /// works on that power's crisis. The Empire's unless said otherwise.</summary>
+    public string Power { get; init; } = Powers.Power.Empire.Id;
 }
 
 /// <summary>An Imperial held by the colony, for interrogation, defection and the summary. Saved in <see cref="CrisisState"/>.</summary>
@@ -172,7 +176,23 @@ public static class CaptiveRules
         UnitRole.Herald => CaptiveRank.Herald,
         UnitRole.Adept => CaptiveRank.Psyker,
         UnitRole.Stellarch => CaptiveRank.Officer,
+
+        // The Choir's mechanitors (playtest 2026-12-05), each as the Imperial rank whose secrets theirs mirror: a
+        // chorister knows what a soldier does, a cantor calls drops as a herald calls strikes, a choirmaster knows the
+        // resonators as an adept knows the relays, and the First Voice knows the Cathedral.
+        UnitRole.Chorister => CaptiveRank.Soldier,
+        UnitRole.Cantor => CaptiveRank.Herald,
+        UnitRole.Choirmaster => CaptiveRank.Psyker,
+        UnitRole.FirstVoice => CaptiveRank.Officer,
         _ => CaptiveRank.None,
+    };
+
+    /// <summary>The power whose captive a unit of this role is, or null for those who know nothing.</summary>
+    public static string? PowerOf(UnitRole role) => role switch
+    {
+        UnitRole.Chorister or UnitRole.Cantor or UnitRole.Choirmaster or UnitRole.FirstVoice => Powers.Power.Choir.Id,
+        _ when RankOf(role) != CaptiveRank.None => Powers.Power.Empire.Id,
+        _ => null,
     };
 
     /// <summary>The chance one session gets intel, from the warden's social impact (vanilla's identity interrogation:
@@ -189,13 +209,25 @@ public static class CaptiveRules
         return Math.Clamp(socialImpact * 0.35f * penalty, 0.05f, 0.8f);
     }
 
+    /// <summary>A warden questions a captive only above this share of their health: the fists stop before they'd
+    /// risk the captive's life (playtest 2026-12-05).</summary>
+    public const float QuestionMinHealth = 0.6f;
+
+    /// <summary>Blunt damage per blow: bruises, never enough to break a bone on its own.</summary>
+    public const float BlowMin = 2;
+
+    public const float BlowMax = 4;
+
+    /// <summary>How many blows one session's questioning lands: 1 to 3.</summary>
+    public static int Blows(double roll) => 1 + (int)(Math.Clamp(roll, 0, 0.999999) * 3);
+
     public const float ResistanceOnSuccess = 4;
     public const float ResistanceOnFailure = 1;
     public const float WillPerSession = 0.5f;
 
     /// <summary>Why a captive can't be interrogated, or null if they can.</summary>
     public static string? NothingToTell(CaptiveRank rank, CaptiveRecord? record) =>
-        rank == CaptiveRank.None ? "knows nothing about the Empire"
+        rank == CaptiveRank.None ? "knows nothing worth telling"
         : record is not null && record.Told.Count >= MaxIntel(rank) ? "has told all they know"
         : null;
 
@@ -276,13 +308,14 @@ public static class IntelEffects
 
     public static IntelOutcome Apply(IntelSpec intel, CrisisState state, CrisisContext context, int today, double roll)
     {
+        var choir = intel.Power == Powers.Power.Choir.Id;
         var outcome = intel.Effect switch
         {
-            IntelEffect.NextOperation => Forecast(state, context, today, roll),
-            IntelEffect.UplinkCodes => Jam(state),
-            IntelEffect.RelayLocation => Relay(state),
-            IntelEffect.CitadelPlans => Plans(state),
-            _ => new IntelOutcome("They gave up the size of an Imperial garrison.") { RevealGarrison = true },
+            IntelEffect.NextOperation => Forecast(state, context, today, roll, choir),
+            IntelEffect.UplinkCodes => Jam(state, choir),
+            IntelEffect.RelayLocation => Relay(state, choir),
+            IntelEffect.CitadelPlans => Plans(state, choir),
+            _ => new IntelOutcome($"They gave up the size of {(choir ? "a Choir" : "an Imperial")} garrison.") { RevealGarrison = true },
         };
         state.Intel.Add(new IntelRecord
         {
@@ -298,7 +331,7 @@ public static class IntelEffects
 
     /// <summary>Picks the next operation now, by weight among those allowed on the earliest day it could come, and
     /// holds the crisis to it (<see cref="CrisisArc.Allowed"/> honours the forecast).</summary>
-    private static IntelOutcome Forecast(CrisisState state, CrisisContext context, int today, double roll)
+    private static IntelOutcome Forecast(CrisisState state, CrisisContext context, int today, double roll, bool choir)
     {
         var gap = Math.Clamp(context.GapDays, CrisisArc.MinGapDays, CrisisArc.MaxGapDays);
         var earliest = Math.Max(today + 1, state.LastOperationDay < 0 ? today + 1 : state.LastOperationDay + gap);
@@ -311,7 +344,7 @@ public static class IntelEffects
         }
 
         state.Forecast = new OperationForecast { Operation = op.Step, EarliestDay = earliest, ExpiresDay = earliest + ForecastSlackDays };
-        return new IntelOutcome($"The next Imperial operation is {Describe(op.Step)}, no sooner than day {earliest}.");
+        return new IntelOutcome($"The {(choir ? "Choir's next" : "next Imperial")} operation is {Describe(op.Step)}, no sooner than day {earliest}.");
     }
 
     private static OperationSpec? Pick(IReadOnlyList<OperationSpec> options, double roll)
@@ -334,25 +367,29 @@ public static class IntelEffects
         return options[^1];
     }
 
-    private static IntelOutcome Jam(CrisisState state)
+    private static IntelOutcome Jam(CrisisState state, bool choir)
     {
         state.StrikeJams = Math.Min(MaxStrikeJams, state.StrikeJams + 1);
-        return new IntelOutcome("They gave up the uplink codes: the next orbital strike the Empire calls will fail.");
+        return new IntelOutcome(choir
+            ? "They gave up the Choir's signal codes: the next cluster drop the Choir calls will fail."
+            : "They gave up the uplink codes: the next orbital strike the Empire calls will fail.");
     }
 
-    private static IntelOutcome Relay(CrisisState state)
+    /// <summary>The Empire's next psychic assault comes short of adepts; the Choir's next Hum, a resonator short.</summary>
+    private static IntelOutcome Relay(CrisisState state, bool choir)
     {
         state.AdeptShortfall = true;
-        return new IntelOutcome("They gave up where a psychic relay stands, and that the next psychic assault is short of adepts.")
-        {
-            RevealSite = "PsychicRelay",
-        };
+        return choir
+            ? new IntelOutcome("They gave up where a Choir resonator stands, and that the next Hum will come a resonator short.") { RevealSite = "Resonator" }
+            : new IntelOutcome("They gave up where a psychic relay stands, and that the next psychic assault is short of adepts.") { RevealSite = "PsychicRelay" };
     }
 
-    private static IntelOutcome Plans(CrisisState state)
+    private static IntelOutcome Plans(CrisisState state, bool choir)
     {
         state.KeepEntranceKnown = true;
-        return new IntelOutcome("They gave up the Citadel's plans: there's a side entrance into the keep.");
+        return new IntelOutcome(choir
+            ? "They gave up the Cathedral's plans: there's a side entrance into its heart."
+            : "They gave up the Citadel's plans: there's a side entrance into the keep.");
     }
 
     public static string Describe(string step) => step switch
@@ -364,6 +401,12 @@ public static class IntelEffects
         CrisisOperations.SiegeWithBombardment => "a siege",
         CrisisOperations.Decapitation => "a drop-pod strike on the colony's leader",
         CrisisOperations.FinalAssault => "the final assault",
+        CrisisOperations.ProbingSwarm => "a probing swarm",
+        CrisisOperations.TunnelBreach => "a tunnel breach",
+        CrisisOperations.TheHum => "the Hum, with resonators dropped near the colony",
+        CrisisOperations.ClusterSiege => "a cluster siege",
+        CrisisOperations.Burrowing => "mechs burrowing up beside the colony's leader",
+        CrisisOperations.FinalChorus => "the final chorus",
         _ => step,
     };
 }

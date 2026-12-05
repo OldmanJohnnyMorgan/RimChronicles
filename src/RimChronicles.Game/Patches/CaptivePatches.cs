@@ -7,7 +7,7 @@ using Verse;
 
 namespace RimChronicles.Game.Patches;
 
-// Crisis C10: the colony's Imperial captives. Each patch only records and reacts; none changes what vanilla does.
+// Crisis C10: the colony's captives, the Empire's and (since the playtest of 2026-12-05) the Choir's. Each patch only records and reacts; none changes what vanilla does.
 // Every body is guarded (code review fix 3): a failure here is logged once and never reaches vanilla's caller.
 
 /// <summary>An Imperial taken prisoner is recorded, and the player hears how to question them.</summary>
@@ -18,7 +18,7 @@ public static class CaptiveCapturedPatch
     {
         try
         {
-            if (by == Faction.OfPlayer && CrisisDriver.Available && ___pawn is { } pawn)
+            if (by == Faction.OfPlayer && CaptiveOps.Available && ___pawn is { } pawn)
             {
                 CaptiveOps.Captured(pawn);
                 Crisis.Finale.Stellarch.Fell(pawn, Core.Crisis.StellarchFate.Captured); // only acts on the High Stellarch (C13)
@@ -44,7 +44,7 @@ public static class CaptiveRecruitedPatch
     {
         try
         {
-            if (faction == Faction.OfPlayer && CrisisDriver.Available)
+            if (faction == Faction.OfPlayer && CaptiveOps.Available)
             {
                 CaptiveOps.Recruited(pawn);
             }
@@ -77,7 +77,7 @@ public static class CaptiveReleasedPatch
     {
         try
         {
-            if (__state && CrisisDriver.Available)
+            if (__state && CaptiveOps.Available)
             {
                 CaptiveOps.Released(p);
             }
@@ -96,7 +96,7 @@ public static class CaptiveExecutedPatch
     {
         try
         {
-            if (CrisisDriver.Available)
+            if (CaptiveOps.Available)
             {
                 CaptiveOps.Executed(victim);
             }
@@ -115,7 +115,7 @@ public static class CaptiveEnslavedPatch
     {
         try
         {
-            if (CrisisDriver.Available)
+            if (CaptiveOps.Available)
             {
                 CaptiveOps.Enslaved(prisoner);
             }
@@ -148,7 +148,7 @@ public static class CaptiveHarvestedPatch
     {
         try
         {
-            if (__state && CrisisDriver.Available)
+            if (__state && CaptiveOps.Available)
             {
                 CaptiveOps.Harvested(pawn);
             }

@@ -5,6 +5,7 @@ using RimChronicles.Core.Crisis.Captives;
 using RimChronicles.Core.Crisis.Operations;
 using RimChronicles.Core.Crisis.Units;
 using RimChronicles.Core.Persistence;
+using RimChronicles.Core.Powers;
 using RimChronicles.Tests.TestSupport;
 
 namespace RimChronicles.Tests.Core;
@@ -22,10 +23,13 @@ public class CaptiveTests
                 e.Element("ranks")!.Elements("li").Select(li => Enum.Parse<CaptiveRank>(li.Value)).ToList(),
                 Enum.Parse<IntelEffect>(e.Element("effect")!.Value),
                 int.TryParse(e.Element("expiryDays")?.Value, out var d) ? d : 0,
-                double.TryParse(e.Element("weight")?.Value, CultureInfo.InvariantCulture, out var w) ? w : 1) { Label = e.Element("label")!.Value })
+                double.TryParse(e.Element("weight")?.Value, CultureInfo.InvariantCulture, out var w) ? w : 1)
+            {
+                Label = e.Element("label")!.Value, Power = e.Element("power")?.Value ?? Power.Empire.Id,
+            })
             .ToList();
 
-    private static IntelSpec Of(IntelEffect effect) => Intel.First(i => i.Effect == effect);
+    private static IntelSpec Of(IntelEffect effect, Power? power = null) => Intel.First(i => i.Effect == effect && i.Power == (power ?? Power.Empire).Id);
 
     private static readonly HashSet<string> AllBuilt = CrisisOperations.All.Select(o => o.Step).ToHashSet();
 
@@ -37,13 +41,60 @@ public class CaptiveTests
     [Fact]
     public void IntelDefs_EveryRankHasSomethingToTell_AndEveryEffectIsUsed()
     {
+        var empire = Intel.Where(i => i.Power == Power.Empire.Id).ToList();
         foreach (var rank in Enum.GetValues<CaptiveRank>().Where(r => r != CaptiveRank.None))
         {
-            Assert.Contains(Intel, i => i.Ranks.Contains(rank));
+            Assert.Contains(empire, i => i.Ranks.Contains(rank));
         }
 
-        Assert.Equal(Enum.GetValues<IntelEffect>().ToHashSet(), Intel.Select(i => i.Effect).ToHashSet());
+        Assert.Equal(Enum.GetValues<IntelEffect>().ToHashSet(), empire.Select(i => i.Effect).ToHashSet());
         Assert.Equal(Intel.Count, Intel.Select(i => i.Id).Distinct().Count());
+    }
+
+    /// <summary>Playtest 2026-12-05: a captured chorister "knew nothing about the Empire" and nothing happened.</summary>
+    [Fact]
+    public void ChoirMechanitors_AreCaptivesOfTheChoir_AndEachHasChoirIntelToTell()
+    {
+        var choir = Intel.Where(i => i.Power == Power.Choir.Id).ToList();
+        foreach (var role in new[] { UnitRole.Chorister, UnitRole.Cantor, UnitRole.Choirmaster, UnitRole.FirstVoice })
+        {
+            var rank = CaptiveRules.RankOf(role);
+            Assert.NotEqual(CaptiveRank.None, rank);
+            Assert.Equal(Power.Choir.Id, CaptiveRules.PowerOf(role));
+            Assert.Contains(choir, i => i.Ranks.Contains(rank));
+        }
+
+        Assert.Equal(Enum.GetValues<IntelEffect>().ToHashSet(), choir.Select(i => i.Effect).ToHashSet());
+        Assert.Equal(Power.Empire.Id, CaptiveRules.PowerOf(UnitRole.Praetorian));
+        Assert.Null(CaptiveRules.PowerOf(UnitRole.Mech));
+    }
+
+    [Fact]
+    public void ChoirIntel_SpeaksOfTheChoir()
+    {
+        var state = new CrisisState();
+        Assert.Contains("signal codes", IntelEffects.Apply(Of(IntelEffect.UplinkCodes, Power.Choir), state, Context(state), 5, 0).Text);
+        Assert.Equal(1, state.StrikeJams);
+
+        var relay = IntelEffects.Apply(Of(IntelEffect.RelayLocation, Power.Choir), state, Context(state), 5, 0);
+        Assert.Equal("Resonator", relay.RevealSite);
+        Assert.Contains("Hum", relay.Text);
+        Assert.True(state.AdeptShortfall);
+
+        Assert.Contains("Cathedral", IntelEffects.Apply(Of(IntelEffect.CitadelPlans, Power.Choir), state, Context(state), 5, 0).Text);
+        Assert.True(state.KeepEntranceKnown);
+        Assert.Contains("Choir", IntelEffects.Apply(Of(IntelEffect.Garrison, Power.Choir), state, Context(state), 5, 0).Text);
+        Assert.All(state.Intel, i => Assert.DoesNotContain("Imperial", i.Text));
+    }
+
+    [Fact]
+    public void Questioning_LandsOneToThreeBlows_AndStopsWhenTheyreHurt()
+    {
+        Assert.Equal(1, CaptiveRules.Blows(0));
+        Assert.Equal(3, CaptiveRules.Blows(1));
+        Assert.All(Enumerable.Range(0, 100).Select(i => CaptiveRules.Blows(i / 100.0)), b => Assert.InRange(b, 1, 3));
+        Assert.InRange(CaptiveRules.QuestionMinHealth, 0.5f, 0.8f);
+        Assert.True(CaptiveRules.BlowMax * 3 < 20); // a session's bruises, at most, never down a healthy captive on their own
     }
 
     /// <summary>The unit pawn kinds carry the rank's resistance and will (vanilla applies them at capture).</summary>
@@ -135,7 +186,7 @@ public class CaptiveTests
     [Fact]
     public void Session_ANonImperialKnowsNothing()
     {
-        Assert.Equal("knows nothing about the Empire", CaptiveRules.NothingToTell(CaptiveRank.None, null));
+        Assert.Equal("knows nothing worth telling", CaptiveRules.NothingToTell(CaptiveRank.None, null));
         Assert.Null(CaptiveRules.NothingToTell(CaptiveRank.Soldier, null));
         var result = CaptiveRules.Session(CaptiveRank.None, new CaptiveRecord(), Intel, 5f, 0, 0);
         Assert.False(result.Success);

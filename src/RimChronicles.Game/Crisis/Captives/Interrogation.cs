@@ -8,22 +8,23 @@ namespace RimChronicles.Game.Crisis.Captives;
 [DefOf]
 public static class CaptiveDefs
 {
-    [MayRequireRoyalty]
+    [MayRequireAnyOf("Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech")]
     public static PrisonerInteractionModeDef RimChronicles_Interrogate = null!;
 
-    [MayRequireRoyalty]
+    [MayRequireAnyOf("Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech")]
     public static JobDef RimChronicles_InterrogateJob = null!;
 
-    [MayRequireRoyalty]
+    [MayRequireAnyOf("Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech")]
     public static InteractionDef RimChronicles_InterrogateInteraction = null!;
 
     static CaptiveDefs() => DefOfHelper.EnsureInitializedInCtor(typeof(CaptiveDefs));
 }
 
 /// <summary>
-/// A warden interrogates an Imperial prisoner with the interrogate box ticked (crisis C10, modelled on vanilla's identity
-/// interrogation): when the prisoner is due a warden visit. Prisoners who know nothing of the Empire, or have told all
-/// they know, are skipped with the reason (tech spec R21).
+/// A warden interrogates a prisoner set to "interrogate for intel" (crisis C10, modelled on vanilla's identity
+/// interrogation; an exclusive mode like recruit or convert since the playtest of 2026-12-05): when the prisoner is due
+/// a warden visit, as for converting. Prisoners who know nothing, have told all they know, or are too badly hurt to
+/// question are skipped with the reason (tech spec R21).
 /// </summary>
 public sealed class WorkGiver_RcInterrogate : WorkGiver_Warden
 {
@@ -34,9 +35,15 @@ public sealed class WorkGiver_RcInterrogate : WorkGiver_Warden
             return false;
         }
 
-        if (CaptiveRules.NothingToTell(CaptiveOps.RankOf(prisoner), CaptiveOps.State?.Captive(prisoner.ThingID)) is { } why)
+        if (CaptiveRules.NothingToTell(CaptiveOps.RankOf(prisoner), CaptiveOps.StateFor(CaptiveOps.PowerOf(prisoner))?.Captive(prisoner.ThingID)) is { } why)
         {
             JobFailReason.Is($"{prisoner.LabelShort} {why}");
+            return false;
+        }
+
+        if (prisoner.health.summaryHealth.SummaryHealthPercent < CaptiveRules.QuestionMinHealth)
+        {
+            JobFailReason.Is($"{prisoner.LabelShort} is too badly hurt to question");
             return false;
         }
 
@@ -102,8 +109,8 @@ public sealed class JobDriver_RcInterrogate : JobDriver
     }
 }
 
-/// <summary>One session (Core's <see cref="CaptiveRules.Session"/>): wears down resistance and will, and with luck
-/// gives up an intel item.</summary>
+/// <summary>One session (Core's <see cref="CaptiveRules.Session"/>): the warden's fists leave a few bruises, it wears down
+/// resistance and will, and with luck the captive gives up one of their power's intel items.</summary>
 public sealed class InteractionWorker_RcInterrogate : InteractionWorker
 {
     public override void Interacted(Pawn initiator, Pawn recipient, List<RulePackDef> extraSentencePacks, out string? letterText, out string? letterLabel,
@@ -119,7 +126,9 @@ public sealed class InteractionWorker_RcInterrogate : InteractionWorker
         }
 
         var rank = record.Rank;
-        var result = CaptiveRules.Session(rank, record, IntelDef.All, initiator.GetStatValue(StatDefOf.SocialImpact), Rand.Value, Rand.Value);
+        var power = CaptiveOps.PowerOf(recipient) ?? Core.Powers.Power.Empire.Id;
+        Beat(initiator, recipient);
+        var result = CaptiveRules.Session(rank, record, IntelDef.For(power), initiator.GetStatValue(StatDefOf.SocialImpact), Rand.Value, Rand.Value);
         if (recipient.guest is { } guest)
         {
             guest.resistance = Math.Max(0, guest.resistance - result.ResistanceLoss);
@@ -128,7 +137,27 @@ public sealed class InteractionWorker_RcInterrogate : InteractionWorker
 
         if (result.Intel is { } intel)
         {
-            CaptiveOps.Learn(intel, $"{initiator.LabelShort} got {recipient.LabelShort}, an Imperial {CaptiveOps.Rank(rank)}, to talk.", new LookTargets(recipient));
+            CaptiveOps.Learn(intel, $"{initiator.LabelShort} got {recipient.LabelShort}, {CaptiveOps.Who(power, rank)}, to talk.", new LookTargets(recipient));
+        }
+    }
+
+    /// <summary>A few blows with the fists: blunt bruises on the body and limbs, never the brain, eyes, ears or nose, and
+    /// none once the captive is below <see cref="CaptiveRules.QuestionMinHealth"/>.</summary>
+    private static void Beat(Pawn warden, Pawn captive)
+    {
+        if (captive.Dead || captive.health.summaryHealth.SummaryHealthPercent < CaptiveRules.QuestionMinHealth)
+        {
+            return;
+        }
+
+        var parts = captive.health.hediffSet.GetNotMissingParts(BodyPartHeight.Undefined, BodyPartDepth.Outside)
+            .Where(p => p.def.tags is not { } tags || !tags.Any(t => t == BodyPartTagDefOf.ConsciousnessSource || t == BodyPartTagDefOf.SightSource
+                || t == BodyPartTagDefOf.HearingSource || t == BodyPartTagDefOf.BreathingSource))
+            .ToList();
+        for (var i = CaptiveRules.Blows(Rand.Value); i > 0 && parts.Count > 0 && !captive.Dead; i--)
+        {
+            captive.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Rand.Range(CaptiveRules.BlowMin, CaptiveRules.BlowMax), instigator: warden,
+                hitPart: parts.RandomElement(), instigatorGuilty: false, spawnFilth: false));
         }
     }
 }
@@ -139,7 +168,7 @@ public sealed class CompUseEffect_ReadRecords : CompUseEffect
     public override void DoEffect(Pawn usedBy)
     {
         base.DoEffect(usedBy);
-        var all = IntelDef.All.Where(i => i.Effect != IntelEffect.CitadelPlans || Rand.Chance(0.25f)).ToList();
+        var all = IntelDef.For(Core.Powers.Power.Empire.Id).Where(i => i.Effect != IntelEffect.CitadelPlans || Rand.Chance(0.25f)).ToList();
         if (CaptiveRules.WeightedPick(all, Rand.Value) is { } intel)
         {
             CaptiveOps.Learn(intel, $"{usedBy.LabelShort} read an Imperial dispatch.", new LookTargets(usedBy));

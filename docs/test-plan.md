@@ -184,6 +184,29 @@ tunnelers wandered, then hit a wall; the Empire's probing raid scouts wandered a
 
 **Send Claude Code:** pass or fail for each, and any red error text.
 
+### 1j. Retrieval and interrogation, 2026-12-05
+
+Your 2026-12-05 game: a Choir retrieval for Rick (a chorister in pain shock) "succeeded" at once and left without breaking
+in; interrogation was an Imperial-only checkbox and nothing happened for a Choir prisoner.
+
+- [ ] 1. Capture a Choir mechanitor (**Choir crisis: spawn unit** → Chorister, down it, capture it) and keep it in a
+      walled prison. While it's still downed, **Choir crisis: fire operation** → Retrieval. The force burrows up, breaks
+      through the walls to the prisoner, frees them and leaves with them (carried if still downed). Player.log:
+      "Crisis Retrieval: succeeded" only after the prisoner is freed.
+- [ ] 2. The same for the Empire (**Crisis: spawn captive**, then **Crisis: fire operation** → Retrieval).
+- [ ] 3. The prisoner tab: **interrogate for intel** is a choice beside recruit and convert (not a checkbox), with no
+      "Imperial" in its name. Choose it for the chorister: a warden visits when due, the social log reads "punched …
+      and asked about …", and the chorister gets bruises. Resistance and will go down.
+- [ ] 4. Keep going until a letter "Intel: the Choir's next operation" (or "Choir garrison") arrives, worded for the
+      Choir. Hurt the prisoner below about 60% health: wardens stop with "too badly hurt to question" until they heal.
+- [ ] 5. A cantor (**spawn unit** → Cantor): "signal codes" makes the next cluster drop fail with a message. A
+      choirmaster: "resonator location" marks a Resonator site and the next Hum comes a resonator short.
+- [ ] 6. An Imperial captive still works as before, with Imperial wording.
+- [ ] 7. An old save with the old interrogate checkbox ticked on a prisoner: after loading, the prisoner is set to
+      "interrogate for intel" (if they were only being held) and no error appears.
+
+**Send Claude Code:** pass or fail for each, and any red error text.
+
 ---
 
 ## Part 2: the video feature

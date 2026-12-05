@@ -144,7 +144,15 @@ public static class ChoirOperations
 
         var centre = ColonyCentre(map);
         var spots = new List<IntVec3>();
-        for (var i = 0; i < HumRules.Resonators(stage); i++)
+        var count = HumRules.Resonators(stage);
+        var component = RimChroniclesGameComponent.Current;
+        var shortOne = !dev && component is { ChoirCrisis.AdeptShortfall: true }; // resonator intel: this Hum comes a resonator short
+        if (shortOne)
+        {
+            count--;
+        }
+
+        for (var i = 0; i < count; i++)
         {
             var cells = DropCells(map, centre, HumRules.MaxDrop).Where(c => spots.All(s => s.DistanceTo(new IntVec3(c.Cell.X, 0, c.Cell.Z)) >= 10));
             if (Tactics.DropSpot(new Cell(centre.x, centre.z), cells, HumRules.MinDrop, HumRules.MaxDrop) is { } spot)
@@ -153,9 +161,14 @@ public static class ChoirOperations
             }
         }
 
-        if (spots.Count == 0)
+        if (spots.Count == 0 && count > 0)
         {
             return false;
+        }
+
+        if (shortOne)
+        {
+            component!.ChoirCrisis.AdeptShortfall = false;
         }
 
         var profile = OperationProfiles.For(CrisisOperations.TheHum);
@@ -172,11 +185,13 @@ public static class ChoirOperations
 
         WalkIn(parts.All, entry, map);
         MakeLord(choir, Job(profile.Operation, stage, budget * profile.ReserveShare, entry, null, dev), map, parts);
+        var hum = spots.Count == 0
+            ? $"The Choir meant to drop a resonator near {Faction.OfPlayer.Name}, but the one the colony learned of never came: there will be no hum this time.\n\n"
+            : $"{spots.Count} Choir {(spots.Count == 1 ? "resonator is" : "resonators are")} dropping near {Faction.OfPlayer.Name}{(shortOne ? ", one fewer than planned thanks to the colony's intel" : "")}. "
+              + "While one stands, everyone who can feel it will hear the hum: slower at work and worse in mood. Destroy the resonators to end it.\n\n";
         StoryLetters.ChoirCrisis("The Hum",
-            $"{spots.Count} Choir {(spots.Count == 1 ? "resonator is" : "resonators are")} dropping near {Faction.OfPlayer.Name}. While one stands, "
-            + "everyone who can feel it will hear the hum: slower at work and worse in mood. Destroy the resonators to end it.\n\n"
-            + $"{parts.Count} of the Choir are coming in behind the hum, with {Mechanitors(parts)} in command.",
-            LetterDefOf.ThreatBig, new LookTargets(spots.Select(s => new TargetInfo(s, map))));
+            hum + $"{parts.Count} of the Choir are coming in{(spots.Count == 0 ? "" : " behind the hum")}, with {Mechanitors(parts)} in command.",
+            LetterDefOf.ThreatBig, spots.Count > 0 ? new LookTargets(spots.Select(s => new TargetInfo(s, map))) : new LookTargets(parts.All));
         return true;
     }
 
