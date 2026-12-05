@@ -242,18 +242,29 @@ public sealed class LordJob_RcOperation : LordJob, ILordAvoidTraps
     };
 
     /// <summary>
-    /// The target is dealt with: dead, gone, or freed (a captive back in the power's faction). A captive the colony still
-    /// holds on this map isn't: a prisoner downed by pain shock, or carried by a warden, used to end a retrieval the
-    /// moment it began (playtest 2026-12-05), and the squad left without breaking in. For a hunt or a defector, down is done.
+    /// The target is dealt with: dead, gone, or freed. A captive the colony still holds on this map isn't, even downed
+    /// by pain shock or carried by a warden (playtest 2026-12-05). A prisoner keeps their own faction while held, so
+    /// "freed" is no longer a prisoner and back in the power's faction: checking the faction alone ended every retrieval
+    /// the moment it began, and the squad left without breaking in. For a hunt or a defector, down is done.
     /// </summary>
     private bool TargetDone()
     {
-        if (target is null || target.Dead || (lord.faction is { } own && target.Faction == own))
+        if (target is null || target.Dead)
         {
             return true;
         }
 
-        return target.IsPrisonerOfColony ? target.MapHeld != Map : target.Downed || !target.Spawned || target.Map != Map;
+        if (target.IsPrisonerOfColony)
+        {
+            return target.MapHeld != Map;
+        }
+
+        if (lord.faction is { } own && target.Faction == own)
+        {
+            return true; // freed
+        }
+
+        return target.Downed || !target.Spawned || target.Map != Map;
     }
 
     /// <summary>A new phase that isn't the retreat: anyone still walking off the map (a job left over from before)
@@ -385,6 +396,11 @@ public sealed class LordJob_RcOperation : LordJob, ILordAvoidTraps
         }
 
         lord.AddPawn(captive);
+        if (Prefs.DevMode)
+        {
+            Log.Message($"[Rim Chronicles] Retrieval freed {captive.LabelShort}{(captive.Downed ? " (downed: to be carried off)" : "")}.");
+        }
+
         Messages.Message($"The {(IsChoir ? "Choir's" : "Imperial")} strike force has freed {captive.LabelShort}.", captive, MessageTypeDefOf.NegativeEvent);
     }
 
