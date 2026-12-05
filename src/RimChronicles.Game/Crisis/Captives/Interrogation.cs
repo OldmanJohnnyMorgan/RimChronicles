@@ -41,6 +41,13 @@ public sealed class WorkGiver_RcInterrogate : WorkGiver_Warden
             return false;
         }
 
+        if (CaptiveRules.Broken(prisoner.guest.resistance, prisoner.guest.will)
+            && CaptiveOps.UsefulIntel(CaptiveOps.PowerOf(prisoner) ?? Core.Powers.Power.Empire.Id).Count == 0)
+        {
+            JobFailReason.Is($"{prisoner.LabelShort} is broken, but knows nothing of use right now");
+            return false;
+        }
+
         if (prisoner.health.summaryHealth.SummaryHealthPercent < CaptiveRules.QuestionMinHealth)
         {
             JobFailReason.Is($"{prisoner.LabelShort} is too badly hurt to question");
@@ -128,11 +135,20 @@ public sealed class InteractionWorker_RcInterrogate : InteractionWorker
         var rank = record.Rank;
         var power = CaptiveOps.PowerOf(recipient) ?? Core.Powers.Power.Empire.Id;
         Beat(initiator, recipient);
-        var result = CaptiveRules.Session(rank, record, IntelDef.For(power), initiator.GetStatValue(StatDefOf.SocialImpact), Rand.Value, Rand.Value);
-        if (recipient.guest is { } guest)
+        if (recipient.guest is not { } guest)
         {
-            guest.resistance = Math.Max(0, guest.resistance - result.ResistanceLoss);
-            guest.will = Math.Max(0, guest.will - result.WillLoss);
+            return;
+        }
+
+        var result = CaptiveRules.Session(rank, record, CaptiveOps.UsefulIntel(power), initiator.GetStatValue(StatDefOf.SocialImpact), Rand.Value, Rand.Value,
+            guest.resistance, guest.will, initiator.GetStatValue(StatDefOf.NegotiationAbility));
+        guest.resistance = Math.Max(0, guest.resistance - result.ResistanceLoss);
+        guest.will = Math.Max(0, guest.will - result.WillLoss);
+
+        if (CaptiveRules.Broken(guest.resistance, guest.will) && (result.ResistanceLoss > 0 || result.WillLoss > 0))
+        {
+            Messages.Message($"{recipient.LabelShort} is broken: no resistance or will left. From now on, the questioning can make them talk.",
+                recipient, MessageTypeDefOf.PositiveEvent);
         }
 
         if (result.Intel is { } intel)

@@ -3,7 +3,8 @@
   The Hollow Choir's people (War in Heaven spec §4.1, W3): mechanitors, on Biotech's mechanitor kind (MayRequire
   Biotech). Their mechs are vanilla mech kinds, listed in the faction's group makers. Each carries a crisis role
   (W7): the Choir's crisis builds its forces from these roles and vanilla mechs by class (Core's ChoirRoster), and
-  its mechanitors command their mechs from behind them.
+  its mechanitors command their mechs from behind them. Taken prisoner, each resists as the Imperial rank its
+  secrets mirror (playtest 2026-12-05; they had none, so a captured mechanitor started at 0 resistance and will).
 -->
 <Defs>
 
@@ -13,6 +14,8 @@
     <label>chorister</label>
     <defaultFactionDef>RimChronicles_HollowChoir</defaultFactionDef>
     <combatPower>85</combatPower>
+    <initialWillRange>7~9</initialWillRange>
+    <initialResistanceRange>35~50</initialResistanceRange>
     <apparelMoney>1500~3000</apparelMoney>
     <apparelRequired Inherit="False" />
     <apparelTags Inherit="False">
@@ -37,6 +40,8 @@
     <label>choirmaster</label>
     <defaultFactionDef>RimChronicles_HollowChoir</defaultFactionDef>
     <combatPower>140</combatPower>
+    <initialWillRange>11~14</initialWillRange>
+    <initialResistanceRange>60~80</initialResistanceRange>
     <apparelMoney>3000~6000</apparelMoney>
     <apparelRequired Inherit="False" />
     <apparelTags Inherit="False">
@@ -61,6 +66,8 @@
     <defaultFactionDef>RimChronicles_HollowChoir</defaultFactionDef>
     <factionLeader>true</factionLeader>
     <combatPower>250</combatPower>
+    <initialWillRange>18~22</initialWillRange>
+    <initialResistanceRange>90~120</initialResistanceRange>
     <apparelMoney>6000~9000</apparelMoney>
     <apparelRequired Inherit="False" />
     <apparelTags Inherit="False">
@@ -85,6 +92,8 @@
     <label>cantor</label>
     <defaultFactionDef>RimChronicles_HollowChoir</defaultFactionDef>
     <combatPower>110</combatPower>
+    <initialWillRange>8~10</initialWillRange>
+    <initialResistanceRange>45~60</initialResistanceRange>
     <apparelMoney>2000~3500</apparelMoney>
     <apparelRequired Inherit="False" />
     <apparelTags Inherit="False">

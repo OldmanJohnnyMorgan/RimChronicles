@@ -216,6 +216,27 @@ public static class CaptiveOps
         Letter(intel.Power, $"Intel: {intel.Label}", $"{source}\n\n{text}", LetterDefOf.PositiveEvent, look ?? LookTargets.Invalid);
     }
 
+    /// <summary>The power's intel items that would do something now (playtest 2026-12-05): Core's checks, plus a known
+    /// site for a garrison and a site to reveal for a relay or resonator.</summary>
+    public static List<IntelSpec> UsefulIntel(string power)
+    {
+        if (RimChroniclesGameComponent.Current is not { } component)
+        {
+            return [];
+        }
+
+        var choir = IsChoir(power);
+        var state = choir ? component.ChoirCrisis : component.Crisis;
+        var context = choir ? Choir.ChoirCrisisDriver.Context(component) : CrisisDriver.Context(component);
+        var today = GenDate.DaysPassed;
+        return IntelDef.For(power).Where(i => IntelEffects.Useful(i, state, context, today) && i.Effect switch
+        {
+            IntelEffect.Garrison => KnownSites(power).Count > 0,
+            IntelEffect.RelayLocation => SiteOffers.Usable(power).Any(d => d.archetype == (choir ? "Resonator" : "PsychicRelay")),
+            _ => true,
+        }).ToList();
+    }
+
     /// <summary>Puts a site of the archetype on the world map near the colony, for <see cref="RevealedSiteDays"/> days.</summary>
     private static string? RevealSite(string archetype, string power, out Site? site)
     {
@@ -234,15 +255,20 @@ public static class CaptiveOps
     }
 
     /// <summary>The garrison of the power's nearest known site, planned as its map will be.</summary>
-    private static string? Garrison(string power)
+    private static List<(Site Site, SiteArchetypeDef? Def)> KnownSites(string power)
     {
         var home = Find.AnyPlayerHomeMap;
         var faction = FactionOf(power);
-        var sites = Find.WorldObjects.Sites.Where(s => !s.HasMap && faction is not null && s.Faction == faction)
-            .Select(s => (Site: s, Def: SiteOffers.Usable(power).FirstOrDefault(d => s.parts.Any(p => p.def == d.sitePart))))
+        return Find.WorldObjects.Sites.Where(s => !s.HasMap && faction is not null && s.Faction == faction)
+            .Select(s => (Site: s, Def: (SiteArchetypeDef?)SiteOffers.Usable(power).FirstOrDefault(d => s.parts.Any(p => p.def == d.sitePart))))
             .Where(x => x.Def is not null)
             .OrderBy(x => home is null ? 0 : Find.WorldGrid.ApproxDistanceInTiles(home.Tile, x.Site.Tile))
             .ToList();
+    }
+
+    private static string? Garrison(string power)
+    {
+        var sites = KnownSites(power);
         if (sites.Count == 0)
         {
             return null;

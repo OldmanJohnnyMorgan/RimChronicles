@@ -221,9 +221,9 @@ public static class CaptiveRules
     /// <summary>How many blows one session's questioning lands: 1 to 3.</summary>
     public static int Blows(double roll) => 1 + (int)(Math.Clamp(roll, 0, 0.999999) * 3);
 
-    public const float ResistanceOnSuccess = 4;
-    public const float ResistanceOnFailure = 1;
-    public const float WillPerSession = 0.5f;
+    /// <summary>How much faster than a recruiter's or enslaver's talk (vanilla: 1 × negotiation ability a visit) an
+    /// interrogation wears resistance and will down: the fists (playtest 2026-12-05).</summary>
+    public const float BreakFactor = 3;
 
     /// <summary>Why a captive can't be interrogated, or null if they can.</summary>
     public static string? NothingToTell(CaptiveRank rank, CaptiveRecord? record) =>
@@ -231,10 +231,18 @@ public static class CaptiveRules
         : record is not null && record.Told.Count >= MaxIntel(rank) ? "has told all they know"
         : null;
 
-    /// <summary>One interrogation session: with <paramref name="roll"/> under the chance, the captive gives an item they
-    /// haven't given yet (weighted by <paramref name="pick"/>); either way it wears their resistance and will down,
-    /// more on a success ("interrogating first lowers loyalty faster").</summary>
-    public static SessionResult Session(CaptiveRank rank, CaptiveRecord record, IReadOnlyList<IntelSpec> intel, float socialImpact, double roll, double pick)
+    /// <summary>A captive talks only once broken: no resistance and no will left.</summary>
+    public static bool Broken(float resistance, float will) => resistance <= 0 && will <= 0;
+
+    /// <summary>
+    /// One interrogation session (playtest 2026-12-05: "they should have to break both before intel"). While the captive
+    /// has resistance, it wears that down, <see cref="BreakFactor"/> × the warden's negotiation ability; then their will,
+    /// the same way. Only a broken captive can talk: with <paramref name="roll"/> under the chance, they give an item they
+    /// haven't given yet from <paramref name="intel"/> (the caller passes only what would be of use now), weighted by
+    /// <paramref name="pick"/>.
+    /// </summary>
+    public static SessionResult Session(CaptiveRank rank, CaptiveRecord record, IReadOnlyList<IntelSpec> intel, float socialImpact, double roll, double pick,
+        float resistance = 0, float will = 0, float negotiation = 1)
     {
         if (NothingToTell(rank, record) is { } why)
         {
@@ -242,20 +250,30 @@ public static class CaptiveRules
         }
 
         record.Interrogations++;
-        if (roll >= Chance(socialImpact, rank))
+        var wear = BreakFactor * Math.Max(0.1f, negotiation);
+        if (resistance > 0)
         {
-            return new SessionResult(false, null, ResistanceOnFailure, WillPerSession, null);
+            return new SessionResult(false, null, Math.Min(resistance, wear), 0, null);
         }
 
-        var known = intel.Where(i => i.Ranks.Contains(rank) && i.Weight > 0).ToList();
-        var fresh = known.Where(i => !record.Told.Contains(i.Id)).ToList();
-        var item = WeightedPick(fresh.Count > 0 ? fresh : known, pick);
+        if (will > 0)
+        {
+            return new SessionResult(false, null, 0, Math.Min(will, wear), null);
+        }
+
+        if (roll >= Chance(socialImpact, rank))
+        {
+            return new SessionResult(false, null, 0, 0, null);
+        }
+
+        var fresh = intel.Where(i => i.Ranks.Contains(rank) && i.Weight > 0 && !record.Told.Contains(i.Id)).ToList();
+        var item = WeightedPick(fresh, pick);
         if (item is not null)
         {
             record.Told.Add(item.Id);
         }
 
-        return new SessionResult(item is not null, item, ResistanceOnSuccess, WillPerSession, null);
+        return new SessionResult(item is not null, item, 0, 0, null);
     }
 
     public static IntelSpec? WeightedPick(IReadOnlyList<IntelSpec> items, double roll)
@@ -327,6 +345,27 @@ public static class IntelEffects
         }
 
         return outcome;
+    }
+
+    /// <summary>
+    /// Whether an item would do anything now (playtest 2026-12-05: intel "wasn't useful"): a forecast only when none is
+    /// standing and some operation could come; codes only below the cap; a relay or resonator only when the next
+    /// assault or Hum isn't already short; plans only once. A garrison needs a known site, which the game checks.
+    /// </summary>
+    public static bool Useful(IntelSpec intel, CrisisState state, CrisisContext context, int today) => intel.Effect switch
+    {
+        IntelEffect.NextOperation => !state.Forecast.Valid(today) && CanForecast(state, context, today),
+        IntelEffect.UplinkCodes => state.StrikeJams < MaxStrikeJams,
+        IntelEffect.RelayLocation => !state.AdeptShortfall,
+        IntelEffect.CitadelPlans => !state.KeepEntranceKnown,
+        _ => true,
+    };
+
+    private static bool CanForecast(CrisisState state, CrisisContext context, int today)
+    {
+        var gap = Math.Clamp(context.GapDays, CrisisArc.MinGapDays, CrisisArc.MaxGapDays);
+        var earliest = Math.Max(today + 1, state.LastOperationDay < 0 ? today + 1 : state.LastOperationDay + gap);
+        return CrisisArc.Allowed(context with { State = state }, earliest, ignoreBuilt: false, out _).Any(o => !o.FinaleOnly);
     }
 
     /// <summary>Picks the next operation now, by weight among those allowed on the earliest day it could come, and

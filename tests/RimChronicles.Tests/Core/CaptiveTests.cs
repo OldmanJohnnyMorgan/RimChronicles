@@ -101,7 +101,8 @@ public class CaptiveTests
     [Fact]
     public void PawnKinds_CarryTheirRanksResistanceAndWill()
     {
-        var kinds = XDocument.Load(Repo.Path("Defs", "PawnKindDefs", "RimChronicles_Units.xml")).Root!.Elements("PawnKindDef").ToList();
+        var kinds = new[] { "RimChronicles_Units.xml", "RimChronicles_ChoirUnits.xml" } // the Choir's mechanitors too (playtest 2026-12-05)
+            .SelectMany(f => XDocument.Load(Repo.Path("Defs", "PawnKindDefs", f)).Root!.Elements("PawnKindDef")).ToList();
         XElement? Find(string name) => kinds.FirstOrDefault(k => k.Element("defName")?.Value == name || k.Attribute("Name")?.Value == name);
         string? Get(XElement kind, string field)
         {
@@ -133,7 +134,7 @@ public class CaptiveTests
             checkedKinds++;
         }
 
-        Assert.True(checkedKinds >= 8);
+        Assert.True(checkedKinds >= 12);
     }
 
     [Fact]
@@ -170,17 +171,60 @@ public class CaptiveTests
         Assert.Equal(2, record.Interrogations); // a session with nothing to tell isn't a session
     }
 
+    /// <summary>Playtest 2026-12-05: "they should have to break both before intel".</summary>
     [Fact]
-    public void Session_AFailureStillWearsThemDown_LessThanASuccess()
+    public void Session_BreaksResistanceThenWill_AndOnlyABrokenCaptiveTalks()
     {
         var record = new CaptiveRecord { Rank = CaptiveRank.Soldier };
+        var wear = CaptiveRules.BreakFactor * 1.5f;
+
+        var first = CaptiveRules.Session(CaptiveRank.Soldier, record, Intel, 9f, roll: 0, pick: 0, resistance: 40, will: 8, negotiation: 1.5f);
+        Assert.Equal((false, wear, 0f), (first.Success, first.ResistanceLoss, first.WillLoss)); // resistance first, no intel however lucky
+
+        var capped = CaptiveRules.Session(CaptiveRank.Soldier, record, Intel, 9f, 0, 0, resistance: 1, will: 8, negotiation: 1.5f);
+        Assert.Equal((1f, 0f), (capped.ResistanceLoss, capped.WillLoss));
+
+        var will = CaptiveRules.Session(CaptiveRank.Soldier, record, Intel, 9f, 0, 0, resistance: 0, will: 8, negotiation: 1.5f);
+        Assert.Equal((false, 0f, wear), (will.Success, will.ResistanceLoss, will.WillLoss)); // then will
+
         var miss = CaptiveRules.Session(CaptiveRank.Soldier, record, Intel, 1f, roll: 0.99, pick: 0);
-        Assert.False(miss.Success);
-        Assert.Null(miss.NothingToTell);
-        Assert.True(miss.ResistanceLoss > 0 && miss.WillLoss > 0);
+        Assert.Equal((false, 0f, 0f), (miss.Success, miss.ResistanceLoss, miss.WillLoss));
+        Assert.Empty(record.Told);
+
         var hit = CaptiveRules.Session(CaptiveRank.Soldier, record, Intel, 1f, roll: 0, pick: 0);
-        Assert.True(hit.ResistanceLoss > miss.ResistanceLoss);
-        Assert.Equal(2, record.Interrogations);
+        Assert.True(hit.Success);
+        Assert.Equal(5, record.Interrogations);
+        Assert.True(CaptiveRules.Broken(0, 0));
+        Assert.False(CaptiveRules.Broken(0, 0.5f));
+    }
+
+    [Fact]
+    public void Session_NothingOfUseNow_NothingTold()
+    {
+        var record = new CaptiveRecord { Rank = CaptiveRank.Soldier };
+        var result = CaptiveRules.Session(CaptiveRank.Soldier, record, [], 9f, roll: 0, pick: 0);
+        Assert.False(result.Success);
+        Assert.Empty(record.Told); // they keep it for when it's of use
+    }
+
+    /// <summary>Playtest 2026-12-05: the intel "wasn't useful". Items that would change nothing aren't offered.</summary>
+    [Fact]
+    public void Intel_IsOnlyUseful_WhenItWouldChangeSomething()
+    {
+        var state = new CrisisState();
+        var context = Context(state);
+        Assert.All(Intel.Where(i => i.Power == Power.Empire.Id), i => Assert.True(IntelEffects.Useful(i, state, context, 5), i.Id));
+
+        state.StrikeJams = IntelEffects.MaxStrikeJams;
+        state.AdeptShortfall = true;
+        state.KeepEntranceKnown = true;
+        Assert.False(IntelEffects.Useful(Of(IntelEffect.UplinkCodes), state, context, 5));
+        Assert.False(IntelEffects.Useful(Of(IntelEffect.RelayLocation), state, context, 5));
+        Assert.False(IntelEffects.Useful(Of(IntelEffect.CitadelPlans), state, context, 5));
+
+        IntelEffects.Apply(Of(IntelEffect.NextOperation), state, context, 5, 0.5);
+        Assert.False(IntelEffects.Useful(Of(IntelEffect.NextOperation), state, context, 5)); // a forecast already stands
+        Assert.False(IntelEffects.Useful(Of(IntelEffect.NextOperation), new CrisisState(), Context(new CrisisState(), CrisisStage.None), 5));
     }
 
     [Fact]

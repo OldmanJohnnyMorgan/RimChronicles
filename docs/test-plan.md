@@ -191,14 +191,19 @@ in; interrogation was an Imperial-only checkbox and nothing happened for a Choir
 
 - [ ] 1. Capture a Choir mechanitor (**Choir crisis: spawn unit** → Chorister, down it, capture it) and keep it in a
       walled prison. While it's still downed, **Choir crisis: fire operation** → Retrieval. The force burrows up, breaks
-      through the walls to the prisoner, frees them and leaves with them (carried if still downed). Player.log:
+      through the walls to the prisoner, frees them and leaves with them (carried if still downed). If it's walled in,
+      the whole force (the freed prisoner too) digs toward the same edge, through the same walls, not each its own. Player.log:
       "Crisis Retrieval: succeeded" only after the prisoner is freed.
 - [ ] 2. The same for the Empire (**Crisis: spawn captive**, then **Crisis: fire operation** → Retrieval).
 - [ ] 3. The prisoner tab: **interrogate for intel** is a choice beside recruit and convert (not a checkbox), with no
       "Imperial" in its name. Choose it for the chorister: a warden visits when due, the social log reads "punched …
       and asked about …", and the chorister gets bruises. Resistance and will go down.
-- [ ] 4. Keep going until a letter "Intel: the Choir's next operation" (or "Choir garrison") arrives, worded for the
-      Choir. Hurt the prisoner below about 60% health: wardens stop with "too badly hurt to question" until they heal.
+- [ ] 4. A *newly* captured chorister starts with about 35–50 resistance and 7–9 will (Rick, captured before this fix,
+      keeps his 0/0). Sessions take resistance down first, then will, about 3 a session; no intel until both are 0, when
+      a message says they're broken. Then a letter "Intel: the Choir's next operation" arrives, worded for the Choir,
+      and does something (a forecast, not "knew of no operation"). Hurt the prisoner below about 60% health: wardens
+      stop with "too badly hurt to question" until they heal. With nothing useful to tell, wardens stop with "knows
+      nothing of use right now".
 - [ ] 5. A cantor (**spawn unit** → Cantor): "signal codes" makes the next cluster drop fail with a message. A
       choirmaster: "resonator location" marks a Resonator site and the next Hum comes a resonator short.
 - [ ] 6. An Imperial captive still works as before, with Imperial wording.

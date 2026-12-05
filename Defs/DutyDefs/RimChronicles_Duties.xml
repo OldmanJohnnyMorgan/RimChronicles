@@ -81,6 +81,20 @@
     </thinkNode>
   </DutyDef>
   <DutyDef>
+    <!-- The retreat (playtest 2026-12-05): a force walled in by the colony digs out along one shared route; with a way
+         out, vanilla's exit as before. -->
+    <defName>RimChronicles_Retreat</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="RimChronicles.Game.Crisis.Operations.JobGiver_RcDigOut" />
+        <li Class="JobGiver_ExitMapBest">
+          <defaultLocomotion>Jog</defaultLocomotion>
+          <canFlyOutOfMap>false</canFlyOutOfMap>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+  <DutyDef>
     <defName>RimChronicles_Command</defName>
     <alwaysShowWeapon>true</alwaysShowWeapon>
     <thinkNode Class="ThinkNode_Priority">
