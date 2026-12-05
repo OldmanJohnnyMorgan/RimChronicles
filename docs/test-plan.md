@@ -205,7 +205,10 @@ in; interrogation was an Imperial-only checkbox and nothing happened for a Choir
       stop with "too badly hurt to question" until they heal. With nothing useful to tell, wardens stop with "knows
       nothing of use right now".
 - [ ] 5. A cantor (**spawn unit** → Cantor): "signal codes" makes the next cluster drop fail with a message. A
-      choirmaster: "resonator location" marks a Resonator site and the next Hum comes a resonator short.
+      choirmaster: "resonator location" offers a quest "Destroy the resonator" (Quests tab), and the next Hum comes a
+      resonator short. Accept it: the site appears on the world map; destroying the resonator ends the quest in
+      success with silver dropped at home. A chorister's "Choir garrison" with no Choir site known offers a quest for
+      a Choir site instead of "knows of no Choir site".
 - [ ] 6. An Imperial captive still works as before, with Imperial wording.
 - [ ] 7. An old save with the old interrogate checkbox ticked on a prisoner: after loading, the prisoner is set to
       "interrogate for intel" (if they were only being held) and no error appears.
