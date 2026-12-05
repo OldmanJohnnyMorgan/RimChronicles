@@ -16,7 +16,7 @@ public static class SiteDevActions
     private static readonly long[] Seeds = [1, 2, 3, 4, 5];
 
     /// <summary>Makes a site of an archetype near the colony with a chosen seed, generates its map and goes there.</summary>
-    [DebugAction("Rim Chronicles", "Crisis: generate site", allowedGameStates = AllowedGameStates.PlayingOnWorld | AllowedGameStates.PlayingOnMap)]
+    [DebugAction("Rim Chronicles", "Crisis: generate site", allowedGameStates = AllowedGameStates.Playing)] // not PlayingOnWorld | PlayingOnMap: vanilla needs every flag, so that never showed
     public static List<DebugActionNode> Generate() => SiteOffers.Usable(Core.Powers.Power.Empire.Id).Concat(SiteOffers.Usable(Core.Powers.Power.Choir.Id)).Select(def =>
     {
         var node = new DebugActionNode(def.archetype);
