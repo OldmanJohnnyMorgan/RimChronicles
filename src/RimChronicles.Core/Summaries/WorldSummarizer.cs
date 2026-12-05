@@ -180,9 +180,14 @@ public static partial class WorldSummarizer
         var plain = Plots.PlotLetterTask.Template(c, colony);
         var facts = new StringBuilder();
         facts.Append(CultureInfo.InvariantCulture, $"- Colony: {colony}\n- Protagonist: {c.Protagonist}\n");
+        // Only the story's facts, under their labels: the plot's bookkeeping (waitedOnBeat, ids, quest links) once reached
+        // the model as "- waitedOnBeat: Hook" and came out as "He waits on the hook." (playtest 2026-12-05).
         foreach (var (key, value) in c.Facts.Where(kv => kv.Value.Length > 0).OrderBy(kv => kv.Key, StringComparer.Ordinal))
         {
-            facts.Append(CultureInfo.InvariantCulture, $"- {FactLabel(key, c.Template)}: {value}\n");
+            if (FactLabel(key, c.Template) is { } label)
+            {
+                facts.Append(CultureInfo.InvariantCulture, $"- {label}: {value}\n");
+            }
         }
 
         return Build(new()
@@ -252,7 +257,8 @@ public static partial class WorldSummarizer
         });
     }
 
-    private static string FactLabel(string key, string template) => key switch
+    /// <summary>A story fact's label for the letter prompt; null for the plot's own bookkeeping, which the model never sees.</summary>
+    private static string? FactLabel(string key, string template) => key switch
     {
         "relation" when template == Plots.LostFamily.LostFamilyArc.TemplateId => "Relative's relation to the protagonist",
         "nemesisName" => "Raider",
@@ -272,7 +278,7 @@ public static partial class WorldSummarizer
         "captor" => "Captors",
         Powers.RumourLetters.FactionFact => "The power stirring",
         Powers.RumourLetters.RumourFact => "The rumour",
-        _ => key,
+        _ => null,
     };
 
     private static TaskPromptInput Build(Dictionary<string, string> variables)
