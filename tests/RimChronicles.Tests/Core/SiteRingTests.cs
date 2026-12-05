@@ -73,4 +73,35 @@ public class SiteRingTests(ITestOutputHelper output)
         var all = SiteXml.Load(Power.Empire.Id).Concat(SiteXml.Load(Power.Choir.Id)).ToList();
         Assert.Equal(["ClusterOutpost", "ForwardOutpost"], all.Where(a => !SiteRings.IsShielded(a)).Select(a => a.Name).Order().ToArray());
     }
+
+    /// <summary>Playtest 2026-12-05: "they don't have floor, living room or kitchen, and need supplies (loot)".</summary>
+    [Theory]
+    [MemberData(nameof(Sites))]
+    public void EverySite_HasAMessHallAndKitchen_AndItsStoresInTheKeep(string power, string name)
+    {
+        var a = SiteXml.Get(name, power);
+        var plan = SiteRings.Plan(a, PieceXml.For(power), a.MinBudget, 3, out _);
+        Assert.Contains(plan.Outer.Plan.Pieces, p => p.Has(SiteLoot.MessHall));
+        Assert.Contains(plan.Outer.Plan.Pieces, p => p.Has(SiteLoot.Kitchen));
+        Assert.Contains(plan.Keep.Plan.Pieces, p => p.Has(SiteLoot.Storeroom));
+    }
+
+    [Fact]
+    public void Loot_FitsEachPower_AndGrowsWithTheSite()
+    {
+        foreach (var power in new[] { Power.Empire.Id, Power.Choir.Id })
+        {
+            Assert.NotEmpty(SiteLoot.For(power, SiteLoot.Storeroom));
+            Assert.NotEmpty(SiteLoot.For(power, SiteLoot.Kitchen));
+            Assert.Contains(SiteLoot.For(power, SiteLoot.Armory), i => i.Weapon && i.Min >= 1);
+            Assert.Empty(SiteLoot.For(power, SiteLoot.MessHall));
+        }
+
+        Assert.Contains(SiteLoot.For(Power.Empire.Id, SiteLoot.Storeroom), i => i.Def == "Silver");
+        Assert.Contains(SiteLoot.For(Power.Choir.Id, SiteLoot.Storeroom), i => i.Def == "SubcoreBasic"); // mechanitors' stores
+        var silver = new LootItem("Silver", 150, 400);
+        Assert.Equal(75, SiteLoot.Count(silver, SiteLoot.Scale(500), 0));
+        Assert.Equal(800, SiteLoot.Count(silver, SiteLoot.Scale(9000), 0.999));
+        Assert.Equal(1, SiteLoot.Count(new LootItem("Gun_ChargeRifle", 1, 1, true), SiteLoot.Scale(9000), 0.5)); // a gun isn't scaled
+    }
 }

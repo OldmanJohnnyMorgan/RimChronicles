@@ -11,7 +11,7 @@ namespace RimChronicles.Tests.TestSupport;
 /// </summary>
 public static class PieceXml
 {
-    public sealed record Footprint(int SizeX, int SizeZ, bool Rotatable, CellKind Kind, bool UsesPower = false, Side PlacingRot = Side.North);
+    public sealed record Footprint(int SizeX, int SizeZ, bool Rotatable, CellKind Kind, bool UsesPower = false, Side PlacingRot = Side.North, Cell? Interaction = null);
 
     /// <summary>From <c>Data/Core/Defs</c> (1.7) and the repo's <c>Defs/ThingDefs</c>: size, rotatable, passability, door, power. <see cref="FootprintsMatchTheGame"/>
     /// re-checks them when the game's XML is in <c>/workspaces/reference/data</c>.</summary>
@@ -19,17 +19,20 @@ public static class PieceXml
     {
         ["Sandbags"] = new(1, 1, false, CellKind.PassThrough),
         ["Barricade"] = new(1, 1, false, CellKind.PassThrough),
-        ["Turret_Mortar"] = new(2, 2, true, CellKind.PassThrough),
+        ["Turret_Mortar"] = new(2, 2, true, CellKind.PassThrough, Interaction: new Cell(0, -1)),
         ["Turret_MiniTurret"] = new(1, 1, false, CellKind.PassThrough, UsesPower: true),
         ["Wall"] = new(1, 1, false, CellKind.Wall),
         ["Door"] = new(1, 1, false, CellKind.Door),
         ["Bed"] = new(1, 2, true, CellKind.PassThrough, PlacingRot: Side.South),
         ["TorchLamp"] = new(1, 1, false, CellKind.PassThrough),
 
-        ["CommsConsole"] = new(3, 2, true, CellKind.PassThrough, UsesPower: true),
+        ["CommsConsole"] = new(3, 2, true, CellKind.PassThrough, UsesPower: true, Interaction: new Cell(0, 2)),
         ["SolarGenerator"] = new(4, 4, false, CellKind.PassThrough, UsesPower: true),
         ["Battery"] = new(1, 2, true, CellKind.PassThrough, UsesPower: true),
         ["Shelf"] = new(2, 1, true, CellKind.PassThrough),
+        ["Table2x2c"] = new(2, 2, false, CellKind.PassThrough),
+        ["DiningChair"] = new(1, 1, true, CellKind.PassThrough, PlacingRot: Side.South),
+        ["FueledStove"] = new(3, 1, true, CellKind.PassThrough, Interaction: new Cell(0, -1)),
 
         // The siege camp's own buildings (Defs/ThingDefs/RimChronicles_Siege.xml).
         ["RimChronicles_ImperialUplink"] = new(3, 2, true, CellKind.PassThrough),
@@ -87,7 +90,7 @@ public static class PieceXml
                 things.Add(new PieceThing
                 {
                     Def = def, At = at, SizeX = fp.SizeX, SizeZ = fp.SizeZ, Rotatable = fp.Rotatable, RelativeTurns = turns,
-                    Kind = fp.Kind, UsesPower = fp.UsesPower, PlacingRot = fp.PlacingRot,
+                    Kind = fp.Kind, UsesPower = fp.UsesPower, PlacingRot = fp.PlacingRot, Interaction = fp.Interaction,
                 });
             }
         }

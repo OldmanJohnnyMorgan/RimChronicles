@@ -57,11 +57,24 @@ public static class PieceStamper
             return false;
         }
 
-        PrefabUtility.SpawnPrefab(prefab, map, pos, rot, faction, spawned, data =>
+        var made = new List<Thing>();
+        PrefabUtility.SpawnPrefab(prefab, map, pos, rot, faction, made, data =>
         {
             var def = data.def.IsBlueprint && data.def.entityDefToBuild is ThingDef built ? built : data.def;
             return def.MadeFromStuff ? Tuple.Create(def, palette.For(def) ?? data.stuff) : null;
         });
+        spawned?.AddRange(made);
+
+        // Vanilla skips a thing it can't place without a word (playtest 2026-12-05: a comms console whose interaction
+        // cell was a wall): say which, so the piece can be fixed.
+        var missing = prefab.GetThings().Where(t => t.data.chance >= 1f).GroupBy(t => t.data.def)
+            .Select(g => (Def: g.Key, Short: g.Count() - made.Count(m => m.def == g.Key || m.def == g.Key.entityDefToBuild)))
+            .Where(x => x.Short > 0).ToList();
+        if (missing.Count > 0)
+        {
+            Log.Warning($"[Rim Chronicles] Piece {prefab.defName} at {min}: the game didn't spawn {string.Join(", ", missing.Select(m => $"{m.Short} {m.Def.defName}"))}.");
+        }
+
         return true;
     }
 

@@ -85,6 +85,8 @@ public static class PieceLibrary
                 Kind = KindOf(def),
                 UsesPower = UsesPower(def),
                 PlacingRot = (Side)def.defaultPlacingRot.AsInt,
+                // A zero offset (a throne's seat) is the thing's own cell, which it stands on: nothing to check.
+                Interaction = def.hasInteractionCell && def.interactionCellOffset != IntVec3.Zero ? new Cell(def.interactionCellOffset.x, def.interactionCellOffset.z) : null,
             });
         }
 

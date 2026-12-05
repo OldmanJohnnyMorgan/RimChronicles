@@ -53,6 +53,26 @@ public static class PieceRotation
         return Rect(center, facing, thing.SizeX, thing.SizeZ);
     }
 
+    /// <summary>The thing's interaction cell once the piece is turned (<c>ThingUtility.InteractionCellWhenAt</c>:
+    /// its position plus the offset turned by its rotation), or null when it has none.</summary>
+    public static Cell? Interaction(PieceThing thing, Side rotation)
+    {
+        if (thing.Interaction is not { } offset)
+        {
+            return null;
+        }
+
+        var center = Local(thing.At, rotation);
+        var facing = thing.Rotatable ? Turn(rotation, (Side)(((thing.RelativeTurns % 4) + 4) % 4)) : Side.North;
+        if (!thing.Rotatable)
+        {
+            center = Shift(center, thing.SizeX, thing.SizeZ, rotation);
+        }
+
+        var turned = Local(offset, facing); // IntVec3.RotatedBy: Local turns a cell the same way
+        return new Cell(center.X + turned.X, center.Z + turned.Z);
+    }
+
     /// <summary><c>GenAdj.OccupiedRect(center, rot, size)</c>.</summary>
     public static IEnumerable<Cell> Rect(Cell center, Side facing, int sizeX, int sizeZ)
     {

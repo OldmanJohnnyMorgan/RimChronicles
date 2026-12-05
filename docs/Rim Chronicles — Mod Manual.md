@@ -523,6 +523,8 @@ Sites are generated from hand-built rooms. Every site is seeded from its world-o
 - **The keep** (32×32, in the middle, one gate) holds the objective room and a barracks, plus a power yard when the objective needs power. It gets 40% of the budget and its own garrison. **Once a colonist is inside the compound, the keep's garrison comes out to meet you**, as the Citadel courtyard's does.
 - **The shield.** A site that knocks something out (relay, uplink, resonator, spire) or holds a town has a shield piece in the compound: the Empire's shield relay, the Choir's shield resonator. While any of its buildings stands, the objective takes a tenth of the damage. The outposts have no shield.
 - **Never unwinnable.** If the objective room's building didn't spawn, one is placed in the keep anyway, and the log says so.
+- **Lived in.** The compound always has a **mess hall** (two tables with chairs, where the garrison eats and rests) and a **kitchen** (a fueled stove and a food shelf); the keep always has a **storeroom** (four shelves). Every room has a floor (Imperial granite tile, Choir sterile tile), and the keep's yard is paved (granite flagstone, Choir metal tile).
+- **Loot that fits.** The storeroom holds the power's stores: the Empire's silver, gold, medicine, components, plasteel and survival packs; the Choir's steel, plasteel, components (a spacer one or two), chemfuel, medicine and basic subcores. The kitchen holds simple meals and raw rice (Empire) or potatoes (Choir); an armory, if the site has one, a few of the power's guns. Bigger sites hold more (×0.5 to ×2 by budget).
 
 | Site | Site grid | Gates | Budget | From stage | Objective | Destroying it |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -237,6 +237,14 @@ console, so the quest couldn't be won. Every site is now a compound with a keep 
 - [ ] 5. An intel quest's site (1j.5) and a liberation (1c) generate the same way, and destroying the objective
       ends the quest in success.
 - [ ] 6. Save on a site map and reload: the shield state and the keep's garrison carry over, with no errors.
+- [ ] 7. (Second 2026-12-05 run: "no floor, living room or kitchen", no loot; the outpost's console still didn't spawn.)
+      **Crisis: generate site** → Imperial forward outpost: the log line ends "1 objective(s), N stacks of loot" with
+      no "placed one in the keep" warning and no "the game didn't spawn" warning. The command room's console faces the
+      door. Rooms have tile floors and the keep's yard is paved. The compound has a mess hall (two tables, eight
+      chairs) and a kitchen (stove, shelf of meals and rice); the keep has a storeroom with silver, gold, medicine,
+      components, plasteel and survival packs on its shelves.
+- [ ] 8. The same for a Choir site: sterile tile and metal floors; the storeroom holds steel, plasteel, components,
+      chemfuel, medicine and subcores; the kitchen meals and potatoes.
 
 **Send Claude Code:** pass or fail for each, the Player.log, and screenshots of a site from above.
 

@@ -77,6 +77,10 @@ public static class SiteStamper
         Stamp(map, plan.Outer.Plan, origin, null, archetype.label, empire, roads: true, palette, outerSpawned);
         var keepOrigin = At(origin, plan.Keep.At);
         var objectives = Stamp(map, plan.Keep.Plan, keepOrigin, archetype.objectiveThing, archetype.label, empire, roads: false, palette);
+        SiteFurnishing.Floors(map, plan.Outer.Plan, origin, archetype.power, yard: false);
+        SiteFurnishing.Floors(map, plan.Keep.Plan, keepOrigin, archetype.power, yard: true);
+        var loot = SiteFurnishing.Loot(map, plan.Outer.Plan, origin, archetype.power, plan.Outer.Plan.Budget)
+            + SiteFurnishing.Loot(map, plan.Keep.Plan, keepOrigin, archetype.power, plan.Outer.Plan.Budget + plan.Keep.Plan.Budget);
         if (objectives.Count == 0 && archetype.objectiveThing is { } goalDef)
         {
             // Never an unwinnable site: the objective goes in the keep's objective room (or the keep's centre) anyway.
@@ -116,7 +120,7 @@ public static class SiteStamper
             Log.Message($"[Rim Chronicles] {archetype.label} generated: seed {seed}, attempt {attempts}{(plan.Fallback ? " (fixed layout)" : "")}, "
                 + $"compound {plan.Outer.Plan.Pieces.Count} pieces and keep {plan.Keep.Plan.Pieces.Count}, {plan.Gates} gates, "
                 + $"garrisons {plan.Outer.Plan.DefenderPoints:0}/{plan.Keep.Plan.DefenderPoints:0}, {(plan.Shielded ? $"{shields.Count} shield buildings" : "no shield")}, "
-                + $"{objectives.Count} objective(s).");
+                + $"{objectives.Count} objective(s), {loot} stacks of loot.");
         }
     }
 

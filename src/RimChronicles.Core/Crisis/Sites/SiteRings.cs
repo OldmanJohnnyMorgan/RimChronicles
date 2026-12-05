@@ -92,10 +92,12 @@ public static class SiteRings
     public static int OuterSize(int archetypeSize) => Math.Clamp(archetypeSize + OuterGrowth, MinOuter, MaxOuter);
 
     /// <summary>The compound: the archetype's gates, optional pieces and defenses; its required pieces but the barracks
-    /// (its deepest piece is one), plus the shield piece on a shielded site.</summary>
+    /// (its deepest piece is one), a mess hall and a kitchen, plus the shield piece on a shielded site.</summary>
     public static SiteArchetype Outer(SiteArchetype a, float budget)
     {
         var required = a.Required.Where(r => r.Tag != SiteTags.Barracks).ToList();
+        required.Add(new PieceRequest(SiteLoot.MessHall)); // where the garrison eats and rests (playtest 2026-12-05)
+        required.Add(new PieceRequest(SiteLoot.Kitchen));
         if (IsShielded(a))
         {
             required.Add(new PieceRequest(ShieldTag));
@@ -109,11 +111,11 @@ public static class SiteRings
         };
     }
 
-    /// <summary>The keep: the objective room and a barracks, with a power yard when the objective room needs power
-    /// (a ring's conduits don't cross into another).</summary>
+    /// <summary>The keep: the objective room, a barracks and the storeroom, with a power yard when the objective room
+    /// needs power (a ring's conduits don't cross into another).</summary>
     public static SiteArchetype Keep(SiteArchetype a, float budget, IReadOnlyList<PieceSource> pieces)
     {
-        var required = new List<PieceRequest> { new(SiteTags.Barracks) };
+        var required = new List<PieceRequest> { new(SiteTags.Barracks), new(SiteLoot.Storeroom) }; // the stores, behind the keep's walls
         if (pieces.Any(p => p.Meta.Tags.Contains(a.ObjectiveTag) && p.Meta.NeedsPower))
         {
             required.Add(new PieceRequest(SiteTags.Power));

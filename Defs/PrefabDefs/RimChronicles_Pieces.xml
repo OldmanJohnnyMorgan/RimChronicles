@@ -251,8 +251,11 @@
       <Door>
         <position>(4, 0, 0)</position>
       </Door>
+      <!-- Facing the door (playtest 2026-12-05): facing north, its operator spot was in the back wall, and vanilla
+           silently refused to spawn it. -->
       <CommsConsole>
         <position>(4, 0, 4)</position>
+        <relativeRotation>Opposite</relativeRotation>
       </CommsConsole>
       <TorchLamp>
         <position>(1, 0, 1)</position>
@@ -380,6 +383,128 @@
     <modExtensions>
       <li Class="RimChronicles.Game.Crisis.Pieces.PieceExtension">
         <tags><li>Room</li><li>Armory</li></tags>
+        <doorSides><li>South</li></doorSides>
+      </li>
+    </modExtensions>
+  </PrefabDef>
+
+  <!-- Playtest 2026-12-05 ("no floor, living room or kitchen"): where a site's garrison eats and rests. Two tables
+       with chairs on both sides, a lane down the middle from the door. Shared by both powers. -->
+  <PrefabDef>
+    <defName>RimChronicles_Piece_MessHall</defName>
+    <size>(9,7)</size>
+    <things>
+      <Wall>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,6,8,6)</li>
+          <li>(0,1,0,5)</li>
+          <li>(8,1,8,5)</li>
+        </rects>
+      </Wall>
+      <Door>
+        <position>(4, 0, 0)</position>
+      </Door>
+      <Table2x2c>
+        <positions>
+          <li>(2, 0, 3)</li>
+          <li>(6, 0, 3)</li>
+        </positions>
+      </Table2x2c>
+      <DiningChair>
+        <positions>
+          <li>(2, 0, 2)</li>
+          <li>(3, 0, 2)</li>
+          <li>(6, 0, 2)</li>
+          <li>(7, 0, 2)</li>
+        </positions>
+      </DiningChair>
+      <DiningChair>
+        <positions>
+          <li>(2, 0, 5)</li>
+          <li>(3, 0, 5)</li>
+          <li>(6, 0, 5)</li>
+          <li>(7, 0, 5)</li>
+        </positions>
+        <relativeRotation>Opposite</relativeRotation>
+      </DiningChair>
+      <TorchLamp>
+        <position>(1, 0, 1)</position>
+      </TorchLamp>
+    </things>
+    <modExtensions>
+      <li Class="RimChronicles.Game.Crisis.Pieces.PieceExtension">
+        <tags><li>Room</li><li>MessHall</li></tags>
+        <doorSides><li>South</li></doorSides>
+      </li>
+    </modExtensions>
+  </PrefabDef>
+
+  <!-- The kitchen: a fueled stove on the back wall (its cook stands in front of it) and a shelf of food. -->
+  <PrefabDef>
+    <defName>RimChronicles_Piece_Kitchen</defName>
+    <size>(7,6)</size>
+    <things>
+      <Wall>
+        <rects>
+          <li>(0,0,2,0)</li>
+          <li>(4,0,6,0)</li>
+          <li>(0,5,6,5)</li>
+          <li>(0,1,0,4)</li>
+          <li>(6,1,6,4)</li>
+        </rects>
+      </Wall>
+      <Door>
+        <position>(3, 0, 0)</position>
+      </Door>
+      <FueledStove>
+        <position>(3, 0, 4)</position>
+      </FueledStove>
+      <Shelf>
+        <position>(1, 0, 1)</position>
+      </Shelf>
+      <TorchLamp>
+        <position>(5, 0, 1)</position>
+      </TorchLamp>
+    </things>
+    <modExtensions>
+      <li Class="RimChronicles.Game.Crisis.Pieces.PieceExtension">
+        <tags><li>Room</li><li>Kitchen</li></tags>
+        <doorSides><li>South</li></doorSides>
+      </li>
+    </modExtensions>
+  </PrefabDef>
+
+  <!-- The keep's storeroom: four shelves of the power's stores, a lane from the door between them. -->
+  <PrefabDef>
+    <defName>RimChronicles_Piece_Storeroom</defName>
+    <size>(7,6)</size>
+    <things>
+      <Wall>
+        <rects>
+          <li>(0,0,2,0)</li>
+          <li>(4,0,6,0)</li>
+          <li>(0,5,6,5)</li>
+          <li>(0,1,0,4)</li>
+          <li>(6,1,6,4)</li>
+        </rects>
+      </Wall>
+      <Door>
+        <position>(3, 0, 0)</position>
+      </Door>
+      <Shelf>
+        <positions>
+          <li>(1, 0, 2)</li>
+          <li>(4, 0, 2)</li>
+          <li>(1, 0, 4)</li>
+          <li>(4, 0, 4)</li>
+        </positions>
+      </Shelf>
+    </things>
+    <modExtensions>
+      <li Class="RimChronicles.Game.Crisis.Pieces.PieceExtension">
+        <tags><li>Room</li><li>Storeroom</li></tags>
         <doorSides><li>South</li></doorSides>
       </li>
     </modExtensions>
