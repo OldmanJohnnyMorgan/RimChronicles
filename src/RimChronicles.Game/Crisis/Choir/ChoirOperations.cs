@@ -11,6 +11,7 @@ using RimChronicles.Game.Crisis.Units;
 using RimChronicles.Game.Engine;
 using RimWorld;
 using Verse;
+using Verse.AI;
 using Verse.AI.Group;
 
 namespace RimChronicles.Game.Crisis.Choir;
@@ -113,7 +114,7 @@ public static class ChoirOperations
         foreach (var (mech, i) in tunnelers.Select((m, i) => (m, i)))
         {
             var near = targets.Count > 0 ? targets[i % targets.Count] : entry;
-            if (BurrowSpot(map, near, 2, 6) is { } spot)
+            if (BreachSpot(map, near, entry) is { } spot)
             {
                 tunnels.Add(Burrow(mech, spot, map));
             }
@@ -377,8 +378,16 @@ public static class ChoirOperations
         return true;
     }
 
-    private static IntVec3? BurrowSpot(Map map, IntVec3 near, float min, float max) =>
-        Core.Choir.Burrowing.Spot(new Cell(near.x, near.z), DropCells(map, near, max, pods: false), min, max) is { } c ? new IntVec3(c.X, 0, c.Z) : null;
+    /// <summary>A tunneler's cell 2–6 from <paramref name="near"/>, behind the colony's walls if there is one (no way to
+    /// it from <paramref name="entry"/> without breaking a wall or a closed door).</summary>
+    private static IntVec3? BreachSpot(Map map, IntVec3 near, IntVec3 entry)
+    {
+        var cells = DropCells(map, near, 6, pods: false)
+            .Select(c => c.Standable && !map.reachability.CanReach(entry, new IntVec3(c.Cell.X, 0, c.Cell.Z), PathEndMode.OnCell, TraverseMode.NoPassClosedDoors)
+                ? c with { Behind = true } : c)
+            .ToList();
+        return Core.Choir.Burrowing.BreachSpot(new Cell(near.x, near.z), cells) is { } spot ? new IntVec3(spot.X, 0, spot.Z) : null;
+    }
 
     /// <summary>The cells around <paramref name="near"/>, as Core's arrival rules read them. For drop pods a cell must
     /// take a pod; for a tunnel, only be standable (Core keeps tunnels out from under overhead mountain).</summary>

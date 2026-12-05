@@ -427,7 +427,7 @@ A score of 1,500 is the reference, for example 8 fighters in fair gear with a fe
 
 | Operation | Unlocks at | Weight | Cooldown | Shape |
 | --- | --- | --- | --- | --- |
-| ProbingRaid | Probing | 3 | none | A small force tests the defences for about 6 game hours (15,000 ticks), then pulls back. Its scouts note the doors they see; only what the ones who get away saw is reported (see *Scouting* below) |
+| ProbingRaid | Probing | 3 | none | A small force tests the defences for about 6 game hours (15,000 ticks), then pulls back. Its scouts circle the colony just outside its edge rather than assault it, and fight only what comes within about 22 cells; they note the doors they see; only what the ones who get away saw is reported (see *Scouting* below) |
 | Breach | Reclamation | 2 | 10 days | Breachers use frag grenades on the walls and EMP on the turrets; the main force follows |
 | PsychicAssault | Reclamation | 2 | 10 days | Psykers attack behind a Praetorian escort |
 | Retrieval | Reclamation | 3 | 12 days | Only while you hold an Imperial captive or defector. A strike force drops in to free the captive, or to kill the defector. |
@@ -609,7 +609,7 @@ Oppose the Choir and it comes for you exactly the way the Empire does: the same 
 | Choir operation | Mirrors | Unlocks at | Weight | Cooldown | What it does |
 | --- | --- | --- | --- | --- | --- |
 | ProbingSwarm | ProbingRaid | Probing | 3 | none | A light swarm tests your defences and reports back |
-| TunnelBreach | Breach | Reclamation | 2 | 10 days | Tunnelers come up under the walls and turrets; the line follows |
+| TunnelBreach | Breach | Reclamation | 2 | 10 days | Tunnelers come up beside the turrets (else the walls), behind the walls where there's room inside; the line follows |
 | TheHum | PsychicAssault | Reclamation | 2 | 10 days | Resonators drop 18–34 cells from the colony and hum while the mechanitors attack |
 | Retrieval | Retrieval | Reclamation | 3 | 12 days | Burrows up beside a Choir captive or defector you hold |
 | ClusterSiege | SiegeWithBombardment | War | 2 | 20 days | A mech cluster drops near the colony and grows into a siege |
@@ -900,7 +900,7 @@ In RimWorld, a *lord* is the group brain that runs a raid. It moves through *toi
 
 **How results count.** A loss threshold counts as *repelled*, and *Abandoned* counts as *aborted*. Anything else counts as *succeeded*: a probe running out its timer, a hunt that downs its target, a retrieval that frees its captive. If the lord disappears without ending properly (everyone dead, downed or gone), it counts as repelled. Two repelled operations move the crisis from Probing to Reclamation; a probe that leaves on its timer doesn't count.
 
-**Scouting.** A probing raid or swarm only learns what its scouts see and bring home. Each scout notes the doors and traps it can see (within 20 cells, with nothing blocking the view, every 250 ticks), and only what scouts who got off the map alive saw goes into the report; a downed scout carried off by a comrade counts. Kill or capture the whole probe and it learns nothing: the power keeps its older report, if it had one. A probe whose escaped scouts got close (saw a door or a trap) replaces the old report.
+**Scouting.** A probing raid or swarm only learns what its scouts see and bring home. Its scouts walk a ring of 8 points round the colony, **10** cells beyond its edge (the 90th-percentile distance of its buildings from its centre; at least 18 cells out), starting at the point nearest where they came in, half going one way round and half the other, moving on every **1,250** ticks (about a lap and a half in the 6 hours). They never trash buildings or dig; they shoot only what comes within about 22 cells. The Choir's mechanitors keep to their posts behind the mechs. Each scout notes the doors and traps it can see (within 20 cells, with nothing blocking the view, every 250 ticks), and only what scouts who got off the map alive saw goes into the report; a downed scout carried off by a comrade counts. Kill or capture the whole probe and it learns nothing: the power keeps its older report, if it had one. A probe whose escaped scouts got close (saw a door or a trap) replaces the old report.
 
 The report holds:
 

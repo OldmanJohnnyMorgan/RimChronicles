@@ -222,6 +222,17 @@ public class ChoirOperationTests
     }
 
     [Fact]
+    public void TunnelBreach_ComesUpBehindTheWalls_WhenItCan()
+    {
+        var target = new Cell(0, 0);
+        var outside = new DropCell(new Cell(2, 0), RoofKind.None, true);
+        var inside = new DropCell(new Cell(-4, 0), RoofKind.None, true, Behind: true);
+        Assert.Equal(new Cell(-4, 0), Burrowing.BreachSpot(target, [outside, inside]));
+        Assert.Equal(new Cell(2, 0), Burrowing.BreachSpot(target, [outside])); // an open colony: the nearest cell
+        Assert.Null(Burrowing.BreachSpot(target, [inside with { Roof = RoofKind.Thick }])); // never under the mountain
+    }
+
+    [Fact]
     public void Burrowing_SpreadsItsTunnels()
     {
         var cells = Enumerable.Range(3, 10).Select(x => new DropCell(new Cell(x, 0), RoofKind.None, true)).ToList();

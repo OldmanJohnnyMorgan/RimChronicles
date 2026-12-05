@@ -1,3 +1,4 @@
+using RimChronicles.Core.Crisis.Pieces;
 using RimChronicles.Core.Crisis;
 using RimChronicles.Core.Persistence;
 using RimChronicles.Tests.TestSupport;
@@ -175,5 +176,39 @@ public class ScoutingTests
         Assert.Contains("never set it off", text);
         Assert.DoesNotContain("camp will face", text);
         Assert.Contains("cluster drops", ScoutText.KillBoxWarning(choir: true));
+    }
+
+    // ---- the scouts' route (playtest 2026-12-05)
+
+    [Fact]
+    public void TheRing_RunsJustOutsideTheColony_AndInsideTheMap()
+    {
+        var centre = new Cell(100, 100);
+        var buildings = Enumerable.Range(0, 20).Select(i => new Cell(100 + i, 100)).ToList();
+        var radius = ScoutRoute.Radius(centre, buildings);
+        Assert.Equal(18 + ScoutRoute.Margin, radius); // the 90th-percentile building, not the farthest
+        Assert.Equal(ScoutRoute.MinRadius, ScoutRoute.Radius(centre, []));
+
+        var ring = ScoutRoute.Ring(centre, radius, 250, 250);
+        Assert.Equal(ScoutRoute.Points, ring.Count);
+        Assert.Equal(new Cell(128, 100), ring[0]);
+        Assert.All(ring, p => Assert.InRange(Math.Sqrt(Math.Pow(p.X - 100, 2) + Math.Pow(p.Z - 100, 2)), radius - 1, radius + 1));
+
+        var edge = ScoutRoute.Ring(new Cell(5, 5), 30, 250, 250);
+        Assert.All(edge, p => Assert.True(p.X >= ScoutRoute.EdgeGap && p.Z >= ScoutRoute.EdgeGap));
+    }
+
+    [Fact]
+    public void ScoutsStartWhereTheyCameIn_AndSplitBothWaysRound()
+    {
+        var ring = ScoutRoute.Ring(new Cell(100, 100), 30, 250, 250);
+        var start = ScoutRoute.Nearest(ring, new Cell(100, 0)); // came in from the south
+        Assert.Equal(new Cell(100, 70), ring[start]);
+
+        Assert.Equal(start, ScoutRoute.Leg(0, 0, start));
+        Assert.Equal(start, ScoutRoute.Leg(1, ScoutRoute.LegTicks - 1, start));
+        Assert.Equal((start + 1) % ScoutRoute.Points, ScoutRoute.Leg(0, ScoutRoute.LegTicks, start));
+        Assert.Equal((start + ScoutRoute.Points - 1) % ScoutRoute.Points, ScoutRoute.Leg(1, ScoutRoute.LegTicks, start));
+        Assert.Equal(start, ScoutRoute.Leg(2, ScoutRoute.LegTicks * ScoutRoute.Points, start)); // a full lap
     }
 }

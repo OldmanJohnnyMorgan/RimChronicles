@@ -195,6 +195,13 @@ public static class Burrowing
             .Select(x => (Cell?)x.Cell)
             .FirstOrDefault();
 
+    /// <summary>
+    /// A tunnel breach's cell (playtest 2026-12-05): behind the colony's walls if any candidate is, so the tunnelers break
+    /// in rather than come up outside and hammer the wall; else the nearest, as <see cref="Spot"/>.
+    /// </summary>
+    public static Cell? BreachSpot(Cell target, IReadOnlyCollection<DropCell> cells, float minDist = 2, float maxDist = 6) =>
+        Spot(target, cells.Where(c => c.Behind), minDist, maxDist) ?? Spot(target, cells, minDist, maxDist);
+
     /// <summary>Up to <paramref name="count"/> different cells, each at least two apart, so tunnels don't stack.</summary>
     public static IReadOnlyList<Cell> Spots(Cell target, IReadOnlyList<DropCell> cells, int count, float minDist = 3, float maxDist = 12)
     {

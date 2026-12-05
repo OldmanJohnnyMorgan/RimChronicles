@@ -13,8 +13,9 @@ public enum RoofKind
     Thick,
 }
 
-/// <summary>A cell a drop pod could land on, as the game reads it.</summary>
-public sealed record DropCell(Cell Cell, RoofKind Roof, bool Standable, bool Fogged = false);
+/// <summary>A cell a drop pod could land on, as the game reads it. <paramref name="Behind"/>: walled off from where the
+/// attackers came in (no way there without breaking a wall or a closed door), for a tunnel breach.</summary>
+public sealed record DropCell(Cell Cell, RoofKind Roof, bool Standable, bool Fogged = false, bool Behind = false);
 
 /// <summary>Shared tactics for every operation (crisis spec §5.2) and the drop-pod rule (fairness rule 3).</summary>
 public static class Tactics

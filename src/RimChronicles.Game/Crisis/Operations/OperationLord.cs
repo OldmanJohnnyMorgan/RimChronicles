@@ -2,6 +2,7 @@ using RimChronicles.Core.Crisis;
 using RimChronicles.Core.Powers;
 using RimChronicles.Core.Crisis.Battle;
 using RimChronicles.Core.Crisis.Operations;
+using RimChronicles.Core.Crisis.Pieces;
 using RimChronicles.Core.Crisis.Siege;
 using RimChronicles.Core.Crisis.Units;
 using RimChronicles.Game.Crisis.Captives;
@@ -196,6 +197,7 @@ public sealed class LordJob_RcOperation : LordJob, ILordAvoidTraps
                 PhaseKind.Travel => new LordToil_RcTravel(siege?.spot ?? cluster?.spot ?? staging),
                 PhaseKind.Siege => cluster is not null ? new Choir.LordToil_RcClusterSiege() : new LordToil_RcSiege(),
                 PhaseKind.Retrieve => new LordToil_RcRetrieve(),
+                PhaseKind.Probe => new LordToil_RcProbe(),
                 PhaseKind.Assault when breachWalls == 1 => new LordToil_RcBreach(),
                 _ => new LordToil_RcAssault(),
             };
@@ -302,7 +304,7 @@ public sealed class LordJob_RcOperation : LordJob, ILordAvoidTraps
         if (Find.TickManager.TicksGame % ScoutTicks == 0 && Map is { } here)
         {
             TrapKnowledge.Refresh(here); // the troops know what their scouts reported
-            if (scouting && lord.CurLordToil is LordToil_RcAssault)
+            if (scouting && lord.CurLordToil is LordToil_RcProbe or LordToil_RcAssault)
             {
                 Look();
             }
@@ -668,6 +670,83 @@ public sealed class LordToil_RcAssault : LordToil
     }
 }
 
+/// <summary>
+/// A probe (playtest 2026-12-05): its scouts circle the colony on <see cref="ScoutRoute"/>'s ring, just outside its edge,
+/// so they see its doors and traps, and shoot only what comes close. Under the assault's orders they wandered, then stood
+/// hammering the first wall they reached. The Choir's mechanitors keep their commander AI behind the mechs.
+/// </summary>
+public sealed class LordToil_RcProbe : LordToil
+{
+    private const int RefreshTicks = 250;
+
+    private IReadOnlyList<IntVec3>? _ring;
+    private int _start;
+
+    public LordToil_RcProbe()
+    {
+        useAvoidGrid = true;
+    }
+
+    public override bool AllowSatisfyLongNeeds => false;
+
+    public override void UpdateAllDuties()
+    {
+        if (lord.LordJob is not LordJob_RcOperation job || lord.Map is not { } map)
+        {
+            return;
+        }
+
+        var ring = Ring(map, job.staging);
+        if (job.IsChoir)
+        {
+            Choir.ChoirCommand.UpdateDuties(lord, job, null, mech => Duty(ring, mech));
+            return;
+        }
+
+        foreach (var pawn in lord.ownedPawns.Where(p => p.mindState is not null))
+        {
+            pawn.mindState.duty = Duty(ring, pawn);
+        }
+    }
+
+    /// <summary>A new leg every <see cref="ScoutRoute.LegTicks"/>: the duties move on to the next ring point.</summary>
+    public override void LordToilTick()
+    {
+        if (Find.TickManager.TicksGame % RefreshTicks == 0)
+        {
+            UpdateAllDuties();
+        }
+    }
+
+    private PawnDuty Duty(IReadOnlyList<IntVec3> ring, Pawn pawn)
+    {
+        var index = lord.ownedPawns.IndexOf(pawn);
+        return new PawnDuty(CrisisDefs.RimChronicles_Scout, ring[ScoutRoute.Leg(Math.Max(0, index), lord.ticksInToil, _start, ring.Count)]);
+    }
+
+    /// <summary>The ring round the colony, each point moved to a nearby cell the scouts can stand on and reach (worked
+    /// out once a probe; again after a load).</summary>
+    private IReadOnlyList<IntVec3> Ring(Map map, IntVec3 entry)
+    {
+        if (_ring is not null)
+        {
+            return _ring;
+        }
+
+        var centre = Choir.ChoirOperations.ColonyCentre(map);
+        var c = new Cell(centre.x, centre.z);
+        var buildings = map.listerBuildings.allBuildingsColonist.Select(b => new Cell(b.Position.x, b.Position.z)).ToList();
+        var points = ScoutRoute.Ring(c, ScoutRoute.Radius(c, buildings), map.Size.x, map.Size.z);
+        _ring = points.Select(p => new IntVec3(p.X, 0, p.Z))
+            .Select(p => CellFinder.TryFindRandomCellNear(p, map, 8,
+                x => x.Standable(map) && !x.Fogged(map) && map.reachability.CanReach(entry, x, PathEndMode.OnCell, TraverseMode.NoPassClosedDoors),
+                out var cell) ? cell : p)
+            .ToList();
+        _start = ScoutRoute.Nearest(points, new Cell(entry.x, entry.z));
+        return _ring;
+    }
+}
+
 /// <summary>The retreat: everyone leaves the map, and downed crisis units are carried off where no colonist is close
 /// (crisis spec §5.2: "carry off their downed when retreating if safe, so captures aren't free").</summary>
 public sealed class LordToil_RcRetreat() : LordToil_ExitMap(LocomotionUrgency.Jog, canDig: false, interruptCurrentJob: true)
@@ -758,6 +837,9 @@ public static class CrisisDefs
 
     /// <summary>A Choir mechanitor's duty (W7): hold and shoot from the spot the commander AI picks.</summary>
     public static DutyDef RimChronicles_Command = null!;
+
+    /// <summary>A probe's scout (playtest 2026-12-05): circle the colony looking, fight only what comes close.</summary>
+    public static DutyDef RimChronicles_Scout = null!;
 
     static CrisisDefs() => DefOfHelper.EnsureInitializedInCtor(typeof(CrisisDefs));
 }
