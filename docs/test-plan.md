@@ -218,6 +218,26 @@ in; interrogation was an Imperial-only checkbox and nothing happened for a Choir
 
 **Send Claude Code:** pass or fail for each, and any red error text.
 
+### 1k. Sites as small Citadels, 2026-12-05
+
+Your 2026-12-05 game: the Choir cluster outpost fell back to the fixed layout, and its command room had no comms
+console, so the quest couldn't be won. Every site is now a compound with a keep inside.
+
+- [ ] 1. **Crisis: batch sites**: every archetype reports "50/50 plan cleanly" and 0 fallbacks. If any doesn't, send
+      the log lines it writes (they list the problems and the piece tags loaded).
+- [ ] 2. **Crisis: generate site** → Choir cluster outpost (the site's own seed): two rings of walls, the comms
+      console in the keep, and a log line "… 1 objective(s)". No shield on an outpost.
+- [ ] 3. Walk a colonist through a compound gate: a message "the keep's garrison is coming out to meet you", and
+      the keep's garrison leaves the keep and attacks.
+- [ ] 4. **Crisis: generate site** → Resonator (or Psychic Relay): a shield resonator (relay) stands in the compound.
+      Shoot the resonator in the keep: it barely takes damage. Destroy the shield piece's buildings: a message says
+      the objective is no longer shielded, and it now takes full damage. Destroying it sends the usual letter.
+- [ ] 5. An intel quest's site (1j.5) and a liberation (1c) generate the same way, and destroying the objective
+      ends the quest in success.
+- [ ] 6. Save on a site map and reload: the shield state and the keep's garrison carry over, with no errors.
+
+**Send Claude Code:** pass or fail for each, the Player.log, and screenshots of a site from above.
+
 ---
 
 ## Part 2: the video feature

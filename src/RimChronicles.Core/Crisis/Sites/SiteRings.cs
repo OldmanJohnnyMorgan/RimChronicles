@@ -1,0 +1,188 @@
+using RimChronicles.Core.Crisis.Pieces;
+
+namespace RimChronicles.Core.Crisis.Sites;
+
+/// <summary>
+/// A site as a small Citadel (playtest 2026-12-05): two nested rings, each planned by <see cref="SitePlanner"/> as the
+/// Citadel's are. The outer compound holds the yard's pieces (power, emplacements, barracks and, on a shielded site,
+/// the shield piece); the keep in the hole it leaves holds the objective room and a barracks. Ring 0 is the compound,
+/// ring 1 the keep, laid on a grid of the compound's size.
+/// </summary>
+public sealed class RingedSitePlan
+{
+    public required SiteArchetype Archetype { get; init; }
+    public required IReadOnlyList<CitadelRing> Rings { get; init; }
+
+    /// <summary>Whether the keep's objective is shielded while the compound's shield piece stands.</summary>
+    public required bool Shielded { get; init; }
+
+    public CitadelRing Outer => Rings[0];
+    public CitadelRing Keep => Rings[1];
+
+    public int Width => Outer.Plan.Grid.Width;
+    public int Height => Outer.Plan.Grid.Height;
+
+    /// <summary>The objective room, in the keep.</summary>
+    public SitePlacement? Objective => Keep.Plan.Objective;
+
+    /// <summary>The compound's shield pieces: while one stands, the keep's objective is shielded.</summary>
+    public IEnumerable<SitePlacement> Shields => Outer.Plan.Pieces.Where(p => p.Has(SiteRings.ShieldTag));
+
+    public bool Fallback => Rings.Any(r => r.Plan.Fallback);
+
+    public float DefenderPoints => Rings.Sum(r => r.Plan.DefenderPoints);
+
+    public int Gates => Outer.Plan.Gates.Count;
+
+    public Side Entry => Outer.Plan.Entry;
+
+    /// <summary>Both rings as one grid: each ring's cells where its plan has them (not the hole the compound leaves).</summary>
+    public CellGrid Combined()
+    {
+        var grid = new CellGrid(Width, Height);
+        foreach (var ring in Rings)
+        {
+            var g = ring.Plan.Grid;
+            for (var x = 0; x < g.Width; x++)
+            {
+                for (var z = 0; z < g.Height; z++)
+                {
+                    var c = new Cell(x, z);
+                    var at = ring.ToMap(c);
+                    if (!g.IsReserved(c) && grid.InBounds(at))
+                    {
+                        grid[at] = g[c];
+                        if (g.Conduit(c))
+                        {
+                            grid.SetConduit(at);
+                        }
+                    }
+                }
+            }
+        }
+
+        return grid;
+    }
+}
+
+/// <summary>
+/// Splits a site archetype into its two rings and plans them (playtest 2026-12-05: "a smaller version of how the
+/// Citadel works for all location quests"). A site with a capability (relay, uplink, resonator, spire) or a holding's
+/// garrison is shielded: its compound must hold a shield piece. The keep gets <see cref="KeepShare"/> of the budget.
+/// </summary>
+public static class SiteRings
+{
+    /// <summary>The keep's side: room for the objective room, a barracks and a power yard.</summary>
+    public const int KeepSize = 32;
+
+    /// <summary>The compound is the archetype's size grown by this, and at least <see cref="MinOuter"/>.</summary>
+    public const int OuterGrowth = 20;
+
+    public const int MinOuter = 64;
+
+    public const int MaxOuter = 84;
+
+    public const float KeepShare = 0.4f;
+
+    /// <summary>The shield piece's tag: the Empire's shield relay, the Choir's shield resonator.</summary>
+    public const string ShieldTag = "Shield";
+
+    public static bool IsShielded(SiteArchetype a) => a.Capability is { Length: > 0 } || a.NeedsHolding;
+
+    public static int OuterSize(int archetypeSize) => Math.Clamp(archetypeSize + OuterGrowth, MinOuter, MaxOuter);
+
+    /// <summary>The compound: the archetype's gates, optional pieces and defenses; its required pieces but the barracks
+    /// (its deepest piece is one), plus the shield piece on a shielded site.</summary>
+    public static SiteArchetype Outer(SiteArchetype a, float budget)
+    {
+        var required = a.Required.Where(r => r.Tag != SiteTags.Barracks).ToList();
+        if (IsShielded(a))
+        {
+            required.Add(new PieceRequest(ShieldTag));
+        }
+
+        var share = budget * (1 - KeepShare);
+        return a with
+        {
+            Name = a.Name + "Compound", Width = OuterSize(a.Width), Height = OuterSize(a.Height), ObjectiveTag = SiteTags.Barracks,
+            Required = required, MinBudget = share, MaxBudget = share,
+        };
+    }
+
+    /// <summary>The keep: the objective room and a barracks, with a power yard when the objective room needs power
+    /// (a ring's conduits don't cross into another).</summary>
+    public static SiteArchetype Keep(SiteArchetype a, float budget, IReadOnlyList<PieceSource> pieces)
+    {
+        var required = new List<PieceRequest> { new(SiteTags.Barracks) };
+        if (pieces.Any(p => p.Meta.Tags.Contains(a.ObjectiveTag) && p.Meta.NeedsPower))
+        {
+            required.Add(new PieceRequest(SiteTags.Power));
+        }
+
+        var share = budget * KeepShare;
+        return a with
+        {
+            Name = a.Name + "Keep", Width = KeepSize, Height = KeepSize, Required = required, Optional = [], Gates = 1,
+            MinBudget = share, MaxBudget = share, PieceShare = 0.1f, OptionalChance = 0,
+        };
+    }
+
+    /// <summary>Plans both rings for a site made with <paramref name="points"/>: the compound around a hole, the keep in
+    /// it. Each ring tries its seeds and falls back on its own.</summary>
+    public static RingedSitePlan Plan(SiteArchetype a, IReadOnlyList<PieceSource> pieces, float points, long siteId, out int attempts)
+    {
+        var budget = a.Budget(points);
+        var outerArchetype = Outer(a, budget);
+        var keepArchetype = Keep(a, budget, pieces);
+        var keepAt = new Cell((outerArchetype.Width - KeepSize) / 2, (outerArchetype.Height - KeepSize) / 2);
+        var hole = new Rect(keepAt.X, keepAt.Z, KeepSize, KeepSize);
+        var outer = SitePlanner.PlanValid(outerArchetype, pieces, 0, siteId, out var outerAttempts, hole);
+        var keep = SitePlanner.PlanValid(keepArchetype, pieces, 0, siteId, out var keepAttempts);
+        attempts = Math.Max(outerAttempts, keepAttempts);
+        return new RingedSitePlan
+        {
+            Archetype = a,
+            Rings = [new CitadelRing(0, "compound", outer, new Cell(0, 0)), new CitadelRing(1, "keep", keep, keepAt)],
+            Shielded = IsShielded(a),
+        };
+    }
+
+    /// <summary>Each ring's validators, then over both: the keep sits in the compound's hole, the objective room is
+    /// reachable from the map edge through both rings' gates, and a shielded site has its shield piece, reachable too
+    /// (fairness rule 8).</summary>
+    public static IReadOnlyList<string> Problems(RingedSitePlan plan)
+    {
+        var problems = plan.Rings.SelectMany(r => SiteValidator.Problems(r.Plan).Select(p => $"{r.Name}: {p}")).ToList();
+        var hole = plan.Outer.Plan.Hole;
+        if (hole is not { } h || h.X != plan.Keep.At.X || h.Z != plan.Keep.At.Z || h.W != plan.Keep.Plan.Grid.Width || h.H != plan.Keep.Plan.Grid.Height)
+        {
+            problems.Add("the keep doesn't sit in the hole the compound leaves");
+        }
+
+        var grid = plan.Combined();
+        var reached = grid.Flood(grid.Border(), c => grid[c] != CellKind.Wall);
+        bool Reached(CitadelRing ring, SitePlacement piece) =>
+            piece.Cells().Select(ring.ToMap).Any(c => grid[c] != CellKind.Wall && reached[c.X, c.Z]);
+
+        if (plan.Objective is not { } objective || !objective.Has(plan.Archetype.ObjectiveTag))
+        {
+            problems.Add($"the keep has no objective room ({plan.Archetype.ObjectiveTag})");
+        }
+        else if (!Reached(plan.Keep, objective))
+        {
+            problems.Add("the objective room can't be reached from the map edge");
+        }
+
+        if (plan.Shielded && !plan.Shields.Any())
+        {
+            problems.Add("a shielded site has no shield piece");
+        }
+
+        foreach (var shield in plan.Shields.Where(s => !Reached(plan.Outer, s)))
+        {
+            problems.Add($"the shield piece at {shield.Min} can't be reached from the map edge");
+        }
+
+        return problems;
+    }
+}

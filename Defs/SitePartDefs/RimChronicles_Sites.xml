@@ -9,7 +9,7 @@
     <defName>RimChronicles_ImperialOutpost</defName>
     <label>Imperial forward outpost</label>
     <description>A small walled Imperial outpost with a comms console.</description>
-    <arrivedLetter>There is an Imperial forward outpost in this area. Its comms console is in the room deepest inside the walls.</arrivedLetter>
+    <arrivedLetter>There is an Imperial forward outpost in this area. Its comms console is in the keep, the inner ring of walls; a compound of trenches and emplacements surrounds it. The keep's garrison comes out to meet you once you're inside the compound.</arrivedLetter>
     <tags Inherit="False">
       <li>RimChronicles_ImperialOutpost</li>
     </tags>
@@ -28,7 +28,7 @@
     <defName>RimChronicles_ImperialRelaySite</defName>
     <label>Imperial psychic relay</label>
     <description>A fortified Imperial psychic relay.</description>
-    <arrivedLetter>There is an Imperial psychic relay in this area. Its core is in the chamber deepest inside the walls.</arrivedLetter>
+    <arrivedLetter>There is an Imperial psychic relay in this area. Its core is in the keep, the inner ring of walls, and a shield relay in the outer compound shields it: destroy that first. The keep's garrison comes out to meet you once you're inside the compound.</arrivedLetter>
     <tags Inherit="False">
       <li>RimChronicles_ImperialRelaySite</li>
     </tags>
@@ -47,7 +47,7 @@
     <defName>RimChronicles_ImperialUplinkSite</defName>
     <label>Imperial orbital uplink</label>
     <description>A fortified Imperial orbital uplink.</description>
-    <arrivedLetter>There is an Imperial orbital uplink in this area. The uplink console is in the station deepest inside the walls.</arrivedLetter>
+    <arrivedLetter>There is an Imperial orbital uplink in this area. The uplink console is in the keep, the inner ring of walls, and a shield relay in the outer compound shields it: destroy that first. The keep's garrison comes out to meet you once you're inside the compound.</arrivedLetter>
     <tags Inherit="False">
       <li>RimChronicles_ImperialUplinkSite</li>
     </tags>
@@ -66,7 +66,7 @@
     <defName>RimChronicles_ImperialHolding</defName>
     <label>Imperial-held settlement</label>
     <description>An Imperial garrison holding a conquered settlement.</description>
-    <arrivedLetter>An Imperial garrison holds this place. Its comms console is in the room deepest inside the walls: destroy it and the garrison's hold is broken.</arrivedLetter>
+    <arrivedLetter>An Imperial garrison holds this place. Its comms console is in the keep, the inner ring of walls: destroy it and the garrison's hold is broken. A shield relay in the outer compound shields it: destroy that first. The keep's garrison comes out to meet you once you're inside the compound.</arrivedLetter>
     <tags Inherit="False">
       <li>RimChronicles_ImperialHolding</li>
     </tags>

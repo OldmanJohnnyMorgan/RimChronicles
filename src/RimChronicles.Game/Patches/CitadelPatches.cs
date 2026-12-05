@@ -44,6 +44,11 @@ public static class CitadelKeepShieldPatch
             {
                 dinfo.SetAmount(dinfo.Amount * CitadelMaps.KeepShieldFactor);
             }
+            else if (MapComponent_RcSite.Shielded.Count > 0 && __instance is Building { Spawned: true } objective
+                     && MapComponent_RcSite.For(objective.Map) is { ShieldUp: true } site && site.Shields(objective))
+            {
+                dinfo.SetAmount(dinfo.Amount * CitadelMaps.KeepShieldFactor); // a site's keep (playtest 2026-12-05)
+            }
         }
         catch (Exception ex)
         {

@@ -37,10 +37,16 @@ public sealed class GenStep_RcSite : GenStep
         var id = NextSeed ?? (long?)parms.sitePart?.site?.ID ?? map.Tile.tileId;
         NextSeed = null;
         var points = parms.sitePart?.parms.threatPoints ?? archetype.budget.min;
-        var plan = SitePlanner.PlanValid(archetype.ToCore(), PieceLibrary.SourcesFor(archetype.power), points, id, out var attempts);
+        var pieces = PieceLibrary.SourcesFor(archetype.power);
+        var plan = SiteRings.Plan(archetype.ToCore(), pieces, points, id, out var attempts);
         if (plan.Fallback)
         {
-            Log.Warning($"[Rim Chronicles] {archetype.label}: {SitePlanner.MaxAttempts} seeded plans failed the validators; using the fixed layout.");
+            // Say why (playtest 2026-12-05: a fallback with no objective, and nothing in the log to tell what failed).
+            var why = plan.Rings.Where(r => r.Plan.Fallback).SelectMany(r => SiteValidator.Problems(
+                SitePlanner.Plan(r.Plan.Archetype, pieces, 0, SitePlanner.SeedFor(id, r.Plan.Archetype.Name), r.Plan.Hole)).Select(p => $"{r.Name}: {p}"));
+            Log.Warning($"[Rim Chronicles] {archetype.label}: {SitePlanner.MaxAttempts} seeded plans failed the validators; using the fixed layout. "
+                + $"First seed's problems: {string.Join("; ", why.DefaultIfEmpty("none"))}. Pieces for {archetype.power}: "
+                + string.Join(", ", pieces.SelectMany(p => p.Meta.Tags).GroupBy(t => t).OrderBy(g => g.Key).Select(g => $"{g.Key} {g.Count()}")) + ".");
         }
 
         SiteStamper.Generate(map, plan, archetype, empire, id, attempts);
@@ -57,30 +63,65 @@ public static class SiteStamper
     private const int RoadWidth = 1;
 
     /// <summary>Stamps the plan at the map's centre, records the site, and spawns the garrison.</summary>
-    public static void Generate(Map map, SitePlan plan, SiteArchetypeDef archetype, Faction empire, long seed, int attempts)
+    /// <summary>
+    /// Stamps a site as a small Citadel (playtest 2026-12-05): the compound, then the keep in its hole, each ring with
+    /// its own garrison. The objective is in the keep; on a shielded site the compound's shield piece shields it.
+    /// </summary>
+    public static void Generate(Map map, RingedSitePlan plan, SiteArchetypeDef archetype, Faction empire, long seed, int attempts)
     {
         var origin = new IntVec3(
-            Math.Clamp(map.Center.x - (plan.Grid.Width / 2), 0, Math.Max(0, map.Size.x - plan.Grid.Width)), 0,
-            Math.Clamp(map.Center.z - (plan.Grid.Height / 2), 0, Math.Max(0, map.Size.z - plan.Grid.Height)));
-        var objectives = Stamp(map, plan, origin, archetype.objectiveThing, archetype.label, empire, roads: true, StuffPalette.ForPower(archetype.power));
-        var centre = At(origin, plan.Ring.Centre);
-        if (MapComponent_RcSite.For(map) is { } site)
+            Math.Clamp(map.Center.x - (plan.Width / 2), 0, Math.Max(0, map.Size.x - plan.Width)), 0,
+            Math.Clamp(map.Center.z - (plan.Height / 2), 0, Math.Max(0, map.Size.z - plan.Height)));
+        var palette = StuffPalette.ForPower(archetype.power);
+        var outerSpawned = new List<Thing>();
+        Stamp(map, plan.Outer.Plan, origin, null, archetype.label, empire, roads: true, palette, outerSpawned);
+        var keepOrigin = At(origin, plan.Keep.At);
+        var objectives = Stamp(map, plan.Keep.Plan, keepOrigin, archetype.objectiveThing, archetype.label, empire, roads: false, palette);
+        if (objectives.Count == 0 && archetype.objectiveThing is { } goalDef)
         {
-            site.Set(archetype, objectives, seed);
+            // Never an unwinnable site: the objective goes in the keep's objective room (or the keep's centre) anyway.
+            var room = plan.Objective is { } goal ? At(keepOrigin, goal.Bounds.Centre) : At(keepOrigin, plan.Keep.Plan.Ring.Centre);
+            if (CellFinder.TryFindRandomCellNear(room, map, 4, c => GenAdj.OccupiedRect(c, Rot4.North, goalDef.size).All(o => o.InBounds(map) && o.Standable(map) && o.GetEdifice(map) is null), out var cell))
+            {
+                var thing = ThingMaker.MakeThing(goalDef, palette.For(goalDef));
+                thing.SetFaction(empire);
+                objectives.Add(GenSpawn.Spawn(thing, cell, map, WipeMode.Vanish));
+            }
+
+            Log.Warning($"[Rim Chronicles] {archetype.label}: the objective room had no {goalDef.label}; {(objectives.Count > 0 ? "placed one in the keep" : "found no cell for one")}.");
         }
 
-        if (plan.Objective is { } goal && !Reachable(map, origin, goal))
+        var shields = plan.Shielded
+            ? outerSpawned.Where(t => t is Building && !t.def.IsWall && t.def != ThingDefOf.Sandbags && t.def != ThingDefOf.Door && InShield(plan, origin, t.Position)).ToList()
+            : [];
+        var rings = plan.Rings.Select(r => new CellRect(origin.x + r.At.X + r.Plan.Ring.X, origin.z + r.At.Z + r.Plan.Ring.Z, r.Plan.Ring.W, r.Plan.Ring.H)).ToList();
+        var site = MapComponent_RcSite.For(map);
+        site?.Set(archetype, objectives, seed);
+        if (plan.Objective is { } objective && !Reachable(map, keepOrigin, objective))
         {
             Log.Warning($"[Rim Chronicles] {archetype.label}: the objective can't be reached from the map edge on this map (rock or water outside the site).");
         }
 
-        Garrison(map, plan, origin, archetype, empire, centre);
+        var lords = new List<Lord?>();
+        foreach (var ring in plan.Rings)
+        {
+            var at = At(origin, ring.At);
+            var centre = At(at, ring.Plan.Ring.Centre);
+            lords.Add(Garrison(map, ring.Plan, at, archetype, empire, centre, ring.Index, Math.Max(ring.Plan.Ring.W, ring.Plan.Ring.H) / 2f));
+        }
+
+        site?.SetRings(empire, rings, lords, shields);
         if (Prefs.DevMode)
         {
             Log.Message($"[Rim Chronicles] {archetype.label} generated: seed {seed}, attempt {attempts}{(plan.Fallback ? " (fixed layout)" : "")}, "
-                + $"{plan.Pieces.Count} pieces, {plan.Gates.Count} gates, budget {plan.Budget:0} ({plan.PieceCost:0} pieces, {plan.DefenderPoints:0} garrison).");
+                + $"compound {plan.Outer.Plan.Pieces.Count} pieces and keep {plan.Keep.Plan.Pieces.Count}, {plan.Gates} gates, "
+                + $"garrisons {plan.Outer.Plan.DefenderPoints:0}/{plan.Keep.Plan.DefenderPoints:0}, {(plan.Shielded ? $"{shields.Count} shield buildings" : "no shield")}, "
+                + $"{objectives.Count} objective(s).");
         }
     }
+
+    private static bool InShield(RingedSitePlan plan, IntVec3 origin, IntVec3 cell) =>
+        plan.Shields.Any(p => p.Bounds.Contains(new Cell(cell.x - origin.x, cell.z - origin.z)));
 
     public static IntVec3 At(IntVec3 origin, Cell c) => new(origin.x + c.X, 0, origin.z + c.Z);
 
@@ -89,7 +130,7 @@ public static class SiteStamper
     /// <summary>With <paramref name="roads"/>, also clears a road from each gate to the map edge (not for a ring
     /// inside another: the road would cut through the outer ring).</summary>
     public static List<Thing> Stamp(Map map, SitePlan plan, IntVec3 origin, ThingDef? objectiveThing, string label, Faction empire, bool roads,
-        StuffPalette? stuff = null)
+        StuffPalette? stuff = null, List<Thing>? allSpawned = null)
     {
         var palette = stuff ?? StuffPalette.Imperial;
         var rect = new CellRect(origin.x, origin.z, plan.Grid.Width, plan.Grid.Height).ClipInsideMap(map);
@@ -129,6 +170,7 @@ public static class SiteStamper
                 continue;
             }
 
+            allSpawned?.AddRange(spawned);
             if (placement.Role == SiteRole.Objective)
             {
                 objectives.AddRange(spawned.Where(t => t.def == objectiveThing));
@@ -213,12 +255,11 @@ public static class SiteStamper
 
     /// <summary>The garrison: the plan's defender points of the archetype's mix at the crisis stage, spread over the
     /// plan's defender spots, defending the base.</summary>
-    private static void Garrison(Map map, SitePlan plan, IntVec3 origin, SiteArchetypeDef archetype, Faction empire, IntVec3 centre)
+    private static Lord? Garrison(Map map, SitePlan plan, IntVec3 origin, SiteArchetypeDef archetype, Faction empire, IntVec3 centre, int ring, float radius)
     {
         if (archetype.power == Core.Powers.Power.Choir.Id)
         {
-            ChoirGarrison(map, plan, origin, archetype, empire, centre);
-            return;
+            return ChoirGarrison(map, plan, origin, archetype, empire, centre, ring, radius);
         }
 
         var stage = CrisisStage.Probing;
@@ -232,7 +273,7 @@ public static class SiteStamper
         var pawns = OperationSpawner.Force(ForceMix.ForSite(archetype.archetype), stage, plan.DefenderPoints, empire);
         if (pawns.Count == 0)
         {
-            return;
+            return null;
         }
 
         var spots = plan.DefenderSpots.Select(c => At(origin, c)).Where(c => c.InBounds(map) && c.Standable(map)).ToList();
@@ -242,12 +283,12 @@ public static class SiteStamper
             GenSpawn.Spawn(pawns[i], CellFinder.RandomClosewalkCellNear(spot, map, 2), map);
         }
 
-        LordMaker.MakeNewLord(empire, new LordJob_DefendBase(empire, centre, 25000), map, pawns);
+        return LordMaker.MakeNewLord(empire, new LordJob_RcGarrison(centre, radius, ring), map, pawns);
     }
 
     /// <summary>A Choir site's garrison (War in Heaven W8): the archetype's Choir mix at the Choir's crisis stage, its
     /// mechs under its mechanitors (the site's record shuts a fallen mechanitor's mechs down).</summary>
-    private static void ChoirGarrison(Map map, SitePlan plan, IntVec3 origin, SiteArchetypeDef archetype, Faction choir, IntVec3 centre)
+    private static Lord? ChoirGarrison(Map map, SitePlan plan, IntVec3 origin, SiteArchetypeDef archetype, Faction choir, IntVec3 centre, int ring, float radius)
     {
         var stage = RimChroniclesGameComponent.Current is { } component ? Choir.ChoirCrisisDriver.StageNow(component) : CrisisStage.Probing;
         stage = stage < CrisisStage.Probing ? CrisisStage.Probing : stage;
@@ -255,7 +296,7 @@ public static class SiteStamper
         var parts = Choir.ChoirForce.Build(Core.Choir.ChoirMixes.ForSite(archetype.archetype), stage, plan.DefenderPoints, choir);
         if (parts.Count == 0)
         {
-            return;
+            return null;
         }
 
         var pawns = parts.All;
@@ -266,8 +307,9 @@ public static class SiteStamper
             GenSpawn.Spawn(pawns[i], CellFinder.RandomClosewalkCellNear(spot, map, 2), map);
         }
 
-        LordMaker.MakeNewLord(choir, new LordJob_DefendBase(choir, centre, 25000), map, pawns);
+        var lord = LordMaker.MakeNewLord(choir, new LordJob_RcGarrison(centre, radius, ring), map, pawns);
         MapComponent_RcSite.For(map)?.Command(parts.Links);
+        return lord;
     }
 }
 
@@ -328,6 +370,97 @@ public sealed class MapComponent_RcSite(Map map) : MapComponent(map)
     private long _seed;
     private bool _done;
 
+    // ---- the small Citadel (playtest 2026-12-05)
+
+    private Faction? _owner;
+
+    /// <summary>The compound's and the keep's wall rectangles.</summary>
+    private List<CellRect> _rings = [];
+
+    /// <summary>Each ring's garrison (null where a ring got none).</summary>
+    private List<Lord?> _lords = [];
+
+    /// <summary>Whether colonists have been inside each ring.</summary>
+    private List<bool> _reached = [];
+
+    /// <summary>The compound's shield buildings: while one stands, the keep's objective takes a tenth of the damage.</summary>
+    private List<Thing> _shields = [];
+
+    private bool _shieldUp;
+
+    /// <summary>Sites whose shield is up, so the damage patch can skip every other map at once.</summary>
+    public static HashSet<MapComponent_RcSite> Shielded { get; } = [];
+
+    public bool ShieldUp => _shieldUp;
+
+    public IReadOnlyList<CellRect> Rings => _rings;
+
+    public void SetRings(Faction owner, List<CellRect> rings, List<Lord?> lords, List<Thing> shields)
+    {
+        _owner = owner;
+        _rings = rings;
+        _lords = lords;
+        _reached = rings.Select(_ => false).ToList();
+        _shields = shields;
+        SetShield(shields.Count > 0);
+    }
+
+    private void SetShield(bool up)
+    {
+        _shieldUp = up;
+        if (up)
+        {
+            Shielded.Add(this);
+        }
+        else
+        {
+            Shielded.Remove(this);
+        }
+    }
+
+    public override void MapRemoved() => Shielded.Remove(this);
+
+    /// <summary>An objective in the keep, shielded while the compound's shield piece stands.</summary>
+    public bool Shields(Thing thing) => _shieldUp && !_done && _objectives.Contains(thing);
+
+    private bool Choir => _archetype?.power == Core.Powers.Power.Choir.Id;
+
+    /// <summary>Every check: the shield falls with its last building, and colonists inside the compound bring the
+    /// keep's garrison out to meet them, as the Citadel's courtyard does.</summary>
+    private void CheckRings()
+    {
+        if (_shieldUp && _shields.All(t => t is null || t.Destroyed))
+        {
+            SetShield(false);
+            Messages.Message(Choir
+                    ? "The compound's shield resonator is destroyed: the keep's objective is no longer shielded."
+                    : "The compound's shield relay is destroyed: the keep's objective is no longer shielded.",
+                new LookTargets(_objectives.Where(t => t is { Destroyed: false })), MessageTypeDefOf.PositiveEvent);
+        }
+
+        if (_rings.Count == 0)
+        {
+            return;
+        }
+
+        var deepest = map.mapPawns.FreeColonistsSpawned.Where(p => !p.Downed)
+            .Select(p => Enumerable.Range(0, _rings.Count).LastOrDefault(i => _rings[i].Contains(p.Position), -1)).DefaultIfEmpty(-1).Max();
+        for (var ring = 0; ring <= deepest && ring < _reached.Count; ring++)
+        {
+            if (_reached[ring])
+            {
+                continue;
+            }
+
+            _reached[ring] = true;
+            if (ring + 1 < _lords.Count && _lords[ring + 1] is { } keep && keep.ownedPawns.Count > 0 && map.lordManager.lords.Contains(keep))
+            {
+                keep.ReceiveMemo(LordJob_RcGarrison.ReinforceMemo);
+                Messages.Message("You're inside the compound: the keep's garrison is coming out to meet you.", MessageTypeDefOf.ThreatBig);
+            }
+        }
+    }
+
     /// <summary>How many objectives the site had: a destroyed one doesn't come back from a save, so the list alone
     /// can't tell "all destroyed" from "none".</summary>
     private int _objectiveCount;
@@ -359,6 +492,8 @@ public sealed class MapComponent_RcSite(Map map) : MapComponent(map)
         {
             return;
         }
+
+        CheckRings();
 
         if (_objectives.Any(t => t is { Destroyed: false }))
         {
@@ -454,10 +589,26 @@ public sealed class MapComponent_RcSite(Map map) : MapComponent(map)
         Scribe_Values.Look(ref _seed, "rcSiteSeed");
         Scribe_Values.Look(ref _done, "rcSiteDone");
         Scribe_Values.Look(ref _objectiveCount, "rcSiteObjectiveCount");
+        Scribe_References.Look(ref _owner, "rcSiteOwner");
+        Scribe_Collections.Look(ref _rings, "rcSiteRings", LookMode.Value);
+        Scribe_Collections.Look(ref _lords, "rcSiteLords", LookMode.Reference);
+        Scribe_Collections.Look(ref _reached, "rcSiteReached", LookMode.Value);
+        Scribe_Collections.Look(ref _shields, "rcSiteShields", LookMode.Reference);
+        Scribe_Values.Look(ref _shieldUp, "rcSiteShieldUp");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             _objectives ??= [];
             _objectives.RemoveAll(t => t is null);
+            _rings ??= [];
+            _lords ??= [];
+            _reached ??= [];
+            _shields ??= [];
+            while (_reached.Count < _rings.Count)
+            {
+                _reached.Add(false);
+            }
+
+            SetShield(_shieldUp && !_done);
             _mechs ??= [];
             _commanders ??= [];
             if (_mechs.Count != _commanders.Count)

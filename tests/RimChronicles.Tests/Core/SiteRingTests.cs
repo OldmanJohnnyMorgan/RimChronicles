@@ -1,0 +1,76 @@
+using RimChronicles.Core.Crisis.Pieces;
+using RimChronicles.Core.Crisis.Sites;
+using RimChronicles.Tests.TestSupport;
+using Xunit.Abstractions;
+using Power = RimChronicles.Core.Powers.Power;
+
+namespace RimChronicles.Tests.Core;
+
+/// <summary>Every site as a small Citadel (playtest 2026-12-05): a compound and a keep, the objective in the keep.</summary>
+public class SiteRingTests(ITestOutputHelper output)
+{
+    public static TheoryData<string, string> Sites
+    {
+        get
+        {
+            var data = new TheoryData<string, string>();
+            foreach (var power in new[] { Power.Empire.Id, Power.Choir.Id })
+            {
+                foreach (var a in SiteXml.Load(power))
+                {
+                    data.Add(power, a.Name);
+                }
+            }
+
+            return data;
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(Sites))]
+    public void FiftySeeds_AtEveryBudget_EachSitePlansBothRingsCleanly(string power, string name)
+    {
+        var a = SiteXml.Get(name, power);
+        var pieces = PieceXml.For(power);
+        var failures = new List<string>();
+        foreach (var points in new[] { a.MinBudget, (a.MinBudget + a.MaxBudget) / 2, a.MaxBudget })
+        {
+            for (long id = 1; id <= 50; id++)
+            {
+                var plan = SiteRings.Plan(a, pieces, points, id, out _);
+                var problems = SiteRings.Problems(plan);
+                if (plan.Fallback || problems.Count > 0)
+                {
+                    failures.Add($"{points} #{id}{(plan.Fallback ? " fallback" : "")}: {string.Join("; ", problems)}");
+                }
+            }
+        }
+
+        output.WriteLine(string.Join("\n", failures.Take(10)));
+        Assert.True(failures.Count == 0, $"{failures.Count}/150 failed: {string.Join(" | ", failures.Take(5))}");
+    }
+
+    [Theory]
+    [MemberData(nameof(Sites))]
+    public void TheObjectiveIsInTheKeep_TheShieldInTheCompound_AndTheBudgetSplits(string power, string name)
+    {
+        var a = SiteXml.Get(name, power);
+        var plan = SiteRings.Plan(a, PieceXml.For(power), a.MaxBudget, 7, out _);
+        Assert.True(plan.Objective!.Has(a.ObjectiveTag));
+        Assert.Contains(plan.Keep.Plan.Pieces, p => p.Has(SiteTags.Barracks));
+        Assert.DoesNotContain(plan.Keep.Plan.Pieces, p => p.Has(SiteRings.ShieldTag));
+        Assert.Equal(a.Capability is { Length: > 0 } || a.NeedsHolding, plan.Shielded);
+        Assert.Equal(plan.Shielded, plan.Shields.Any());
+        Assert.InRange(plan.Width, SiteRings.MinOuter, SiteRings.MaxOuter);
+        Assert.Equal(a.MaxBudget * SiteRings.KeepShare, plan.Keep.Plan.Budget, 0.01f);
+        Assert.Equal(a.MaxBudget * (1 - SiteRings.KeepShare), plan.Outer.Plan.Budget, 0.01f);
+        Assert.True(plan.Keep.Plan.DefenderPoints > 0 && plan.Outer.Plan.DefenderPoints > 0, "each ring gets a garrison");
+    }
+
+    [Fact]
+    public void OnlyTheSitesThatKnockSomethingOut_OrHoldATown_AreShielded()
+    {
+        var all = SiteXml.Load(Power.Empire.Id).Concat(SiteXml.Load(Power.Choir.Id)).ToList();
+        Assert.Equal(["ClusterOutpost", "ForwardOutpost"], all.Where(a => !SiteRings.IsShielded(a)).Select(a => a.Name).Order().ToArray());
+    }
+}

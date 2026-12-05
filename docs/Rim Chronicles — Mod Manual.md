@@ -515,9 +515,16 @@ The Choir's captives give the Choir's intel, one for one:
 
 ### Imperial sites
 
-Sites are generated from hand-built rooms. The objective room is placed deepest from the gates, required pieces go in first, then optional ones by weight within the budget. Every site is seeded from its world-object ID, so the same site always generates the same map. Each one passes a reachability check from the map edge.
+Sites are generated from hand-built rooms. Every site is seeded from its world-object ID, so the same site always generates the same map. Each one passes a reachability check from the map edge.
 
-| Site | Map grid | Gates | Budget | From stage | Objective | Destroying it |
+**Every site is a small Citadel** (Imperial and Choir alike): two rings of walls, each planned like a Citadel ring.
+
+- **The compound** (the outer ring, 64–84 cells across: the site's grid below plus 20) holds the site's power, emplacements, optional pieces and a barracks, with the site's gates. It gets 60% of the budget and its own garrison, which holds the yard.
+- **The keep** (32×32, in the middle, one gate) holds the objective room and a barracks, plus a power yard when the objective needs power. It gets 40% of the budget and its own garrison. **Once a colonist is inside the compound, the keep's garrison comes out to meet you**, as the Citadel courtyard's does.
+- **The shield.** A site that knocks something out (relay, uplink, resonator, spire) or holds a town has a shield piece in the compound: the Empire's shield relay, the Choir's shield resonator. While any of its buildings stands, the objective takes a tenth of the damage. The outposts have no shield.
+- **Never unwinnable.** If the objective room's building didn't spawn, one is placed in the keep anyway, and the log says so.
+
+| Site | Site grid | Gates | Budget | From stage | Objective | Destroying it |
 | --- | --- | --- | --- | --- | --- | --- |
 | Forward Outpost | 40×40 | 1 | 600–2,500 | Probing | Comms console | Cuts the Empire's eyes on the colony |
 | Psychic Relay | 52×52 | 2 | 1,500–5,000 | Reclamation | Relay core | Weakens Imperial psykers for 15 days, and removes one Citadel relay |
@@ -658,12 +665,14 @@ Oppose the Choir and it comes for you exactly the way the Empire does: the same 
 
 ### Choir sites and the Cathedral
 
-| Site | Map grid | Budget | From stage | Destroying it |
+| Site | Site grid | Budget | From stage | Destroying it |
 | --- | --- | --- | --- | --- |
 | Cluster Outpost | 40×40 | 600–2,500 | Probing | Its comms console blinds the Choir to the colony |
 | Resonator | 52×52 | 1,500–5,000 | Reclamation | Silences the hum for 15 days, and removes one Cathedral resonator |
 | Signal Spire | 52×52 | 1,500–5,000 | Reclamation | Stops cluster drops for 15 days, and removes the Cathedral spire |
 | Choir-held town | 52×52 | 1,200–4,500 | Reclamation | Hands a conquered town back to its people |
+
+Choir sites are small Citadels too, as above: a compound and a keep, the resonator, spire and held town shielded by a shield resonator.
 
 **The Cathedral** is the Choir's capital. It uses the Citadel's generator and rules, with three rings: **outer works**, **cloister** and **sanctum**. The cloister's resonator chambers shield the sanctum the way the courtyard relays shield the keep. The First Voice waits in the sanctum. The capital becomes the Cathedral once the Choir crisis reaches War or the Finale and the Choir is hostile.
 
@@ -1041,12 +1050,13 @@ The Choir has 8 pieces of its own: cluster nest (5×5), cluster mortar (5×5), c
 
 ### How a site is built
 
+0. **Split into two rings:** the compound around a 32×32 hole, and the keep in it. Each ring goes through the steps below on its own.
 1. **Partition** the area into room slots, with 2-cell lanes between them and a 2-cell margin.
 2. **Place the objective** room deepest from the gates.
 3. **Fill the required pieces,** then optional pieces by weight, up to each one's maximum, within the piece share of the budget.
 4. **Wrap** everything in walls, with gates on one side.
 5. **Populate** the garrison from the archetype's mix with the rest of the budget.
-6. **Validate.** If a check fails, try the next seed. After **5** failures, use a known-good fixed layout and log it.
+6. **Validate.** If a check fails, try the next seed. After **5** failures, use a known-good fixed layout and log it, with the first seed's problems and the piece tags loaded.
 
 **Validators:**
 
@@ -1054,6 +1064,7 @@ The Choir has 8 pieces of its own: cluster nest (5×5), cluster mortar (5×5), c
 - **Power:** every powered piece connects to a generator.
 - **No sealed rooms,** except pieces tagged Sealed.
 - **Budget:** the site's threat cost stays inside the archetype's range.
+- **Sites** are checked ring by ring, then together: the keep sits in the compound's hole, the objective room is reachable from the edge through both rings' gates, and a shielded site has its shield piece, reachable too.
 - **The Citadel and Cathedral** are checked ring by ring. The throne room and every courtyard relay must be reachable from the edge, and the rings must nest without overlapping.
 
 ### How sites reach the world map
