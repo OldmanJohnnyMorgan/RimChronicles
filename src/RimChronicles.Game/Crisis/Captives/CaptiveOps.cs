@@ -9,6 +9,7 @@ using RimChronicles.Game.Crisis.Sites;
 using RimChronicles.Game.Crisis.Units;
 using RimChronicles.Game.Empire;
 using RimChronicles.Game.Engine;
+using RimChronicles.Game.Quests;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -37,12 +38,10 @@ public sealed class IntelDef : Def
 /// Captives, defectors and intel in the game (crisis C10; the Choir's since the playtest of 2026-12-05): whose captive a
 /// prisoner is (the Empire's or the Choir's) and of what rank, recording
 /// captures, recruitments, releases and harsh treatment, and applying intel (Core's <see cref="IntelEffects"/>, plus
-/// the parts that need the world: revealing a site, counting a garrison). Main thread only.
+/// the parts that need the world: offering a site as a quest, counting a garrison). Main thread only.
 /// </summary>
 public static class CaptiveOps
 {
-    private const int RevealedSiteDays = 15;
-
     public static CrisisState? State => RimChroniclesGameComponent.Current?.Crisis;
 
     private static readonly HarmonyLib.AccessTools.FieldRef<Pawn_GuestTracker, List<PrisonerInteractionModeDef>> NonExclusive =
@@ -197,19 +196,22 @@ public static class CaptiveOps
         var context = choir ? Choir.ChoirCrisisDriver.Context(component) : CrisisDriver.Context(component);
         var outcome = IntelEffects.Apply(intel, state, context, GenDate.DaysPassed, Rand.Value);
         var text = outcome.Text;
+        // A site the intel points at is offered as the same quest the sabotage job gives (playtest 2026-12-05: "make
+        // intel offer the quest directly"), with its reward; destroying it counts as any site's destruction does.
         if (outcome.RevealSite is { } archetype)
         {
-            text += RevealSite(archetype, intel.Power, out var site) is { } where ? $" {where}" : " The site couldn't be found on the map.";
-            if (site is not null)
-            {
-                look = new LookTargets(site);
-            }
+            text += SiteOffers.Usable(intel.Power).FirstOrDefault(d => d.archetype == archetype) is { } def && OfferSite(component, def, intel.Power) is not null
+                ? $" A quest to destroy the {def.label} is offered: see the Quests tab."
+                : " But no place for the site could be found.";
         }
 
         if (outcome.RevealGarrison)
         {
             var whose = choir ? "Choir" : "Imperial";
-            text = Garrison(intel.Power) ?? $"They gave up the size of {(choir ? "a" : "an")} {whose} garrison, but the colony knows of no {whose} site to use it on.";
+            text = Garrison(intel.Power)
+                ?? (PickSite(component, intel.Power) is { } def && OfferSite(component, def, intel.Power) is not null
+                    ? $"They gave up where {Find.ActiveLanguageWorker.WithIndefiniteArticle(def.label)} of the {whose} stands, and how it's held. A quest to destroy it is offered: see the Quests tab."
+                    : $"They gave up the size of {(choir ? "a" : "an")} {whose} garrison, but the colony knows of no {whose} site to use it on.");
         }
 
         state.Intel[^1].Text = text;
@@ -231,27 +233,104 @@ public static class CaptiveOps
         var today = GenDate.DaysPassed;
         return IntelDef.For(power).Where(i => IntelEffects.Useful(i, state, context, today) && i.Effect switch
         {
-            IntelEffect.Garrison => KnownSites(power).Count > 0,
+            IntelEffect.Garrison => KnownSites(power).Count > 0 || PickSite(component, power) is not null,
             IntelEffect.RelayLocation => SiteOffers.Usable(power).Any(d => d.archetype == (choir ? "Resonator" : "PsychicRelay")),
             _ => true,
         }).ToList();
     }
 
-    /// <summary>Puts a site of the archetype on the world map near the colony, for <see cref="RevealedSiteDays"/> days.</summary>
-    private static string? RevealSite(string archetype, string power, out Site? site)
+    /// <summary>A site the crisis stage allows now that intel could point at (not a holding's garrison), or null.</summary>
+    private static SiteArchetypeDef? PickSite(RimChroniclesGameComponent component, string power)
     {
-        site = null;
-        if (SiteOffers.Usable(power).FirstOrDefault(d => d.archetype == archetype) is not { sitePart: { } part } def
-            || FactionOf(power) is not { } empire || Find.AnyPlayerHomeMap is not { } home
-            || !TileFinder.TryFindNewSiteTile(out var tile, home.Tile, 3, 12))
+        if (FactionOf(power) is not { } faction)
         {
             return null;
         }
 
-        site = SiteMaker.MakeSite(part, tile, empire, threatPoints: StorytellerUtility.DefaultThreatPointsNow(home));
-        site.GetComponent<TimeoutComp>()?.StartTimeout(RevealedSiteDays * GenDate.TicksPerDay);
-        Find.WorldObjects.Add(site);
-        return $"The {def.label} is marked on the world map, {Find.WorldGrid.ApproxDistanceInTiles(home.Tile, tile):0} tiles away. It will be moved in {RevealedSiteDays} days.";
+        var allowed = SiteOffers.Allowed(component, faction).Where(a => !a.NeedsHolding).ToList();
+        var picked = Core.Crisis.Sites.SiteArchetypes.Pick(allowed, Rand.Value);
+        return picked is null ? null : SiteOffers.Usable(power).FirstOrDefault(d => d.archetype == picked.Name);
+    }
+
+    /// <summary>Offers the site as a quest of its own, like the sabotage job's (<see cref="QuestOffers.ImperialSite"/>),
+    /// but owned by no plot. Null if it couldn't be generated.</summary>
+    private static Quest? OfferSite(RimChroniclesGameComponent component, SiteArchetypeDef def, string power)
+    {
+        if (FactionOf(power) is not { } faction)
+        {
+            return null;
+        }
+
+        var whose = IsChoir(power) ? "the Choir's" : "the Empire's";
+        var quest = QuestStarter.OfferUnlinked("intel", "RimChronicles_ImperialSite", $"Destroy the {def.label}",
+            $"A prisoner gave up where {faction.Name} keeps {Find.ActiveLanguageWorker.WithIndefiniteArticle(def.label)}: {def.description}. "
+            + $"Destroy its objective before the site is moved, and {whose} war effort falters.\n\nDestroying it counts as a job won against {faction.Name}.", slate =>
+            {
+                slate.Set(QuestNode_Root_ChroniclesImperialSite.ArchetypeVar, def);
+                slate.Set(QuestNode_Root_ChroniclesImperialSite.FactionVar, faction);
+                slate.Set(QuestNode_Root_ChroniclesSite.RewardVar, Core.Plots.QuestTemplates.RewardSilver(slate.Get("points", 300f)));
+            });
+        if (quest is not null)
+        {
+            (IsChoir(power) ? component.ChoirCrisis : component.Crisis).IntelQuests.Add($"{quest.id}|{def.label}");
+        }
+
+        return quest;
+    }
+
+    /// <summary>
+    /// Daily: an intel quest that has ended (playtest 2026-12-05: "I do want these to count"). A won one counts as a job
+    /// won against the site's power, as the sabotage job does: once the War in Heaven is on, the front moves for the
+    /// colony (if it has a side); before, a win in that power's plot, toward its reckoning, with its history and the
+    /// news. A failed or ignored one counts nothing: the colony didn't choose the job.
+    /// </summary>
+    public static void FollowQuests(RimChroniclesGameComponent component)
+    {
+        var today = GenDate.DaysPassed;
+        foreach (var power in new[] { Power.Empire, Power.Choir })
+        {
+            var state = power == Power.Choir ? component.ChoirCrisis : component.Crisis;
+            foreach (var entry in state.IntelQuests.ToList())
+            {
+                var parts = entry.Split('|', 2);
+                var quest = int.TryParse(parts[0], out var id) ? Find.QuestManager.QuestsListForReading.FirstOrDefault(q => q.id == id) : null;
+                var outcome = quest is null ? Core.Plots.QuestOutcome.Other : QuestStarter.Outcome(quest.State);
+                if (outcome is null)
+                {
+                    continue;
+                }
+
+                state.IntelQuests.Remove(entry);
+                if (outcome == Core.Plots.QuestOutcome.Success)
+                {
+                    Credit(component, power, parts.Length > 1 ? parts[1] : "site", today);
+                }
+            }
+        }
+    }
+
+    private static void Credit(RimChroniclesGameComponent component, Power power, string site, int today)
+    {
+        var faction = Powers.PowerFactions.Of(power);
+        var why = $"the colony destroyed {Find.ActiveLanguageWorker.WithIndefiniteArticle(site)} a captive gave up";
+        var side = component.Allegiance.SideAmong(Powers.PowerFactions.Running);
+        if (component.War.State == Core.War.WarState.Started && side != Side.Undeclared)
+        {
+            component.War.Front += 1;
+            component.War.Note(today, $"{why}: front {component.War.Front:+0;-0;0}");
+            Messages.Message($"Destroying the {site} moves the front in the colony's favour ({component.War.Front:+0;-0;0}).", MessageTypeDefOf.PositiveEvent);
+            return;
+        }
+
+        if (Powers.AllegianceDriver.PlotOf(component, power) is { } plot)
+        {
+            PowerArc.CountJob(plot, success: true);
+            plot.Note(today, why);
+        }
+
+        component.SagaOf(power).RecordAssisted(site, faction?.Name ?? "", ExpansionResult.Repelled, today, why);
+        component.News.Add(new NewsEvent(today, power.NewsKind, $"{Capital(why)}, and {faction?.Name ?? "its owner"}'s war effort falters.", faction?.Name ?? ""));
+        Messages.Message($"Destroying the {site} counts as a job won against {faction?.Name ?? "the enemy"}.", MessageTypeDefOf.PositiveEvent);
     }
 
     /// <summary>The garrison of the power's nearest known site, planned as its map will be.</summary>

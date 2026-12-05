@@ -335,7 +335,7 @@ An accepted liberation counts for your side. A win counts +1 and a failure (or r
 - **Before the War in Heaven:** it counts as a job for the power plots. Sided with a power, it's a job for your ally's plot. Independent, it's a job against the plot of the power that held the town, which counts against that power's reckoning. Finished jobs count toward the 4 that end Act 2.
 - **During the war:** it moves the front.
 
-Ignoring an offer counts for nothing.
+Ignoring an offer counts for nothing. Either way, a message says where it counted, and the result goes into the news.
 
 **Act 1 — the envoy.** An envoy asks your stance: **ally**, **oppose** or **neutral**. If you don't answer within 5 days, you're neutral.
 
@@ -486,25 +486,27 @@ Imperial troops and Choir mechanitors you capture can be interrogated. **Interro
 
 **Break them first.** A captive only talks once broken. Each session first wears down their resistance by **3 × the warden's negotiation ability** (three times a recruiter's rate: the fists), then their will at the same rate. Once both are at 0, each session has a chance to make them talk: the warden's social impact × 0.35 × the rank's difficulty, clamped to 5–80%. A message tells you when a captive is broken. A broken captive is also ready to recruit (no resistance) or enslave (no will). Choir mechanitors resist as their Imperial rank: a chorister as a Soldier, and so on.
 
-**Only useful intel.** A broken captive only gives up what would change something now: no forecast while one already stands or when no operation could come, no codes beyond the cap of 2, no relay or resonator while the next assault or Hum is already short, no plans once known, and no garrison unless the colony knows of one of that power's sites. With nothing of use to tell, wardens leave them be ("knows nothing of use right now") and they keep it for later.
+**Only useful intel.** A broken captive only gives up what would change something now: no forecast while one already stands or when no operation could come, no codes beyond the cap of 2, no relay or resonator while the next assault or Hum is already short, no plans once known, and no garrison unless the colony knows of one of that power's sites or the crisis stage allows one to be offered. With nothing of use to tell, wardens leave them be ("knows nothing of use right now") and they keep it for later.
 
 | Intel | Told by | Lasts | Effect |
 | --- | --- | --- | --- |
-| Garrison | Soldier, Breacher | 15 days | Reveals the defender count of a known Imperial site |
+| Garrison | Soldier, Breacher | 15 days | Reveals the defender count of a known Imperial site; with none known, offers a quest to destroy a site the crisis stage allows |
 | Next operation | Breacher, Soldier, Herald | 15 days (+5 days of slack) | Names the next operation and its earliest day; the crisis must use it |
 | Uplink codes | Herald | 20 days | The next orbital strike fails (at most 2 stored) |
-| Relay location | Psyker | Permanent | Reveals a Psychic Relay site; the next psychic assault comes with half the adepts |
+| Relay location | Psyker | Permanent | Offers a quest to destroy a Psychic Relay; the next psychic assault comes with half the adepts |
 | Citadel plans | Officer | Permanent | Reveals the keep's side entrance |
 
 The Choir's captives give the Choir's intel, one for one:
 
 | Choir intel | Told by | Lasts | Effect |
 | --- | --- | --- | --- |
-| Choir garrison | Chorister, cantor, choirmaster | 15 days | Reveals the defender count of a known Choir site |
+| Choir garrison | Chorister, cantor, choirmaster | 15 days | Reveals the defender count of a known Choir site; with none known, offers a quest to destroy a Choir site |
 | The Choir's next operation | Chorister, cantor | 15 days (+5 days of slack) | Names the Choir's next operation and its earliest day |
 | Signal codes | Cantor | 20 days | The next cluster drop the Choir calls fails (at most 2 stored) |
-| Resonator location | Choirmaster | Permanent | Reveals a Resonator site; the next Hum drops one resonator fewer (at Reclamation, none: no hum, just the assault) |
+| Resonator location | Choirmaster | Permanent | Offers a quest to destroy a Resonator; the next Hum drops one resonator fewer (at Reclamation, none: no hum, just the assault) |
 | Cathedral plans | First Voice | Permanent | Reveals the side entrance into the Cathedral's heart |
+
+**Intel quests.** A site that intel points at comes as a quest, the same one the sabotage job offers: it appears on the world map once accepted, pays the usual silver, and has 15 days to destroy its objective. The director doesn't decide it, but a won one counts as a job won against the site's power, as the sabotage job does: a win in that power's plot (toward its reckoning), a line in its history and the news; once the War in Heaven is on, it moves the front for the colony instead (if the colony has a side). A failed or ignored intel quest counts nothing. Destroying the site also counts toward the final fortress as any site does.
 
 - **Imperial dispatches** found in a site's records room give one intel item when a colonist reads them.
 - **Defectors:** a captive recruited after interrogation becomes a defector. They can star in a minor plot, and they unlock Retrieval for their power.

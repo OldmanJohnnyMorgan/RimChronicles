@@ -50,6 +50,7 @@ crisis:
   adeptShortfall: False
   keepEntranceKnown: False
   nextBudgetFactor: 1
+  intelQuests: []
   relaySitesDestroyed: 0
   uplinkSitesDestroyed: 0
   citadelSettlementId: -1

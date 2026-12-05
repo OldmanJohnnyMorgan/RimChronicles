@@ -81,6 +81,8 @@ The fixes from the 2026-11-30 playtest, now in `main`. The rules and numbers are
       (**Liberations: tell and offer now** does it at once; **Liberations: show** lists the queue.)
 - [ ] 3. Accept the quest and destroy the console: the town goes back to the Empire, and the Empire plot's wins go up
       by 1 (during the War in Heaven, the front moves instead).
+      The next day a message "Freeing <town> counts as a job won for <Empire>" appears, and the news has the
+      liberation.
 - [ ] 4. Let a second offer time out without accepting it: nothing counts. At most 2 quests are open at once.
 - [ ] 5. Repeat as **Independent** with a minor faction's town that a power took: the letter comes from a friendly or
       neutral faction, and the quest is offered.
@@ -205,7 +207,11 @@ in; interrogation was an Imperial-only checkbox and nothing happened for a Choir
       stop with "too badly hurt to question" until they heal. With nothing useful to tell, wardens stop with "knows
       nothing of use right now".
 - [ ] 5. A cantor (**spawn unit** → Cantor): "signal codes" makes the next cluster drop fail with a message. A
-      choirmaster: "resonator location" marks a Resonator site and the next Hum comes a resonator short.
+      choirmaster: "resonator location" offers a quest "Destroy the resonator" (Quests tab), and the next Hum comes a
+      resonator short. Accept it: the site appears on the world map; destroying the resonator ends the quest in
+      success with silver dropped at home, and the next day a message "counts as a job won against" the Choir (with
+      Dev Mode, the Choir plot's notes show the win). A chorister's "Choir garrison" with no Choir site known offers a quest for
+      a Choir site instead of "knows of no Choir site".
 - [ ] 6. An Imperial captive still works as before, with Imperial wording.
 - [ ] 7. An old save with the old interrogate checkbox ticked on a prisoner: after loading, the prisoner is set to
       "interrogate for intel" (if they were only being held) and no error appears.
