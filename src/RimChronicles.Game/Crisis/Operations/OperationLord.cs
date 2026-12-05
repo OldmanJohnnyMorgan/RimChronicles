@@ -785,6 +785,36 @@ public sealed class LordToil_RcRetreat() : LordToil_ExitMap(LocomotionUrgency.Jo
 {
     private const int CarryTicks = 120;
     private const float CarryReach = 30f;
+    private const int ExitRefreshTicks = 2500;
+
+    private IntVec3 _exit = IntVec3.Invalid;
+    private int _exitTick = -ExitRefreshTicks;
+
+    /// <summary>Digs out along one shared route when walled in (<see cref="JobGiver_RcDigOut"/>), else vanilla's exit.</summary>
+    public override DutyDef ExitDuty => CrisisDefs.RimChronicles_Retreat;
+
+    /// <summary>
+    /// The one map-edge cell a walled-in force digs toward (playtest 2026-12-05): each pawn picking its own exit had them
+    /// hammering different walls. Found from the force's first standing pawn, through walls, and kept for a while so the
+    /// route doesn't wander.
+    /// </summary>
+    public IntVec3 SharedExit(Pawn asker)
+    {
+        var now = Find.TickManager.TicksGame;
+        if (_exit.IsValid && now - _exitTick < ExitRefreshTicks)
+        {
+            return _exit;
+        }
+
+        var leader = lord.ownedPawns.Where(p => p.Spawned && !p.Downed && p.Map == asker.Map).OrderBy(p => p.thingIDNumber).FirstOrDefault() ?? asker;
+        if (RCellFinder.TryFindBestExitSpot(leader, out var spot, TraverseMode.PassAllDestroyableThings))
+        {
+            _exit = spot;
+            _exitTick = now;
+        }
+
+        return _exit;
+    }
 
     public override void LordToilTick()
     {
@@ -872,6 +902,9 @@ public static class CrisisDefs
 
     /// <summary>A probe's scout (playtest 2026-12-05): circle the colony looking, fight only what comes close.</summary>
     public static DutyDef RimChronicles_Scout = null!;
+
+    /// <summary>The retreat (playtest 2026-12-05): dig out along one shared route when walled in, else leave as vanilla.</summary>
+    public static DutyDef RimChronicles_Retreat = null!;
 
     static CrisisDefs() => DefOfHelper.EnsureInitializedInCtor(typeof(CrisisDefs));
 }
@@ -964,5 +997,46 @@ public static class ScoutingDebug
         }
 
         Find.WindowStack.Add(new Dialog_MessageBox(string.Join("\n", lines)));
+    }
+}
+
+/// <summary>
+/// A retreating pawn with no way to the map's edge breaks the first wall on its way to the force's shared exit
+/// (<see cref="LordToil_RcRetreat.SharedExit"/>), so the whole force opens one gap; with a way out it gives nothing and
+/// vanilla's exit job takes over.
+/// </summary>
+public sealed class JobGiver_RcDigOut : ThinkNode_JobGiver
+{
+    protected override Job? TryGiveJob(Pawn pawn)
+    {
+        if (pawn.Downed || !pawn.Spawned || pawn.CanReachMapEdge() || pawn.GetLord()?.CurLordToil is not LordToil_RcRetreat retreat)
+        {
+            return null;
+        }
+
+        var exit = retreat.SharedExit(pawn);
+        if (!exit.IsValid)
+        {
+            return null;
+        }
+
+        using var path = pawn.Map.pathFinder.FindPathNow(pawn.Position, exit, TraverseParms.For(pawn, Danger.Deadly, TraverseMode.PassAllDestroyableThings));
+        if (path is null || !path.Found)
+        {
+            return null;
+        }
+
+        if (path.FirstBlockingBuilding(out var before, pawn) is { } blocker
+            && DigUtility.PassBlockerJob(pawn, blocker, before, canMineMineables: true, canMineNonMineables: true) is { } dig)
+        {
+            return dig;
+        }
+
+        var go = JobMaker.MakeJob(JobDefOf.Goto, exit);
+        go.exitMapOnArrival = true;
+        go.locomotionUrgency = LocomotionUrgency.Jog;
+        go.expiryInterval = 250;
+        go.checkOverrideOnExpire = true;
+        return go;
     }
 }

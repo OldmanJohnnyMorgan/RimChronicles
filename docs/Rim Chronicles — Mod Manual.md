@@ -484,7 +484,9 @@ Imperial troops and Choir mechanitors you capture can be interrogated. **Interro
 | Psyker (Adept) | 60–80 | 11–14 | 2 | ×0.7 |
 | Officer (High Stellarch) | 90–120 | 18–22 | 3 | ×0.5 |
 
-**The chance per session** is the warden's social impact × 0.35 × the rank's difficulty, clamped to 5–80%. A success costs the captive 4 resistance, a failure 1, and every session costs 0.5 will. Interrogating first makes recruiting faster.
+**Break them first.** A captive only talks once broken. Each session first wears down their resistance by **3 × the warden's negotiation ability** (three times a recruiter's rate: the fists), then their will at the same rate. Once both are at 0, each session has a chance to make them talk: the warden's social impact × 0.35 × the rank's difficulty, clamped to 5–80%. A message tells you when a captive is broken. A broken captive is also ready to recruit (no resistance) or enslave (no will). Choir mechanitors resist as their Imperial rank: a chorister as a Soldier, and so on.
+
+**Only useful intel.** A broken captive only gives up what would change something now: no forecast while one already stands or when no operation could come, no codes beyond the cap of 2, no relay or resonator while the next assault or Hum is already short, no plans once known, and no garrison unless the colony knows of one of that power's sites. With nothing of use to tell, wardens leave them be ("knows nothing of use right now") and they keep it for later.
 
 | Intel | Told by | Lasts | Effect |
 | --- | --- | --- | --- |
@@ -884,7 +886,7 @@ In RimWorld, a *lord* is the group brain that runs a raid. It moves through *toi
 | Travel | `LordToil_RcTravel` | Walk to the siege or cluster camp spot under the `RimChronicles_Travel` duty; never leave the map |
 | Siege | `LordToil_RcSiege` / `LordToil_RcClusterSiege` | Build or hold the camp, man the mortars, defend it |
 | Retrieve | `LordToil_RcRetrieve` | Go for the held captive or defector |
-| Retreat | `LordToil_RcRetreat` (exit map, jogging; digs out only when walled in with no way to the edge) | Leave, carrying off the downed |
+| Retreat | `LordToil_RcRetreat` (exit map, jogging; when walled in with no way to the edge, the whole force digs toward one shared exit) | Leave, carrying off the downed |
 
 | Trigger | Fires when |
 | --- | --- |
