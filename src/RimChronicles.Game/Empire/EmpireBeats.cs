@@ -141,7 +141,7 @@ public static class EmpireBeats
                         return StartQuest(component, plot, today, transition.Step, town, () => QuestOffers.ImperialSite(component, plot, archetype, empire,
                             $"Liberate {town}",
                             $"{empire.Name} took {town} from {held.Former.Name}, and an Imperial garrison holds it near {Colony}. Destroy the comms "
-                            + $"console deepest inside the garrison's walls, and {town} goes back to {held.Former.Name}.", held));
+                            + $"console in the garrison's keep, behind its shield, and {town} goes back to {held.Former.Name}.", held));
                     }
 
                     var near = QuestOffers.NearestSettlement(s => s.Faction == empire)?.Label ?? archetype.label;

@@ -189,7 +189,7 @@ public static class LiberationDriver
             var garrison = holder == Power.Choir ? "a Chorus garrison" : "an Imperial garrison";
             var quest = QuestOffers.Liberation(archetype, holderFaction, town, former, $"Free {town.Label}",
                 $"{holderFaction.Name} took {town.Label} from {former.Name} on day {entry.Day}, and {garrison} holds it near {Faction.OfPlayer.Name}. "
-                + $"Destroy the comms console deepest inside the garrison's walls, and {town.Label} goes back to {former.Name}."
+                + $"Destroy the comms console in the garrison's keep, behind its shield, and {town.Label} goes back to {former.Name}."
                 + (component.War.State == WarState.Started ? "\n\nFreeing it moves the War in Heaven's front for the colony; failing once accepted moves it against."
                     : "\n\nFreeing it counts as a job won for the colony's side; failing once accepted counts as one lost."));
             if (quest is null)

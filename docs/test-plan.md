@@ -218,6 +218,46 @@ in; interrogation was an Imperial-only checkbox and nothing happened for a Choir
 
 **Send Claude Code:** pass or fail for each, and any red error text.
 
+### 1k. Sites as small Citadels, 2026-12-05
+
+Your 2026-12-05 game: the Choir cluster outpost fell back to the fixed layout, and its command room had no comms
+console, so the quest couldn't be won. Every site is now a compound with a keep inside.
+
+- [ ] 1. **Crisis: batch sites**: every archetype reports "50/50 plan cleanly" and 0 fallbacks. If any doesn't, send
+      the log lines it writes (they list the problems and the piece tags loaded). (First run, 2026-12-05: every site
+      with a powered piece failed "has no power", because the game didn't count batteries or solar generators as power
+      buildings; fixed.)
+- [ ] 2. **Crisis: generate site** → Choir cluster outpost (the site's own seed): two rings of walls, the comms
+      console in the keep, and a log line "… 1 objective(s)". No shield on an outpost.
+- [ ] 3. Walk a colonist through a compound gate: a message "You're inside the compound: the …'s garrison is coming
+      out to fight", and both garrisons leave their rings and attack.
+- [ ] 4. **Crisis: generate site** → Resonator (or Psychic Relay): a shield resonator (relay) stands in the compound.
+      Shoot the resonator in the keep: it barely takes damage. Destroy the shield piece's buildings: a message says
+      the objective is no longer shielded, and it now takes full damage. Destroying it sends the usual letter.
+- [ ] 5. An intel quest's site (1j.5) and a liberation (1c) generate the same way, and destroying the objective
+      ends the quest in success.
+- [ ] 6. Save on a site map and reload: the shield state and the keep's garrison carry over, with no errors.
+- [ ] 7. (Second 2026-12-05 run: "no floor, living room or kitchen", no loot; the outpost's console still didn't spawn.)
+      **Crisis: generate site** → Imperial forward outpost: the log line ends "1 objective(s), N stacks of loot" with
+      no "placed one in the keep" warning and no "the game didn't spawn" warning. The command room's console faces the
+      door. Rooms have tile floors and the keep's yard is paved. The compound has a mess hall (two tables, eight
+      chairs) and a kitchen (stove, shelf of meals and rice); the keep has a storeroom with silver, gold, medicine,
+      components, plasteel and survival packs on its shelves.
+- [ ] 8. The same for a Choir site: sterile tile and metal floors; the storeroom holds steel, plasteel, components,
+      chemfuel, medicine and subcores; the kitchen meals and potatoes.
+- [ ] 9. (Third 2026-12-05 run: "walk ways between the buildings"; "destroying a wall doesn't trigger them to attack
+      until you walk in".) Paved paths run from each compound gate to every room door and to the keep's gate, and on to
+      the keep's rooms.
+- [ ] 10. From outside the compound, shoot or mine one of its walls: a message "… is breaking into the site: the …'s
+      garrison is coming out to fight", and both garrisons leave their rings and attack. On a fresh site, shooting one
+      of the garrison from outside does the same.
+- [ ] 11. ("turrets on the outside of the base, on all 4 corners, a mix of sandbags and turrets".) Every site has a
+      sandbagged nest off each compound corner, the sandbags on the outward sides; the log line ends "4/4 corner
+      nests". Imperial: two mini turrets and a battery (charged; the turrets are powered and fire). Choir: an auto
+      charge blaster. Hitting a nest raises the alarm.
+
+**Send Claude Code:** pass or fail for each, the Player.log, and screenshots of a site from above.
+
 ---
 
 ## Part 2: the video feature

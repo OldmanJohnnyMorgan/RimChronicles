@@ -37,6 +37,32 @@
     </modExtensions>
   </PrefabDef>
 
+  <!-- The Choir's corner nest (playtest 2026-12-05): a self-powered charge blaster behind sandbags facing north and
+       east, open to the base; the site turns it for each compound corner. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Biotech,Ludeon.RimWorld.Royalty">
+    <defName>RimChronicles_Piece_ChoirCornerNest</defName>
+    <size>(5,5)</size>
+    <things>
+      <Sandbags>
+        <rects>
+          <li>(0,4,4,4)</li>
+          <li>(4,0,4,3)</li>
+        </rects>
+      </Sandbags>
+      <Turret_AutoChargeBlaster>
+        <position>(2, 0, 2)</position>
+      </Turret_AutoChargeBlaster>
+    </things>
+    <modExtensions>
+      <li Class="RimChronicles.Game.Crisis.Pieces.PieceExtension">
+        <power>choir</power>
+        <tags><li>CornerNest</li></tags>
+        <doorSides><li>South</li><li>West</li></doorSides>
+        <defenseValue>4</defenseValue>
+      </li>
+    </modExtensions>
+  </PrefabDef>
+
   <!-- Stage 2 of the cluster siege: a mech auto-mortar behind sandbags. It needs no crew. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Biotech,Ludeon.RimWorld.Royalty">
     <defName>RimChronicles_Piece_ClusterMortar</defName>

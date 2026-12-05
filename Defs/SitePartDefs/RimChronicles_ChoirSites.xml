@@ -9,7 +9,7 @@
     <defName>RimChronicles_ChoirOutpost</defName>
     <label>Choir cluster outpost</label>
     <description>A small walled Choir outpost with a comms console.</description>
-    <arrivedLetter>There is a Hollow Choir cluster outpost in this area. Its comms console is in the room deepest inside the walls.</arrivedLetter>
+    <arrivedLetter>There is a Hollow Choir cluster outpost in this area. Its comms console is in the keep, the inner ring of walls; a compound of mechs and turrets surrounds it. The keep's garrison comes out to meet you once you're inside the compound.</arrivedLetter>
     <tags Inherit="False">
       <li>RimChronicles_ChoirOutpost</li>
     </tags>
@@ -28,7 +28,7 @@
     <defName>RimChronicles_ChoirResonatorSite</defName>
     <label>Choir resonator</label>
     <description>A fortified Choir resonator.</description>
-    <arrivedLetter>There is a Hollow Choir resonator in this area. You can feel its hum already. It stands in the chamber deepest inside the walls.</arrivedLetter>
+    <arrivedLetter>There is a Hollow Choir resonator in this area. You can feel its hum already. It stands in the keep, the inner ring of walls, and a shield resonator in the outer compound shields it: destroy that first. The keep's garrison comes out to meet you once you're inside the compound.</arrivedLetter>
     <tags Inherit="False">
       <li>RimChronicles_ChoirResonatorSite</li>
     </tags>
@@ -47,7 +47,7 @@
     <defName>RimChronicles_ChoirSpireSite</defName>
     <label>Choir signal spire</label>
     <description>A fortified Choir signal spire.</description>
-    <arrivedLetter>There is a Hollow Choir signal spire in this area. It stands in the station deepest inside the walls.</arrivedLetter>
+    <arrivedLetter>There is a Hollow Choir signal spire in this area. It stands in the keep, the inner ring of walls, and a shield resonator in the outer compound shields it: destroy that first. The keep's garrison comes out to meet you once you're inside the compound.</arrivedLetter>
     <tags Inherit="False">
       <li>RimChronicles_ChoirSpireSite</li>
     </tags>
@@ -66,7 +66,7 @@
     <defName>RimChronicles_ChoirHoldingSite</defName>
     <label>Choir-held settlement</label>
     <description>A Chorus garrison holding a conquered settlement.</description>
-    <arrivedLetter>A Chorus garrison holds this place. Its comms console is in the room deepest inside the walls: destroy it and the garrison's hold is broken.</arrivedLetter>
+    <arrivedLetter>A Chorus garrison holds this place. Its comms console is in the keep, the inner ring of walls: destroy it and the garrison's hold is broken. A shield resonator in the outer compound shields it: destroy that first. The keep's garrison comes out to meet you once you're inside the compound.</arrivedLetter>
     <tags Inherit="False">
       <li>RimChronicles_ChoirHoldingSite</li>
     </tags>

@@ -83,8 +83,10 @@ public static class PieceLibrary
                 Rotatable = def.rotatable,
                 RelativeTurns = (int)data.relativeRotation,
                 Kind = KindOf(def),
-                UsesPower = def.ConnectToPower,
+                UsesPower = UsesPower(def),
                 PlacingRot = (Side)def.defaultPlacingRot.AsInt,
+                // A zero offset (a throne's seat) is the thing's own cell, which it stands on: nothing to check.
+                Interaction = def.hasInteractionCell && def.interactionCellOffset != IntVec3.Zero ? new Cell(def.interactionCellOffset.x, def.interactionCellOffset.z) : null,
             });
         }
 
@@ -98,6 +100,15 @@ public static class PieceLibrary
             Meta = prefab.GetModExtension<PieceExtension>().ToCore(),
         };
     }
+
+    /// <summary>
+    /// Whether the building joins a power net: any power comp but a plain conduit's. Not vanilla's <c>ConnectToPower</c>
+    /// (playtest 2026-12-05): that is false for anything that also carries power, so a battery (which does) and a solar
+    /// generator (whose comp class is a subclass) didn't count, every power yard had no generator in it, and every site
+    /// with a powered piece failed its power check on all seeds and fell back to the fixed layout.
+    /// </summary>
+    public static bool UsesPower(ThingDef def) =>
+        def.comps.Any(c => c is CompProperties_Power && c.compClass != typeof(CompPowerTransmitter));
 
     public static CellKind KindOf(ThingDef def) => def.IsDoor
         ? CellKind.Door

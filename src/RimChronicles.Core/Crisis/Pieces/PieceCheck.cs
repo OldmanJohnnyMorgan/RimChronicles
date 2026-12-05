@@ -53,6 +53,25 @@ public static class PieceCheck
             var spec = PieceSpec.Build(source, rotation);
             problems.AddRange(spec.Outside.Select(o => $"{source.Name} turned {rotation}: {o} is outside its size"));
             problems.AddRange(Overlaps(source, rotation).Select(o => $"{source.Name} turned {rotation}: {o}"));
+            var root = PieceRotation.Root(spec.SizeX, spec.SizeZ, rotation);
+            foreach (var thing in source.Things)
+            {
+                if (PieceRotation.Interaction(thing, rotation) is not { } local)
+                {
+                    continue;
+                }
+
+                var at = root + local;
+                if (at.X < 0 || at.Z < 0 || at.X >= spec.SizeX || at.Z >= spec.SizeZ)
+                {
+                    problems.Add($"{source.Name} turned {rotation}: {thing.Def}'s interaction cell {at} is outside the piece");
+                }
+                else if (spec[at] is not (CellKind.Empty or CellKind.Floor))
+                {
+                    problems.Add($"{source.Name} turned {rotation}: {thing.Def}'s interaction cell {at} is blocked ({spec[at]}), so the game won't spawn it");
+                }
+            }
+
             foreach (var side in spec.DoorSides)
             {
                 var edge = spec.Edge(side).Select(c => spec[c]).ToList();

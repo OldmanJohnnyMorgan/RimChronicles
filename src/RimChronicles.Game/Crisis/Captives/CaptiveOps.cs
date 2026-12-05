@@ -355,10 +355,12 @@ public static class CaptiveOps
 
         var (site, def) = sites[0];
         var points = site.parts.FirstOrDefault(p => p.def == def!.sitePart)?.parms.threatPoints ?? def!.budget.min;
-        var plan = SitePlanner.PlanValid(def!.ToCore(), PieceLibrary.SourcesFor(def.power), points, site.ID, out _);
-        var soldiers = Math.Max(2, (int)Math.Round(plan.DefenderPoints / 150f));
-        return $"The {def.label} ({site.Label}) is held by about {soldiers} {(IsChoir(power) ? "mechs" : "troops")}, with {plan.Gates.Count} gate{(plan.Gates.Count == 1 ? "" : "s")} on its "
-            + $"{plan.Entry.ToString().ToLowerInvariant()} side.";
+        var plan = SiteRings.Plan(def!.ToCore(), PieceLibrary.SourcesFor(def.power), points, site.ID, out _);
+        var troops = IsChoir(power) ? "mechs" : "troops";
+        int Count(float pts) => Math.Max(1, (int)Math.Round(pts / 150f));
+        return $"The {def.label} ({site.Label}) is a walled compound around a keep: about {Count(plan.Outer.Plan.DefenderPoints)} {troops} hold the compound, "
+            + $"with {plan.Gates} gate{(plan.Gates == 1 ? "" : "s")} on its {plan.Entry.ToString().ToLowerInvariant()} side, and about {Count(plan.Keep.Plan.DefenderPoints)} "
+            + $"the keep, which comes out once you're inside.{(plan.Shielded ? " A shield piece in the compound shields the objective until it's destroyed." : "")}";
     }
 
     /// <summary>How text names a captive's rank: "an Imperial adept", "a Choir cantor".</summary>

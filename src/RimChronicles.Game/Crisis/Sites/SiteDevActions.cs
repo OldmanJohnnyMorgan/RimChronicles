@@ -16,7 +16,7 @@ public static class SiteDevActions
     private static readonly long[] Seeds = [1, 2, 3, 4, 5];
 
     /// <summary>Makes a site of an archetype near the colony with a chosen seed, generates its map and goes there.</summary>
-    [DebugAction("Rim Chronicles", "Crisis: generate site", allowedGameStates = AllowedGameStates.PlayingOnWorld | AllowedGameStates.PlayingOnMap)]
+    [DebugAction("Rim Chronicles", "Crisis: generate site", allowedGameStates = AllowedGameStates.Playing)] // not PlayingOnWorld | PlayingOnMap: vanilla needs every flag, so that never showed
     public static List<DebugActionNode> Generate() => SiteOffers.Usable(Core.Powers.Power.Empire.Id).Concat(SiteOffers.Usable(Core.Powers.Power.Choir.Id)).Select(def =>
     {
         var node = new DebugActionNode(def.archetype);
@@ -79,35 +79,40 @@ public static class SiteDevActions
         Find.WindowStack.Add(new Dialog_MessageBox(string.Join("\n", lines)));
     }
 
-    /// <summary>The batch report for one archetype, as text lines.</summary>
+    /// <summary>The batch report for one archetype, as text lines: each seed planned as the game plans it, as a
+    /// compound and a keep (playtest 2026-12-05).</summary>
     public static List<string> BatchReport(SiteArchetype archetype, IReadOnlyList<PieceSource> pieces, int seeds)
     {
-        var firstTry = 0;
+        var clean = 0;
         var fallbacks = 0;
         var problems = new Dictionary<string, int>();
         var usage = new Dictionary<string, int>();
         for (var id = 1; id <= seeds; id++)
         {
-            var first = SitePlanner.Plan(archetype, pieces, (archetype.MinBudget + archetype.MaxBudget) / 2, SitePlanner.SeedFor(id, archetype.Name));
-            var found = SiteValidator.Problems(first);
-            if (found.Count == 0)
+            var plan = SiteRings.Plan(archetype, pieces, (archetype.MinBudget + archetype.MaxBudget) / 2, id, out _);
+            var found = SiteRings.Problems(plan);
+            if (found.Count == 0 && !plan.Fallback)
             {
-                firstTry++;
+                clean++;
+            }
+
+            if (plan.Fallback)
+            {
+                fallbacks++;
+                foreach (var ring in plan.Rings.Where(r => r.Plan.Fallback))
+                {
+                    found = [.. found, .. SiteValidator.Problems(SitePlanner.Plan(ring.Plan.Archetype, pieces, 0, SitePlanner.SeedFor(id, ring.Plan.Archetype.Name), ring.Plan.Hole))
+                        .Select(p => $"{ring.Name} first seed: {p}")];
+                }
             }
 
             foreach (var p in found)
             {
-                var key = p.Split(" at ")[0];
+                var key = System.Text.RegularExpressions.Regex.Replace(p, @"\(-?\d+, ?-?\d+\)", "(x, z)"); // keep the reason, drop the cell
                 problems[key] = problems.GetValueOrDefault(key) + 1;
             }
 
-            var plan = SitePlanner.PlanValid(archetype, pieces, (archetype.MinBudget + archetype.MaxBudget) / 2, id, out _);
-            if (plan.Fallback)
-            {
-                fallbacks++;
-            }
-
-            foreach (var piece in plan.Pieces)
+            foreach (var piece in plan.Rings.SelectMany(r => r.Plan.Pieces))
             {
                 usage[piece.Piece.Name] = usage.GetValueOrDefault(piece.Piece.Name) + 1;
             }
@@ -115,10 +120,11 @@ public static class SiteDevActions
 
         var lines = new List<string>
         {
-            $"{archetype.Id}: {firstTry}/{seeds} pass on the first seed; {seeds - fallbacks}/{seeds} pass within {SitePlanner.MaxAttempts}; {fallbacks} fall back to the fixed layout.",
+            $"{archetype.Id}: {clean}/{seeds} plan cleanly (compound and keep); {fallbacks} fall back to the fixed layout.",
         };
-        lines.AddRange(problems.OrderByDescending(p => p.Value).Select(p => $"  first-seed problem x{p.Value}: {p.Key}"));
+        lines.AddRange(problems.OrderByDescending(p => p.Value).Select(p => $"  problem x{p.Value}: {p.Key}"));
         lines.Add("  pieces used: " + string.Join(", ", usage.OrderByDescending(u => u.Value).Select(u => $"{u.Key.Replace("RimChronicles_Piece_", "")} {u.Value}")));
+        lines.Add("  piece tags loaded: " + string.Join(", ", pieces.SelectMany(p => p.Meta.Tags).GroupBy(t => t).OrderBy(g => g.Key).Select(g => $"{g.Key} {g.Count()}")));
         return lines;
     }
 }

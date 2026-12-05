@@ -156,7 +156,7 @@ public static class ChoirBeats
                         return StartQuest(component, plot, today, transition.Step, town, () => QuestOffers.ImperialSite(component, plot, archetype, choir,
                             $"Free {town}",
                             $"{choir.Name} took {town} from {held.Former.Name}, and a Chorus garrison holds it near {Colony}. Destroy the comms "
-                            + $"console deepest inside the garrison's walls, and {town} goes back to {held.Former.Name}.", held));
+                            + $"console in the garrison's keep, behind its shield, and {town} goes back to {held.Former.Name}.", held));
                     }
 
                     var near = QuestOffers.NearestSettlement(s => s.Faction == choir)?.Label ?? archetype.label;

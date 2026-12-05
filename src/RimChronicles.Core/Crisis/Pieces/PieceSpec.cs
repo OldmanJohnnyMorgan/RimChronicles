@@ -61,6 +61,11 @@ public sealed record PieceThing
 
     /// <summary>For a non-rotatable thing, its <c>defaultPlacingRot</c>. Only North is supported (the check says so).</summary>
     public Side PlacingRot { get; init; } = Side.North;
+
+    /// <summary>Vanilla <c>interactionCellOffset</c> when the def <c>hasInteractionCell</c> (where a pawn stands to use
+    /// it), else null. Vanilla won't spawn the thing if that cell isn't standable (playtest 2026-12-05: a comms console
+    /// facing a wall silently never appeared).</summary>
+    public Cell? Interaction { get; init; }
 }
 
 /// <summary>What a piece's <c>PieceExtension</c> says about it (tech spec §3.1).</summary>

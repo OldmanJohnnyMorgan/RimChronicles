@@ -633,7 +633,7 @@ public sealed class MapComponent_RcCitadel(Map map) : MapComponent(map)
 
     /// <summary>Makes an Imperial settlement near the colony that generates as the Citadel, generates it, goes there,
     /// and reports how long generation took (C12's done-when: under 30 s on the PC).</summary>
-    [DebugAction("Rim Chronicles", "Crisis: generate Citadel", allowedGameStates = AllowedGameStates.PlayingOnWorld | AllowedGameStates.PlayingOnMap)]
+    [DebugAction("Rim Chronicles", "Crisis: generate Citadel", allowedGameStates = AllowedGameStates.Playing)] // not PlayingOnWorld | PlayingOnMap: vanilla needs every flag, so that never showed
     public static List<DebugActionNode> Generate() =>
     [
         new("standard (2 relays, 1 uplink)", DebugActionType.Action, () => Make(new CitadelOptions())),
@@ -643,7 +643,7 @@ public sealed class MapComponent_RcCitadel(Map map) : MapComponent(map)
     ];
 
     /// <summary>The Hollow Choir's Cathedral (War in Heaven W9), made as the Citadel is.</summary>
-    [DebugAction("Rim Chronicles", "Choir crisis: generate Cathedral", allowedGameStates = AllowedGameStates.PlayingOnWorld | AllowedGameStates.PlayingOnMap)]
+    [DebugAction("Rim Chronicles", "Choir crisis: generate Cathedral", allowedGameStates = AllowedGameStates.Playing)] // not PlayingOnWorld | PlayingOnMap: vanilla needs every flag, so that never showed
     public static List<DebugActionNode> GenerateCathedral() =>
     [
         new("standard (2 resonators, 1 spire)", DebugActionType.Action, () => Make(new CitadelOptions { Power = Core.Powers.Power.Choir.Id })),
