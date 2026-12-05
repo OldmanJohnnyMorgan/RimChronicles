@@ -164,6 +164,26 @@ turrets at the end. Dev Mode on.
 **Send Claude Code:** each step's number with pass or fail, what happened, any "Siege travel:" lines, and any red error
 in the log (copy the text).
 
+### 1i. Playtest fixes, 2026-12-05: tunnel breach orders and scout routes
+
+Your 2026-12-05 game: the Choir's tunnel breach logged "Mech_Tunneler… doing ThinkNode_Duty with no duty" and its
+tunnelers wandered, then hit a wall; the Empire's probing raid scouts wandered and attacked the perimeter wall.
+
+- [ ] 1. A walled colony. **Choir crisis: fire operation** → TunnelBreach. When the tunnelers break the surface: no
+      red "no duty" error, and they go straight into the fight. With turrets they come up beside them; with only
+      walls, they come up *inside* the walls (behind them from where the rest walk in) where there's room.
+- [ ] 2. Same with no walls (an open colony): they come up beside the turrets or buildings, as before.
+- [ ] 3. **Choir crisis: fire operation** → Burrowing and → Retrieval: no "no duty" error when the force surfaces.
+- [ ] 4. **Crisis: fire operation** → ProbingRaid. The raiders walk round the colony about 10 cells outside its edge,
+      some each way, and don't stand hammering a wall or dig. They shoot colonists who come close. After about 6
+      hours they leave; the letter and the "Scouting" log line count the doors they saw (the ones on the outer walls
+      should be seen now).
+- [ ] 5. **Choir crisis: fire operation** → ProbingSwarm: the mechs circle the same way; the mechanitors follow
+      behind them; downing a mechanitor still silences its mechs.
+- [ ] 6. Save and reload mid-probe: the scouts carry on round the ring, no errors.
+
+**Send Claude Code:** pass or fail for each, and any red error text.
+
 ---
 
 ## Part 2: the video feature

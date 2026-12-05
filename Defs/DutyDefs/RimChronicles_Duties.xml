@@ -4,6 +4,7 @@
   focus target (medics first, then whoever is easiest to bring down) when it can, else fights as usual.
   RimChronicles_Command (War in Heaven W7) is a Choir mechanitor's: hold near the duty's focus (the spot the commander
   AI picks, behind its mechs, refreshed every 250 ticks) and shoot from there, in cover where it can.
+  RimChronicles_Scout is a probe's: circle the colony looking, and fight only what comes close.
 -->
 <Defs>
   <DutyDef>
@@ -54,6 +55,27 @@
         <li Class="JobGiver_AIGotoNearestHostile" />
         <li Class="JobGiver_WanderNearDutyLocation">
           <wanderRadius>8</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+  <DutyDef>
+    <!-- A probe's scout (playtest 2026-12-05): walk the ring round the colony to its duty point, looking at the doors
+         and traps, and shoot what comes close; never trash buildings or dig, so it doesn't stand hammering a wall. -->
+    <defName>RimChronicles_Scout</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>22</targetAcquireRadius>
+          <targetKeepRadius>28</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_GotoTravelDestination">
+          <locomotionUrgency>Jog</locomotionUrgency>
+          <maxDanger>Deadly</maxDanger>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>6</wanderRadius>
         </li>
       </subNodes>
     </thinkNode>
