@@ -414,6 +414,9 @@
           <li>(4, 0, 4)</li>
         </positions>
       </Shelf>
+      <TorchLamp>
+        <position>(1, 0, 1)</position>
+      </TorchLamp>
     </things>
     <modExtensions>
       <li Class="RimChronicles.Game.Crisis.Pieces.PieceExtension">
@@ -536,6 +539,9 @@
           <li>(4, 0, 4)</li>
         </positions>
       </Shelf>
+      <TorchLamp>
+        <position>(5, 0, 1)</position>
+      </TorchLamp>
     </things>
     <modExtensions>
       <li Class="RimChronicles.Game.Crisis.Pieces.PieceExtension">
