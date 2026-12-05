@@ -23,13 +23,19 @@ public sealed class IntelDef : Def
     public int expiryDays;
     public float weight = 1;
 
-    public IntelSpec ToCore() => new(defName, ranks ?? [], effect, expiryDays, weight) { Label = label ?? defName };
+    /// <summary>Whose secret it is: <c>empire</c> (the default) or <c>choir</c>.</summary>
+    public string power = Power.Empire.Id;
 
-    public static List<IntelSpec> All => DefDatabase<IntelDef>.AllDefsListForReading.Select(d => d.ToCore()).ToList();
+    public IntelSpec ToCore() => new(defName, ranks ?? [], effect, expiryDays, weight) { Label = label ?? defName, Power = power ?? Power.Empire.Id };
+
+    /// <summary>A power's intel items: what its captives can give up.</summary>
+    public static List<IntelSpec> For(string power) =>
+        DefDatabase<IntelDef>.AllDefsListForReading.Where(d => (d.power ?? Power.Empire.Id) == power).Select(d => d.ToCore()).ToList();
 }
 
 /// <summary>
-/// Captives, defectors and intel in the game (crisis C10): who's an Imperial captive and of what rank, recording
+/// Captives, defectors and intel in the game (crisis C10; the Choir's since the playtest of 2026-12-05): whose captive a
+/// prisoner is (the Empire's or the Choir's) and of what rank, recording
 /// captures, recruitments, releases and harsh treatment, and applying intel (Core's <see cref="IntelEffects"/>, plus
 /// the parts that need the world: revealing a site, counting a garrison). Main thread only.
 /// </summary>
@@ -39,7 +45,63 @@ public static class CaptiveOps
 
     public static CrisisState? State => RimChroniclesGameComponent.Current?.Crisis;
 
+    private static readonly HarmonyLib.AccessTools.FieldRef<Pawn_GuestTracker, List<PrisonerInteractionModeDef>> NonExclusive =
+        HarmonyLib.AccessTools.FieldRefAccess<Pawn_GuestTracker, List<PrisonerInteractionModeDef>>("enabledNonExclusiveInteractions");
+
+    /// <summary>
+    /// Saves from before the playtest of 2026-12-05 had interrogation as a checkbox: a prisoner with it ticked keeps it
+    /// in vanilla's checkbox list, where the tab no longer shows it. Moves it to the prisoner's mode (if they were only
+    /// being held) or drops it. Runs on load.
+    /// </summary>
+    public static void MigrateInterrogateMode()
+    {
+        if (DefDatabase<PrisonerInteractionModeDef>.GetNamedSilentFail("RimChronicles_Interrogate") is not { } mode)
+        {
+            return;
+        }
+
+        foreach (var pawn in Find.Maps.SelectMany(m => m.mapPawns.AllPawns).Where(p => p.guest is not null))
+        {
+            var list = NonExclusive(pawn.guest);
+            if (list is null || !list.Remove(mode))
+            {
+                continue;
+            }
+
+            if (pawn.guest.ExclusiveInteractionMode == PrisonerInteractionModeDefOf.MaintainOnly)
+            {
+                pawn.guest.SetExclusiveInteraction(mode);
+            }
+        }
+    }
+
+    /// <summary>Either crisis is on: captives are recorded for whichever power they belong to.</summary>
+    public static bool Available => CrisisDriver.Available || Choir.ChoirCrisisDriver.Available;
+
     public static CaptiveRank RankOf(Pawn? pawn) => UnitKit.Unit(pawn?.kindDef) is { } unit ? CaptiveRules.RankOf(unit.role) : CaptiveRank.None;
+
+    /// <summary>Whose captive the pawn is (<c>empire</c> or <c>choir</c>), or null if they know nothing.</summary>
+    public static string? PowerOf(Pawn? pawn) => UnitKit.Unit(pawn?.kindDef) is { } unit ? CaptiveRules.PowerOf(unit.role) : null;
+
+    public static bool IsChoir(string? power) => power == Power.Choir.Id;
+
+    /// <summary>The crisis state that keeps a power's captives and intel.</summary>
+    public static CrisisState? StateFor(string? power) => power is null ? null
+        : IsChoir(power) ? RimChroniclesGameComponent.Current?.ChoirCrisis : RimChroniclesGameComponent.Current?.Crisis;
+
+    private static Faction? FactionOf(string? power) => IsChoir(power) ? Choir.ChoirCrisisDriver.Faction : EmpireDriver.EmpireFaction;
+
+    private static void Letter(string? power, string label, string text, LetterDef def, LookTargets? look)
+    {
+        if (IsChoir(power))
+        {
+            StoryLetters.ChoirCrisis(label, text, def, look);
+        }
+        else
+        {
+            StoryLetters.Crisis(label, text, def, look, EmpireDriver.EmpireFaction);
+        }
+    }
 
     /// <summary>The colony holds an Imperial captive, or a defector still with the colony (Retrieval is allowed).</summary>
     public static bool HoldsAny() => Held().Any();
@@ -50,14 +112,14 @@ public static class CaptiveOps
         var state = State;
         return Find.Maps.Where(m => m.IsPlayerHome)
             .SelectMany(m => m.mapPawns.AllPawnsSpawned)
-            .Where(p => !p.Dead && ((p.IsPrisonerOfColony && RankOf(p) != CaptiveRank.None)
+            .Where(p => !p.Dead && ((p.IsPrisonerOfColony && PowerOf(p) == Power.Empire.Id)
                 || (p.IsColonist && state?.IsDefector(p.ThingID) == true)))
             .OrderByDescending(p => p.IsPrisonerOfColony).ThenByDescending(p => (int)RankOf(p)).ThenBy(p => p.thingIDNumber);
     }
 
-    /// <summary>The record for an Imperial captive, made the first time it's needed.</summary>
+    /// <summary>The record for a captive, in their power's crisis, made the first time it's needed.</summary>
     public static CaptiveRecord? Record(Pawn pawn) =>
-        RankOf(pawn) is var rank && rank != CaptiveRank.None && State is { } state
+        RankOf(pawn) is var rank && rank != CaptiveRank.None && StateFor(PowerOf(pawn)) is { } state
             ? state.Captured(pawn.ThingID, pawn.LabelShort, rank, GenDate.DaysPassed)
             : null;
 
@@ -68,38 +130,42 @@ public static class CaptiveOps
             return;
         }
 
-        Messages.Message($"{pawn.LabelShort} is an Imperial {Rank(record.Rank)}. Tick \"interrogate (Imperial intel)\" in their prisoner tab to question them; "
-            + "while they're held, the Empire may come for them.", pawn, MessageTypeDefOf.NeutralEvent);
+        var power = PowerOf(pawn);
+        Messages.Message($"{pawn.LabelShort} is {Who(power, record.Rank)}. Choose \"interrogate for intel\" in their prisoner tab to question them; "
+            + $"while they're held, {(IsChoir(power) ? "the Choir" : "the Empire")} may come for them.", pawn, MessageTypeDefOf.NeutralEvent);
     }
 
     /// <summary>A captive joined the colony: after interrogation, they're a defector (and the Empire hears of it).</summary>
     public static void Recruited(Pawn pawn)
     {
-        if (State is not { } state || state.Recruited(pawn.ThingID, GenDate.DaysPassed) is not { } defector)
+        var power = PowerOf(pawn);
+        if (StateFor(power) is not { } state || state.Recruited(pawn.ThingID, GenDate.DaysPassed) is not { } defector)
         {
             return;
         }
 
-        var empire = EmpireDriver.EmpireFaction;
-        StoryLetters.Crisis("An Imperial defects",
-            $"{pawn.LabelShort}, once an Imperial {Rank(defector.Rank)}, has joined {Faction.OfPlayer.Name}. The Empire won't forget it: "
+        var choir = IsChoir(power);
+        Letter(power, choir ? "A Choir mechanitor defects" : "An Imperial defects",
+            $"{pawn.LabelShort}, once {Who(power, defector.Rank)}, has joined {Faction.OfPlayer.Name}. {(choir ? "The Choir" : "The Empire")} won't forget it: "
             + "while they're with the colony, it may send a strike force to take them back.",
-            LetterDefOf.PositiveEvent, pawn, empire);
-        RimChroniclesGameComponent.Current?.News.Add(new NewsEvent(GenDate.DaysPassed, Core.Powers.Power.Empire.NewsKind,
-            $"An Imperial {Rank(defector.Rank)} defected to {Faction.OfPlayer.Name}", empire?.Name ?? ""));
+            LetterDefOf.PositiveEvent, pawn);
+        RimChroniclesGameComponent.Current?.News.Add(new NewsEvent(GenDate.DaysPassed, (choir ? Power.Choir : Power.Empire).NewsKind,
+            $"{Capital(Who(power, defector.Rank))} defected to {Faction.OfPlayer.Name}", FactionOf(power)?.Name ?? ""));
     }
 
     /// <summary>A captive let go: a little goodwill and a cheaper next operation.</summary>
     public static void Released(Pawn pawn)
     {
-        if (RankOf(pawn) == CaptiveRank.None || State is not { } state)
+        var power = PowerOf(pawn);
+        if (RankOf(pawn) == CaptiveRank.None || StateFor(power) is not { } state)
         {
             return;
         }
 
         state.Release();
-        EmpireDriver.EmpireFaction?.TryAffectGoodwillWith(Faction.OfPlayer, CaptiveRules.ReleaseGoodwill, canSendMessage: true, canSendHostilityLetter: false);
-        Messages.Message($"Word of {pawn.LabelShort}'s release reaches the Empire: its next operation will be a little lighter.", MessageTypeDefOf.PositiveEvent);
+        FactionOf(power)?.TryAffectGoodwillWith(Faction.OfPlayer, CaptiveRules.ReleaseGoodwill, canSendMessage: true, canSendHostilityLetter: false);
+        Messages.Message($"Word of {pawn.LabelShort}'s release reaches {(IsChoir(power) ? "the Choir" : "the Empire")}: its next operation will be a little lighter.",
+            MessageTypeDefOf.PositiveEvent);
     }
 
     public static void Executed(Pawn pawn) => Harsh(pawn, s => s.Executed++);
@@ -108,10 +174,10 @@ public static class CaptiveOps
 
     public static void Enslaved(Pawn pawn) => Harsh(pawn, s => s.Enslaved++);
 
-    /// <summary>Executions, harvests and enslavements of Imperial captives are counted for the director (C11).</summary>
+    /// <summary>Executions, harvests and enslavements of captives are counted for the director (C11), in their power's crisis.</summary>
     private static void Harsh(Pawn pawn, Action<CrisisState> count)
     {
-        if (RankOf(pawn) != CaptiveRank.None && State is { } state)
+        if (RankOf(pawn) != CaptiveRank.None && StateFor(PowerOf(pawn)) is { } state)
         {
             count(state);
         }
@@ -126,11 +192,14 @@ public static class CaptiveOps
             return;
         }
 
-        var outcome = IntelEffects.Apply(intel, component.Crisis, CrisisDriver.Context(component), GenDate.DaysPassed, Rand.Value);
+        var choir = IsChoir(intel.Power);
+        var state = choir ? component.ChoirCrisis : component.Crisis;
+        var context = choir ? Choir.ChoirCrisisDriver.Context(component) : CrisisDriver.Context(component);
+        var outcome = IntelEffects.Apply(intel, state, context, GenDate.DaysPassed, Rand.Value);
         var text = outcome.Text;
         if (outcome.RevealSite is { } archetype)
         {
-            text += RevealSite(archetype, out var site) is { } where ? $" {where}" : " The site couldn't be found on the map.";
+            text += RevealSite(archetype, intel.Power, out var site) is { } where ? $" {where}" : " The site couldn't be found on the map.";
             if (site is not null)
             {
                 look = new LookTargets(site);
@@ -139,19 +208,20 @@ public static class CaptiveOps
 
         if (outcome.RevealGarrison)
         {
-            text = Garrison() ?? "They gave up the size of an Imperial garrison, but the colony knows of no Imperial site to use it on.";
+            var whose = choir ? "Choir" : "Imperial";
+            text = Garrison(intel.Power) ?? $"They gave up the size of {(choir ? "a" : "an")} {whose} garrison, but the colony knows of no {whose} site to use it on.";
         }
 
-        component.Crisis.Intel[^1].Text = text;
-        StoryLetters.Crisis($"Intel: {intel.Label}", $"{source}\n\n{text}", LetterDefOf.PositiveEvent, look ?? LookTargets.Invalid);
+        state.Intel[^1].Text = text;
+        Letter(intel.Power, $"Intel: {intel.Label}", $"{source}\n\n{text}", LetterDefOf.PositiveEvent, look ?? LookTargets.Invalid);
     }
 
     /// <summary>Puts a site of the archetype on the world map near the colony, for <see cref="RevealedSiteDays"/> days.</summary>
-    private static string? RevealSite(string archetype, out Site? site)
+    private static string? RevealSite(string archetype, string power, out Site? site)
     {
         site = null;
-        if (SiteOffers.Usable().FirstOrDefault(d => d.archetype == archetype) is not { sitePart: { } part } def
-            || EmpireDriver.EmpireFaction is not { } empire || Find.AnyPlayerHomeMap is not { } home
+        if (SiteOffers.Usable(power).FirstOrDefault(d => d.archetype == archetype) is not { sitePart: { } part } def
+            || FactionOf(power) is not { } empire || Find.AnyPlayerHomeMap is not { } home
             || !TileFinder.TryFindNewSiteTile(out var tile, home.Tile, 3, 12))
         {
             return null;
@@ -163,12 +233,13 @@ public static class CaptiveOps
         return $"The {def.label} is marked on the world map, {Find.WorldGrid.ApproxDistanceInTiles(home.Tile, tile):0} tiles away. It will be moved in {RevealedSiteDays} days.";
     }
 
-    /// <summary>The garrison of the nearest known Imperial site, planned as its map will be.</summary>
-    private static string? Garrison()
+    /// <summary>The garrison of the power's nearest known site, planned as its map will be.</summary>
+    private static string? Garrison(string power)
     {
         var home = Find.AnyPlayerHomeMap;
-        var sites = Find.WorldObjects.Sites.Where(s => !s.HasMap && s.Faction == EmpireDriver.EmpireFaction)
-            .Select(s => (Site: s, Def: SiteOffers.Usable().FirstOrDefault(d => s.parts.Any(p => p.def == d.sitePart))))
+        var faction = FactionOf(power);
+        var sites = Find.WorldObjects.Sites.Where(s => !s.HasMap && faction is not null && s.Faction == faction)
+            .Select(s => (Site: s, Def: SiteOffers.Usable(power).FirstOrDefault(d => s.parts.Any(p => p.def == d.sitePart))))
             .Where(x => x.Def is not null)
             .OrderBy(x => home is null ? 0 : Find.WorldGrid.ApproxDistanceInTiles(home.Tile, x.Site.Tile))
             .ToList();
@@ -181,9 +252,23 @@ public static class CaptiveOps
         var points = site.parts.FirstOrDefault(p => p.def == def!.sitePart)?.parms.threatPoints ?? def!.budget.min;
         var plan = SitePlanner.PlanValid(def!.ToCore(), PieceLibrary.SourcesFor(def.power), points, site.ID, out _);
         var soldiers = Math.Max(2, (int)Math.Round(plan.DefenderPoints / 150f));
-        return $"The {def.label} ({site.Label}) is held by about {soldiers} troops, with {plan.Gates.Count} gate{(plan.Gates.Count == 1 ? "" : "s")} on its "
+        return $"The {def.label} ({site.Label}) is held by about {soldiers} {(IsChoir(power) ? "mechs" : "troops")}, with {plan.Gates.Count} gate{(plan.Gates.Count == 1 ? "" : "s")} on its "
             + $"{plan.Entry.ToString().ToLowerInvariant()} side.";
     }
+
+    /// <summary>How text names a captive's rank: "an Imperial adept", "a Choir cantor".</summary>
+    public static string Who(string? power, CaptiveRank rank) =>
+        !IsChoir(power) ? $"an Imperial {Rank(rank)}" : rank == CaptiveRank.Officer ? "the Choir's First Voice" : $"a Choir {ChoirRank(rank)}";
+
+    public static string ChoirRank(CaptiveRank rank) => rank switch
+    {
+        CaptiveRank.Herald => "cantor",
+        CaptiveRank.Psyker => "choirmaster",
+        CaptiveRank.Officer => "voice",
+        _ => "chorister",
+    };
+
+    private static string Capital(string text) => text.Length == 0 ? text : char.ToUpperInvariant(text[0]) + text[1..];
 
     public static string Rank(CaptiveRank rank) => rank switch
     {

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Captives, interrogation and intel (crisis spec §5.6, C10). Interrogate is a non-exclusive prisoner mode (a checkbox
-  beside recruit, convert and the rest), shown for every prisoner; the work giver skips, with a reason, those with
-  nothing to tell (tech spec R21). It needs Royalty, like the rest of the crisis.
+  Captives, interrogation and intel (crisis spec §5.6, C10). Interrogate is an exclusive prisoner mode, like recruit and
+  convert (playtest 2026-12-05; it was a checkbox), shown for every prisoner; the work giver skips, with a reason, those
+  with nothing to tell or too hurt to question (tech spec R21). Each session leaves a few bruises from the warden's
+  fists. The Empire's captives need Royalty and the Choir's Biotech, so the mode needs either.
 -->
 <Defs>
 
-  <PrisonerInteractionModeDef MayRequire="Ludeon.RimWorld.Royalty">
+  <PrisonerInteractionModeDef MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">
     <defName>RimChronicles_Interrogate</defName>
-    <label>interrogate (Imperial intel)</label>
-    <description>A warden questions this prisoner about the Empire: its sites, its next moves, its codes. Only Imperial troops know anything; higher ranks know more and give it up more slowly. Each session also wears down their resistance.</description>
-    <listOrder>90</listOrder>
-    <isNonExclusiveInteraction>true</isNonExclusiveInteraction>
+    <label>interrogate for intel</label>
+    <description>Wardens will beat and question the prisoner about their masters: the Empire's sites, moves and codes, or the Hollow Choir's. Only Imperial troops and Choir mechanitors know anything; higher ranks know more and give it up more slowly. Each session leaves a few bruises and wears down resistance and will. Wardens stop while the prisoner is badly hurt.</description>
+    <listOrder>30</listOrder>
     <allowOnWildMan>false</allowOnWildMan>
     <mustBeAwake>true</mustBeAwake>
   </PrisonerInteractionModeDef>
 
-  <WorkGiverDef MayRequire="Ludeon.RimWorld.Royalty">
+  <WorkGiverDef MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">
     <defName>RimChronicles_Interrogate</defName>
-    <label>interrogate Imperial prisoners</label>
+    <label>interrogate prisoners</label>
     <giverClass>RimChronicles.Game.Crisis.Captives.WorkGiver_RcInterrogate</giverClass>
     <workType>Warden</workType>
     <verb>interrogate</verb>
@@ -29,14 +29,14 @@
     </requiredCapacities>
   </WorkGiverDef>
 
-  <JobDef MayRequire="Ludeon.RimWorld.Royalty">
+  <JobDef MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">
     <defName>RimChronicles_InterrogateJob</defName>
     <driverClass>RimChronicles.Game.Crisis.Captives.JobDriver_RcInterrogate</driverClass>
     <reportString>interrogating TargetA.</reportString>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
-  <InteractionDef MayRequire="Ludeon.RimWorld.Royalty">
+  <InteractionDef MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">
     <defName>RimChronicles_InterrogateInteraction</defName>
     <label>interrogate</label>
     <workerClass>RimChronicles.Game.Crisis.Captives.InteractionWorker_RcInterrogate</workerClass>
@@ -46,13 +46,17 @@
     <logRulesInitiator>
       <rulesStrings>
         <li>r_logentry->[INITIATOR_nameDef] [questioned] [RECIPIENT_nameDef] about [subject].</li>
+        <li>r_logentry->[INITIATOR_nameDef] [hit] [RECIPIENT_nameDef] and asked about [subject].</li>
         <li>questioned->questioned</li>
         <li>questioned->pressed</li>
         <li>questioned->interrogated</li>
-        <li>subject->the Empire's plans</li>
-        <li>subject->Imperial positions</li>
+        <li>hit->punched</li>
+        <li>hit->beat</li>
+        <li>hit->struck</li>
+        <li>subject->their masters' plans</li>
         <li>subject->their orders</li>
         <li>subject->their commanders</li>
+        <li>subject->where their people are</li>
       </rulesStrings>
     </logRulesInitiator>
   </InteractionDef>
@@ -155,6 +159,55 @@
   <RimChronicles.Game.Crisis.Captives.IntelDef MayRequire="Ludeon.RimWorld.Royalty">
     <defName>RimChronicles_Intel_CitadelPlans</defName>
     <label>Citadel plans</label>
+    <ranks><li>Officer</li></ranks>
+    <effect>CitadelPlans</effect>
+  </RimChronicles.Game.Crisis.Captives.IntelDef>
+
+  <!-- The Choir's intel (playtest 2026-12-05), one for one with the Empire's: a chorister (Soldier) knows the next
+       operation; a cantor (Herald) the signal codes that call cluster drops; a choirmaster (Psyker) where a resonator
+       stands; the First Voice (Officer) the Cathedral's plans. -->
+  <RimChronicles.Game.Crisis.Captives.IntelDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>RimChronicles_Intel_ChoirGarrison</defName>
+    <label>Choir garrison</label>
+    <power>choir</power>
+    <ranks><li>Soldier</li><li>Herald</li><li>Psyker</li></ranks>
+    <effect>Garrison</effect>
+    <expiryDays>15</expiryDays>
+  </RimChronicles.Game.Crisis.Captives.IntelDef>
+
+  <RimChronicles.Game.Crisis.Captives.IntelDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>RimChronicles_Intel_ChoirNextOperation</defName>
+    <label>the Choir's next operation</label>
+    <power>choir</power>
+    <ranks><li>Soldier</li><li>Herald</li></ranks>
+    <effect>NextOperation</effect>
+    <expiryDays>15</expiryDays>
+    <weight>2</weight>
+  </RimChronicles.Game.Crisis.Captives.IntelDef>
+
+  <RimChronicles.Game.Crisis.Captives.IntelDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>RimChronicles_Intel_SignalCodes</defName>
+    <label>signal codes</label>
+    <power>choir</power>
+    <ranks><li>Herald</li></ranks>
+    <effect>UplinkCodes</effect>
+    <expiryDays>20</expiryDays>
+    <weight>2</weight>
+  </RimChronicles.Game.Crisis.Captives.IntelDef>
+
+  <RimChronicles.Game.Crisis.Captives.IntelDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>RimChronicles_Intel_ResonatorLocation</defName>
+    <label>resonator location</label>
+    <power>choir</power>
+    <ranks><li>Psyker</li></ranks>
+    <effect>RelayLocation</effect>
+    <weight>2</weight>
+  </RimChronicles.Game.Crisis.Captives.IntelDef>
+
+  <RimChronicles.Game.Crisis.Captives.IntelDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>RimChronicles_Intel_CathedralPlans</defName>
+    <label>Cathedral plans</label>
+    <power>choir</power>
     <ranks><li>Officer</li></ranks>
     <effect>CitadelPlans</effect>
   </RimChronicles.Game.Crisis.Captives.IntelDef>

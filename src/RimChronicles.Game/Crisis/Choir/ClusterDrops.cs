@@ -102,8 +102,16 @@ public sealed class MapComponent_RcClusterDrops(Map map) : MapComponent(map)
         }
 
         var cell = new IntVec3(landing.X, 0, landing.Z);
-        Call(cell, cantors.Where(c => Sees(c, cell)).OrderBy(c => c.Position.DistanceTo(cell)).FirstOrDefault(), ClusterDropRules.Points(RaidBudget()), dev: false);
         _state.Struck(target.Cell, tick);
+        if (RimChroniclesGameComponent.Current?.ChoirCrisis.TryUseJam() == true)
+        {
+            // stolen signal codes (Choir intel, playtest 2026-12-05): it counts, and nothing comes down
+            Messages.Message("A Choir cluster drop was called, and failed: the colony's stolen signal codes scrambled it.",
+                new TargetInfo(cell, map), MessageTypeDefOf.PositiveEvent);
+            return;
+        }
+
+        Call(cell, cantors.Where(c => Sees(c, cell)).OrderBy(c => c.Position.DistanceTo(cell)).FirstOrDefault(), ClusterDropRules.Points(RaidBudget()), dev: false);
     }
 
     /// <summary>Calls a drop on <paramref name="cell"/>: marks it, warns the player, and lands it after the delay.</summary>
