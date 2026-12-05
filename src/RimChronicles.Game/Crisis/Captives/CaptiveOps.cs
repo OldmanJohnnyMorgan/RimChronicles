@@ -262,14 +262,75 @@ public static class CaptiveOps
         }
 
         var whose = IsChoir(power) ? "the Choir's" : "the Empire's";
-        return QuestStarter.OfferUnlinked("intel", "RimChronicles_ImperialSite", $"Destroy the {def.label}",
+        var quest = QuestStarter.OfferUnlinked("intel", "RimChronicles_ImperialSite", $"Destroy the {def.label}",
             $"A prisoner gave up where {faction.Name} keeps {Find.ActiveLanguageWorker.WithIndefiniteArticle(def.label)}: {def.description}. "
-            + $"Destroy its objective before the site is moved, and {whose} war effort falters.", slate =>
+            + $"Destroy its objective before the site is moved, and {whose} war effort falters.\n\nDestroying it counts as a job won against {faction.Name}.", slate =>
             {
                 slate.Set(QuestNode_Root_ChroniclesImperialSite.ArchetypeVar, def);
                 slate.Set(QuestNode_Root_ChroniclesImperialSite.FactionVar, faction);
                 slate.Set(QuestNode_Root_ChroniclesSite.RewardVar, Core.Plots.QuestTemplates.RewardSilver(slate.Get("points", 300f)));
             });
+        if (quest is not null)
+        {
+            (IsChoir(power) ? component.ChoirCrisis : component.Crisis).IntelQuests.Add($"{quest.id}|{def.label}");
+        }
+
+        return quest;
+    }
+
+    /// <summary>
+    /// Daily: an intel quest that has ended (playtest 2026-12-05: "I do want these to count"). A won one counts as a job
+    /// won against the site's power, as the sabotage job does: once the War in Heaven is on, the front moves for the
+    /// colony (if it has a side); before, a win in that power's plot, toward its reckoning, with its history and the
+    /// news. A failed or ignored one counts nothing: the colony didn't choose the job.
+    /// </summary>
+    public static void FollowQuests(RimChroniclesGameComponent component)
+    {
+        var today = GenDate.DaysPassed;
+        foreach (var power in new[] { Power.Empire, Power.Choir })
+        {
+            var state = power == Power.Choir ? component.ChoirCrisis : component.Crisis;
+            foreach (var entry in state.IntelQuests.ToList())
+            {
+                var parts = entry.Split('|', 2);
+                var quest = int.TryParse(parts[0], out var id) ? Find.QuestManager.QuestsListForReading.FirstOrDefault(q => q.id == id) : null;
+                var outcome = quest is null ? Core.Plots.QuestOutcome.Other : QuestStarter.Outcome(quest.State);
+                if (outcome is null)
+                {
+                    continue;
+                }
+
+                state.IntelQuests.Remove(entry);
+                if (outcome == Core.Plots.QuestOutcome.Success)
+                {
+                    Credit(component, power, parts.Length > 1 ? parts[1] : "site", today);
+                }
+            }
+        }
+    }
+
+    private static void Credit(RimChroniclesGameComponent component, Power power, string site, int today)
+    {
+        var faction = Powers.PowerFactions.Of(power);
+        var why = $"the colony destroyed {Find.ActiveLanguageWorker.WithIndefiniteArticle(site)} a captive gave up";
+        var side = component.Allegiance.SideAmong(Powers.PowerFactions.Running);
+        if (component.War.State == Core.War.WarState.Started && side != Side.Undeclared)
+        {
+            component.War.Front += 1;
+            component.War.Note(today, $"{why}: front {component.War.Front:+0;-0;0}");
+            Messages.Message($"Destroying the {site} moves the front in the colony's favour ({component.War.Front:+0;-0;0}).", MessageTypeDefOf.PositiveEvent);
+            return;
+        }
+
+        if (Powers.AllegianceDriver.PlotOf(component, power) is { } plot)
+        {
+            PowerArc.CountJob(plot, success: true);
+            plot.Note(today, why);
+        }
+
+        component.SagaOf(power).RecordAssisted(site, faction?.Name ?? "", ExpansionResult.Repelled, today, why);
+        component.News.Add(new NewsEvent(today, power.NewsKind, $"{Capital(why)}, and {faction?.Name ?? "its owner"}'s war effort falters.", faction?.Name ?? ""));
+        Messages.Message($"Destroying the {site} counts as a job won against {faction?.Name ?? "the enemy"}.", MessageTypeDefOf.PositiveEvent);
     }
 
     /// <summary>The garrison of the power's nearest known site, planned as its map will be.</summary>

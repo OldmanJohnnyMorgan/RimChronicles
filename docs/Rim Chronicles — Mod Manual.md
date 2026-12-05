@@ -506,7 +506,7 @@ The Choir's captives give the Choir's intel, one for one:
 | Resonator location | Choirmaster | Permanent | Offers a quest to destroy a Resonator; the next Hum drops one resonator fewer (at Reclamation, none: no hum, just the assault) |
 | Cathedral plans | First Voice | Permanent | Reveals the side entrance into the Cathedral's heart |
 
-**Intel quests.** A site that intel points at comes as a quest, the same one the sabotage job offers: it appears on the world map once accepted, pays the usual silver, and has 15 days to destroy its objective. It belongs to no plot, so the director doesn't decide it and its outcome isn't a plot beat; destroying the site still counts toward the final fortress as any site does.
+**Intel quests.** A site that intel points at comes as a quest, the same one the sabotage job offers: it appears on the world map once accepted, pays the usual silver, and has 15 days to destroy its objective. The director doesn't decide it, but a won one counts as a job won against the site's power, as the sabotage job does: a win in that power's plot (toward its reckoning), a line in its history and the news; once the War in Heaven is on, it moves the front for the colony instead (if the colony has a side). A failed or ignored intel quest counts nothing. Destroying the site also counts toward the final fortress as any site does.
 
 - **Imperial dispatches** found in a site's records room give one intel item when a colonist reads them.
 - **Defectors:** a captive recruited after interrogation becomes a defector. They can star in a minor plot, and they unlock Retrieval for their power.

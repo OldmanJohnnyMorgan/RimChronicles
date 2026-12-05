@@ -146,6 +146,10 @@ public sealed class CrisisState : IArchivable
     /// <summary>The Citadel keep's side entrance is known (for C12).</summary>
     public bool KeepEntranceKnown;
 
+    /// <summary>Site quests intel offered (playtest 2026-12-05), as "questId|site label", until they end: a won one
+    /// counts as a job won against this power.</summary>
+    public List<string> IntelQuests = [];
+
     /// <summary>The next operation's budget is multiplied by this, once (a released captive).</summary>
     public float NextBudgetFactor = 1;
 
@@ -327,6 +331,7 @@ public sealed class CrisisState : IArchivable
         archive.Value(ref AdeptShortfall, "adeptShortfall");
         archive.Value(ref KeepEntranceKnown, "keepEntranceKnown");
         archive.Value(ref NextBudgetFactor, "nextBudgetFactor", 1f);
+        archive.Strings(ref IntelQuests, "intelQuests");
         archive.Value(ref RelaySitesDestroyed, "relaySitesDestroyed");
         archive.Value(ref UplinkSitesDestroyed, "uplinkSitesDestroyed");
         archive.Value(ref CitadelSettlementId, "citadelSettlementId", -1);
@@ -343,6 +348,7 @@ public sealed class CrisisState : IArchivable
         Captives ??= [];
         Defectors ??= [];
         Intel ??= [];
+        IntelQuests ??= [];
         Forecast ??= new OperationForecast();
         History ??= [];
         Holds ??= [];

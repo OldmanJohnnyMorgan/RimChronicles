@@ -207,7 +207,8 @@ in; interrogation was an Imperial-only checkbox and nothing happened for a Choir
 - [ ] 5. A cantor (**spawn unit** → Cantor): "signal codes" makes the next cluster drop fail with a message. A
       choirmaster: "resonator location" offers a quest "Destroy the resonator" (Quests tab), and the next Hum comes a
       resonator short. Accept it: the site appears on the world map; destroying the resonator ends the quest in
-      success with silver dropped at home. A chorister's "Choir garrison" with no Choir site known offers a quest for
+      success with silver dropped at home, and the next day a message "counts as a job won against" the Choir (with
+      Dev Mode, the Choir plot's notes show the win). A chorister's "Choir garrison" with no Choir site known offers a quest for
       a Choir site instead of "knows of no Choir site".
 - [ ] 6. An Imperial captive still works as before, with Imperial wording.
 - [ ] 7. An old save with the old interrogate checkbox ticked on a prisoner: after loading, the prisoner is set to

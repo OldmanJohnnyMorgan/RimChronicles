@@ -291,6 +291,7 @@ public sealed class RimChroniclesGameComponent : GameComponent
         yield return new("Choir crisis", () => Game.Crisis.Choir.ChoirCrisisDriver.Daily(this));
         yield return new("War in Heaven", () => Game.War.WarDriver.Daily(this));
         yield return new("liberations", () => Game.Powers.LiberationDriver.Daily(this));
+        yield return new("intel quests", () => Game.Crisis.Captives.CaptiveOps.FollowQuests(this));
         yield return new("news", () => Game.News.NewsDriver.Tick(this));
         yield return new("chronicle", () => Game.Video.ChronicleDriver.Daily(this));
     }
