@@ -778,8 +778,10 @@ public sealed class LordToil_RcProbe : LordToil
 }
 
 /// <summary>The retreat: everyone leaves the map, and downed crisis units are carried off where no colonist is close
-/// (crisis spec §5.2: "carry off their downed when retreating if safe, so captures aren't free").</summary>
-public sealed class LordToil_RcRetreat() : LordToil_ExitMap(LocomotionUrgency.Jog, canDig: false, interruptCurrentJob: true)
+/// (crisis spec §5.2: "carry off their downed when retreating if safe, so captures aren't free"). A force with no way
+/// to the map's edge digs out (vanilla only digs then): a Choir retrieval that burrowed up inside the walls, freed its
+/// captive and then had no way out used to stand and wander (playtest 2026-12-05).</summary>
+public sealed class LordToil_RcRetreat() : LordToil_ExitMap(LocomotionUrgency.Jog, canDig: true, interruptCurrentJob: true)
 {
     private const int CarryTicks = 120;
     private const float CarryReach = 30f;

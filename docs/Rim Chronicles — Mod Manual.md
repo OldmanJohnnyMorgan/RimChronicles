@@ -884,7 +884,7 @@ In RimWorld, a *lord* is the group brain that runs a raid. It moves through *toi
 | Travel | `LordToil_RcTravel` | Walk to the siege or cluster camp spot under the `RimChronicles_Travel` duty; never leave the map |
 | Siege | `LordToil_RcSiege` / `LordToil_RcClusterSiege` | Build or hold the camp, man the mortars, defend it |
 | Retrieve | `LordToil_RcRetrieve` | Go for the held captive or defector |
-| Retreat | `LordToil_RcRetreat` (exit map, jogging, no digging) | Leave, carrying off the downed |
+| Retreat | `LordToil_RcRetreat` (exit map, jogging; digs out only when walled in with no way to the edge) | Leave, carrying off the downed |
 
 | Trigger | Fires when |
 | --- | --- |
