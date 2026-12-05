@@ -61,6 +61,20 @@ public class PlotLetterTaskTests
     }
 
     [Fact]
+    public void ThePlotsBookkeeping_NeverReachesTheModel()
+    {
+        // Playtest 2026-12-05: "- waitedOnBeat: Hook" in the facts came out as "He waits on the hook."
+        var c = Case("Raid");
+        c = c with { Facts = new Dictionary<string, string>(c.Facts) { [PlotBook.WaitedOnBeat] = "Hook", ["victimId"] = "Human1234" } };
+        var facts = WorldSummarizer.ForPlotLetter(c, "Hearthstead").Variables["facts"];
+
+        Assert.DoesNotContain("Hook", facts);
+        Assert.DoesNotContain("waitedOnBeat", facts);
+        Assert.DoesNotContain("Human1234", facts);
+        Assert.Contains("- Raider: Vex", facts);
+    }
+
+    [Fact]
     public void Variables_GiveTheFactsThePurposeAndThePlainLetter()
     {
         var input = WorldSummarizer.ForPlotLetter(Case("Sighting"), "Hearthstead");
