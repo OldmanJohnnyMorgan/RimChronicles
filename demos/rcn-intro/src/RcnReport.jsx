@@ -244,13 +244,16 @@ const Reporter = ({ lines, startSec, outfit, vertical }) => {
   const s = spring({ frame: f, fps, config: { damping: 15, stiffness: 90 } });
   const talking = lines.some((l) => t >= l.start && t < l.end - 0.15);
   return (
-    <div style={{ position: 'absolute', right: vertical ? 290 : 110, bottom: vertical ? 300 : 60, transform: `translateX(${(1 - s) * 500}px)` }}>
+    <div style={vertical
+      // The short: Johnny centred and big, filling the middle; the subtitles sit over his chest.
+      ? { position: 'absolute', left: '50%', bottom: 110, transform: `translate(-50%, ${(1 - s) * 600}px)` }
+      : { position: 'absolute', right: 110, bottom: 60, transform: `translateX(${(1 - s) * 500}px)` }}>
       <div style={{
         position: 'absolute', left: -120, right: -120, top: 40, bottom: -10,
         background: 'radial-gradient(ellipse at 50% 55%, rgba(227,176,75,0.22) 0%, rgba(200,49,43,0.10) 40%, transparent 70%)',
       }} />
       <Pawn
-        talking={talking} size={vertical ? 500 : 560}
+        talking={talking} size={vertical ? 640 : 560}
         skin="#f3caa8" hair="#e8c766" hairShade="#b8913a" beard="#c49a3e" glasses
         jacket="#2b2f38" jacketShade="#1f232b" tie="#c8312b" outfit={outfit}
       />
