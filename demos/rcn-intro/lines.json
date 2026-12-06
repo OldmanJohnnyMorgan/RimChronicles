@@ -1,5 +1,5 @@
 {
-  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-ratknight-guardsman.json",
+  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-kotton-dnb4-day1.json, report-ratknight-guardsman.json",
   "lines": [
     {
       "id": "news-6aee80c3",
@@ -416,6 +416,111 @@
       "voice": "news",
       "speaker": "male",
       "text": "For Rim Chronicle News, I'm Johnny Morgan, signing off. Stay safe out there on the Rim."
+    },
+    {
+      "id": "news-405061cd",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Tonight: the DickNBalls 4.0. The last one was lost with all hands. The sculptor is back at work.",
+      "speak": "Tonight: the DickNBalls four point oh. The last one was lost with all hands. The sculptor is back at work."
+    },
+    {
+      "id": "news-1fe8aa9d",
+      "voice": "news",
+      "speaker": "male",
+      "text": "First, the Boobism. Its all-female crew was breached by mechs on the very first day. Typical."
+    },
+    {
+      "id": "news-5d2adc48",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Kotton's fix: more men, because a dick religion needs dicks. And research first, before getting rich."
+    },
+    {
+      "id": "news-4d3d3325",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Three men founded the Shaft Nation: Chris Farley the tank, Doctor House, and leader Woody Harrelson."
+    },
+    {
+      "id": "news-ed1bdb26",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Their faith is Testicular Fortitude. Its holy relic, a box of monster condoms, has not been found."
+    },
+    {
+      "id": "news-145e3f4b",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The first recruit was Burton, a fourteen-year-old pyromaniac. A trial found he had no dick."
+    },
+    {
+      "id": "news-47dc384d",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Woody Harrelson executed him in public. Kotton's review: satisfying."
+    },
+    {
+      "id": "news-24683d68",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Bagger, aged eleven, was told she could join if she beat the mechs. Alone. With a MAC-10.",
+      "speak": "Bagger, aged eleven, was told she could join if she beat the mechs. Alone. With a Mack ten."
+    },
+    {
+      "id": "news-7266a54b",
+      "voice": "news",
+      "speaker": "male",
+      "text": "She made her last stand. And the good news: the women of the colony got their brains back."
+    },
+    {
+      "id": "news-a5081663",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The colony kidnapped a nine-year-old genie. Chris Farley ripped his ear off. Now he's their best crafter."
+    },
+    {
+      "id": "news-15a34861",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A girl and a grandma were sent into the desert naked, with no food, to attack a base. Neither came home."
+    },
+    {
+      "id": "news-c0def682",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Doctor House would not touch his lover Zendaya, until a falling roof took his left eye. Then he would."
+    },
+    {
+      "id": "news-c431d2e5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "They married in a sweltering kitchen. After the vows, Chris Farley insulted her nose and knocked her out."
+    },
+    {
+      "id": "news-dda386b5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Mechanoids hunted the ship across the map. Once, thirteen rabid grizzly bears did the fighting for them."
+    },
+    {
+      "id": "news-fe2eab43",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The next wave brought a Tesseron, and the DickNBalls fled again. Five takeoffs in a single stream.",
+      "speak": "The next wave brought a tess-er-on, and the DickNBalls fled again. Five takeoffs in a single stream."
+    },
+    {
+      "id": "news-38a83b5c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The plan was to stay poor. The colony is worth fifty-five thousand, and down with food poisoning."
+    },
+    {
+      "id": "news-6a6cdf81",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The ship is still just the balls. The shaft is coming. Tune in to Kotton on Twitch."
     },
     {
       "id": "news-64101843",

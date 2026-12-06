@@ -1,0 +1,200 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "Rim Correspondent"
+  },
+  "dateline": "Special Report · DickNBalls 4.0, Day 1",
+  "location": "DickNBalls 4.0 · Randy 500%",
+  "source": {
+    "title": "RimWorld - New Colony! DickNbaws 4.0! 500%/Randy",
+    "channel": "KottonVods",
+    "url": "https://www.youtube.com/watch?v=U8tNS0DnBmM",
+    "transcript": "Whisper turbo"
+  },
+  "pronounce": {
+    "4.0": "four point oh",
+    "MAC-10": "Mack ten",
+    "Tesseron": "tess-er-on"
+  },
+  "ticker": [
+    "DickNBalls 4.0 launches; the Boobism lasted one day",
+    "Trial finds colonist Burton has no dick; executed",
+    "Thirteen rabid grizzlies destroy a mech raid for free",
+    "Doctor House marries; Chris Farley knocks out the bride",
+    "Plan to stay poor: wealth climbs to 55k",
+    "Monster condoms, the holy relic, still missing"
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "quote": {
+          "text": "…the boob ship was harder to build I feel like I'm a sculptor when it comes to dicks…",
+          "by": "Kotton"
+        }
+      },
+      "lines": [
+        "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight: the DickNBalls 4.0. The last one was lost with all hands. The sculptor is back at work."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "PREVIOUSLY",
+        "title": "Lessons from the fleet",
+        "columns": [
+          "Ship",
+          "Fate"
+        ],
+        "table": [
+          [
+            "DickNBalls 2.0",
+            "Beat the game"
+          ],
+          [
+            "DickNBalls 3.0",
+            "Lost with all hands"
+          ],
+          [
+            "The Boobism",
+            "Breached by mechs on day one"
+          ],
+          [
+            "DickNBalls 4.0",
+            "Launched tonight"
+          ]
+        ]
+      },
+      "lines": [
+        "First, the Boobism. Its all-female crew was breached by mechs on the very first day. Typical.",
+        "Kotton's fix: more men, because a dick religion needs dicks. And research first, before getting rich."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE SHAFT NATION",
+        "title": "A new faith: Testicular Fortitude",
+        "bullets": [
+          "Tank: Chris Farley, brawler, tough, nimble",
+          "Priest: House, known as Father Hardstaff",
+          "Leader: Woody Harrelson, the Supreme Ejaculator",
+          "Holy relic: a box of monster condoms"
+        ]
+      },
+      "lines": [
+        "Three men founded the Shaft Nation: Chris Farley the tank, Doctor House, and leader Woody Harrelson.",
+        "Their faith is Testicular Fortitude. Its holy relic, a box of monster condoms, has not been found."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "SWIFT JUSTICE",
+        "title": "This man has no dick",
+        "bullets": [
+          "Burton, 14, depressed pyromaniac, joins first",
+          "He does nothing, and does it badly",
+          "A trial: he has no penis. Convicted",
+          "Publicly executed by Woody Harrelson"
+        ]
+      },
+      "lines": [
+        "The first recruit was Burton, a fourteen-year-old pyromaniac. A trial found he had no dick.",
+        "Woody Harrelson executed him in public. Kotton's review: satisfying."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "ADMISSIONS",
+        "quote": {
+          "text": "I said she could have a place if she made it, but I lied. She was a terrible pawn.",
+          "by": "Kotton"
+        }
+      },
+      "lines": [
+        "Bagger, aged eleven, was told she could join if she beat the mechs. Alone. With a MAC-10.",
+        "She made her last stand. And the good news: the women of the colony got their brains back."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "CHILD SERVICES",
+        "title": "The colony is not an orphanage",
+        "bullets": [
+          "A nine-year-old genie kidnapped from beggars",
+          "Farley rips his ear off; he is renamed Dexter",
+          "At 12, the best crafter in the colony",
+          "A girl and a grandma sent off naked, no food",
+          "Two more kids arrive anyway: Yates and Yumi"
+        ]
+      },
+      "lines": [
+        "The colony kidnapped a nine-year-old genie. Chris Farley ripped his ear off. Now he's their best crafter.",
+        "A girl and a grandma were sent into the desert naked, with no food, to attack a base. Neither came home."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "SOCIETY PAGES",
+        "title": "A wedding to remember",
+        "bullets": [
+          "House won't touch his lover, Zendaya",
+          "A falling roof takes his left eye",
+          "Romance finally blooms",
+          "Married in a sweltering kitchen",
+          "Farley knocks out the bride after the vows"
+        ]
+      },
+      "lines": [
+        "Doctor House would not touch his lover Zendaya, until a falling roof took his left eye. Then he would.",
+        "They married in a sweltering kitchen. After the vows, Chris Farley insulted her nose and knocked her out."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "WILDLIFE",
+        "title": "Rabid bears beat the mechs",
+        "bullets": [
+          "Mechs chase the ship from tile to tile",
+          "13 manhunting grizzlies wreck a mech raid",
+          "The next wave brings a Tesseron: ship flees",
+          "Cavemen breach in and take Michelle's nose"
+        ]
+      },
+      "lines": [
+        "Mechanoids hunted the ship across the map. Once, thirteen rabid grizzly bears did the fighting for them.",
+        "The next wave brought a Tesseron, and the DickNBalls fled again. Five takeoffs in a single stream."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "STATUS REPORT",
+        "title": "Two balls, no shaft yet",
+        "stats": [
+          [
+            "10",
+            "colonists"
+          ],
+          [
+            "55k",
+            "colony wealth"
+          ],
+          [
+            "5",
+            "takeoffs"
+          ],
+          [
+            "1",
+            "eye on the doctor"
+          ]
+        ]
+      },
+      "lines": [
+        "The plan was to stay poor. The colony is worth fifty-five thousand, and down with food poisoning.",
+        "The ship is still just the balls. The shaft is coming. Tune in to Kotton on Twitch.",
+        "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+      ]
+    }
+  ]
+}
