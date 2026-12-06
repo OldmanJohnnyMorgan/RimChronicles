@@ -1,11 +1,167 @@
 {
-  "title": "RCN reports: report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-kotton-dnb4-day1.json, report-ratknight-guardsman.json",
+  "title": "RCN reports: report-kotton-boob-ship.json, report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-kotton-dnb4-day1.json, report-ratknight-ep2.json, report-ratknight-guardsman.json",
   "lines": [
     {
       "id": "news-6aee80c3",
       "voice": "news",
       "speaker": "male",
       "text": "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News."
+    },
+    {
+      "id": "news-8361bbfa",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Tonight: Kotton's new gravship, flown with Cassandra at five hundred percent."
+    },
+    {
+      "id": "news-b30a2dcd",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A crew of three, a new faith called Boobism, and a ship named the Flying Milkers.",
+      "speak": "A crew of three, a new faith called boob-ism, and a ship named the Flying Milkers."
+    },
+    {
+      "id": "news-4afd46f0",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The design: two breasts, eighteen by eighteen. In squares, Kotton found, everything looks like balls."
+    },
+    {
+      "id": "news-798de616",
+      "voice": "news",
+      "speaker": "male",
+      "text": "There were only enough grav panels to build one. So the ship launched with one."
+    },
+    {
+      "id": "news-3a9d12ca",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Charlie Sheen turned out to be Sydney Sweeney's son. He courted Pamela Anderson almost at once."
+    },
+    {
+      "id": "news-e56192cd",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Pamela was soon pregnant. Kotton nearly ended it, then decided the baby could grow into a god pawn."
+    },
+    {
+      "id": "news-5aeaad94",
+      "voice": "news",
+      "speaker": "male",
+      "text": "An eleven-year-old wanderer named Mother joined the crew, then smashed one of the ship's engines."
+    },
+    {
+      "id": "news-ea534cba",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A trial found her innocent. Pamela beat her anyway, and later, nobody remembered to feed her. She died."
+    },
+    {
+      "id": "news-0a02e420",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Labor was short. Miley Cyrus joined, and one tantrum of hers destroyed a stack of fifty components."
+    },
+    {
+      "id": "news-44fad5eb",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Felicia was captured and renamed Selma Hyak. The doctor, Olivia Wilde, was happier after getting a peg leg.",
+      "speak": "Felicia was captured and renamed Selma Hayek. The doctor, Olivia Wilde, was happier after getting a peg leg."
+    },
+    {
+      "id": "news-d0772959",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Cassandra kept up the pressure: two sieges, a lancer breach and sixteen cavemen. Each time, the ship took off."
+    },
+    {
+      "id": "news-bc4a3a93",
+      "voice": "news",
+      "speaker": "male",
+      "text": "In between: three rabid rhinos, malaria for nearly everyone, and twenty-four manhunting foxes."
+    },
+    {
+      "id": "news-1efd630f",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then a mech breach raid: a termite, three lancers and a pikeman, against a crew with no armor."
+    },
+    {
+      "id": "news-a759edf5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Selma Hyak and Sydney Sweeney were killed, then Charlie Sheen. Kotton's verdict: this is GG.",
+      "speak": "Selma Hayek and Sydney Sweeney were killed, then Charlie Sheen. Kotton's verdict: this is G G."
+    },
+    {
+      "id": "news-c118ffd7",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Pamela Anderson's brother arrived mid-fight and fed the baby insect jelly. In the end, only the baby was left."
+    },
+    {
+      "id": "news-c7e9cdba",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Randy took four streams to sink the DickNBalls 3.0. Cassandra sank the Flying Milkers in one.",
+      "speak": "Randy took four streams to sink the DickNBalls three point oh. Cassandra sank the Flying Milkers in one."
+    },
+    {
+      "id": "news-a3e62649",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Both fell to mechanoid lancers. The DickNBalls left Halle Berry standing last. The Flying Milkers left a baby.",
+      "speak": "Both fell to mechanoid lancers. The DickNBalls left Hally Berry standing last. The Flying Milkers left a baby."
+    },
+    {
+      "id": "news-4c297563",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Kotton's real goal is a colony living in space. He says a new one starts tomorrow, or at the weekend."
+    },
+    {
+      "id": "news-853fda2c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+    },
+    {
+      "id": "news-d750bcdb",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: Kotton's new gravship, the Flying Milkers, is down after a single stream."
+    },
+    {
+      "id": "news-7b34f5b0",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Two breasts were planned. There were grav panels for one."
+    },
+    {
+      "id": "news-ce5aa67f",
+      "voice": "news",
+      "speaker": "male",
+      "text": "An eleven-year-old smashed an engine. The court found her innocent."
+    },
+    {
+      "id": "news-309cfb92",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then came a termite and three lancers. Only the baby was left."
+    },
+    {
+      "id": "news-06a62e12",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Randy took four streams to sink the DickNBalls 3.0. Cassandra needed one.",
+      "speak": "Randy took four streams to sink the DickNBalls three point oh. Cassandra needed one."
+    },
+    {
+      "id": "news-8b695068",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."
     },
     {
       "id": "news-853d41ac",
@@ -93,10 +249,17 @@
       "text": "Six colonists, five landings, and a mech army due in fourteen days."
     },
     {
-      "id": "news-853fda2c",
+      "id": "news-54d360b6",
       "voice": "news",
       "speaker": "male",
-      "text": "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+      "text": "Breaking news: three colonists have fled a mechhive aboard Kotton's gravship, the DickNBalls 3.0.",
+      "speak": "Breaking news: three colonists have fled a mechhive aboard Kotton's gravship, the DickNBalls three point oh."
+    },
+    {
+      "id": "news-12aa2e38",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Mechhive scans and mortar sieges forced five landings in one day. House crashed every one."
     },
     {
       "id": "news-f80b3eb5",
@@ -195,6 +358,30 @@
       "voice": "news",
       "speaker": "male",
       "text": "Six landings, three funerals, and nine colonists still flying the DickNBalls."
+    },
+    {
+      "id": "news-b30d6aef",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: a mech raid has killed three of the DickNBalls crew."
+    },
+    {
+      "id": "news-2077a3db",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Newcomer Mitsuya was accused of witchcraft. The trial agreed, and she was executed."
+    },
+    {
+      "id": "news-e16eaceb",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The widened hull was too big to lift off. House, Greta and Nick Cage were killed."
+    },
+    {
+      "id": "news-8fd0f899",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The new priest, Paul Walker, has one piece of counsel: forget about it, cuz."
     },
     {
       "id": "news-5ed0cb29",
@@ -301,6 +488,31 @@
       "text": "Fourteen colonists, one baby, and a search for a new leader."
     },
     {
+      "id": "news-707dbffa",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: seventy-six manhunting snakes, and the DickNBalls crew is hiding in the ship."
+    },
+    {
+      "id": "news-71b745d5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Rhonda's niece, Halle Berry, made every colonist an assault rifle.",
+      "speak": "Rhonda's niece, Hally Berry, made every colonist an assault rifle."
+    },
+    {
+      "id": "news-352aecc4",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then forty-seven scythers. An animal pulser sent the wildlife at them first."
+    },
+    {
+      "id": "news-112a9355",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then a big mech raid killed Rhonda, the colony's leader and only tank."
+    },
+    {
       "id": "news-14e66d69",
       "voice": "news",
       "speaker": "male",
@@ -371,18 +583,18 @@
       "text": "Panels were stripped from one ball to repair the ship, and the DickNBalls flew west."
     },
     {
-      "id": "news-e57814f8",
+      "id": "news-7a069dd7",
       "voice": "news",
       "speaker": "male",
       "text": "They landed with the engine on cooldown, and Randy sent two shielded Diabolus and ten lancers.",
-      "speak": "They landed with the engine on cooldown, and Randy sent two shielded die-ab-oh-luss and ten lancers."
+      "speak": "They landed with the engine on cooldown, and Randy sent two shielded Dyabbolus and ten lancers."
     },
     {
-      "id": "news-104623e2",
+      "id": "news-9b6409f9",
       "voice": "news",
       "speaker": "male",
       "text": "Mr Slave, now the main pilot, was vaporized by a single Diabolus shot. Kotton's verdict: this might be GG.",
-      "speak": "Mister Slave, now the main pilot, was vaporized by a single die-ab-oh-luss shot. Kotton's verdict: this might be G G."
+      "speak": "Mister Slave, now the main pilot, was vaporized by a single Dyabbolus shot. Kotton's verdict: this might be G G."
     },
     {
       "id": "news-0c11a972",
@@ -418,6 +630,33 @@
       "text": "For Rim Chronicle News, I'm Johnny Morgan, signing off. Stay safe out there on the Rim."
     },
     {
+      "id": "news-847082e8",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: the DickNBalls 3.0 has been lost with all hands.",
+      "speak": "Breaking news: the DickNBalls three point oh has been lost with all hands."
+    },
+    {
+      "id": "news-6bfbcb89",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Randy sent a seventy-three-man siege, then seventy rabid wargs."
+    },
+    {
+      "id": "news-6f6d8e3e",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then two shielded Diabolus and ten lancers. Mr Slave was vaporized.",
+      "speak": "Then two shielded Dyabbolus and ten lancers. Mister Slave was vaporized."
+    },
+    {
+      "id": "news-ef1c6156",
+      "voice": "news",
+      "speaker": "male",
+      "text": "One by one they fell. Halle Berry, the crafter, was the last one standing.",
+      "speak": "One by one they fell. Hally Berry, the crafter, was the last one standing."
+    },
+    {
       "id": "news-405061cd",
       "voice": "news",
       "speaker": "male",
@@ -425,10 +664,10 @@
       "speak": "Tonight: the DickNBalls four point oh. The last one was lost with all hands. The sculptor is back at work."
     },
     {
-      "id": "news-1fe8aa9d",
+      "id": "news-e585ef13",
       "voice": "news",
       "speaker": "male",
-      "text": "First, the Boobism. Its all-female crew was breached by mechs on the very first day. Typical."
+      "text": "First, the Flying Milkers, the Boobism ship. Cassandra sank it in a single stream. Typical."
     },
     {
       "id": "news-5d2adc48",
@@ -529,6 +768,144 @@
       "text": "Greetings, citizens of the Imperium. I'm Johnny Morgan, and this is Rim Chronicle News."
     },
     {
+      "id": "news-b719939a",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Tonight: Rat Knight's guardsmen return, now led by the lieutenant, and they are done waiting for the Orks."
+    },
+    {
+      "id": "news-cddbfa66",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Thirteen Orks laid siege with looted Earthshaker cannons, led by a warboss carrying a zap cannon."
+    },
+    {
+      "id": "news-d11fa820",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Jonas's mortar set off their shells. The Orks charged, broke down the doors, and their warboss fell."
+    },
+    {
+      "id": "news-413bab83",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The Ork corpses were left lying too long, and Ork fungus began to sprout inside the walls."
+    },
+    {
+      "id": "news-a7224ebf",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The answer was a great big fleshy bonfire. Then a little starvation, fixed with nutrient paste."
+    },
+    {
+      "id": "news-556d8122",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then the Orks dropped right on top of the stronghold, bursting from pods in the entranceway."
+    },
+    {
+      "id": "news-fb1c2bd7",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Felix bled out. Ingrid, the closest thing he had to a friend, buried him near a rice field."
+    },
+    {
+      "id": "news-2e9febfb",
+      "voice": "news",
+      "speaker": "male",
+      "text": "For each attack, the Imperium sent a gift: vehicle parts, a rocket launcher, and a crate of prosthetics."
+    },
+    {
+      "id": "news-7021e13d",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A venom talon, a power claw, a knee spike. None of them the parts anyone was actually missing."
+    },
+    {
+      "id": "news-baf65802",
+      "voice": "news",
+      "speaker": "male",
+      "text": "After the biggest wave yet, Ingrid built the first Chimera. Not quite a tank, but it has a heavy bolter."
+    },
+    {
+      "id": "news-dbe8424e",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Before they rolled out, the lieutenant named the stronghold the Fortress of Defiance."
+    },
+    {
+      "id": "news-1a303794",
+      "voice": "news",
+      "speaker": "male",
+      "text": "They attacked the encampment in a thunderstorm. The Chimera ran over the Ork boss, then set him alight."
+    },
+    {
+      "id": "news-d55581b1",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then its fuel tank was hit, and the Chimera ran dry. Russell lost her left hand."
+    },
+    {
+      "id": "news-a906a21d",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The only fuel lay within range of the Ork trenches. Jonas volunteered. The lieutenant went himself."
+    },
+    {
+      "id": "news-38523ed3",
+      "voice": "news",
+      "speaker": "male",
+      "text": "He came back with the fuel, and a slightly crushed lung."
+    },
+    {
+      "id": "news-ee231551",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The Chimera forced its way through the gates, and the encampment was cleared. The Orks are dead."
+    },
+    {
+      "id": "news-df4a855c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Watch the whole campaign on Rat Knight's YouTube channel."
+    },
+    {
+      "id": "news-f4b526e3",
+      "voice": "news",
+      "speaker": "male",
+      "text": "I'm Johnny Morgan, for Rim Chronicle News. Stay vigilant, citizens. The Emperor protects."
+    },
+    {
+      "id": "news-71e6feb0",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: Rat Knight's guardsmen have taken the Ork encampment."
+    },
+    {
+      "id": "news-2d7292c4",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Ork fungus sprouted from the corpses. The cure: a great big fleshy bonfire."
+    },
+    {
+      "id": "news-822d4ddf",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then the Orks dropped right on top of the stronghold, and Felix bled out."
+    },
+    {
+      "id": "news-e9d1137e",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Ingrid built a Chimera, and it ran the Ork boss over."
+    },
+    {
+      "id": "news-f978e53f",
+      "voice": "news",
+      "speaker": "male",
+      "text": "When it ran dry, the lieutenant fetched the fuel himself, under Ork fire."
+    },
+    {
       "id": "news-a43735cb",
       "voice": "news",
       "speaker": "male",
@@ -627,16 +1004,28 @@
       "text": "Next: the counter-offensive on the Ork camp, and crops before winter. The commissar has gone to find a tree."
     },
     {
-      "id": "news-df4a855c",
+      "id": "news-d684fb66",
       "voice": "news",
       "speaker": "male",
-      "text": "Watch the whole campaign on Rat Knight's YouTube channel."
+      "text": "Breaking news: Commissar Corvin is holding a Rim valley against the greenskin horde."
     },
     {
-      "id": "news-f4b526e3",
+      "id": "news-6b088fa4",
       "voice": "news",
       "speaker": "male",
-      "text": "I'm Johnny Morgan, for Rim Chronicle News. Stay vigilant, citizens. The Emperor protects."
+      "text": "One guardsman was suspected of cowardice. He made too little noise at the latrine."
+    },
+    {
+      "id": "news-6b8c93b7",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Corvin led the first attack himself. Both legs and an arm paid the price."
+    },
+    {
+      "id": "news-251df98d",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The new recruit, Russell: a femur shattered by an exploding Ork, then the plague."
     }
   ]
 }

@@ -234,5 +234,81 @@
       "apparel_colour": "#7c7f85",
       "accent": "#c0392b"
     }
+  },
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "BREAKING NEWS",
+          "title": "A commissar's war",
+          "bullets": [
+            "Rat Knight · Warhammer 40k",
+            "Hold the valley against the Orks"
+          ]
+        },
+        "lines": [
+          "Breaking news: Commissar Corvin is holding a Rim valley against the greenskin horde."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "IN HIS OWN WORDS",
+          "quote": {
+            "text": "You go take a piss. It better sound like a waterfall or you'll be next.",
+            "by": "Commissar Corvin"
+          }
+        },
+        "pawns": [
+          {
+            "name": "Corvin"
+          }
+        ],
+        "lines": [
+          "One guardsman was suspected of cowardice. He made too little noise at the latrine."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "FIRST WAVE",
+          "title": "Leading from the front",
+          "bullets": [
+            "A sneak attack on the Orks",
+            "Corvin: both legs and an arm hit",
+            "Tobias strips Lucan on the battlefield"
+          ]
+        },
+        "lines": [
+          "Corvin led the first attack himself. Both legs and an arm paid the price."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "NEW RECRUIT",
+          "title": "Russell reports for duty",
+          "bullets": [
+            "A femur shattered by an exploding Ork",
+            "Plague, and a stab scar in her brain",
+            "Her room goes to the new lieutenant"
+          ]
+        },
+        "lines": [
+          "The new recruit, Russell: a femur shattered by an exploding Ork, then the plague."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "FULL REPORT",
+          "title": "Watch the full broadcast",
+          "bullets": [
+            "The stronghold",
+            "The orders",
+            "The Emperor provides"
+          ]
+        },
+        "lines": [
+          "The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."
+        ]
+      }
+    ]
   }
 }

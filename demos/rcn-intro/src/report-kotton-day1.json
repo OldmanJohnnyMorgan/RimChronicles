@@ -152,5 +152,76 @@
         "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
       ]
     }
-  ]
+  ],
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "BREAKING NEWS",
+          "title": "Gravship flees the mechhive",
+          "bullets": [
+            "Kotton's DickNBalls 3.0 · Randy 500%",
+            "Three colonists, five landings, one day"
+          ]
+        },
+        "lines": [
+          "Breaking news: three colonists have fled a mechhive aboard Kotton's gravship, the DickNBalls 3.0."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "ON THE RUN",
+          "title": "Five landings in one day",
+          "bullets": [
+            "Mechhive scans",
+            "Mortar siege raids",
+            "The pilot crashes every landing"
+          ]
+        },
+        "lines": [
+          "Mechhive scans and mortar sieges forced five landings in one day. House crashed every one."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "TRAGEDY",
+          "title": "Killed on arrival",
+          "bullets": [
+            "Martha Stewart killed by a mortar on arrival"
+          ]
+        },
+        "lines": [
+          "Newcomer Martha Stewart was killed by a mortar seconds after reaching the colony."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "HIVE AND PLAGUE",
+          "title": "Everyone is sick at once",
+          "bullets": [
+            "Food poisoning, infections and plague",
+            "House: one lung, no nose",
+            "Osama: peg leg after a boomalope stampede"
+          ]
+        },
+        "lines": [
+          "House lost a lung, and his nose. Osama now walks on a peg leg."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "FULL REPORT",
+          "title": "Watch the full broadcast",
+          "bullets": [
+            "Five landings in a day",
+            "The caveman raid",
+            "A mech army in 14 days"
+          ]
+        },
+        "lines": [
+          "The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."
+        ]
+      }
+    ]
+  }
 }

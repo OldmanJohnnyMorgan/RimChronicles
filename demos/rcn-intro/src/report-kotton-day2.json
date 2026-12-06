@@ -287,5 +287,89 @@
         "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
       ]
     }
-  ]
+  ],
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "BREAKING NEWS",
+          "title": "Mech raid kills three",
+          "bullets": [
+            "DickNBalls 3.0 · Day two · Randy 500%",
+            "House, Greta and Nick Cage killed"
+          ]
+        },
+        "lines": [
+          "Breaking news: a mech raid has killed three of the DickNBalls crew."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "WITCH TRIAL",
+          "title": "Tried as a witch",
+          "bullets": [
+            "Rhonda accuses newcomer Mitsuya",
+            "The trial agrees",
+            "She is executed"
+          ]
+        },
+        "lines": [
+          "Newcomer Mitsuya was accused of witchcraft. The trial agreed, and she was executed."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "TRAGEDY",
+          "title": "A mech raid takes three"
+        },
+        "pawns": [
+          {
+            "name": "House",
+            "dead": true,
+            "note": "doctor · priest"
+          },
+          {
+            "name": "Greta",
+            "dead": true,
+            "note": "builder"
+          },
+          {
+            "name": "Nick Cage",
+            "dead": true,
+            "note": "crafter"
+          }
+        ],
+        "lines": [
+          "The widened hull was too big to lift off. House, Greta and Nick Cage were killed."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "THE NEW PRIEST",
+          "title": "Forget about it, cuz",
+          "bullets": [
+            "Paul Walker named the colony's priest",
+            "Rhonda's grief over House: gone"
+          ]
+        },
+        "lines": [
+          "The new priest, Paul Walker, has one piece of counsel: forget about it, cuz."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "FULL REPORT",
+          "title": "Watch the full broadcast",
+          "bullets": [
+            "The gravcore heist",
+            "A wedding, then three funerals",
+            "Rhonda's three rages"
+          ]
+        },
+        "lines": [
+          "The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."
+        ]
+      }
+    ]
+  }
 }

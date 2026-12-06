@@ -113,7 +113,7 @@
     }
   },
   "ticker": [
-    "DickNBalls 4.0 launches; the Boobism lasted one day",
+    "DickNBalls 4.0 launches; the Flying Milkers lasted one stream",
     "Trial finds colonist Burton has no dick; executed",
     "Thirteen rabid grizzlies destroy a mech raid for free",
     "Doctor House marries; Chris Farley knocks out the bride",
@@ -152,8 +152,8 @@
             "Lost with all hands"
           ],
           [
-            "The Boobism",
-            "Breached by mechs on day one"
+            "Flying Milkers",
+            "Sunk in one stream by Cassandra"
           ],
           [
             "DickNBalls 4.0",
@@ -162,7 +162,7 @@
         ]
       },
       "lines": [
-        "First, the Boobism. Its all-female crew was breached by mechs on the very first day. Typical.",
+        "First, the Flying Milkers, the Boobism ship. Cassandra sank it in a single stream. Typical.",
         "Kotton's fix: more men, because a dick religion needs dicks. And research first, before getting rich."
       ]
     },
@@ -339,24 +339,88 @@
       ]
     }
   ],
-  "short": [
-    {
-      "segment": 0,
-      "lines": [
-        1
-      ]
-    },
-    {
-      "segment": 4
-    },
-    {
-      "segment": 6
-    },
-    {
-      "segment": 8,
-      "lines": [
-        2
-      ]
-    }
-  ]
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "TONIGHT ON RCN",
+          "quote": {
+            "text": "…the boob ship was harder to build I feel like I'm a sculptor when it comes to dicks…",
+            "by": "Kotton"
+          }
+        },
+        "lines": [
+          "Tonight: the DickNBalls 4.0. The last one was lost with all hands. The sculptor is back at work."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "ADMISSIONS",
+          "quote": {
+            "text": "I said she could have a place if she made it, but I lied. She was a terrible pawn.",
+            "by": "Kotton"
+          }
+        },
+        "lines": [
+          "Bagger, aged eleven, was told she could join if she beat the mechs. Alone. With a MAC-10.",
+          "She made her last stand. And the good news: the women of the colony got their brains back."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "SOCIETY PAGES",
+          "title": "A wedding to remember",
+          "bullets": [
+            "Married in a sweltering kitchen",
+            "Farley knocks out the bride"
+          ]
+        },
+        "lines": [
+          "Doctor House would not touch his lover Zendaya, until a falling roof took his left eye. Then he would.",
+          "They married in a sweltering kitchen. After the vows, Chris Farley insulted her nose and knocked her out."
+        ],
+        "pawns": [
+          {
+            "name": "House",
+            "note": "one eye"
+          },
+          {
+            "name": "Zendaya",
+            "note": "the bride"
+          },
+          {
+            "name": "Chris Farley",
+            "note": "the puncher"
+          }
+        ]
+      },
+      {
+        "card": {
+          "kicker": "STATUS REPORT",
+          "title": "Two balls, no shaft yet",
+          "stats": [
+            [
+              "10",
+              "colonists"
+            ],
+            [
+              "55k",
+              "colony wealth"
+            ],
+            [
+              "5",
+              "takeoffs"
+            ],
+            [
+              "1",
+              "eye on the doctor"
+            ]
+          ]
+        },
+        "lines": [
+          "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+        ]
+      }
+    ]
+  }
 }

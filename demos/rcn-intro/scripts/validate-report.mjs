@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildTimeline, shortReport, spoken } from '../src/report-timeline.mjs';
+import { SHORT, buildTimeline, spoken } from '../src/report-timeline.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -30,7 +30,8 @@ const words = (s) => s.trim().split(/\s+/).length;
 // Limits come from the template: Anton 92 px titles across 1060 px fit about 27 characters a line, two lines at most;
 // Fira 36 px bullets about 55 a line; subtitles two lines of about 62 characters.
 const LIMITS = { kicker: 24, title: 54, bullet: 52, bullets: 5, statNum: 5, statLabel: 22, line: 130, lineWarn: 110, ticker: 80, head: 44,
-  quote: 150, quoteBy: 40, order: 46, orders: 5, tableLeft: 16, tableRight: 40, tableRows: 5, column: 20 };
+  quote: 150, quoteBy: 40, order: 46, orders: 5, tableLeft: 16, tableRight: 40, tableRows: 5, column: 20,
+  compareLabel: 16, compareCell: 18, compareRows: 5, compareColumn: 16 };
 if (!str(r.speakerLabel)) fail('speakerLabel is missing (the subtitle label, e.g. MORGAN)');
 else if (r.speakerLabel !== r.speakerLabel.toUpperCase()) warn('speakerLabel is usually upper case (MORGAN)');
 if (!str(r.reporter?.name) || !str(r.reporter?.title)) fail('reporter needs a name and a title');
@@ -44,8 +45,7 @@ else r.ticker.forEach((t, i) => { if (!str(t)) fail(`ticker item ${i + 1} is emp
 
 // ── segments ──
 if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 12) fail('segments: 3–12 stories');
-(r.segments || []).forEach((seg, i) => {
-  const at = `segment ${i + 1}`;
+const checkSegment = (seg, at) => {
   const c = seg.card || {};
   if (!str(c.kicker)) fail(`${at}: card.kicker is missing`);
   else {
@@ -54,8 +54,8 @@ if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 1
   }
   if (!str(c.title)) { if (!c.quote) fail(`${at}: card.title is missing (only a quote card may leave it out)`); }
   else if (c.title.length > LIMITS.title) fail(`${at}: title is ${c.title.length} characters; two lines fit about ${LIMITS.title}`);
-  const bodies = ['bullets', 'stats', 'quote', 'orders', 'table'].filter((k) => c[k] != null && !(Array.isArray(c[k]) && c[k].length === 0));
-  if (bodies.length > 1) fail(`${at}: a card shows one of bullets, stats, quote, orders or table, not ${bodies.join(' and ')}`);
+  const bodies = ['bullets', 'stats', 'quote', 'orders', 'table', 'compare'].filter((k) => c[k] != null && !(Array.isArray(c[k]) && c[k].length === 0));
+  if (bodies.length > 1) fail(`${at}: a card shows one of bullets, stats, quote, orders, table or compare, not ${bodies.join(' and ')}`);
   if (c.quote != null) {
     if (!str(c.quote?.text)) fail(`${at}: quote needs { "text": "…", "by": "who said it" }`);
     else if (c.quote.text.length > LIMITS.quote) fail(`${at}: quote is ${c.quote.text.length} characters (max ${LIMITS.quote}); trim it with …`);
@@ -81,6 +81,19 @@ if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 1
     if (c.columns != null && (!Array.isArray(c.columns) || c.columns.length !== 2 || !c.columns.every((h) => str(h) && h.length <= LIMITS.column)))
       fail(`${at}: columns must be two headings of at most ${LIMITS.column} characters`);
   } else if (c.columns != null) warn(`${at}: columns are only shown on a table card`);
+  if (c.compare != null) {
+    const cmp = c.compare;
+    if (!Array.isArray(cmp?.columns) || cmp.columns.length !== 2 || !cmp.columns.every((h) => str(h) && h.length <= LIMITS.compareColumn))
+      fail(`${at}: compare.columns must be the two things compared, each at most ${LIMITS.compareColumn} characters`);
+    if (!Array.isArray(cmp?.rows) || cmp.rows.length < 2 || cmp.rows.length > LIMITS.compareRows) fail(`${at}: compare needs 2–${LIMITS.compareRows} rows`);
+    else cmp.rows.forEach((row, j) => {
+      if (!Array.isArray(row) || row.length !== 3 || !row.every(str)) fail(`${at}: compare row ${j + 1} must be ["label", "first", "second"]`);
+      else {
+        if (row[0].length > LIMITS.compareLabel) fail(`${at}: compare row ${j + 1} label is ${row[0].length} characters (max ${LIMITS.compareLabel})`);
+        [1, 2].forEach((k) => { if (row[k].length > LIMITS.compareCell) fail(`${at}: compare row ${j + 1} cell "${row[k]}" is ${row[k].length} characters (max ${LIMITS.compareCell})`); });
+      }
+    });
+  }
   if (c.bullets) {
     if (!Array.isArray(c.bullets)) fail(`${at}: bullets must be a list`);
     else {
@@ -104,7 +117,31 @@ if (!Array.isArray(r.segments) || r.segments.length < 3 || r.segments.length > 1
     if (l.length > LIMITS.line) fail(`${at}: line ${j + 1} is ${l.length} characters; the subtitle fits about ${LIMITS.line}. Split it.`);
     else if (l.length > LIMITS.lineWarn) warn(`${at}: line ${j + 1} is long (${l.length} characters, ${words(l)} words)`);
   });
-});
+};
+(r.segments || []).forEach((seg, i) => checkSegment(seg, `segment ${i + 1}`));
+
+// ── the vertical short (optional): a ~30 s breaking-news trailer, its own cards and lines ──
+if (r.short != null) {
+  const ss = r.short.segments;
+  if (!Array.isArray(ss) || ss.length < 2 || ss.length > 7) fail('short.segments: 2–7 stories');
+  else ss.forEach((seg, i) => {
+    checkSegment(seg, `short ${i + 1}`);
+    (seg.pawns || []).forEach((p) => { if (!(r.cast || {})[p?.name]) fail(`short ${i + 1}: "${p?.name}" isn't in the cast`); });
+    if ((seg.pawns || []).length > 7) fail(`short ${i + 1}: ${seg.pawns.length} portraits; a card fits 7`);
+    // The short's big type: titles of about 22 characters a line, bullets wrap past about 46. Above Johnny's head
+    // there's room for about five rows (a title line or a bullet); portraits take two.
+    const c = seg.card || {};
+    const tl = (c.title || '').split(/\s+/).reduce((acc, w) => { const [n, cur] = acc; return cur && cur + 1 + w.length > 22 ? [n + 1, w.length] : [n, cur + (cur ? 1 : 0) + w.length]; }, [c.title ? 1 : 0, 0])[0];
+    const rows = tl + (c.bullets || []).reduce((n, b) => n + (b.length > 46 ? 2 : 1), 0) + (seg.pawns?.length ? 2 : 0)
+      + (c.compare?.rows?.length || 0) * 0.7 + (c.table?.length || 0) * 0.8 + (c.orders?.length || 0) * 0.9 + (c.stats ? 2 : 0);
+    if (rows > 5.5) fail(`short ${i + 1}: the card runs into Johnny's head in the short (${tl} title line(s) and ${(c.bullets || []).length} bullet(s)): shorten the title to one line or drop bullets`);
+  });
+  if (Array.isArray(ss)) {
+    const st = buildTimeline(r, null, SHORT).total;
+    if (st > 60) fail(`the short is about ${Math.round(st)} s; Shorts and TikTok want under 60 (aim for about 30)`);
+    else if (st < 20 || st > 40) warn(`the short is about ${Math.round(st)} s at the estimated pace (aim for 25–35)`);
+  }
+}
 
 // ── colonists ──
 // cast: { name: look }, drawn by src/Colonist.jsx; a segment's pawns: [{ name, dead?, note? }] appear on its card.
@@ -143,21 +180,25 @@ const titleLines = (t) => {
     + (quoteLines ? 26 + 59 * quoteLines + (c.quote.by ? 52 : 0) : 0)
     + (c.orders?.length ? 26 + 54 * c.orders.length - 14 : 0)
     + (c.table?.length ? 30 + (c.columns ? 40 : 0) + 54 * c.table.length : 0)
+    + (c.compare?.rows?.length ? 26 + 56 + 4 + 54 * c.compare.rows.length : 0)
     + (seg.pawns.length ? (seg.pawns.some((p) => p.note) ? 230 : 210) : 0);
   if (bottom > 855) fail(`${at}: the portraits would run into the subtitles (card ends near ${bottom} px, limit 855). Shorten the title to one line or drop bullets.`);
 });
 
 // ── what the voice reads ──
 const allLines = (r.segments || []).flatMap((s) => s.lines || []).filter(str);
-const said = allLines.map((l) => spoken(l, r));
+const shortSegs = Array.isArray(r.short?.segments) ? r.short.segments : [];
+const shortLines = shortSegs.flatMap((s) => s.lines || []).filter(str);
+const voicedLines = [...allLines, ...shortLines];
+const said = voicedLines.map((l) => spoken(l, r));
 for (const [k, v] of Object.entries(r.pronounce || {})) {
   if (!str(v)) fail(`pronounce "${k}" has no spoken form`);
-  if (!allLines.some((l) => l.includes(k))) warn(`pronounce "${k}" isn't in any line`);
+  if (!voicedLines.some((l) => l.includes(k))) warn(`pronounce "${k}" isn't in any line`);
 }
 said.forEach((l, i) => {
   const risky = l.match(/\d+\.\d+|\d+%|[~&@#/]|\b[A-Z]{2,}\b(?<!\bRCN\b)/g);
-  if (risky) warn(`the voice may misread ${[...new Set(risky)].map((x) => `"${x}"`).join(', ')} in "${allLines[i].slice(0, 60)}…": add a pronounce entry`);
-  if (/\bthe rim\b/.test(l)) warn(`"the rim" is spelled "the Rim" in RCN reports: "${allLines[i].slice(0, 60)}…"`);
+  if (risky) warn(`the voice may misread ${[...new Set(risky)].map((x) => `"${x}"`).join(', ')} in "${voicedLines[i].slice(0, 60)}…": add a pronounce entry`);
+  if (/\bthe rim\b/.test(l)) warn(`"the rim" is spelled "the Rim" in RCN reports: "${voicedLines[i].slice(0, 60)}…"`);
 });
 if (allLines.length && !/I'm .+ and this is Rim Chronicle News|this is Rim Chronicle News/i.test(allLines[0])) warn('the first line usually opens the broadcast ("Good evening. I\'m …, and this is Rim Chronicle News.")');
 if (allLines.length && !/For Rim Chronicle News/i.test(allLines[allLines.length - 1])) warn('the last line usually signs off ("For Rim Chronicle News, I\'m …")');
@@ -168,16 +209,17 @@ if (transcriptPath) {
   else {
     const t = readFileSync(transcriptPath, 'utf8').toLowerCase();
     const tWords = new Set(t.match(/[a-z][a-z'’-]+/g) || []);
-    const shown = [...allLines, ...(r.ticker || []), ...(r.segments || []).flatMap((s) => [s.card?.title, ...(s.card?.bullets || []),
-      ...(s.card?.orders || []).map((o) => o?.text), ...(s.card?.table || []).flat()]).filter(str)];
+    const shown = [...voicedLines, ...(r.ticker || []), ...[...(r.segments || []), ...shortSegs].flatMap((s) => [s.card?.title, ...(s.card?.bullets || []),
+      ...(s.card?.orders || []).map((o) => o?.text), ...(s.card?.table || []).flat(), ...(s.card?.compare?.rows || []).flat()]).filter(str)];
     // A quote is the creator's own words: each piece between "…" should appear in the transcript as said.
     const norm = (x) => x.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
     const tNorm = norm(t);
-    (r.segments || []).forEach((s, i) => {
+    [...(r.segments || []), ...shortSegs].forEach((s, i) => {
       const q = s.card?.quote?.text;
       if (!str(q)) return;
       const missing = q.split(/…|\.\.\./).map(norm).filter((piece) => piece && !tNorm.includes(piece));
-      if (missing.length) warn(`segment ${i + 1}: the quote isn't word for word in the transcript ("${missing[0].slice(0, 50)}…"); quote the creator exactly`);
+      const at = i < (r.segments || []).length ? `segment ${i + 1}` : `short ${i + 1 - (r.segments || []).length}`;
+      if (missing.length) warn(`${at}: the quote isn't word for word in the transcript ("${missing[0].slice(0, 50)}…"); quote the creator exactly`);
     });
     const COMMON = new Set(['Good', 'Tonight', 'The', 'A', 'An', 'And', 'But', 'For', 'Their', 'Sources', 'Six', 'Every', 'Rim', 'Chronicle', 'News',
       'RimWorld', 'RCN', 'Stay', 'In', 'On', 'At', 'It', 'He', 'She', 'They', 'We', 'I', 'This', 'That', 'End', 'Day', 'One', 'Two', 'Three', 'Newcomer',
@@ -215,34 +257,9 @@ if (transcriptPath) {
 const total = buildTimeline(r).total;
 if (total < 45 || total > 240) warn(`about ${Math.round(total)} s long at the estimated pace (aim for 60–180 s)`);
 
-// ── the 9:16 short (optional) ──
-let shortNote = '';
-if (r.short != null) {
-  if (!Array.isArray(r.short) || r.short.length === 0) fail('short must be a list like [{ "segment": 0 }, { "segment": 8, "lines": [2] }]');
-  else {
-    let ok = true;
-    r.short.forEach((p, i) => {
-      const seg = (r.segments || [])[p?.segment];
-      if (!Number.isInteger(p?.segment) || !seg) { ok = false; return fail(`short item ${i + 1}: segment ${p?.segment} doesn't exist (segments count from 0)`); }
-      if (p.lines != null && (!Array.isArray(p.lines) || p.lines.length === 0 || p.lines.some((l) => !Number.isInteger(l) || !str(seg.lines?.[l]))))
-        { ok = false; fail(`short item ${i + 1}: lines must pick lines of segment ${p.segment} (counting from 0)`); }
-      // The short's card sits above the reporter: about 760 px of room (the full report has 645 under its portraits).
-      const c = seg.card || {};
-      if (c.title && c.title.length > 44) warn(`short item ${i + 1}: the title wraps to three lines in 9:16 (${c.title.length} characters)`);
-    });
-    if (ok) {
-      const sr = shortReport(r);
-      const st = buildTimeline(sr).total;
-      if (st > 60) warn(`the short is about ${Math.round(st)} s; Shorts and Reels read best under 60 s`);
-      const sl = sr.segments.flatMap((s) => s.lines);
-      if (!/For Rim Chronicle News/i.test(sl[sl.length - 1])) warn('the short usually ends on the sign-off line');
-      shortNote = `; short: ${sr.segments.length} stories, ${sl.length} lines, about ${Math.round(st)} s`;
-    }
-  }
-}
-
 for (const w of warns) console.log(`WARN  ${w}`);
 for (const f of fails) console.log(`FAIL  ${f}`);
 console.log(fails.length ? `\n${fails.length} problem(s) in src/report-${name}.json: fix them before voicing.`
-  : `OK  src/report-${name}.json: ${(r.segments || []).length} stories, ${allLines.length} lines, about ${Math.round(total)} s before voicing${shortNote}${warns.length ? `; ${warns.length} warning(s) to look at` : ''}.`);
+  : `OK  src/report-${name}.json: ${(r.segments || []).length} stories, ${allLines.length} lines, about ${Math.round(total)} s before voicing${
+    shortSegs.length ? `; short: ${shortSegs.length} stories, ${shortLines.length} lines, about ${Math.round(buildTimeline(r, null, SHORT).total)} s` : ''}${warns.length ? `; ${warns.length} warning(s) to look at` : ''}.`);
 process.exit(fails.length ? 1 : 0);

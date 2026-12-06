@@ -48,22 +48,22 @@ const Portraits = ({ pawns, cast, from }) => {
 };
 
 // A pull quote: the creator's own words, in big type, with who said it.
-const QuoteBlock = ({ quote, vertical }) => {
+const QuoteBlock = ({ quote, big }) => {
   const f = useCurrentFrame();
   const a = interpolate(f, [8, 26], [0, 1], { ...clamp, easing: ease });
   const by = interpolate(f, [22, 36], [0, 1], clamp);
   return (
-    <div style={{ marginTop: 26, maxWidth: vertical ? 950 : 1060, opacity: a, transform: `translateY(${(1 - a) * 20}px)` }}>
+    <div style={{ marginTop: 26, maxWidth: 1060, opacity: a, transform: `translateY(${(1 - a) * 20}px)` }}>
       <div style={{ display: 'flex', gap: 18 }}>
         <div style={{ fontFamily: DISPLAY, fontSize: 150, lineHeight: 0.8, color: C.red, marginTop: 6 }}>“</div>
         <div style={{
-          fontFamily: SANS, fontStyle: 'italic', fontWeight: 500, fontSize: vertical ? 52 : 46, lineHeight: 1.28, color: C.ink,
+          fontFamily: SANS, fontStyle: 'italic', fontWeight: 500, fontSize: big ? 58 : 46, lineHeight: 1.28, color: C.ink,
           textShadow: '0 6px 24px rgba(0,0,0,0.7)',
         }}>{quote.text}</div>
       </div>
       {quote.by && (
         <div style={{
-          marginTop: 18, marginLeft: 92, fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: 4,
+          marginTop: 18, marginLeft: 92, fontFamily: SANS, fontWeight: 700, fontSize: big ? 34 : 28, letterSpacing: 4,
           color: C.gold, opacity: by,
         }}>— {quote.by.toUpperCase()}</div>
       )}
@@ -102,14 +102,13 @@ const OrdersBlock = ({ orders }) => {
 };
 
 // A scoreboard: two columns, e.g. each wave and what it earned.
-const TableBlock = ({ rows, columns, vertical }) => {
-  const left = vertical ? 270 : 300;
+const TableBlock = ({ rows, columns }) => {
   const f = useCurrentFrame();
   return (
-    <div style={{ marginTop: 26, width: vertical ? 950 : 1060, borderTop: `4px solid ${C.red}` }}>
+    <div style={{ marginTop: 26, width: 1060, borderTop: `4px solid ${C.red}` }}>
       {columns && (
         <div style={{ display: 'flex', padding: '10px 18px 6px', fontFamily: SANS, fontWeight: 700, fontSize: 22, letterSpacing: 4, color: C.mute }}>
-          <div style={{ width: left }}>{columns[0].toUpperCase()}</div><div>{columns[1].toUpperCase()}</div>
+          <div style={{ width: 300 }}>{columns[0].toUpperCase()}</div><div>{columns[1].toUpperCase()}</div>
         </div>
       )}
       {rows.map(([left, right], i) => {
@@ -119,7 +118,7 @@ const TableBlock = ({ rows, columns, vertical }) => {
             display: 'flex', alignItems: 'baseline', padding: '8px 18px', opacity: bi,
             background: i % 2 ? 'rgba(7,9,13,0.35)' : 'rgba(7,9,13,0.65)',
           }}>
-            <div style={{ width: left, flexShrink: 0, fontFamily: SANS, fontWeight: 700, fontSize: 32, color: C.gold }}>{left}</div>
+            <div style={{ width: 300, flexShrink: 0, fontFamily: SANS, fontWeight: 700, fontSize: 32, color: C.gold }}>{left}</div>
             <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 34, color: C.ink }}>{right}</div>
           </div>
         );
@@ -128,7 +127,47 @@ const TableBlock = ({ rows, columns, vertical }) => {
   );
 };
 
-const StoryCard = ({ seg, durFrames, cast, vertical }) => {
+// A head-to-head: two runs (or colonies, or ships) side by side, row by row. Each row's right-hand value lands a beat
+// after the left one, so the second run reads as the answer to the first.
+const CompareBlock = ({ compare }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const [a, b] = compare.columns;
+  const head = interpolate(f, [6, 18], [0, 1], clamp);
+  const cell = { width: 380, flexShrink: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
+  return (
+    <div style={{ marginTop: 26, width: 1060 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', padding: '0 18px 8px', opacity: head }}>
+        <div style={{ width: 300, flexShrink: 0 }} />
+        <div style={{ ...cell, fontFamily: DISPLAY, fontSize: 40, color: C.mute }}>{a.toUpperCase()}</div>
+        <div style={{ ...cell, fontFamily: DISPLAY, fontSize: 40, color: C.red }}>{b.toUpperCase()}</div>
+      </div>
+      <div style={{ borderTop: `4px solid ${C.red}` }}>
+        {compare.rows.map(([label, left, right], i) => {
+          const li = interpolate(f, [14 + i * 10, 24 + i * 10], [0, 1], clamp);
+          const ri = spring({ frame: f - 22 - i * 10, fps, config: { damping: 13 } });
+          return (
+            <div key={i} style={{
+              display: 'flex', alignItems: 'baseline', padding: '8px 18px', opacity: li,
+              background: i % 2 ? 'rgba(7,9,13,0.35)' : 'rgba(7,9,13,0.65)',
+            }}>
+              <div style={{ width: 300, flexShrink: 0, fontFamily: SANS, fontWeight: 700, fontSize: 30, color: C.gold }}>{label}</div>
+              <div style={{ ...cell, fontFamily: SANS, fontWeight: 500, fontSize: 34, color: C.mute }}>{left}</div>
+              <div style={{
+                ...cell, fontFamily: SANS, fontWeight: 700, fontSize: 34, color: C.ink,
+                opacity: ri, transform: `translateX(${(1 - ri) * 30}px)`,
+              }}>{right}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// `left`, `top` and `scale` place it: the report's left column by default; the vertical short scales it to fit 1080 px
+// and sets `big` for type that reads on a phone.
+export const StoryCard = ({ seg, durFrames, cast, left = 70, top = 210, scale = 1, big = false }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const a = interpolate(f, [0, 16], [0, 1], { ...clamp, easing: ease });
@@ -136,21 +175,22 @@ const StoryCard = ({ seg, durFrames, cast, vertical }) => {
   const card = seg.card;
   return (
     <div style={{
-      position: 'absolute', left: vertical ? 60 : 70, top: vertical ? 300 : 210, width: vertical ? 960 : 1080,
-      opacity: a * (1 - out), transform: `translateX(${(1 - a) * -70}px)`,
+      position: 'absolute', left, top, width: 1080, transformOrigin: '0 0',
+      opacity: a * (1 - out), transform: `translateX(${(1 - a) * -70}px) scale(${scale})`,
     }}>
       <div style={{
-        display: 'inline-block', fontFamily: SANS, fontWeight: 700, fontSize: 26, letterSpacing: 6,
+        display: 'inline-block', fontFamily: SANS, fontWeight: 700, fontSize: big ? 32 : 26, letterSpacing: 6,
         color: C.bg0, background: C.gold, padding: '6px 16px',
       }}>{card.kicker}</div>
       {card.title && <div style={{
-        fontFamily: DISPLAY, fontSize: vertical ? 100 : 92, lineHeight: 1.02, color: C.ink, marginTop: 18,
-        textShadow: '0 8px 30px rgba(0,0,0,0.7)', maxWidth: vertical ? 950 : 1060,
+        fontFamily: DISPLAY, fontSize: big ? 108 : 92, lineHeight: 1.02, color: C.ink, marginTop: 18,
+        textShadow: '0 8px 30px rgba(0,0,0,0.7)', maxWidth: 1060,
       }}>{card.title}</div>}
 
-      {card.quote && <QuoteBlock quote={card.quote} vertical={vertical} />}
+      {card.quote && <QuoteBlock quote={card.quote} big={big} />}
       {card.orders && <OrdersBlock orders={card.orders} />}
-      {card.table && <TableBlock rows={card.table} columns={card.columns} vertical={vertical} />}
+      {card.table && <TableBlock rows={card.table} columns={card.columns} />}
+      {card.compare && <CompareBlock compare={card.compare} />}
 
       {card.bullets && card.bullets.length > 0 && (
         <div style={{ marginTop: 26, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -161,8 +201,8 @@ const StoryCard = ({ seg, durFrames, cast, vertical }) => {
                 display: 'flex', alignItems: 'center', gap: 16, opacity: bi,
                 transform: `translateX(${(1 - bi) * -24}px)`,
               }}>
-                <div style={{ width: 12, height: 12, background: C.red, flexShrink: 0 }} />
-                <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: vertical ? 42 : 36, color: C.ink }}>{b}</div>
+                <div style={{ width: big ? 16 : 12, height: big ? 16 : 12, background: C.red, flexShrink: 0 }} />
+                <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: big ? 48 : 36, color: C.ink }}>{b}</div>
               </div>
             );
           })}
@@ -170,7 +210,7 @@ const StoryCard = ({ seg, durFrames, cast, vertical }) => {
       )}
 
       {card.stats && (
-        <div style={{ marginTop: 34, display: 'grid', gridTemplateColumns: vertical ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: 20, width: vertical ? 950 : 1060 }}>
+        <div style={{ marginTop: 34, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20, width: 1060 }}>
           {card.stats.map(([num, label], i) => {
             const s = spring({ frame: f - 10 - i * 6, fps, config: { damping: 14 } });
             return (
@@ -187,19 +227,19 @@ const StoryCard = ({ seg, durFrames, cast, vertical }) => {
       )}
 
       {seg.pawns && seg.pawns.length > 0 && (
-        <Portraits pawns={seg.pawns} cast={cast || {}} from={16 + (card.bullets?.length || card.orders?.length || card.table?.length || 0) * 8} />
+        <Portraits pawns={seg.pawns} cast={cast || {}} from={16 + (card.bullets?.length || card.orders?.length || card.table?.length || card.compare?.rows?.length || 0) * 8} />
       )}
     </div>
   );
 };
 
 // ── Reporter name plate (first segment only) ─────────────────────
-const NamePlate = ({ r, durFrames, vertical }) => {
+const NamePlate = ({ r, durFrames }) => {
   const f = useCurrentFrame();
   const bar = interpolate(f, [0, 16], [0, 1], { ...clamp, easing: ease });
   const out = interpolate(f, [durFrames - 12, durFrames], [0, 1], clamp);
   return (
-    <div style={{ position: 'absolute', right: vertical ? 60 : 120, bottom: vertical ? 330 : 120, opacity: 1 - out, textAlign: 'right', zIndex: 5 }}>
+    <div style={{ position: 'absolute', right: 120, bottom: 120, opacity: 1 - out, textAlign: 'right', zIndex: 5 }}>
       <div style={{
         background: C.ink, color: C.bg0, padding: '12px 30px 8px', fontFamily: DISPLAY, fontSize: 50,
         letterSpacing: 2, clipPath: `inset(0 0 0 ${100 - bar * 100}%)`,
@@ -213,7 +253,7 @@ const NamePlate = ({ r, durFrames, vertical }) => {
 };
 
 // ── Subtitles ────────────────────────────────────────────────────
-const Subtitles = ({ lines, label, vertical }) => {
+const Subtitles = ({ lines, label }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = f / fps;
@@ -221,11 +261,9 @@ const Subtitles = ({ lines, label, vertical }) => {
   if (!cur) return null;
   const a = Math.max(0, Math.min(1, (t - cur.start) / 0.2, (cur.end - t) / 0.2));
   return (
-    <div style={vertical
-      ? { position: 'absolute', left: 50, right: 50, bottom: 110, opacity: a, textAlign: 'center' }
-      : { position: 'absolute', left: 70, right: 640, bottom: 100, opacity: a }}>
+    <div style={{ position: 'absolute', left: 70, right: 640, bottom: 100, opacity: a }}>
       <div style={{
-        display: 'inline-block', fontFamily: SANS, fontSize: vertical ? 42 : 38, lineHeight: 1.3, color: C.ink, textAlign: 'left',
+        display: 'inline-block', fontFamily: SANS, fontSize: 38, lineHeight: 1.3, color: C.ink,
         background: 'rgba(7,9,13,0.82)', padding: '10px 24px', borderRadius: 4,
         borderLeft: `5px solid ${C.red}`,
       }}>
@@ -237,23 +275,20 @@ const Subtitles = ({ lines, label, vertical }) => {
 };
 
 // ── Reporter on set ──────────────────────────────────────────────
-const Reporter = ({ lines, startSec, outfit, vertical }) => {
+const Reporter = ({ lines, startSec, outfit }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = f / fps + startSec;
   const s = spring({ frame: f, fps, config: { damping: 15, stiffness: 90 } });
   const talking = lines.some((l) => t >= l.start && t < l.end - 0.15);
   return (
-    <div style={vertical
-      // The short: Johnny centred and big, filling the middle; the subtitles sit over his chest.
-      ? { position: 'absolute', left: '50%', bottom: 110, transform: `translate(-50%, ${(1 - s) * 600}px)` }
-      : { position: 'absolute', right: 110, bottom: 60, transform: `translateX(${(1 - s) * 500}px)` }}>
+    <div style={{ position: 'absolute', right: 110, bottom: 60, transform: `translateX(${(1 - s) * 500}px)` }}>
       <div style={{
         position: 'absolute', left: -120, right: -120, top: 40, bottom: -10,
         background: 'radial-gradient(ellipse at 50% 55%, rgba(227,176,75,0.22) 0%, rgba(200,49,43,0.10) 40%, transparent 70%)',
       }} />
       <Pawn
-        talking={talking} size={vertical ? 640 : 560}
+        talking={talking} size={560}
         skin="#f3caa8" hair="#e8c766" hairShade="#b8913a" beard="#c49a3e" glasses
         jacket="#2b2f38" jacketShade="#1f232b" tie="#c8312b" outfit={outfit}
       />
@@ -262,8 +297,7 @@ const Reporter = ({ lines, startSec, outfit, vertical }) => {
 };
 
 // ── Composition ──────────────────────────────────────────────────
-// vertical: the 9:16 short (1080×1920): the card on top, the reporter below it, subtitles across the bottom.
-export const RcnReport = ({ report, network, bed, voice = null, vertical = false }) => {
+export const RcnReport = ({ report, network, bed, voice = null }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const tl = buildTimeline(report, voice);
@@ -278,23 +312,21 @@ export const RcnReport = ({ report, network, bed, voice = null, vertical = false
     <AbsoluteFill style={{ background: C.bg0 }}>
       <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
         <Backdrop />
-        <Sequence durationInFrames={Math.round(INTRO_SEC * fps)}>
-          {vertical ? <AbsoluteFill style={{ transform: 'scale(0.78)' }}><LogoSlam d={d} /></AbsoluteFill> : <LogoSlam d={d} />}
-        </Sequence>
+        <Sequence durationInFrames={Math.round(INTRO_SEC * fps)}><LogoSlam d={d} /></Sequence>
         <Sequence from={showFrom}><Chrome d={d} /></Sequence>
-        <Sequence from={showFrom}><Reporter lines={allLines} startSec={showFrom / fps} outfit={report.reporter?.outfit} vertical={vertical} /></Sequence>
+        <Sequence from={showFrom}><Reporter lines={allLines} startSec={showFrom / fps} outfit={report.reporter?.outfit} /></Sequence>
         <Sequence from={showFrom - 10}><Ticker d={d} /></Sequence>
         {tl.segments.map((seg, i) => {
           const from = Math.round(seg.start * fps);
           const dur = Math.round((seg.end - seg.start) * fps);
           return (
             <Sequence key={i} from={from} durationInFrames={dur}>
-              <StoryCard seg={seg} durFrames={dur} cast={report.cast} vertical={vertical} />
-              {i === 0 && <NamePlate r={report.reporter} durFrames={dur} vertical={vertical} />}
+              <StoryCard seg={seg} durFrames={dur} cast={report.cast} />
+              {i === 0 && <NamePlate r={report.reporter} durFrames={dur} />}
             </Sequence>
           );
         })}
-        <Subtitles lines={allLines} label={report.speakerLabel} vertical={vertical} />
+        <Subtitles lines={allLines} label={report.speakerLabel} />
       </AbsoluteFill>
       {bed && <Audio src={staticFile(bed)} volume={BED_VOLUME} />}
       {voiced.map((l) => (
