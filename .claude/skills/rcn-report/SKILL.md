@@ -147,5 +147,9 @@ npm run report -- <name>
 start out\<name>.mp4
 ```
 
+If they want a 9:16 short too, add a `short` list to the report (see `demos/rcn-intro/README.md`): the strongest
+3–5 stories ending on the sign-off line, under 60 s by `npm run check`. It reuses the report's takes, so it renders
+with `npm run report -- <name> --short` (out\<name>-short.mp4) and needs no `say`.
+
 When they report a misread word, add it to `pronounce`; a misspelt name, fix it in the report. Either way, run
 `npm run check` and `npm run lines` again, commit, and tell them to pull and run `say` again (only changed lines get new takes).

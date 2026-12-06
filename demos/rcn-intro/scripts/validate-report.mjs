@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildTimeline, spoken } from '../src/report-timeline.mjs';
+import { buildTimeline, shortReport, spoken } from '../src/report-timeline.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -215,8 +215,34 @@ if (transcriptPath) {
 const total = buildTimeline(r).total;
 if (total < 45 || total > 240) warn(`about ${Math.round(total)} s long at the estimated pace (aim for 60–180 s)`);
 
+// ── the 9:16 short (optional) ──
+let shortNote = '';
+if (r.short != null) {
+  if (!Array.isArray(r.short) || r.short.length === 0) fail('short must be a list like [{ "segment": 0 }, { "segment": 8, "lines": [2] }]');
+  else {
+    let ok = true;
+    r.short.forEach((p, i) => {
+      const seg = (r.segments || [])[p?.segment];
+      if (!Number.isInteger(p?.segment) || !seg) { ok = false; return fail(`short item ${i + 1}: segment ${p?.segment} doesn't exist (segments count from 0)`); }
+      if (p.lines != null && (!Array.isArray(p.lines) || p.lines.length === 0 || p.lines.some((l) => !Number.isInteger(l) || !str(seg.lines?.[l]))))
+        { ok = false; fail(`short item ${i + 1}: lines must pick lines of segment ${p.segment} (counting from 0)`); }
+      // The short's card sits above the reporter: about 760 px of room (the full report has 645 under its portraits).
+      const c = seg.card || {};
+      if (c.title && c.title.length > 44) warn(`short item ${i + 1}: the title wraps to three lines in 9:16 (${c.title.length} characters)`);
+    });
+    if (ok) {
+      const sr = shortReport(r);
+      const st = buildTimeline(sr).total;
+      if (st > 60) warn(`the short is about ${Math.round(st)} s; Shorts and Reels read best under 60 s`);
+      const sl = sr.segments.flatMap((s) => s.lines);
+      if (!/For Rim Chronicle News/i.test(sl[sl.length - 1])) warn('the short usually ends on the sign-off line');
+      shortNote = `; short: ${sr.segments.length} stories, ${sl.length} lines, about ${Math.round(st)} s`;
+    }
+  }
+}
+
 for (const w of warns) console.log(`WARN  ${w}`);
 for (const f of fails) console.log(`FAIL  ${f}`);
 console.log(fails.length ? `\n${fails.length} problem(s) in src/report-${name}.json: fix them before voicing.`
-  : `OK  src/report-${name}.json: ${(r.segments || []).length} stories, ${allLines.length} lines, about ${Math.round(total)} s before voicing${warns.length ? `; ${warns.length} warning(s) to look at` : ''}.`);
+  : `OK  src/report-${name}.json: ${(r.segments || []).length} stories, ${allLines.length} lines, about ${Math.round(total)} s before voicing${shortNote}${warns.length ? `; ${warns.length} warning(s) to look at` : ''}.`);
 process.exit(fails.length ? 1 : 0);

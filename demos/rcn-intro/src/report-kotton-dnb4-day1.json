@@ -338,5 +338,28 @@
         "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
       ]
     }
+  ],
+  "short": [
+    {
+      "segment": 0,
+      "lines": [
+        1
+      ]
+    },
+    {
+      "segment": 3
+    },
+    {
+      "segment": 4
+    },
+    {
+      "segment": 6
+    },
+    {
+      "segment": 8,
+      "lines": [
+        2
+      ]
+    }
   ]
 }

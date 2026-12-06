@@ -116,6 +116,16 @@ npm run report -- <name>    # checks the report and lines.json, makes its bed, r
 npm run render:intro        # the 16 s intro
 ```
 
+**9:16 short:** a report with a `short` list also renders a vertical short (1080×1920) for Shorts, Reels and TikTok:
+
+```json
+"short": [{ "segment": 0, "lines": [1] }, { "segment": 3 }, { "segment": 8, "lines": [2] }]
+```
+
+Segments and lines count from 0; leave `lines` out to keep the whole story. The short reuses the report's lines word
+for word, so it reuses their takes and needs no new voicing. `npm run check` gives its length (aim for under 60 s);
+`npm run report -- <name> --short` renders `out/<name>-short.mp4`.
+
 `public/beds/<name>.wav` is a synthesized placeholder bed (`npm run bed -- <name>`), sized to the report: an original
 lofi loop (80 bpm, swung, electric-piano 9th chords), quiet, and dipping under each line inside the file. Put a real
 music file there to replace it (it's rebuilt on each render, so change `scripts/make-report-bed.mjs` or the render

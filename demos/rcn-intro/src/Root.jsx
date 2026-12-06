@@ -3,9 +3,11 @@ import { Composition, getStaticFiles, staticFile } from 'remotion';
 import './fonts';
 import { RcnIntro } from './RcnIntro';
 import { RcnReport, reportDuration, FPS } from './RcnReport';
+import { shortReport } from './report-timeline.mjs';
 import bulletin from './bulletin.json';
 
 // Every src/report-<name>.json is a report: its composition is `report-<name>`, its music bed public/beds/<name>.wav.
+// A report with a `short` list also gets `short-<name>`: the 9:16 short, with its bed public/beds/<name>-short.wav.
 const reportFiles = require.context('./', false, /^\.\/report-[a-z0-9-]+\.json$/);
 const reports = reportFiles.keys().map((k) => ({ name: k.match(/report-([a-z0-9-]+)\.json$/)[1], report: reportFiles(k) }));
 
@@ -43,6 +45,22 @@ export const RemotionRoot = () => (
         width={1920}
         height={1080}
         defaultProps={{ report, network, bed: `beds/${name}.wav`, voice: null }}
+        calculateMetadata={async ({ props }) => {
+          const voice = props.voice ?? (await loadVoice());
+          return { durationInFrames: reportDuration(props.report, voice), props: { ...props, voice } };
+        }}
+      />
+    ))}
+    {reports.filter(({ report }) => shortReport(report)).map(({ name, report }) => (
+      <Composition
+        key={`short-${name}`}
+        id={`short-${name}`}
+        component={RcnReport}
+        durationInFrames={reportDuration(shortReport(report))}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ report: shortReport(report), network, bed: `beds/${name}-short.wav`, voice: null, vertical: true }}
         calculateMetadata={async ({ props }) => {
           const voice = props.voice ?? (await loadVoice());
           return { durationInFrames: reportDuration(props.report, voice), props: { ...props, voice } };

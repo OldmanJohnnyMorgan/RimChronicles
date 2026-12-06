@@ -70,3 +70,17 @@ export const buildTimeline = (report, voice = null) => {
 };
 
 export const reportDuration = (report, voice = null) => Math.ceil(buildTimeline(report, voice).total * FPS);
+
+/**
+ * The report's 9:16 short, from its optional `short` list: [{ "segment": 3 }, { "segment": 8, "lines": [2] }].
+ * Segments count from 0; `lines` picks lines of that segment (all of them when left out). The short reuses the
+ * report's own lines word for word, so it reuses their takes: it needs no new voicing. Null when there is no `short`.
+ */
+export const shortReport = (report) => {
+  if (!Array.isArray(report.short) || report.short.length === 0) return null;
+  const segments = report.short.map(({ segment, lines }) => {
+    const seg = report.segments[segment];
+    return { ...seg, lines: Array.isArray(lines) ? lines.map((i) => seg.lines[i]) : seg.lines };
+  });
+  return { ...report, segments };
+};
