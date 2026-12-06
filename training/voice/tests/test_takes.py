@@ -90,6 +90,33 @@ class Takes(unittest.TestCase):
         takes.register_take(s, line, 1, 2.4)
         self.assertIn("news · female", takes.review_html(s, [line]))
 
+    def test_review_lists_the_newest_generation_first(self):
+        s = takes.empty()
+        takes.register_take(s, LINE, 1, 2.4, made=1_000_000)     # an old report
+        takes.register_take(s, OTHER, 1, 1.1, made=2_000_000)    # this morning's run
+        page = takes.review_html(s, [LINE, OTHER])
+        self.assertLess(page.index(OTHER["id"]), page.index(LINE["id"]))
+
+    def test_made_keeps_the_newest_time(self):
+        s = takes.empty()
+        takes.register_take(s, LINE, 1, 2.4, made=2_000_000)
+        takes.register_take(s, LINE, 2, 2.9, made=1_000_000)     # an older file re-registered
+        self.assertEqual(s["lines"][LINE["id"]]["made"], 2_000_000)
+
+    def test_review_dates_old_takes_by_their_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            (out / "takes").mkdir()
+            s = takes.empty()
+            for line, mtime in ((LINE, 3_000_000), (OTHER, 1_000_000)):
+                takes.register_take(s, line, 1, 1.0)               # voice.json from before `made`
+                f = out / takes.take_name(line["id"], 1)
+                f.write_bytes(b"")
+                import os
+                os.utime(f, (mtime, mtime))
+            page = takes.review_html(s, [OTHER, LINE], out)
+            self.assertLess(page.index(LINE["id"]), page.index(OTHER["id"]))
+
 
 if __name__ == "__main__":
     unittest.main()

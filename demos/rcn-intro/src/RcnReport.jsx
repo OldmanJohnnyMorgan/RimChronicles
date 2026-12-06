@@ -48,7 +48,7 @@ const Portraits = ({ pawns, cast, from }) => {
 };
 
 // A pull quote: the creator's own words, in big type, with who said it.
-const QuoteBlock = ({ quote }) => {
+const QuoteBlock = ({ quote, big }) => {
   const f = useCurrentFrame();
   const a = interpolate(f, [8, 26], [0, 1], { ...clamp, easing: ease });
   const by = interpolate(f, [22, 36], [0, 1], clamp);
@@ -57,13 +57,13 @@ const QuoteBlock = ({ quote }) => {
       <div style={{ display: 'flex', gap: 18 }}>
         <div style={{ fontFamily: DISPLAY, fontSize: 150, lineHeight: 0.8, color: C.red, marginTop: 6 }}>“</div>
         <div style={{
-          fontFamily: SANS, fontStyle: 'italic', fontWeight: 500, fontSize: 46, lineHeight: 1.28, color: C.ink,
+          fontFamily: SANS, fontStyle: 'italic', fontWeight: 500, fontSize: big ? 58 : 46, lineHeight: 1.28, color: C.ink,
           textShadow: '0 6px 24px rgba(0,0,0,0.7)',
         }}>{quote.text}</div>
       </div>
       {quote.by && (
         <div style={{
-          marginTop: 18, marginLeft: 92, fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: 4,
+          marginTop: 18, marginLeft: 92, fontFamily: SANS, fontWeight: 700, fontSize: big ? 34 : 28, letterSpacing: 4,
           color: C.gold, opacity: by,
         }}>— {quote.by.toUpperCase()}</div>
       )}
@@ -127,7 +127,47 @@ const TableBlock = ({ rows, columns }) => {
   );
 };
 
-const StoryCard = ({ seg, durFrames, cast }) => {
+// A head-to-head: two runs (or colonies, or ships) side by side, row by row. Each row's right-hand value lands a beat
+// after the left one, so the second run reads as the answer to the first.
+const CompareBlock = ({ compare }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const [a, b] = compare.columns;
+  const head = interpolate(f, [6, 18], [0, 1], clamp);
+  const cell = { width: 380, flexShrink: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
+  return (
+    <div style={{ marginTop: 26, width: 1060 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', padding: '0 18px 8px', opacity: head }}>
+        <div style={{ width: 300, flexShrink: 0 }} />
+        <div style={{ ...cell, fontFamily: DISPLAY, fontSize: 40, color: C.mute }}>{a.toUpperCase()}</div>
+        <div style={{ ...cell, fontFamily: DISPLAY, fontSize: 40, color: C.red }}>{b.toUpperCase()}</div>
+      </div>
+      <div style={{ borderTop: `4px solid ${C.red}` }}>
+        {compare.rows.map(([label, left, right], i) => {
+          const li = interpolate(f, [14 + i * 10, 24 + i * 10], [0, 1], clamp);
+          const ri = spring({ frame: f - 22 - i * 10, fps, config: { damping: 13 } });
+          return (
+            <div key={i} style={{
+              display: 'flex', alignItems: 'baseline', padding: '8px 18px', opacity: li,
+              background: i % 2 ? 'rgba(7,9,13,0.35)' : 'rgba(7,9,13,0.65)',
+            }}>
+              <div style={{ width: 300, flexShrink: 0, fontFamily: SANS, fontWeight: 700, fontSize: 30, color: C.gold }}>{label}</div>
+              <div style={{ ...cell, fontFamily: SANS, fontWeight: 500, fontSize: 34, color: C.mute }}>{left}</div>
+              <div style={{
+                ...cell, fontFamily: SANS, fontWeight: 700, fontSize: 34, color: C.ink,
+                opacity: ri, transform: `translateX(${(1 - ri) * 30}px)`,
+              }}>{right}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// `left`, `top` and `scale` place it: the report's left column by default; the vertical short scales it to fit 1080 px
+// and sets `big` for type that reads on a phone.
+export const StoryCard = ({ seg, durFrames, cast, left = 70, top = 210, scale = 1, big = false }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const a = interpolate(f, [0, 16], [0, 1], { ...clamp, easing: ease });
@@ -135,21 +175,22 @@ const StoryCard = ({ seg, durFrames, cast }) => {
   const card = seg.card;
   return (
     <div style={{
-      position: 'absolute', left: 70, top: 210, width: 1080,
-      opacity: a * (1 - out), transform: `translateX(${(1 - a) * -70}px)`,
+      position: 'absolute', left, top, width: 1080, transformOrigin: '0 0',
+      opacity: a * (1 - out), transform: `translateX(${(1 - a) * -70}px) scale(${scale})`,
     }}>
       <div style={{
-        display: 'inline-block', fontFamily: SANS, fontWeight: 700, fontSize: 26, letterSpacing: 6,
+        display: 'inline-block', fontFamily: SANS, fontWeight: 700, fontSize: big ? 32 : 26, letterSpacing: 6,
         color: C.bg0, background: C.gold, padding: '6px 16px',
       }}>{card.kicker}</div>
       {card.title && <div style={{
-        fontFamily: DISPLAY, fontSize: 92, lineHeight: 1.02, color: C.ink, marginTop: 18,
+        fontFamily: DISPLAY, fontSize: big ? 108 : 92, lineHeight: 1.02, color: C.ink, marginTop: 18,
         textShadow: '0 8px 30px rgba(0,0,0,0.7)', maxWidth: 1060,
       }}>{card.title}</div>}
 
-      {card.quote && <QuoteBlock quote={card.quote} />}
+      {card.quote && <QuoteBlock quote={card.quote} big={big} />}
       {card.orders && <OrdersBlock orders={card.orders} />}
       {card.table && <TableBlock rows={card.table} columns={card.columns} />}
+      {card.compare && <CompareBlock compare={card.compare} />}
 
       {card.bullets && card.bullets.length > 0 && (
         <div style={{ marginTop: 26, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -160,8 +201,8 @@ const StoryCard = ({ seg, durFrames, cast }) => {
                 display: 'flex', alignItems: 'center', gap: 16, opacity: bi,
                 transform: `translateX(${(1 - bi) * -24}px)`,
               }}>
-                <div style={{ width: 12, height: 12, background: C.red, flexShrink: 0 }} />
-                <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 36, color: C.ink }}>{b}</div>
+                <div style={{ width: big ? 16 : 12, height: big ? 16 : 12, background: C.red, flexShrink: 0 }} />
+                <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: big ? 48 : 36, color: C.ink }}>{b}</div>
               </div>
             );
           })}
@@ -186,7 +227,7 @@ const StoryCard = ({ seg, durFrames, cast }) => {
       )}
 
       {seg.pawns && seg.pawns.length > 0 && (
-        <Portraits pawns={seg.pawns} cast={cast || {}} from={16 + (card.bullets?.length || card.orders?.length || card.table?.length || 0) * 8} />
+        <Portraits pawns={seg.pawns} cast={cast || {}} from={16 + (card.bullets?.length || card.orders?.length || card.table?.length || card.compare?.rows?.length || 0) * 8} />
       )}
     </div>
   );

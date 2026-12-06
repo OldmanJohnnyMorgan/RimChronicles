@@ -56,7 +56,7 @@ The reporter name "Desmond Vale" is a placeholder. Swap it for the mod's actual 
 # RCN reports
 
 A report is one file, `src/report-<name>.json`: the anchor (Johnny Morgan), dateline, ticker, and a run of stories,
-each a card (kicker, title, and bullets, stats, a quote, orders or a table) and the lines he reads. Every report file becomes a composition called
+each a card (kicker, title, and bullets, stats, a quote, orders, a table or a comparison) and the lines he reads. Every report file becomes a composition called
 `report-<name>`; the first is `report-kotton-day1`. Report timing lives in `src/report-timeline.mjs`, which the
 scripts share. Fonts ship with the project (Fontsource, `src/fonts.js`).
 
@@ -75,6 +75,15 @@ every option) and put portraits on any story with `pawns`: `[{ "name": "House", 
 priest" }]`. The dead are drawn greyed with crossed-out eyes and a †. Portraits sit under the card's text, so a card
 with them needs a one-line title and few bullets; `npm run check` fails a card where they'd hit the subtitles.
 
+## The vertical short
+
+A report may add a `short`: a ~30 s breaking-news trailer at 1080×1920 for TikTok and YouTube Shorts. It is
+`{ "segments": [...] }`, the same card-and-lines stories as the report (usually 5–6 stories, one line each, ending on
+a pointer to the full report), and shares the report's cast, `pronounce` and ticker. Its composition is
+`short-<name>` (`src/RcnShort.jsx`): a BREAKING NEWS slam, the cards scaled with bigger type, Johnny bottom right and
+the ticker lifted clear of the apps' buttons. Its lines go into `lines.json` with the rest; a line used word for word
+in both shares one take. `npm run check` checks it too and wants it under 60 s.
+
 ## Check
 
 ```bash
@@ -85,7 +94,8 @@ npm run check -- <name> --transcript transcripts/<id>/transcript.md   # also: na
 Card limits come from the template: titles about 54 characters (two lines), at most 5 bullets of about 52, exactly 4
 stats, lines up to about 130 characters (two subtitle lines). The other card bodies: a `quote` (`{ text, by }`, at most
 150 characters, word for word from the transcript), `orders` (a checklist of up to 5 `{ text, done }`) and a `table`
-(2–5 `[left, right]` rows, optional `columns`). `reporter.outfit` dresses Johnny: `suit` (default) or `commissar`. The name check lists capitalised names that aren't in
+(2–5 `[left, right]` rows, optional `columns`), or a `compare` card for two runs side by side
+(`{ columns: [first, second], rows: [[label, first, second], …] }`, 2–5 rows; labels up to 16 characters, cells up to 18). `reporter.outfit` dresses Johnny: `suit` (default) or `commissar`. The name check lists capitalised names that aren't in
 the transcript, with the transcript's nearest word ("Stewart (transcript: "stew")"), because captions mangle names.
 
 ## Voice
@@ -113,6 +123,7 @@ run `npm run lines` and `say` again: only the affected lines get new takes.
 ```bash
 npm install
 npm run report -- <name>    # checks the report and lines.json, makes its bed, renders out/<name>.mp4
+npm run report -- <name> --short   # the vertical short: out/<name>-short.mp4
 npm run render:intro        # the 16 s intro
 ```
 

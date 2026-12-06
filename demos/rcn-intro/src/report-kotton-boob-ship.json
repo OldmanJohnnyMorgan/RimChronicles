@@ -1,0 +1,489 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "Rim Correspondent"
+  },
+  "dateline": "Special Report · A New Colony",
+  "location": "The Flying Milkers · Cassandra 500%",
+  "source": {
+    "title": "RimWorld - Boob Ship - 500% / Cassandra",
+    "channel": "KottonVods",
+    "url": "https://www.youtube.com/watch?v=u6x6oVYATn4",
+    "transcript": "Whisper turbo"
+  },
+  "pronounce": {
+    "Boobism": "boob-ism",
+    "GG": "G G",
+    "3.0": "three point oh",
+    "Halle": "Hally",
+    "Selma Hyak": "Selma Hayek"
+  },
+  "cast": {
+    "Pamela Anderson": {
+      "skin": "#f3e3b5",
+      "headgear": "cowboy",
+      "headgear_colour": "#9a5a2b",
+      "apparel": "armor",
+      "apparel_colour": "#8d8f93"
+    },
+    "Sydney Sweeney": {
+      "skin": "#e6e2dc",
+      "headgear": "cowboy",
+      "headgear_colour": "#a89276",
+      "apparel": "duster",
+      "apparel_colour": "#c8722e",
+      "shirt": "#bfe3ea",
+      "gear": "rifle"
+    },
+    "Charlie Sheen": {
+      "skin": "#f3e3b5",
+      "headgear": "cowboy",
+      "headgear_colour": "#9a5a2b",
+      "beard": "#3a2a20",
+      "apparel": "duster",
+      "apparel_colour": "#c8722e",
+      "gear": "rifle"
+    },
+    "Miley Cyrus": {
+      "skin": "#f3e3b5",
+      "headgear": "cowboy",
+      "headgear_colour": "#a89276",
+      "apparel": "duster",
+      "apparel_colour": "#c8722e",
+      "shirt": "#dfe9ec",
+      "gear": "rifle"
+    },
+    "Olivia Wilde": {
+      "skin": "#f3e3b5",
+      "headgear": "cowboy",
+      "headgear_colour": "#9a5a2b",
+      "apparel": "duster",
+      "apparel_colour": "#b8a6cc",
+      "gear": "smg"
+    },
+    "Tiger Woods": {
+      "skin": "#a5582a",
+      "headgear": "cowboy",
+      "headgear_colour": "#9a5a2b",
+      "beard": "#e8e8e8",
+      "apparel": "coat",
+      "apparel_colour": "#e9e9e6",
+      "gear": "smg"
+    },
+    "Selma Hyak": {
+      "skin": "#a5582a",
+      "headgear": "cowboy",
+      "headgear_colour": "#a89276",
+      "apparel": "duster",
+      "apparel_colour": "#c8722e",
+      "gear": "rifle"
+    },
+    "Andrew Tate": {
+      "skin": "#a5582a",
+      "hair_style": "bald",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7074",
+      "apparel": "coat",
+      "apparel_colour": "#8a5a34",
+      "body": "fat"
+    }
+  },
+  "ticker": [
+    "Flying Milkers lost in a single stream; only a baby survives",
+    "Cassandra 500%: two sieges, two breach raids, one mech breach",
+    "Eleven-year-old smashes a ship engine; court finds her innocent",
+    "Colony's new faith is Boobism; faction named the Titty Committee",
+    "Doctor Olivia Wilde happier after getting a peg leg",
+    "Termite kills Selma Hyak with a single shot"
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "title": "A new ship takes off",
+        "bullets": [
+          "Storyteller: Cassandra at 500%",
+          "Faith: Boobism · Faction: the Titty Committee"
+        ]
+      },
+      "lines": [
+        "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight: Kotton's new gravship, flown with Cassandra at five hundred percent.",
+        "A crew of three, a new faith called Boobism, and a ship named the Flying Milkers."
+      ],
+      "pawns": [
+        {
+          "name": "Pamela Anderson",
+          "note": "tank · leader"
+        },
+        {
+          "name": "Sydney Sweeney",
+          "note": "priest · cook"
+        },
+        {
+          "name": "Charlie Sheen",
+          "note": "crafter"
+        }
+      ]
+    },
+    {
+      "card": {
+        "kicker": "SHIPYARD",
+        "quote": {
+          "text": "Yeah, one titty's better than no titties.",
+          "by": "Kotton"
+        }
+      },
+      "lines": [
+        "The design: two breasts, eighteen by eighteen. In squares, Kotton found, everything looks like balls.",
+        "There were only enough grav panels to build one. So the ship launched with one."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "FAMILY",
+        "title": "Charlie Sheen settles down",
+        "bullets": [
+          "Charlie Sheen is Sydney Sweeney's son",
+          "He pairs up with Pamela Anderson at once",
+          "Pamela pregnant; Kotton nearly says no",
+          "A healthy baby, with a room of its own"
+        ]
+      },
+      "lines": [
+        "Charlie Sheen turned out to be Sydney Sweeney's son. He courted Pamela Anderson almost at once.",
+        "Pamela was soon pregnant. Kotton nearly ended it, then decided the baby could grow into a god pawn."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "COURT REPORT",
+        "title": "The trial of Mother",
+        "bullets": [
+          "Mother, 11, wanders in and joins",
+          "She smashes one of the ship's engines",
+          "The trial finds her innocent",
+          "Pamela beats her anyway; she loses all four limbs",
+          "Nobody remembers to feed her"
+        ]
+      },
+      "lines": [
+        "An eleven-year-old wanderer named Mother joined the crew, then smashed one of the ship's engines.",
+        "A trial found her innocent. Pamela beat her anyway, and later, nobody remembered to feed her. She died."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "NEW BLOOD",
+        "title": "The crew grows, slowly",
+        "bullets": [
+          "Miley's tantrum wrecks 50 components",
+          "Olivia Wilde, doctor, happier on a peg leg"
+        ]
+      },
+      "lines": [
+        "Labor was short. Miley Cyrus joined, and one tantrum of hers destroyed a stack of fifty components.",
+        "Felicia was captured and renamed Selma Hyak. The doctor, Olivia Wilde, was happier after getting a peg leg."
+      ],
+      "pawns": [
+        {
+          "name": "Miley Cyrus",
+          "note": "too smart"
+        },
+        {
+          "name": "Olivia Wilde",
+          "note": "doctor"
+        },
+        {
+          "name": "Selma Hyak",
+          "note": "miner"
+        },
+        {
+          "name": "Tiger Woods",
+          "note": "researcher"
+        },
+        {
+          "name": "Andrew Tate",
+          "note": "cleaner"
+        }
+      ]
+    },
+    {
+      "card": {
+        "kicker": "ON THE RUN",
+        "title": "Raid, take off, repeat",
+        "columns": [
+          "Raid",
+          "The crew"
+        ],
+        "table": [
+          [
+            "Siege",
+            "Took off under fire"
+          ],
+          [
+            "Second siege",
+            "Took off again"
+          ],
+          [
+            "Lancer breach",
+            "Took off for an island"
+          ],
+          [
+            "16 cavemen",
+            "Took off again"
+          ],
+          [
+            "Mech breach",
+            "Stayed and fought"
+          ]
+        ]
+      },
+      "lines": [
+        "Cassandra kept up the pressure: two sieges, a lancer breach and sixteen cavemen. Each time, the ship took off.",
+        "In between: three rabid rhinos, malaria for nearly everyone, and twenty-four manhunting foxes."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "LAST STAND",
+        "title": "The termite",
+        "bullets": [
+          "A termite, three lancers and a pikeman",
+          "No armor, and no EMP grenades yet"
+        ]
+      },
+      "lines": [
+        "Then a mech breach raid: a termite, three lancers and a pikeman, against a crew with no armor.",
+        "Selma Hyak and Sydney Sweeney were killed, then Charlie Sheen. Kotton's verdict: this is GG.",
+        "Pamela Anderson's brother arrived mid-fight and fed the baby insect jelly. In the end, only the baby was left."
+      ],
+      "pawns": [
+        {
+          "name": "Selma Hyak",
+          "dead": true
+        },
+        {
+          "name": "Sydney Sweeney",
+          "dead": true
+        },
+        {
+          "name": "Charlie Sheen",
+          "dead": true
+        },
+        {
+          "name": "Pamela Anderson",
+          "dead": true
+        },
+        {
+          "name": "Miley Cyrus",
+          "dead": true
+        },
+        {
+          "name": "Olivia Wilde",
+          "dead": true
+        },
+        {
+          "name": "Tiger Woods",
+          "dead": true
+        }
+      ]
+    },
+    {
+      "card": {
+        "kicker": "TALE OF THE TAPE",
+        "title": "Two ships, one ending",
+        "compare": {
+          "columns": [
+            "DickNBalls 3.0",
+            "Flying Milkers"
+          ],
+          "rows": [
+            [
+              "Storyteller",
+              "Randy 500%",
+              "Cassandra 500%"
+            ],
+            [
+              "Lasted",
+              "4 streams",
+              "1 stream"
+            ],
+            [
+              "Biggest crew",
+              "14 colonists",
+              "8 and a baby"
+            ],
+            [
+              "Finished by",
+              "Diabolus, lancers",
+              "Termite, lancers"
+            ],
+            [
+              "Last one left",
+              "Halle Berry",
+              "The baby"
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "Randy took four streams to sink the DickNBalls 3.0. Cassandra sank the Flying Milkers in one.",
+        "Both fell to mechanoid lancers. The DickNBalls left Halle Berry standing last. The Flying Milkers left a baby."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE VISION",
+        "quote": {
+          "text": "Damn it! You can see the vision, though!",
+          "by": "Kotton"
+        }
+      },
+      "lines": [
+        "Kotton's real goal is a colony living in space. He says a new one starts tomorrow, or at the weekend.",
+        "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+      ]
+    }
+  ],
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "BREAKING NEWS",
+          "title": "Flying Milkers down",
+          "bullets": [
+            "Kotton's new gravship · Cassandra 500%",
+            "Lost in a single stream"
+          ]
+        },
+        "lines": [
+          "Breaking news: Kotton's new gravship, the Flying Milkers, is down after a single stream."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "SHIPYARD",
+          "quote": {
+            "text": "Yeah, one titty's better than no titties.",
+            "by": "Kotton"
+          }
+        },
+        "lines": [
+          "Two breasts were planned. There were grav panels for one."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "COURT REPORT",
+          "title": "The trial of Mother",
+          "bullets": [
+            "Mother, 11, smashes a ship engine",
+            "The court finds her innocent",
+            "Pamela beats her anyway"
+          ]
+        },
+        "lines": [
+          "An eleven-year-old smashed an engine. The court found her innocent."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "LAST STAND",
+          "title": "The termite"
+        },
+        "pawns": [
+          {
+            "name": "Selma Hyak",
+            "dead": true
+          },
+          {
+            "name": "Sydney Sweeney",
+            "dead": true
+          },
+          {
+            "name": "Charlie Sheen",
+            "dead": true
+          },
+          {
+            "name": "Pamela Anderson",
+            "dead": true
+          },
+          {
+            "name": "Miley Cyrus",
+            "dead": true
+          },
+          {
+            "name": "Olivia Wilde",
+            "dead": true
+          },
+          {
+            "name": "Tiger Woods",
+            "dead": true
+          }
+        ],
+        "lines": [
+          "Then came a termite and three lancers. Only the baby was left."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "TALE OF THE TAPE",
+          "title": "Two ships, one ending",
+          "compare": {
+            "columns": [
+              "DickNBalls 3.0",
+              "Flying Milkers"
+            ],
+            "rows": [
+              [
+                "Storyteller",
+                "Randy 500%",
+                "Cassandra 500%"
+              ],
+              [
+                "Lasted",
+                "4 streams",
+                "1 stream"
+              ],
+              [
+                "Biggest crew",
+                "14 colonists",
+                "8 and a baby"
+              ],
+              [
+                "Finished by",
+                "Diabolus, lancers",
+                "Termite, lancers"
+              ],
+              [
+                "Last one left",
+                "Halle Berry",
+                "The baby"
+              ]
+            ]
+          }
+        },
+        "lines": [
+          "Randy took four streams to sink the DickNBalls 3.0. Cassandra needed one."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "FULL REPORT",
+          "title": "Watch the full broadcast",
+          "bullets": [
+            "The trial of Mother",
+            "The last stand",
+            "Tale of the Tape"
+          ]
+        },
+        "lines": [
+          "The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."
+        ]
+      }
+    ]
+  }
+}

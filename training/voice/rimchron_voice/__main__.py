@@ -154,7 +154,7 @@ def cmd_say(a) -> int:
                 path = out / takes.take_name(line["id"], k)
                 if path.exists() and not a.redo and line["id"] not in stale:
                     samples, sr = _read_mono(path)
-                    takes.register_take(state, line, k, len(samples) / sr, ref_ids[voice])
+                    takes.register_take(state, line, k, len(samples) / sr, ref_ids[voice], path.stat().st_mtime)
                     continue
                 # Same seed, same take: re-running reproduces it.
                 torch.manual_seed(a.seed * 100003 + int(line["id"].rsplit("-", 1)[1], 16) % 100000 * 10 + k)
@@ -176,13 +176,13 @@ def cmd_say(a) -> int:
                         joined += gap
                     joined += p
                 _write_wav(path, joined, sr)
-                takes.register_take(state, line, k, len(joined) / sr, ref_ids[voice])
+                takes.register_take(state, line, k, len(joined) / sr, ref_ids[voice], time.time())
                 made += 1
                 print(f"  [{n}/{len(vlines)}] {line['id']} take {k}: {len(joined) / sr:.1f} s")
             takes.save(state_path, state)
 
     _publish_picks(out, state)
-    (out / "review.html").write_text(takes.review_html(state, lines), encoding="utf-8")
+    (out / "review.html").write_text(takes.review_html(state, lines, out), encoding="utf-8")
     peak = f", peak VRAM {torch.cuda.max_memory_allocated() / 2**30:.1f} GB" if a.device == "cuda" else ""
     print(f"Made {made} take(s) in {time.time() - t0:.0f} s{peak}. Listen in {out / 'review.html'}; "
           f"then `pick` the best take of any line.")
@@ -223,7 +223,7 @@ def cmd_pick(a) -> int:
     lines_path = out / "lines.json"
     if lines_path.exists():
         lines = json.loads(lines_path.read_text(encoding="utf-8"))["lines"]
-        (out / "review.html").write_text(takes.review_html(state, lines), encoding="utf-8")
+        (out / "review.html").write_text(takes.review_html(state, lines, out), encoding="utf-8")
     print(f"{a.id}: take {a.take} ({entry['seconds']:.1f} s)")
     return 0
 
