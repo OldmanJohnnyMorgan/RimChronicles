@@ -1,0 +1,426 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "Rim Correspondent"
+  },
+  "dateline": "Special Report · DickNBalls 4.0, Day 1",
+  "location": "DickNBalls 4.0 · Randy 500%",
+  "source": {
+    "title": "RimWorld - New Colony! DickNbaws 4.0! 500%/Randy",
+    "channel": "KottonVods",
+    "url": "https://www.youtube.com/watch?v=U8tNS0DnBmM",
+    "transcript": "Whisper turbo"
+  },
+  "pronounce": {
+    "4.0": "four point oh",
+    "MAC-10": "Mack ten",
+    "Tesseron": "tess-er-on"
+  },
+  "cast": {
+    "Woody Harrelson": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "beard": "#3a2a20",
+      "headgear": "cowboy",
+      "headgear_colour": "#7a4a2a",
+      "apparel": "duster",
+      "apparel_colour": "#b8742e",
+      "gear": "pistol"
+    },
+    "House": {
+      "skin": "#f0d0b4",
+      "hair": "#8a8a8a",
+      "hair_style": "crop",
+      "apparel": "duster",
+      "apparel_colour": "#8a5a30",
+      "body": "thin",
+      "gear": "smg"
+    },
+    "Michelle Rodriguez": {
+      "skin": "#f0d0b4",
+      "hair": "#7a7a7a",
+      "hair_style": "crop",
+      "apparel": "coat",
+      "apparel_colour": "#2e3a55",
+      "shirt": "#c07a2a",
+      "gear": "rifle"
+    },
+    "Zendaya": {
+      "skin": "#8a8f96",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#a8987a",
+      "apparel": "coat",
+      "apparel_colour": "#3e4a5c",
+      "shirt": "#c07a2a",
+      "gear": "smg"
+    },
+    "Silent Bob": {
+      "skin": "#f0d0b4",
+      "hair": "#8a8a8a",
+      "hair_style": "crop",
+      "beard": "#3a2a20",
+      "apparel": "duster",
+      "apparel_colour": "#b8742e",
+      "gear": "rifle"
+    },
+    "Walter White": {
+      "skin": "#f6f4ee",
+      "hair_style": "bald",
+      "beard": "#5a3a24",
+      "headgear": "cowboy",
+      "headgear_colour": "#a8987a",
+      "apparel": "duster",
+      "apparel_colour": "#8a5a30",
+      "gear": "pistol"
+    },
+    "Dexter": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#a8987a",
+      "apparel": "coat",
+      "apparel_colour": "#d8a020",
+      "body": "thin",
+      "gear": "pistol"
+    },
+    "Yates": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#b08a5a",
+      "apparel": "tunic",
+      "apparel_colour": "#a0602a",
+      "body": "thin"
+    },
+    "Yumi": {
+      "skin": "#f0d0b4",
+      "hair": "#4a3226",
+      "hair_style": "long",
+      "apparel": "tunic",
+      "apparel_colour": "#a0602a",
+      "body": "thin"
+    },
+    "Chris Farley": {
+      "skin": "#f0d0b4",
+      "hair": "#8a8a8a",
+      "hair_style": "parted",
+      "apparel": "duster",
+      "apparel_colour": "#b8742e",
+      "shirt": "#4a4a4e"
+    }
+  },
+  "ticker": [
+    "DickNBalls 4.0 launches; the Flying Milkers lasted one stream",
+    "Trial finds colonist Burton has no dick; executed",
+    "Thirteen rabid grizzlies destroy a mech raid for free",
+    "Doctor House marries; Chris Farley knocks out the bride",
+    "Plan to stay poor: wealth climbs to 55k",
+    "Monster condoms, the holy relic, still missing"
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "quote": {
+          "text": "…the boob ship was harder to build I feel like I'm a sculptor when it comes to dicks…",
+          "by": "Kotton"
+        }
+      },
+      "lines": [
+        "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight: the DickNBalls 4.0. The last one was lost with all hands. The sculptor is back at work."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "PREVIOUSLY",
+        "title": "Lessons from the fleet",
+        "columns": [
+          "Ship",
+          "Fate"
+        ],
+        "table": [
+          [
+            "DickNBalls 2.0",
+            "Beat the game"
+          ],
+          [
+            "DickNBalls 3.0",
+            "Lost with all hands"
+          ],
+          [
+            "Flying Milkers",
+            "Sunk in one stream by Cassandra"
+          ],
+          [
+            "DickNBalls 4.0",
+            "Launched tonight"
+          ]
+        ]
+      },
+      "lines": [
+        "First, the Flying Milkers, the Boobism ship. Cassandra sank it in a single stream. Typical.",
+        "Kotton's fix: more men, because a dick religion needs dicks. And research first, before getting rich."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE SHAFT NATION",
+        "title": "Testicular Fortitude",
+        "bullets": [
+          "Holy relic: a box of monster condoms"
+        ]
+      },
+      "lines": [
+        "Three men founded the Shaft Nation: Chris Farley the tank, Doctor House, and leader Woody Harrelson.",
+        "Their faith is Testicular Fortitude. Its holy relic, a box of monster condoms, has not been found."
+      ],
+      "pawns": [
+        {
+          "name": "Chris Farley",
+          "note": "the tank"
+        },
+        {
+          "name": "House",
+          "note": "Father Hardstaff"
+        },
+        {
+          "name": "Woody Harrelson",
+          "note": "Ejaculator"
+        }
+      ]
+    },
+    {
+      "card": {
+        "kicker": "SWIFT JUSTICE",
+        "title": "This man has no dick",
+        "bullets": [
+          "Burton, 14, depressed pyromaniac, joins first",
+          "He does nothing, and does it badly",
+          "A trial: he has no penis. Convicted",
+          "Publicly executed by Woody Harrelson"
+        ]
+      },
+      "lines": [
+        "The first recruit was Burton, a fourteen-year-old pyromaniac. A trial found he had no dick.",
+        "Woody Harrelson executed him in public. Kotton's review: satisfying."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "ADMISSIONS",
+        "quote": {
+          "text": "I said she could have a place if she made it, but I lied. She was a terrible pawn.",
+          "by": "Kotton"
+        }
+      },
+      "lines": [
+        "Bagger, aged eleven, was told she could join if she beat the mechs. Alone. With a MAC-10.",
+        "She made her last stand. And the good news: the women of the colony got their brains back."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "CHILD SERVICES",
+        "title": "Not an orphanage",
+        "bullets": [
+          "Genie boy kidnapped; Farley rips his ear off",
+          "At 12, Dexter is the best crafter",
+          "A girl and a grandma sent off naked, no food"
+        ]
+      },
+      "lines": [
+        "The colony kidnapped a nine-year-old genie. Chris Farley ripped his ear off. Now he's their best crafter.",
+        "A girl and a grandma were sent into the desert naked, with no food, to attack a base. Neither came home."
+      ],
+      "pawns": [
+        {
+          "name": "Dexter",
+          "note": "best crafter"
+        },
+        {
+          "name": "Yates",
+          "note": "unwanted"
+        },
+        {
+          "name": "Yumi",
+          "note": "unwanted"
+        }
+      ]
+    },
+    {
+      "card": {
+        "kicker": "SOCIETY PAGES",
+        "title": "A wedding to remember",
+        "bullets": [
+          "A falling roof takes House's left eye",
+          "Married in a sweltering kitchen",
+          "Farley knocks out the bride"
+        ]
+      },
+      "lines": [
+        "Doctor House would not touch his lover Zendaya, until a falling roof took his left eye. Then he would.",
+        "They married in a sweltering kitchen. After the vows, Chris Farley insulted her nose and knocked her out."
+      ],
+      "pawns": [
+        {
+          "name": "House",
+          "note": "one eye"
+        },
+        {
+          "name": "Zendaya",
+          "note": "the bride"
+        },
+        {
+          "name": "Chris Farley",
+          "note": "the puncher"
+        }
+      ]
+    },
+    {
+      "card": {
+        "kicker": "WILDLIFE",
+        "title": "Rabid bears beat the mechs",
+        "bullets": [
+          "13 manhunting grizzlies wreck a mech raid",
+          "A Tesseron arrives: the ship flees",
+          "Cavemen take Michelle's nose"
+        ]
+      },
+      "lines": [
+        "Mechanoids hunted the ship across the map. Once, thirteen rabid grizzly bears did the fighting for them.",
+        "The next wave brought a Tesseron, and the DickNBalls fled again. Five takeoffs in a single stream."
+      ],
+      "pawns": [
+        {
+          "name": "Michelle Rodriguez",
+          "note": "lost her nose"
+        },
+        {
+          "name": "Walter White",
+          "note": "builder"
+        },
+        {
+          "name": "Silent Bob",
+          "note": "researcher"
+        }
+      ]
+    },
+    {
+      "card": {
+        "kicker": "STATUS REPORT",
+        "title": "Two balls, no shaft yet",
+        "stats": [
+          [
+            "10",
+            "colonists"
+          ],
+          [
+            "55k",
+            "colony wealth"
+          ],
+          [
+            "5",
+            "takeoffs"
+          ],
+          [
+            "1",
+            "eye on the doctor"
+          ]
+        ]
+      },
+      "lines": [
+        "The plan was to stay poor. The colony is worth fifty-five thousand, and down with food poisoning.",
+        "The ship is still just the balls. The shaft is coming. Tune in to Kotton on Twitch.",
+        "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+      ]
+    }
+  ],
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "TONIGHT ON RCN",
+          "quote": {
+            "text": "…the boob ship was harder to build I feel like I'm a sculptor when it comes to dicks…",
+            "by": "Kotton"
+          }
+        },
+        "lines": [
+          "Tonight: the DickNBalls 4.0. The last one was lost with all hands. The sculptor is back at work."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "ADMISSIONS",
+          "quote": {
+            "text": "I said she could have a place if she made it, but I lied. She was a terrible pawn.",
+            "by": "Kotton"
+          }
+        },
+        "lines": [
+          "Bagger, aged eleven, was told she could join if she beat the mechs. Alone. With a MAC-10.",
+          "She made her last stand. And the good news: the women of the colony got their brains back."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "SOCIETY PAGES",
+          "title": "A wedding to remember",
+          "bullets": [
+            "Married in a sweltering kitchen",
+            "Farley knocks out the bride"
+          ]
+        },
+        "lines": [
+          "Doctor House would not touch his lover Zendaya, until a falling roof took his left eye. Then he would.",
+          "They married in a sweltering kitchen. After the vows, Chris Farley insulted her nose and knocked her out."
+        ],
+        "pawns": [
+          {
+            "name": "House",
+            "note": "one eye"
+          },
+          {
+            "name": "Zendaya",
+            "note": "the bride"
+          },
+          {
+            "name": "Chris Farley",
+            "note": "the puncher"
+          }
+        ]
+      },
+      {
+        "card": {
+          "kicker": "STATUS REPORT",
+          "title": "Two balls, no shaft yet",
+          "stats": [
+            [
+              "10",
+              "colonists"
+            ],
+            [
+              "55k",
+              "colony wealth"
+            ],
+            [
+              "5",
+              "takeoffs"
+            ],
+            [
+              "1",
+              "eye on the doctor"
+            ]
+          ]
+        },
+        "lines": [
+          "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+        ]
+      }
+    ]
+  }
+}
