@@ -18,6 +18,100 @@
     "MAC-10": "Mack ten",
     "Tesseron": "tess-er-on"
   },
+  "cast": {
+    "Woody Harrelson": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "beard": "#3a2a20",
+      "headgear": "cowboy",
+      "headgear_colour": "#7a4a2a",
+      "apparel": "duster",
+      "apparel_colour": "#b8742e",
+      "gear": "pistol"
+    },
+    "House": {
+      "skin": "#f0d0b4",
+      "hair": "#8a8a8a",
+      "hair_style": "crop",
+      "apparel": "duster",
+      "apparel_colour": "#8a5a30",
+      "body": "thin",
+      "gear": "smg"
+    },
+    "Michelle Rodriguez": {
+      "skin": "#f0d0b4",
+      "hair": "#7a7a7a",
+      "hair_style": "crop",
+      "apparel": "coat",
+      "apparel_colour": "#2e3a55",
+      "shirt": "#c07a2a",
+      "gear": "rifle"
+    },
+    "Zendaya": {
+      "skin": "#8a8f96",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#a8987a",
+      "apparel": "coat",
+      "apparel_colour": "#3e4a5c",
+      "shirt": "#c07a2a",
+      "gear": "smg"
+    },
+    "Silent Bob": {
+      "skin": "#f0d0b4",
+      "hair": "#8a8a8a",
+      "hair_style": "crop",
+      "beard": "#3a2a20",
+      "apparel": "duster",
+      "apparel_colour": "#b8742e",
+      "gear": "rifle"
+    },
+    "Walter White": {
+      "skin": "#f6f4ee",
+      "hair_style": "bald",
+      "beard": "#5a3a24",
+      "headgear": "cowboy",
+      "headgear_colour": "#a8987a",
+      "apparel": "duster",
+      "apparel_colour": "#8a5a30",
+      "gear": "pistol"
+    },
+    "Dexter": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#a8987a",
+      "apparel": "coat",
+      "apparel_colour": "#d8a020",
+      "body": "thin",
+      "gear": "pistol"
+    },
+    "Yates": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#b08a5a",
+      "apparel": "tunic",
+      "apparel_colour": "#a0602a",
+      "body": "thin"
+    },
+    "Yumi": {
+      "skin": "#f0d0b4",
+      "hair": "#4a3226",
+      "hair_style": "long",
+      "apparel": "tunic",
+      "apparel_colour": "#a0602a",
+      "body": "thin"
+    },
+    "Chris Farley": {
+      "skin": "#f0d0b4",
+      "hair": "#8a8a8a",
+      "hair_style": "parted",
+      "apparel": "duster",
+      "apparel_colour": "#b8742e",
+      "shirt": "#4a4a4e"
+    }
+  },
   "ticker": [
     "DickNBalls 4.0 launches; the Boobism lasted one day",
     "Trial finds colonist Burton has no dick; executed",
@@ -75,17 +169,28 @@
     {
       "card": {
         "kicker": "THE SHAFT NATION",
-        "title": "A new faith: Testicular Fortitude",
+        "title": "Testicular Fortitude",
         "bullets": [
-          "Tank: Chris Farley, brawler, tough, nimble",
-          "Priest: House, known as Father Hardstaff",
-          "Leader: Woody Harrelson, the Supreme Ejaculator",
           "Holy relic: a box of monster condoms"
         ]
       },
       "lines": [
         "Three men founded the Shaft Nation: Chris Farley the tank, Doctor House, and leader Woody Harrelson.",
         "Their faith is Testicular Fortitude. Its holy relic, a box of monster condoms, has not been found."
+      ],
+      "pawns": [
+        {
+          "name": "Chris Farley",
+          "note": "the tank"
+        },
+        {
+          "name": "House",
+          "note": "Father Hardstaff"
+        },
+        {
+          "name": "Woody Harrelson",
+          "note": "Ejaculator"
+        }
       ]
     },
     {
@@ -120,18 +225,30 @@
     {
       "card": {
         "kicker": "CHILD SERVICES",
-        "title": "The colony is not an orphanage",
+        "title": "Not an orphanage",
         "bullets": [
-          "A nine-year-old genie kidnapped from beggars",
-          "Farley rips his ear off; he is renamed Dexter",
-          "At 12, the best crafter in the colony",
-          "A girl and a grandma sent off naked, no food",
-          "Two more kids arrive anyway: Yates and Yumi"
+          "Genie boy kidnapped; Farley rips his ear off",
+          "At 12, Dexter is the best crafter",
+          "A girl and a grandma sent off naked, no food"
         ]
       },
       "lines": [
         "The colony kidnapped a nine-year-old genie. Chris Farley ripped his ear off. Now he's their best crafter.",
         "A girl and a grandma were sent into the desert naked, with no food, to attack a base. Neither came home."
+      ],
+      "pawns": [
+        {
+          "name": "Dexter",
+          "note": "best crafter"
+        },
+        {
+          "name": "Yates",
+          "note": "unwanted"
+        },
+        {
+          "name": "Yumi",
+          "note": "unwanted"
+        }
       ]
     },
     {
@@ -139,16 +256,28 @@
         "kicker": "SOCIETY PAGES",
         "title": "A wedding to remember",
         "bullets": [
-          "House won't touch his lover, Zendaya",
-          "A falling roof takes his left eye",
-          "Romance finally blooms",
+          "A falling roof takes House's left eye",
           "Married in a sweltering kitchen",
-          "Farley knocks out the bride after the vows"
+          "Farley knocks out the bride"
         ]
       },
       "lines": [
         "Doctor House would not touch his lover Zendaya, until a falling roof took his left eye. Then he would.",
         "They married in a sweltering kitchen. After the vows, Chris Farley insulted her nose and knocked her out."
+      ],
+      "pawns": [
+        {
+          "name": "House",
+          "note": "one eye"
+        },
+        {
+          "name": "Zendaya",
+          "note": "the bride"
+        },
+        {
+          "name": "Chris Farley",
+          "note": "the puncher"
+        }
       ]
     },
     {
@@ -156,15 +285,28 @@
         "kicker": "WILDLIFE",
         "title": "Rabid bears beat the mechs",
         "bullets": [
-          "Mechs chase the ship from tile to tile",
           "13 manhunting grizzlies wreck a mech raid",
-          "The next wave brings a Tesseron: ship flees",
-          "Cavemen breach in and take Michelle's nose"
+          "A Tesseron arrives: the ship flees",
+          "Cavemen take Michelle's nose"
         ]
       },
       "lines": [
         "Mechanoids hunted the ship across the map. Once, thirteen rabid grizzly bears did the fighting for them.",
         "The next wave brought a Tesseron, and the DickNBalls fled again. Five takeoffs in a single stream."
+      ],
+      "pawns": [
+        {
+          "name": "Michelle Rodriguez",
+          "note": "lost her nose"
+        },
+        {
+          "name": "Walter White",
+          "note": "builder"
+        },
+        {
+          "name": "Silent Bob",
+          "note": "researcher"
+        }
       ]
     },
     {
