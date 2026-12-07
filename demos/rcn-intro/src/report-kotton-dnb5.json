@@ -1,0 +1,500 @@
+{
+  "speakerLabel": "MORGAN",
+  "reporter": {
+    "name": "Johnny Morgan",
+    "pronoun": "he",
+    "title": "Rim Correspondent"
+  },
+  "dateline": "Special Report · DickNBalls 4.0 and 5.0",
+  "location": "DickNBalls 5.0 · Randy 500%",
+  "source": {
+    "title": "RimWorld - DickNbaws 4.0 Died.. DickNBaws 5.0 Time! 500%/Randy",
+    "channel": "KottonVods",
+    "url": "https://www.youtube.com/watch?v=S2f9jDgo6_4",
+    "transcript": "Whisper turbo"
+  },
+  "pronounce": {
+    "4.0": "four point oh",
+    "5.0": "five point oh"
+  },
+  "cast": {
+    "Chris Farley": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#7a4a2a",
+      "apparel": "duster",
+      "apparel_colour": "#b8742e",
+      "shirt": "#4a4a4e",
+      "gear": "sword"
+    },
+    "Woody Harrelson": {
+      "skin": "#f0d0b4",
+      "hair_style": "crop",
+      "beard": "#3a3a3a",
+      "apparel": "coat",
+      "apparel_colour": "#1f5a6e",
+      "gear": "smg",
+      "hair": "#9a9ea4"
+    },
+    "House": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "headgear": "cowboy",
+      "headgear_colour": "#7a4a2a",
+      "apparel": "duster",
+      "apparel_colour": "#b8742e",
+      "body": "thin",
+      "gear": "smg"
+    },
+    "Silent Bob (4.0)": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "beard": "#3a2a20",
+      "headgear": "cowboy",
+      "headgear_colour": "#7a4a2a",
+      "apparel": "coat",
+      "apparel_colour": "#c8ccd0",
+      "gear": "rifle"
+    },
+    "Chris Farley (4.0)": {
+      "skin": "#f0d0b4",
+      "hair_style": "bald",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7278",
+      "apparel": "armor",
+      "apparel_colour": "#8a8f96",
+      "shirt": "#4a4a4e"
+    },
+    "House (4.0)": {
+      "skin": "#f0d0b4",
+      "hair": "#8a8a8a",
+      "hair_style": "crop",
+      "apparel": "duster",
+      "apparel_colour": "#b8742e",
+      "body": "thin",
+      "gear": "smg"
+    },
+    "Zendaya (4.0)": {
+      "skin": "#8a8f96",
+      "hair_style": "bald",
+      "headgear": "combat-helmet",
+      "headgear_colour": "#6e7278",
+      "apparel": "armor",
+      "apparel_colour": "#8a8f96"
+    }
+  },
+  "ticker": [
+    "DickNBalls 4.0 lost to bugs after Silent Bob opens fire on the hive",
+    "Eleven rabid grizzlies kill the colony's least wanted child",
+    "Vampire hunters spare the ship; the 41 gold runs off the map",
+    "DickNBalls 5.0 launches with the same three founders",
+    "Caveman Humps, the God King, falls after 13 hits to the chest",
+    "Kevin cleared at trial, beaten to death anyway"
+  ],
+  "segments": [
+    {
+      "card": {
+        "kicker": "TONIGHT ON RCN",
+        "quote": {
+          "text": "I cannot believe this is how the Dick and Balls 4.0 dies. You're kidding me. You're actually joking. To bugs?",
+          "by": "Kotton"
+        }
+      },
+      "lines": [
+        "Good evening. I'm Johnny Morgan, and this is Rim Chronicle News.",
+        "Tonight: the DickNBalls 4.0 is lost, to bugs. Its founders are already flying the 5.0."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "PREVIOUSLY",
+        "title": "The fleet so far",
+        "columns": [
+          "Ship",
+          "Fate"
+        ],
+        "table": [
+          [
+            "DickNBalls 2.0",
+            "Beat the game"
+          ],
+          [
+            "DickNBalls 3.0",
+            "Lost with all hands"
+          ],
+          [
+            "Flying Milkers",
+            "Sunk in one stream by Cassandra"
+          ],
+          [
+            "DickNBalls 4.0",
+            "Overrun by bugs before takeoff"
+          ],
+          [
+            "DickNBalls 5.0",
+            "Launched tonight"
+          ]
+        ]
+      },
+      "lines": [
+        "The 4.0's plan: stay poor and research. It was working, mostly. Dexter the genie made legendary armor.",
+        "Wealth still climbed to seventy-five thousand."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "HOSPITALITY",
+        "title": "Vampires, then their hunters",
+        "bullets": [
+          "Vampires borrow the ship for 41 gold",
+          "Vampire hunters arrive: \"I think we just died\"",
+          "The crew flees the map; Walter is shot",
+          "Hunters kill the vampires and leave",
+          "The gold runs off the map"
+        ]
+      },
+      "lines": [
+        "For forty-one gold, the colony let four vampires hold a meeting on board. Then the vampire hunters came.",
+        "The crew fled the map. The hunters killed the vampires and left. The one carrying the gold got away."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "DROPPED IN",
+        "title": "Pigs land in the left nut",
+        "bullets": [
+          "Pig raiders drop into the storage room",
+          "Molotovs; the ship's fuel blows up",
+          "Piloting console smashed; no components",
+          "Woody and Michelle break up mid-party",
+          "Zendaya, out of cocaine, falls into a coma"
+        ]
+      },
+      "lines": [
+        "Pig raiders dropped straight into the left nut. The fuel blew up and the piloting console was smashed.",
+        "Woody and Michelle broke up; she kept the double bed. Zendaya ran out of cocaine and slipped into a coma."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE FALL",
+        "title": "Silent Bob opens fire",
+        "bullets": [
+          "Bug hive left to grow beside the ship",
+          "Trap wall down; Bob shoots the hive",
+          "The crew ignores the order to launch"
+        ]
+      },
+      "pawns": [
+        {
+          "name": "Silent Bob",
+          "look": "Silent Bob (4.0)",
+          "dead": true,
+          "note": "fired first"
+        },
+        {
+          "name": "Chris Farley",
+          "look": "Chris Farley (4.0)",
+          "dead": true,
+          "note": "four at once"
+        },
+        {
+          "name": "House",
+          "look": "House (4.0)",
+          "dead": true,
+          "note": "the doctor"
+        },
+        {
+          "name": "Zendaya",
+          "look": "Zendaya (4.0)",
+          "note": "coma, spared"
+        }
+      ],
+      "lines": [
+        "A bug hive grew beside the ship. Kotton ignored it: they were leaving anyway. The trap wall came down.",
+        "Silent Bob saw the bugs and opened fire. The crew ignored the order to launch, and a door stayed open.",
+        "Chris Farley went down fighting four at once. Only Zendaya was spared: in a coma, she was no threat."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE 5.0",
+        "title": "Same men, new balls",
+        "bullets": [
+          "Randy 500%, Iron Man, same faith",
+          "Six parties: not one recruit"
+        ]
+      },
+      "pawns": [
+        {
+          "name": "Woody Harrelson",
+          "note": "Ejaculator"
+        },
+        {
+          "name": "House",
+          "note": "both eyes back"
+        },
+        {
+          "name": "Chris Farley",
+          "note": "the tank"
+        }
+      ],
+      "lines": [
+        "Eight minutes later, the founders were back: Woody Harrelson, Chris Farley, and House, with both eyes again.",
+        "They threw six parties to draw in strangers. Nobody came. The plans call for a curved shaft this time."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "THE GOD KING",
+        "title": "Humps comes calling",
+        "bullets": [
+          "Raiders through the roof, cavemen at the door",
+          "Caveman Humps sets the beds on fire",
+          "Farley's head almost comes off",
+          "Humps takes 13 hits to the chest"
+        ]
+      },
+      "lines": [
+        "Randy did not wait. Raiders dropped through the roof while cavemen attacked. The traps saved them.",
+        "Then came Humps, the God King. He torched the beds and nearly beheaded Farley. Thirteen hits to the chest."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "SWIFT JUSTICE, AGAIN",
+        "title": "The first recruit",
+        "compare": {
+          "columns": [
+            "DickNBalls 4.0",
+            "DickNBalls 5.0"
+          ],
+          "rows": [
+            [
+              "First recruit",
+              "Burton, 14",
+              "Kevin"
+            ],
+            [
+              "Trial",
+              "Guilty: no dick",
+              "Exonerated"
+            ],
+            [
+              "Sentence",
+              "Public execution",
+              "Beaten to death"
+            ],
+            [
+              "Doctor's eyes",
+              "One",
+              "Two"
+            ],
+            [
+              "Fate",
+              "Eaten by bugs",
+              "To be continued"
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "The first man to join the 5.0 was Kevin. Woody held a trial to see if he was a witch. Kevin was cleared.",
+        "Everyone punched him anyway, and Chris Farley beat him to death. The Shaft Nation's justice is consistent."
+      ]
+    },
+    {
+      "card": {
+        "kicker": "STATUS REPORT",
+        "title": "Two prisoners and a plan",
+        "stats": [
+          [
+            "5",
+            "colonists"
+          ],
+          [
+            "2",
+            "prisoners"
+          ],
+          [
+            "37k",
+            "colony wealth"
+          ],
+          [
+            "7",
+            "days to the mechs"
+          ]
+        ]
+      },
+      "lines": [
+        "A genie prisoner and Woody's own daughter are being converted. The mechs arrive in seven days.",
+        "Kotton's verdict: this is the run. He can feel it. Tune in to Kotton on Twitch.",
+        "For Rim Chronicle News, I'm Johnny Morgan. Stay safe out there on the Rim."
+      ]
+    }
+  ],
+  "short": {
+    "segments": [
+      {
+        "card": {
+          "kicker": "TONIGHT ON RCN",
+          "quote": {
+            "text": "I cannot believe this is how the Dick and Balls 4.0 dies. You're kidding me. You're actually joking. To bugs?",
+            "by": "Kotton"
+          }
+        },
+        "lines": [
+          "Breaking news: the DickNBalls 4.0 is lost, to bugs. Kotton could not believe it."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "THE FALL",
+          "title": "Silent Bob opens fire",
+          "bullets": [
+            "Trap wall down; Bob shoots the hive"
+          ]
+        },
+        "pawns": [
+          {
+            "name": "Silent Bob",
+            "look": "Silent Bob (4.0)",
+            "dead": true,
+            "note": "fired first"
+          },
+          {
+            "name": "Chris Farley",
+            "look": "Chris Farley (4.0)",
+            "dead": true,
+            "note": "four at once"
+          },
+          {
+            "name": "House",
+            "look": "House (4.0)",
+            "dead": true,
+            "note": "the doctor"
+          },
+          {
+            "name": "Zendaya",
+            "look": "Zendaya (4.0)",
+            "note": "coma, spared"
+          }
+        ],
+        "lines": [
+          "The trap wall came down, Silent Bob opened fire on the hive, and the crew refused to launch."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "THE 5.0",
+          "title": "Same men, new balls",
+          "bullets": [
+            "Six parties: not one recruit"
+          ]
+        },
+        "pawns": [
+          {
+            "name": "Woody Harrelson",
+            "note": "Ejaculator"
+          },
+          {
+            "name": "House",
+            "note": "both eyes back"
+          },
+          {
+            "name": "Chris Farley",
+            "note": "the tank"
+          }
+        ],
+        "lines": [
+          "Eight minutes later, the same three founders were flying the DickNBalls 5.0."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "THE GOD KING",
+          "title": "Humps comes calling",
+          "bullets": [
+            "Raiders through the roof, cavemen at the door",
+            "Caveman Humps sets the beds on fire",
+            "Farley's head almost comes off",
+            "Humps takes 13 hits to the chest"
+          ]
+        },
+        "lines": [
+          "Then came Humps, the God King. His chest took thirteen hits before he fell."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "SWIFT JUSTICE, AGAIN",
+          "title": "The first recruit",
+          "compare": {
+            "columns": [
+              "DickNBalls 4.0",
+              "DickNBalls 5.0"
+            ],
+            "rows": [
+              [
+                "First recruit",
+                "Burton, 14",
+                "Kevin"
+              ],
+              [
+                "Trial",
+                "Guilty: no dick",
+                "Exonerated"
+              ],
+              [
+                "Sentence",
+                "Public execution",
+                "Beaten to death"
+              ],
+              [
+                "Doctor's eyes",
+                "One",
+                "Two"
+              ],
+              [
+                "Fate",
+                "Eaten by bugs",
+                "To be continued"
+              ]
+            ]
+          }
+        },
+        "lines": [
+          "The first recruit, Kevin, was cleared at trial. Chris Farley beat him to death anyway."
+        ]
+      },
+      {
+        "card": {
+          "kicker": "STATUS REPORT",
+          "title": "Two prisoners and a plan",
+          "stats": [
+            [
+              "5",
+              "colonists"
+            ],
+            [
+              "2",
+              "prisoners"
+            ],
+            [
+              "37k",
+              "colony wealth"
+            ],
+            [
+              "7",
+              "days to the mechs"
+            ]
+          ]
+        },
+        "lines": [
+          "The full report is on the channel. I'm Johnny Morgan, Rim Chronicle News."
+        ]
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "title": "RCN reports: report-kotton-boob-ship.json, report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-kotton-dnb4-day1.json, report-ratknight-ep2.json, report-ratknight-guardsman.json",
+  "title": "RCN reports: report-kotton-boob-ship.json, report-kotton-day1.json, report-kotton-day2.json, report-kotton-day3.json, report-kotton-day4.json, report-kotton-dnb4-day1.json, report-kotton-dnb5.json, report-ratknight-ep2.json, report-ratknight-guardsman.json",
   "lines": [
     {
       "id": "news-6aee80c3",
@@ -760,6 +760,149 @@
       "voice": "news",
       "speaker": "male",
       "text": "The ship is still just the balls. The shaft is coming. Tune in to Kotton on Twitch."
+    },
+    {
+      "id": "news-9ed2c64d",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Tonight: the DickNBalls 4.0 is lost, to bugs. Its founders are already flying the 5.0.",
+      "speak": "Tonight: the DickNBalls four point oh is lost, to bugs. Its founders are already flying the five point oh."
+    },
+    {
+      "id": "news-25d1e7ff",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The 4.0's plan: stay poor and research. It was working, mostly. Dexter the genie made legendary armor.",
+      "speak": "The four point oh's plan: stay poor and research. It was working, mostly. Dexter the genie made legendary armor."
+    },
+    {
+      "id": "news-01c190cb",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Wealth still climbed to seventy-five thousand."
+    },
+    {
+      "id": "news-5e633a1c",
+      "voice": "news",
+      "speaker": "male",
+      "text": "For forty-one gold, the colony let four vampires hold a meeting on board. Then the vampire hunters came."
+    },
+    {
+      "id": "news-86eba876",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The crew fled the map. The hunters killed the vampires and left. The one carrying the gold got away."
+    },
+    {
+      "id": "news-7c09299e",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Pig raiders dropped straight into the left nut. The fuel blew up and the piloting console was smashed."
+    },
+    {
+      "id": "news-64929ab5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Woody and Michelle broke up; she kept the double bed. Zendaya ran out of cocaine and slipped into a coma."
+    },
+    {
+      "id": "news-5e322319",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A bug hive grew beside the ship. Kotton ignored it: they were leaving anyway. The trap wall came down."
+    },
+    {
+      "id": "news-ccc6c3c0",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Silent Bob saw the bugs and opened fire. The crew ignored the order to launch, and a door stayed open."
+    },
+    {
+      "id": "news-5050b614",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Chris Farley went down fighting four at once. Only Zendaya was spared: in a coma, she was no threat."
+    },
+    {
+      "id": "news-3a0c31e5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Eight minutes later, the founders were back: Woody Harrelson, Chris Farley, and House, with both eyes again."
+    },
+    {
+      "id": "news-8f3d370b",
+      "voice": "news",
+      "speaker": "male",
+      "text": "They threw six parties to draw in strangers. Nobody came. The plans call for a curved shaft this time."
+    },
+    {
+      "id": "news-0f28511a",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Randy did not wait. Raiders dropped through the roof while cavemen attacked. The traps saved them."
+    },
+    {
+      "id": "news-c3fe47d4",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then came Humps, the God King. He torched the beds and nearly beheaded Farley. Thirteen hits to the chest."
+    },
+    {
+      "id": "news-4f70c5b5",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The first man to join the 5.0 was Kevin. Woody held a trial to see if he was a witch. Kevin was cleared.",
+      "speak": "The first man to join the five point oh was Kevin. Woody held a trial to see if he was a witch. Kevin was cleared."
+    },
+    {
+      "id": "news-3cf63cee",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Everyone punched him anyway, and Chris Farley beat him to death. The Shaft Nation's justice is consistent."
+    },
+    {
+      "id": "news-11c163b2",
+      "voice": "news",
+      "speaker": "male",
+      "text": "A genie prisoner and Woody's own daughter are being converted. The mechs arrive in seven days."
+    },
+    {
+      "id": "news-054c9bdf",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Kotton's verdict: this is the run. He can feel it. Tune in to Kotton on Twitch."
+    },
+    {
+      "id": "news-13ded9d9",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Breaking news: the DickNBalls 4.0 is lost, to bugs. Kotton could not believe it.",
+      "speak": "Breaking news: the DickNBalls four point oh is lost, to bugs. Kotton could not believe it."
+    },
+    {
+      "id": "news-aa578872",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The trap wall came down, Silent Bob opened fire on the hive, and the crew refused to launch."
+    },
+    {
+      "id": "news-2cdd3bee",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Eight minutes later, the same three founders were flying the DickNBalls 5.0.",
+      "speak": "Eight minutes later, the same three founders were flying the DickNBalls five point oh."
+    },
+    {
+      "id": "news-8c00d750",
+      "voice": "news",
+      "speaker": "male",
+      "text": "Then came Humps, the God King. His chest took thirteen hits before he fell."
+    },
+    {
+      "id": "news-8b0f6d8e",
+      "voice": "news",
+      "speaker": "male",
+      "text": "The first recruit, Kevin, was cleared at trial. Chris Farley beat him to death anyway."
     },
     {
       "id": "news-64101843",
