@@ -95,7 +95,8 @@ Colonists (optional, drawn by `src/Colonist.jsx`):
   under a hat: `"hair_style": "bald"` hides it). Reuse the previous report's cast for colonists who haven't changed.
 - A segment's `pawns`: `[{ "name": "House", "dead": true, "note": "doctor · priest" }]` puts portraits under its
   card (at most 7; notes about 16 characters). Good places: the crew at the start, deaths (`dead: true`, greyed
-  with a †), arrivals, a story about one colonist. A card with portraits needs a one-line title (about 27
+  with a †), arrivals, a story about one colonist. When a colonist looks different in another part of the report (a new run, new gear), add a second cast
+  entry such as `"House (4.0)"` and point the pawn at it: `{ "name": "House", "look": "House (4.0)" }`. A card with portraits needs a one-line title (about 27
   characters) and few bullets; the checker says when they won't fit.
 
 The lines are what Johnny reads:

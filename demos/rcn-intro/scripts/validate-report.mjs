@@ -126,7 +126,7 @@ if (r.short != null) {
   if (!Array.isArray(ss) || ss.length < 2 || ss.length > 7) fail('short.segments: 2–7 stories');
   else ss.forEach((seg, i) => {
     checkSegment(seg, `short ${i + 1}`);
-    (seg.pawns || []).forEach((p) => { if (!(r.cast || {})[p?.name]) fail(`short ${i + 1}: "${p?.name}" isn't in the cast`); });
+    (seg.pawns || []).forEach((p) => { if (!(r.cast || {})[p?.look || p?.name]) fail(`short ${i + 1}: "${p?.look || p?.name}" isn't in the cast`); });
     if ((seg.pawns || []).length > 7) fail(`short ${i + 1}: ${seg.pawns.length} portraits; a card fits 7`);
     // The short's big type: titles of about 22 characters a line, bullets wrap past about 46. Above Johnny's head
     // there's room for about five rows (a title line or a bullet); portraits take two.
@@ -144,7 +144,8 @@ if (r.short != null) {
 }
 
 // ── colonists ──
-// cast: { name: look }, drawn by src/Colonist.jsx; a segment's pawns: [{ name, dead?, note? }] appear on its card.
+// cast: { name: look }, drawn by src/Colonist.jsx; a segment's pawns: [{ name, dead?, note?, look? }] appear on its card
+// (look: another cast key to draw, e.g. the same colonist as they looked in an earlier run).
 const ENUMS = {
   hair_style: ['short', 'crop', 'long', 'bun', 'parted', 'bald'], headgear: ['cowboy', 'combat-helmet', 'peaked-cap'],
   apparel: ['duster', 'armor', 'coat', 'tunic', 'suit', 'greatcoat'], body: ['normal', 'fat', 'thin'],
@@ -170,7 +171,8 @@ const titleLines = (t) => {
   if (seg.pawns.length > 7) fail(`${at}: ${seg.pawns.length} portraits; a card fits 7`);
   seg.pawns.forEach((p) => {
     if (!p || !str(p.name)) return fail(`${at}: a pawn needs a name`);
-    if (!(r.cast || {})[p.name]) fail(`${at}: "${p.name}" isn't in the cast (add how they look, or remove them)`);
+    if (p.look != null && !str(p.look)) fail(`${at}: ${p.name}'s look must be a cast name`);
+    if (!(r.cast || {})[p.look || p.name]) fail(`${at}: "${p.look || p.name}" isn't in the cast (add how they look, or remove them)`);
     if (p.note && p.note.length > 16) warn(`${at}: ${p.name}'s note is long (${p.note.length} characters; about 16 fit)`);
   });
   const c = seg.card || {};

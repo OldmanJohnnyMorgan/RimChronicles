@@ -20,6 +20,7 @@ export { FPS, INTRO_SEC, buildTimeline, reportDuration };
 
 // ── Story card (left side) ───────────────────────────────────────
 // A row of colonist portraits under the card's text, RimWorld colonist-bar style. The dead are greyed, with a †.
+// A pawn's `look` names another cast entry to draw (the same colonist in an earlier run, say); its name stays the label.
 const Portraits = ({ pawns, cast, from }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -33,7 +34,7 @@ const Portraits = ({ pawns, cast, from }) => {
               height: 150, background: 'rgba(7,9,13,0.72)', border: `2px solid ${p.dead ? '#5a5d63' : 'rgba(242,239,232,0.35)'}`,
               display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'hidden',
             }}>
-              <Colonist look={cast[p.name] || {}} dead={!!p.dead} size={128} phase={i} />
+              <Colonist look={cast[p.look || p.name] || {}} dead={!!p.dead} size={128} phase={i} />
             </div>
             <div style={{
               fontFamily: SANS, fontWeight: 600, fontSize: 22, color: p.dead ? C.mute : C.ink, marginTop: 6,
