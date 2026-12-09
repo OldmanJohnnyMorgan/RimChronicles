@@ -38,7 +38,7 @@ export const PawnTribute = ({ shot, data, t }) => {
                 return (
                   <div key={d.id} style={{ display: 'flex', gap: 18, marginTop: 14, opacity: da, transform: `translateX(${(1 - da) * 30}px)` }}>
                     <span style={{ fontFamily: MONO, fontSize: 26, color: C.gold, width: 150, whiteSpace: 'nowrap' }}>Day {d.day}</span>
-                    <span style={{ fontSize: 32, lineHeight: 1.3, flex: 1 }}>{d.text}</span>
+                    <span style={{ fontSize: 30, lineHeight: 1.3, flex: 1, display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, overflow: 'hidden' }}>{d.text}</span>
                   </div>
                 );
               })}

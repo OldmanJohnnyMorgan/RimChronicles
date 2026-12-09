@@ -18,7 +18,7 @@ export const LetterCard = ({ shot, data, t }) => {
   const { fps } = useVideoConfig();
   const e = data.byId[shot.slots.event];
   const pawn = data.byId[shot.slots.pawn];
-  const faction = data.byId[e.factions[0]];
+  const faction = data.byId[e.factions?.[0]];
   const pop = spring({ frame: f - 0.4 * fps, fps, config: { damping: 15, stiffness: 120 } });
   const choice = shot.slots.choice;
   const clickAt = 4.6;
@@ -40,7 +40,7 @@ export const LetterCard = ({ shot, data, t }) => {
           <div style={{ display: 'flex', gap: 18, alignItems: 'center', marginBottom: 14 }}>
             <FactionBadge faction={faction} size={70} />
             <div>
-              <div style={{ fontFamily: SANS, fontSize: 22, color: C.mute, letterSpacing: 3 }}>FROM {faction.name.toUpperCase()}</div>
+              <div style={{ fontFamily: SANS, fontSize: 22, color: C.mute, letterSpacing: 3 }}>{faction ? `FROM ${faction.name.toUpperCase()}` : `DAY ${e.day}`}</div>
               <div style={{ fontFamily: SANS, fontSize: 22, color: C.mute, letterSpacing: 3 }}>DAY {e.day} · {dateOf(e.day).long.toUpperCase()}</div>
             </div>
           </div>

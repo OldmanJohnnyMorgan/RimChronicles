@@ -1,3 +1,5 @@
+import { calibrateCalendar } from './timing.js';
+
 // Lookups over a chronicle export. Pure functions: used by the templates and the Node scripts alike.
 // Accepts the mod's export (export_version 1, docs/SPEC-video-feature/schemas) and the epilogue demo's older draft.
 
@@ -14,6 +16,30 @@ export const paletteFor = (i) => ({ skin: SKINS[i % 6], hair: HAIRS[(i * 5) % 6]
 
 /** The correspondent's look when the chronicle has none: the RCN reporter style, with her microphone. */
 export const REPORTER_LOOK = { skin: '#e8c1a0', hair: '#6b4a2a', hair_style: 'long', apparel: 'suit', apparel_colours: ['#2c3c58', '#223049'], accent: '#c8312b', gear: 'mic' };
+
+/** Game text without rich-text markup: Dev Mode's grey source tag goes whole (exports before the mod stripped it). */
+export const plain = (text) => text
+  .replace(/\s*<color=#a0a0a0>\([^)]*\)<\/color>/g, '')
+  .replace(/<\/?(?:color|b|i|size)(?:=[^>]*)?>/g, '')
+  .replace(/\r\n/g, '\n')
+  .trim();
+
+// Kinds as a letter's label would read them.
+const KIND_TITLE = {
+  TitleGranted: 'Title granted', Independence: 'Independence', CrisisBegan: 'The crisis', Death: 'Death',
+  WarInHeaven: 'War in Heaven', Raid: 'Raid', Empire: 'The Empire', HollowChoir: 'The Hollow Choir', Choir: 'The Hollow Choir',
+  PlotHint: 'Word on the rim', PlotResolved: 'Resolved', Joined: 'Joined', LeaderDied: 'A leader dies',
+  RelationChanged: 'Relations', ConditionStarted: 'Weather', ConditionEnded: 'Weather', ReporterDied: 'The Dispatch',
+  ReporterEditorial: 'The Dispatch', Answer: 'The colony answers', Founding: 'Colony founded', PowerWoke: 'A power wakes',
+  Siege: 'Siege', CapitalFell: 'Capital fallen', TreatyRefused: 'Treaty', FinalPush: 'Final push', Ending: 'Ending',
+};
+
+/** A short title for an entry's card or letter: a plot beat's own label, else its kind in words. */
+export const entryTitle = (e) => {
+  if (!e) return '';
+  if (e.beat) { const b = e.beat.replace(/^[^:]+:\s*/, ''); return b.charAt(0).toUpperCase() + b.slice(1); }
+  return KIND_TITLE[e.kind] || (e.kind || e.type || '').replace(/([a-z])([A-Z])/g, '$1 $2');
+};
 
 /** Brings an older or newer export to the shape the templates read. Returns a new object. */
 export const normalize = (input) => {
@@ -36,12 +62,14 @@ export const normalize = (input) => {
   }
   for (const e of c.entries) {
     if (e.type === 'bulletin') e.ticker ??= [e.headline].filter(Boolean);
+    if (typeof e.text === 'string') e.text = plain(e.text);
   }
   return c;
 };
 
 export const makeData = (raw) => {
   const chronicle = normalize(raw);
+  calibrateCalendar(chronicle.header);
   const byId = {};
   chronicle.pawns.forEach((p, i) => { byId[p.id] = { ...p, type: 'pawn', index: i }; });
   for (const f of chronicle.factions) byId[f.id] = { ...f, type: 'faction' };

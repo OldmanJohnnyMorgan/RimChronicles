@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Captions, DateReadout, LetterStack, ShotFade } from './components/Ui.jsx';
-import { makeData, shotDay } from './data.js';
+import { entryTitle, makeData, shotDay } from './data.js';
 import { eventRevealTimes } from './reveal.js';
 import { timeline } from './timing.js';
 import { BattleReport } from './templates/BattleReport.jsx';
@@ -30,11 +30,6 @@ const TEMPLATES = {
 const NO_OVERLAY = new Set(['news_bulletin', 'title_card', 'ending_card', 'memorial_roll', 'credits', 'field_report', 'last_bulletin', 'quote_card']);
 const OWN_CAPTIONS = new Set(['news_bulletin', 'ending_card']);
 
-const LETTER_LABEL = {
-  Founding: 'Colony founded', Raid: 'Raid', PowerWoke: 'A power wakes', TitleGranted: 'Title granted', Beat: 'Envoy',
-  Independence: 'Independence', CrisisBegan: 'Crisis', Death: 'Death', WarInHeaven: 'War in Heaven', Siege: 'Siege',
-  CapitalFell: 'Capital fallen', TreatyRefused: 'Treaty', FinalPush: 'Final push', Ending: 'Ending',
-};
 
 const Shot = ({ entry, data }) => {
   const f = useCurrentFrame();
@@ -61,7 +56,7 @@ export const Video = ({ manifest, chronicle, scene = null, voice = null }) => {
   // Letters pile up across the whole video, as they would in a game.
   const letters = tl.flatMap((s) => eventRevealTimes(s.shot, data).map((r) => ({
     id: r.id, letter: r.letter, atFrame: Math.round((s.start + r.at) * fps),
-    label: LETTER_LABEL[data.byId[r.id].kind] || data.byId[r.id].kind,
+    label: entryTitle(data.byId[r.id]),
   })));
   // Hide the stack during shots without game overlays.
   const overlayRanges = tl.filter((s) => !NO_OVERLAY.has(s.shot.template)).map((s) => [Math.round(s.start * fps), Math.round(s.end * fps)]);

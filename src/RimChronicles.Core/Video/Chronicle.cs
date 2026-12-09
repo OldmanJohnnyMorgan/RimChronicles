@@ -1,6 +1,7 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using RimChronicles.Core.News;
 using RimChronicles.Core.Persistence;
 using RimChronicles.Core.Plots;
@@ -160,7 +161,7 @@ public sealed class ChronicleLog : IArchivable
         var o = Base("event", "event", tick, day, dev);
         o["kind"] = kind;
         o["letter"] = letter;
-        o["text"] = text;
+        o["text"] = Plain(text);
         AddIds(o, "pawns", pawns);
         AddIds(o, "factions", factions);
         if (priority)
@@ -348,7 +349,7 @@ public sealed class ChronicleLog : IArchivable
                 o["plot"] = plot.Id;
                 o["kind"] = s.Answer ? "Answer" : "Beat";
                 Optional(o, "beat", s.Label);
-                o["text"] = s.Text;
+                o["text"] = Plain(s.Text);
                 Optional(o, "protagonist", plot.Protagonist ?? "");
                 lines.Add(Line(o));
             }
@@ -380,7 +381,7 @@ public sealed class ChronicleLog : IArchivable
 
             o["kind"] = n.Kind;
             o["letter"] = "neutral";
-            o["text"] = Sentence(n.Text);
+            o["text"] = Sentence(Plain(n.Text));
             lines.Add(Line(o));
         }
 
@@ -508,6 +509,19 @@ public sealed class ChronicleLog : IArchivable
         War.WarInHeaven.NewsKind => "war",
         _ => null,
     };
+
+    /// <summary>Game text without its rich-text markup: Dev Mode's grey source tag, e.g.
+    /// <c>&lt;color=#a0a0a0&gt;(Model, plot-letter/v3)&lt;/color&gt;</c>, is dropped whole, other tags lose their markup,
+    /// and Windows line ends become <c>\n</c>.</summary>
+    public static string Plain(string text)
+    {
+        var t = SourceTag.Replace(text, "");
+        t = RichTag.Replace(t, "");
+        return t.Replace("\r\n", "\n").Trim();
+    }
+
+    private static readonly Regex SourceTag = new(@"\s*<color=#a0a0a0>\([^)]*\)</color>", RegexOptions.CultureInvariant);
+    private static readonly Regex RichTag = new(@"</?(?:color|b|i|size)(?:=[^>]*)?>", RegexOptions.CultureInvariant);
 
     /// <summary>Text with a capital and a full stop, as the entries' text fields are.</summary>
     public static string Sentence(string text)

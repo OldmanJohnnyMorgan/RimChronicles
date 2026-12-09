@@ -73,6 +73,8 @@ manifest.shots.forEach((shot, i) => {
     if (s.card && s.card !== data.header.card) fail(i, `card "${s.card}" isn't the chronicle's ending (${data.header.card})`);
     if (s.read_aloud && !data.resolve(s.epilogue || 'sealed.epilogue')?.text) fail(i, 'epilogue not found');
   }
+  if (shot.template === 'battle_report' && !(s.events || []).some((id) => data.byId[id]?.battle))
+    fail(i, 'none of its events is a battle (an entry with "battle"); use event_timeline instead');
   if (shot.template === 'quote_card' && s.quote && !corpus.includes(s.quote)) fail(i, 'the quote is not word for word in the chronicle');
 
   // Voice rules: the correspondent's templates are always news; at most one other news line in the whole video.
