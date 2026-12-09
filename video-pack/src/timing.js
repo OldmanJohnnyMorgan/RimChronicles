@@ -8,13 +8,33 @@ const ORD = (n) => {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 };
 
-/** RimWorld calendar: 60-day years of four 15-day quadrums, starting 5500. */
-export const dateOf = (day) => ({
-  year: 5500 + Math.floor(day / 60),
-  quadrum: QUADRUMS[Math.floor((day % 60) / 15)],
-  dayOfQuadrum: (day % 15) + 1,
-  long: `${ORD((day % 15) + 1)} of ${QUADRUMS[Math.floor((day % 60) / 15)]}, ${5500 + Math.floor(day / 60)}`,
-});
+// Days from 1st of Aprimay 5500 to the game's day 0. A game can start in any quadrum (and the year turns at
+// Aprimay), so the export's own dates set it: see calibrateCalendar.
+let calendarOffset = 0;
+
+/** Days since 1st of Aprimay 5500 for a date as the game writes it ("10th of Septober, 5501"), or null. */
+export const absoluteDay = (date) => {
+  const m = /^(\d+)\w*\s+of\s+(\w+),\s*(\d+)$/.exec((date || '').trim());
+  const q = m ? QUADRUMS.indexOf(m[2]) : -1;
+  return q < 0 ? null : (Number(m[3]) - 5500) * 60 + q * 15 + Number(m[1]) - 1;
+};
+
+/** Lines the calendar up with the export: the header's founded (or exported) day and date. */
+export const calibrateCalendar = (header) => {
+  const when = [header?.founded, header?.exported, header?.ended].find((w) => w?.date && w.day != null && absoluteDay(w.date) != null);
+  calendarOffset = when ? absoluteDay(when.date) - when.day : 0;
+};
+
+/** RimWorld calendar: 60-day years of four 15-day quadrums, from 1st of Aprimay 5500, offset to the game's start. */
+export const dateOf = (gameDay) => {
+  const day = gameDay + calendarOffset;
+  return {
+    year: 5500 + Math.floor(day / 60),
+    quadrum: QUADRUMS[Math.floor((day % 60) / 15)],
+    dayOfQuadrum: (day % 15) + 1,
+    long: `${ORD((day % 15) + 1)} of ${QUADRUMS[Math.floor((day % 60) / 15)]}, ${5500 + Math.floor(day / 60)}`,
+  };
+};
 
 // Reading pace. Narration is slower and calmer than the news read.
 const PACE = { narrator: 0.36, news: 0.30 };

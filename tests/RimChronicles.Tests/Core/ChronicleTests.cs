@@ -31,6 +31,14 @@ public class ChronicleTests
         return log;
     }
 
+    [Theory]
+    [InlineData("Sammy is alive.\r\n\r\n<color=#a0a0a0>(Model, plot-letter/v3)</color>", "Sammy is alive.")]
+    [InlineData("Harrison has not slept.\n\n<color=#a0a0a0>(Template)</color>", "Harrison has not slept.")]
+    [InlineData("A <color=#e0a040>hostile</color> <b>envoy</b>.", "A hostile envoy.")]
+    [InlineData("Plain text.", "Plain text.")]
+    public void Plain_DropsDevModeSourceTags_AndRichText(string text, string expected) =>
+        Assert.Equal(expected, ChronicleLog.Plain(text));
+
     [Fact]
     public void Begin_WritesTheHeader_AndJoinedWhenLate()
     {
